@@ -228,7 +228,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v27</div>
+          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v28</div>
         </div>
       </button>
 
@@ -14268,45 +14268,6 @@
         }
       }
 
-      document.addEventListener('DOMContentLoaded', () => {
-        loadState();
-        applyCinemaTheme();
-        bindEvents();
-        initFirebaseCloudSync();
-        switchView('vault');
-        updateDoomsdayCountdown();
-        setInterval(updateDoomsdayCountdown, 1000);
-        hydrateLivePosters();
-      });
-    })();
-  
-      // --- Scroll Isolation: Lock background app scroll when any modal is open & isolate dropdown wheel scroll ---
-      (function initScrollIsolation() {
-        const syncBodyScrollLock = () => {
-          const anyModalOpen = Array.from(document.querySelectorAll('div.fixed.inset-0')).some(el => {
-            if (el.classList.contains('hidden')) return false;
-            const cs = window.getComputedStyle(el);
-            return cs.display !== 'none' && cs.visibility !== 'hidden';
-          });
-          document.body.classList.toggle('ac-modal-open', anyModalOpen);
-        };
-        const obs = new MutationObserver(syncBodyScrollLock);
-        document.querySelectorAll('div.fixed.inset-0').forEach(el => {
-          obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
-        });
-        syncBodyScrollLock();
-
-        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages'].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.addEventListener('wheel', ev => {
-            const atTop = el.scrollTop <= 0 && ev.deltaY < 0;
-            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && ev.deltaY > 0;
-            if (atTop || atBottom) ev.preventDefault();
-            ev.stopPropagation();
-          }, { passive: false });
-        });
-
       // =========================================================================
       // === PHASE 1 ENGINE: 🌌 GALAXY, 🕸️ MOVIE MAP AI, 🔀 BLEND, 🎭 MOOD MATCHER ===
       // =========================================================================
@@ -14480,7 +14441,7 @@
         window._galaxyCurrentItems = shuffled;
         shuffled.forEach(it => {
           if (!state.posterCache[it.title.toLowerCase()] && typeof fetchKeylessPoster === 'function') {
-            fetchKeylessPoster(it.title, it.type || 'movie', it.year);
+            fetchKeylessPoster({ title: it.title, type: it.type || 'movie', year: it.year });
           }
         });
       };
@@ -14877,6 +14838,46 @@
           openExternalPreviewModal(window._mmCurrentPick);
         }
       });
+
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        applyCinemaTheme();
+        bindEvents();
+        initFirebaseCloudSync();
+        switchView('vault');
+        updateDoomsdayCountdown();
+        setInterval(updateDoomsdayCountdown, 1000);
+        hydrateLivePosters();
+      });
+    })();
+  
+      // --- Scroll Isolation: Lock background app scroll when any modal is open & isolate dropdown wheel scroll ---
+      (function initScrollIsolation() {
+        const syncBodyScrollLock = () => {
+          const anyModalOpen = Array.from(document.querySelectorAll('div.fixed.inset-0')).some(el => {
+            if (el.classList.contains('hidden')) return false;
+            const cs = window.getComputedStyle(el);
+            return cs.display !== 'none' && cs.visibility !== 'hidden';
+          });
+          document.body.classList.toggle('ac-modal-open', anyModalOpen);
+        };
+        const obs = new MutationObserver(syncBodyScrollLock);
+        document.querySelectorAll('div.fixed.inset-0').forEach(el => {
+          obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+        syncBodyScrollLock();
+
+        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('wheel', ev => {
+            const atTop = el.scrollTop <= 0 && ev.deltaY < 0;
+            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && ev.deltaY > 0;
+            if (atTop || atBottom) ev.preventDefault();
+            ev.stopPropagation();
+          }, { passive: false });
+        });
 
       })();
 </script>
