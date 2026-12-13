@@ -1,0 +1,25 @@
+{
+  "name": "ABSOLUTE CINEMA \u2014 Personal Film, TV, Anime & Music Vault",
+  "short_name": "Absolute Cinema",
+  "description": "Personal Movie, TV Series, Anime, Universe, Character, Soundtrack & Cinema AI Vault.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09090d",
+  "theme_color": "#09090d",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
