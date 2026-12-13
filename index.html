@@ -191,28 +191,35 @@
 
     /* === 🔀 2-MOVIE BLEND FUSION ANIMATION === */
     @keyframes blendCollideL {
-      0% { transform: translateX(-44px) rotate(-8deg) scale(0.9); opacity: 0.35; }
-      55% { transform: translateX(18px) rotate(5deg) scale(1.08); opacity: 1; }
+      0% { transform: translateX(-60px) rotate(-12deg) scale(0.86); opacity: 0.2; }
+      45% { transform: translateX(36px) rotate(8deg) scale(1.1); opacity: 1; }
+      75% { transform: translateX(-6px) rotate(-4deg) scale(0.98); opacity: 1; }
       100% { transform: translateX(0) rotate(-3deg) scale(1); opacity: 1; }
     }
     @keyframes blendCollideR {
-      0% { transform: translateX(44px) rotate(8deg) scale(0.9); opacity: 0.35; }
-      55% { transform: translateX(-18px) rotate(-5deg) scale(1.08); opacity: 1; }
+      0% { transform: translateX(60px) rotate(12deg) scale(0.86); opacity: 0.2; }
+      45% { transform: translateX(-36px) rotate(-8deg) scale(1.1); opacity: 1; }
+      75% { transform: translateX(6px) rotate(4deg) scale(0.98); opacity: 1; }
       100% { transform: translateX(0) rotate(3deg) scale(1); opacity: 1; }
     }
     @keyframes blendCorePulse {
-      0% { transform: scale(0.5) rotate(0deg); opacity: 0.4; box-shadow: 0 0 0 rgba(16,185,129,0); }
-      50% { transform: scale(1.3) rotate(180deg); opacity: 1; box-shadow: 0 0 36px rgba(16,185,129,0.85), 0 0 60px rgba(245,197,24,0.45); }
-      100% { transform: scale(1) rotate(360deg); opacity: 1; box-shadow: 0 0 22px rgba(16,185,129,0.55); }
+      0% { transform: scale(0.4) rotate(0deg); opacity: 0.3; }
+      45% { transform: scale(1.45) rotate(180deg); opacity: 1; box-shadow: 0 0 48px rgba(16,185,129,0.95), 0 0 80px rgba(245,197,24,0.65); }
+      100% { transform: scale(1) rotate(360deg); opacity: 1; box-shadow: 0 0 24px rgba(16,185,129,0.55); }
+    }
+    @keyframes blendShockwave {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(2.8); opacity: 0; }
     }
     @keyframes blendCardPop {
-      0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+      0% { opacity: 0; transform: translateY(16px) scale(0.92); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .blend-collide-l { animation: blendCollideL 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .blend-collide-r { animation: blendCollideR 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .blend-core-orb { animation: blendCorePulse 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .blend-card-pop { opacity: 0; animation: blendCardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .blend-collide-l { animation: blendCollideL 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .blend-collide-r { animation: blendCollideR 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .blend-core-orb { animation: blendCorePulse 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .blend-shockwave { animation: blendShockwave 0.9s ease-out 0.35s forwards; }
+    .blend-card-pop { opacity: 0; animation: blendCardPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -253,7 +260,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v34</div>
+          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v35</div>
         </div>
       </button>
 
@@ -14786,26 +14793,33 @@
         const genresB = new Set((blendSlotB.genres || []).map(g => g.toLowerCase()));
         const exclude = new Set([blendSlotA.title.toLowerCase(), blendSlotB.title.toLowerCase()]);
 
+        const neitherAnime = blendSlotA.type !== 'anime' && blendSlotB.type !== 'anime';
         const results = getUnifiedDiscoveryPool()
           .filter(it => !exclude.has(it.title.toLowerCase()))
           .map(it => {
             const gSet = (it.genres || []).map(g => g.toLowerCase());
             const hitA = gSet.filter(g => genresA.has(g));
             const hitB = gSet.filter(g => genresB.has(g));
-            const score = (hitA.length * 14) + (hitB.length * 14) + ((hitA.length && hitB.length) ? 25 : 0) + Math.round((it.rating || 7.5) * 2);
-            const pct = Math.min(99, Math.max(58, 48 + score));
-            const why = (hitA.length && hitB.length)
-              ? `Bridges ${hitA[0]} + ${hitB[0]}`
-              : (hitA[0] || hitB[0] ? `Shares ${hitA[0] || hitB[0]} DNA` : 'Taste DNA Crossover');
-            return { it, score, pct, why };
+            let score = (hitA.length * 11) + (hitB.length * 11) + ((hitA.length && hitB.length) ? 18 : 0) + Math.round((it.rating || 7.5) * 1.5);
+            if (it.type === blendSlotA.type || it.type === blendSlotB.type) score += 10;
+            if (neitherAnime && it.type === 'anime') score -= 18;
+            const gA = hitA[0];
+            const gB = hitB.find(g => g !== gA) || hitB[0];
+            const why = (gA && gB && gA !== gB)
+              ? `Bridges ${gA} + ${gB}`
+              : (gA ? `Pure ${gA} DNA` : (gB ? `Shares ${gB} DNA` : 'Taste DNA Crossover'));
+            return { it, score, why };
           })
           .sort((a, b) => b.score - a.score)
-          .slice(0, 6);
+          .slice(0, 6)
+          .map((r, idx) => ({ ...r, pct: Math.max(71, Math.min(97, 96 - idx * 3 - ((r.score % 2)))) }));
 
         const animStage = document.getElementById('blendAnimStage');
         if (animStage) {
           const pA = getPosterUrl(blendSlotA.title, blendSlotA.type || 'movie', blendSlotA.poster || '');
           const pB = getPosterUrl(blendSlotB.title, blendSlotB.type || 'movie', blendSlotB.poster || '');
+          const topPick = results[0]?.it;
+          const pTop = topPick ? getPosterUrl(topPick.title, topPick.type || 'movie', topPick.poster || '') : '';
           animStage.classList.remove('hidden');
           animStage.classList.add('flex');
           animStage.innerHTML = `
@@ -14813,7 +14827,8 @@
               <img src="${pA}" data-poster-title="${escHtml(blendSlotA.title)}" data-poster-type="${escHtml(blendSlotA.type || 'movie')}" class="w-16 h-24 sm:w-20 sm:h-28 rounded-xl object-cover border-2 border-emerald-400/70 shadow-2xl bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
               <span class="text-[10px] font-extrabold text-white truncate w-full">${escHtml(blendSlotA.title)}</span>
             </div>
-            <div class="flex flex-col items-center gap-1.5 shrink-0">
+            <div class="relative flex flex-col items-center gap-1.5 shrink-0">
+              <div class="blend-shockwave pointer-events-none absolute top-3 w-14 h-14 rounded-full border-2 border-emerald-400"></div>
               <div class="blend-core-orb w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-400 via-teal-300 to-amber-400 flex items-center justify-center text-black font-black text-lg sm:text-xl border-2 border-white/60">⚡</div>
               <span id="blendStatusTxt" class="text-[9px] font-black uppercase tracking-[0.2em] text-emerald-300 animate-pulse">FUSING DNA...</span>
             </div>
@@ -14821,12 +14836,22 @@
               <img src="${pB}" data-poster-title="${escHtml(blendSlotB.title)}" data-poster-type="${escHtml(blendSlotB.type || 'movie')}" class="w-16 h-24 sm:w-20 sm:h-28 rounded-xl object-cover border-2 border-amber-400/70 shadow-2xl bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
               <span class="text-[10px] font-extrabold text-white truncate w-full">${escHtml(blendSlotB.title)}</span>
             </div>
+            ${topPick ? `
+              <div class="hidden sm:flex items-center text-emerald-400 font-black text-lg px-1">→</div>
+              <button type="button" data-blend-open="0" style="animation-delay:0.45s" class="blend-card-pop hidden sm:flex flex-col items-center gap-1 w-24 text-center group">
+                <div class="relative">
+                  <img src="${pTop}" data-poster-title="${escHtml(topPick.title)}" data-poster-type="${escHtml(topPick.type || 'movie')}" class="w-20 h-28 rounded-xl object-cover border-2 border-cinema-gold shadow-[0_0_24px_rgba(245,197,24,0.45)] group-hover:scale-105 transition bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+                  <span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-cinema-gold text-black text-[8px] font-black whitespace-nowrap">#1 FUSION</span>
+                </div>
+                <span class="text-[10px] font-extrabold text-cinema-gold truncate w-full">${escHtml(topPick.title)}</span>
+              </button>
+            ` : ''}
           `;
-          setTimeout(() => hydratePhase1Posters([blendSlotA, blendSlotB], animStage), 20);
+          setTimeout(() => hydratePhase1Posters([blendSlotA, blendSlotB, ...(topPick ? [topPick] : [])], animStage), 20);
           setTimeout(() => {
             const st = document.getElementById('blendStatusTxt');
             if (st) { st.textContent = 'DNA FUSED ✓'; st.classList.remove('animate-pulse'); }
-          }, 820);
+          }, 900);
         }
 
         window._blendResultItems = results.map(r => r.it);
@@ -14985,10 +15010,9 @@
         const inp = document.getElementById(inputId);
         const dd = document.getElementById(dropdownId);
         if (!inp || !dd) return;
-        inp.addEventListener('input', () => {
-          const q = inp.value.trim().toLowerCase();
-          if (q.length < 2) { dd.classList.add('hidden'); return; }
-          const hits = getUnifiedDiscoveryPool().filter(x => x.title.toLowerCase().includes(q)).slice(0, 8);
+        let tmr = null;
+        const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const renderHits = (hits) => {
           if (!hits.length) { dd.classList.add('hidden'); return; }
           dd.innerHTML = hits.map((h, i) => `
             <button type="button" data-ms-idx="${i}" class="w-full px-3 py-2 text-left hover:bg-white/10 flex items-center justify-between gap-2 text-xs text-white">
@@ -14998,6 +15022,45 @@
           `).join('');
           dd._hits = hits;
           dd.classList.remove('hidden');
+        };
+        inp.addEventListener('input', () => {
+          const rawQ = inp.value.trim();
+          const q = rawQ.toLowerCase();
+          const nq = norm(rawQ);
+          if (q.length < 2) { dd.classList.add('hidden'); return; }
+          const localHits = getUnifiedDiscoveryPool().filter(x => x.title.toLowerCase().includes(q) || (nq.length >= 2 && norm(x.title).includes(nq))).slice(0, 6);
+          renderHits(localHits);
+          clearTimeout(tmr);
+          if (state.tmdbKey && !window.__tmdbApiBlocked) {
+            tmr = setTimeout(async () => {
+              try {
+                const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(rawQ)}`);
+                if (!res.ok) return;
+                const d = await res.json();
+                const seen = new Set(localHits.map(x => x.title.toLowerCase()));
+                const merged = localHits.slice();
+                (d.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').slice(0, 6).forEach(r => {
+                  const t = r.title || r.name;
+                  if (!t || seen.has(t.toLowerCase())) return;
+                  seen.add(t.toLowerCase());
+                  const pUrl = r.poster_path ? `https://image.tmdb.org/t/p/w500${r.poster_path}` : '';
+                  if (pUrl) state.posterCache[t.toLowerCase()] = pUrl;
+                  merged.push({
+                    title: t,
+                    type: r.media_type === 'tv' ? ((r.genre_ids || []).includes(16) && r.original_language === 'ja' ? 'anime' : 'series') : 'movie',
+                    year: parseInt((r.release_date || r.first_air_date || '2022').slice(0, 4), 10) || 2022,
+                    rating: Number(r.vote_average || 8.0).toFixed(1),
+                    genres: (r.genre_ids || []).map(gid => (typeof TMDB_GENRE_MAP !== 'undefined' && TMDB_GENRE_MAP[gid]) || '').filter(Boolean),
+                    synopsis: r.overview || '',
+                    poster: pUrl,
+                    tmdbId: r.id,
+                    original_language: r.original_language || ''
+                  });
+                });
+                if (inp.value.trim() === rawQ) renderHits(merged.slice(0, 8));
+              } catch (e) {}
+            }, 220);
+          }
         });
         dd.addEventListener('click', e => {
           const btn = e.target.closest('[data-ms-idx]');
@@ -15028,6 +15091,12 @@
       });
 
       document.getElementById('runBlendBtn')?.addEventListener('click', runTwoMovieBlend);
+      document.getElementById('blendAnimStage')?.addEventListener('click', e => {
+        const b = e.target.closest('[data-blend-open]');
+        if (!b) return;
+        const it = (window._blendResultItems || [])[parseInt(b.getAttribute('data-blend-open'), 10)];
+        if (it) openExternalPreviewModal(it);
+      });
       document.getElementById('blendResultsGrid')?.addEventListener('click', e => {
         const b = e.target.closest('[data-blend-open]');
         if (!b) return;
