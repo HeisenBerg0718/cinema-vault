@@ -138,6 +138,56 @@
     .eq-bar:nth-child(3) { animation-delay: 0.3s; height: 12px; }
     .eq-bar:nth-child(4) { animation-delay: 0.45s; height: 16px; }
     html, body { overflow-x: clip; max-width: 100%; }
+  
+    /* === 🌌 GALAXY FLOATING POSTERS & 🕸️ MOVIE MAP AI === */
+    @keyframes galaxyFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+      50% { transform: translate3d(12px, -18px, 0) rotate(1.4deg); }
+    }
+    @keyframes galaxyFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(1.4deg); }
+      50% { transform: translate3d(-14px, 16px, 0) rotate(-1.4deg); }
+    }
+    @keyframes galaxyFloatC {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(9px, 18px, 0) rotate(1.8deg); }
+    }
+    .galaxy-node {
+      position: absolute;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, z-index 0s;
+      cursor: pointer;
+      will-change: transform;
+    }
+    .galaxy-node.anim-a { animation: galaxyFloatA 9s ease-in-out infinite; }
+    .galaxy-node.anim-b { animation: galaxyFloatB 11s ease-in-out infinite; }
+    .galaxy-node.anim-c { animation: galaxyFloatC 13s ease-in-out infinite; }
+    .galaxy-node:hover {
+      animation-play-state: paused !important;
+      transform: scale(1.42) translateY(-6px) !important;
+      z-index: 65 !important;
+    }
+    .galaxy-node:hover .galaxy-card {
+      border-color: rgba(245, 197, 24, 0.95);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 28px rgba(245, 197, 24, 0.45);
+    }
+    .galaxy-node:hover .galaxy-hover-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .galaxy-hover-cta {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .map-node-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .map-node-card:hover {
+      transform: translate(-50%, -50%) scale(1.12) !important;
+      z-index: 40 !important;
+      border-color: rgba(245, 197, 24, 0.95) !important;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.9), 0 0 22px rgba(245,197,24,0.35);
+    }
   </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -178,7 +228,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v26</div>
+          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v27</div>
         </div>
       </button>
 
@@ -192,6 +242,7 @@
         <button type="button" data-nav-view="universes" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Universes</button>
         <button type="button" data-nav-view="characters" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Characters</button>
         <button type="button" data-nav-view="music" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Music</button>
+        <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">🌌 Galaxy</button>
       </nav>
 
       <!-- Search (Row 2 full-width on mobile, inline on sm+) -->
@@ -239,6 +290,7 @@
       <button type="button" data-nav-view="universes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Universes</button>
       <button type="button" data-nav-view="characters" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Characters</button>
       <button type="button" data-nav-view="music" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Music</button>
+      <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Galaxy</button>
     </div>
   </header>
 
@@ -722,6 +774,16 @@
   <div id="view-arena" class="app-view hidden">
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <!-- Watch Showdown: Compare 2–4 Movies, TV Shows, or Anime -->
+      <!-- Quick Arena & AI Discovery Jump Bar -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold mr-1">Arena &amp; AI Lab:</span>
+        <a href="#watchCompareSection" class="px-3 py-1 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-zinc-200 transition">⚖️ Compare 2–4</a>
+        <a href="#movieMapSection" class="px-3 py-1 rounded-full bg-obsidian-900 hover:bg-cinema-gold/15 border border-cinema-gold/40 text-[11px] font-bold text-cinema-gold transition">🕸️ Movie Map AI</a>
+        <a href="#blendSection" class="px-3 py-1 rounded-full bg-obsidian-900 hover:bg-emerald-500/15 border border-emerald-400/40 text-[11px] font-bold text-emerald-300 transition">🔀 2-Movie Blend</a>
+        <a href="#moodMatcherSection" class="px-3 py-1 rounded-full bg-obsidian-900 hover:bg-cinema-red/20 border border-cinema-red/40 text-[11px] font-bold text-red-300 transition">🎭 Mood Matcher &amp; Pick For Me</a>
+        <a href="#arcadeStage" class="px-3 py-1 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-zinc-200 transition">🎮 Arcade</a>
+      </div>
+
       <section id="watchCompareSection" class="relative z-30 glass-panel rounded-3xl p-6 space-y-5 border border-cinema-gold/35">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -948,6 +1010,115 @@
 
         <div id="arcadeStage" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center"></div>
       </section>
+
+      <!-- 🕸️ MOVIE MAP AI (SPIDER-WEB NODE GRAPH) -->
+      <section id="movieMapSection" class="glass-panel rounded-3xl p-6 space-y-5 border border-cinema-gold/35">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">🕸️ Interactive Recommendation Spider-Web</div>
+            <h2 class="font-cinema text-4xl text-white">Movie Map AI</h2>
+            <p class="text-xs text-zinc-400">Click any orbiting node to re-center the web &amp; discover deeper connections, or hit <span class="text-cinema-gold font-bold">Inspect</span> to open full details.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <input id="movieMapSearchInput" type="text" autocomplete="off" placeholder="Map any Movie, Show, Anime or Doc..." class="w-64 sm:w-72 h-9 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
+              <div id="movieMapDropdown" style="background-color:#0b0b12;" class="hidden absolute left-0 right-0 top-10 z-[70] rounded-2xl border border-cinema-gold/45 shadow-2xl max-h-64 overflow-y-auto divide-y divide-white/5"></div>
+            </div>
+            <button id="movieMapBackBtn" type="button" class="hidden h-9 px-3.5 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition">← Back</button>
+            <button id="movieMapRandomBtn" type="button" class="h-9 px-3.5 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-black transition">🎲 Random Seed</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Quick Seeds:</span>
+          <button type="button" data-map-seed="Interstellar" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Interstellar</button>
+          <button type="button" data-map-seed="The Dark Knight" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">The Dark Knight</button>
+          <button type="button" data-map-seed="Attack on Titan" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Attack on Titan</button>
+          <button type="button" data-map-seed="3 Idiots" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">3 Idiots</button>
+          <button type="button" data-map-seed="Breaking Bad" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Breaking Bad</button>
+          <button type="button" data-map-seed="Cosmos: A Spacetime Odyssey" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">🌍 Cosmos</button>
+        </div>
+
+        <div id="movieMapCanvas" class="relative w-full h-[540px] sm:h-[600px] rounded-3xl bg-obsidian-950/90 border border-white/10 overflow-hidden select-none"></div>
+      </section>
+
+      <!-- 🔀 2-MOVIE BLEND & 🎭 MOOD MATCHER / PICK FOR ME -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 2-Movie Blend -->
+        <section id="blendSection" class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-5 border border-emerald-400/30">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-emerald-300">🔀 Taste DNA Fusion</div>
+              <h2 class="font-cinema text-4xl text-white">2-Movie Blend</h2>
+              <p class="text-xs text-zinc-400">Pick any 2 titles — we'll fuse their genres, tone &amp; DNA to find what lives right in the middle.</p>
+            </div>
+            <button id="blendRandomBtn" type="button" class="h-8 px-3.5 rounded-full bg-obsidian-900 hover:bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold transition">🎲 Random Pair</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-center">
+            <div class="sm:col-span-5 relative">
+              <input id="blendInputA" type="text" autocomplete="off" placeholder="Title A (e.g. Interstellar)..." class="w-full h-10 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400" />
+              <div id="blendDropdownA" style="background-color:#0b0b12;" class="hidden absolute left-0 right-0 top-11 z-[70] rounded-2xl border border-emerald-400/45 shadow-2xl max-h-60 overflow-y-auto divide-y divide-white/5"></div>
+            </div>
+            <div class="sm:col-span-1 text-center font-cinema text-2xl text-emerald-400">+</div>
+            <div class="sm:col-span-5 relative">
+              <input id="blendInputB" type="text" autocomplete="off" placeholder="Title B (e.g. Inception)..." class="w-full h-10 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400" />
+              <div id="blendDropdownB" style="background-color:#0b0b12;" class="hidden absolute left-0 right-0 top-11 z-[70] rounded-2xl border border-emerald-400/45 shadow-2xl max-h-60 overflow-y-auto divide-y divide-white/5"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="blendSelectedBadges" class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">Select two titles to blend.</div>
+            <button id="runBlendBtn" type="button" class="h-9 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition shadow-lg shadow-emerald-500/25">🔀 Blend These Two</button>
+          </div>
+
+          <div id="blendResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 border-t border-white/10"></div>
+        </section>
+
+        <!-- Mood Matcher & Pick For Me -->
+        <section id="moodMatcherSection" class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4 border border-cinema-red/30">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-red">🎭 Instant Vibe Engine</div>
+            <h2 class="font-cinema text-4xl text-white">Mood Matcher &amp; Pick For Me</h2>
+            <p class="text-xs text-zinc-400">Set your vibe + energy level and get 1 locked-in tonight's watch.</p>
+          </div>
+
+          <div id="moodChipsWrap" class="flex flex-wrap gap-1.5">
+            <button type="button" data-mm-mood="mind" class="mm-chip px-3 py-1 rounded-full text-xs font-bold border border-cinema-gold bg-cinema-gold/15 text-cinema-gold">🤯 Mind-Bending</button>
+            <button type="button" data-mm-mood="hype" class="mm-chip px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-obsidian-950 text-zinc-300">🔥 Adrenaline</button>
+            <button type="button" data-mm-mood="comedy" class="mm-chip px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-obsidian-950 text-zinc-300">😂 Comedy</button>
+            <button type="button" data-mm-mood="dark" class="mm-chip px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-obsidian-950 text-zinc-300">🌧️ Dark &amp; Gritty</button>
+            <button type="button" data-mm-mood="scifi" class="mm-chip px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-obsidian-950 text-zinc-300">🚀 Epic Sci-Fi</button>
+            <button type="button" data-mm-mood="chill" class="mm-chip px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-obsidian-950 text-zinc-300">💖 Feel-Good</button>
+            <button type="button" data-mm-mood="doc" class="mm-chip px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-obsidian-950 text-amber-300">🌍 Nat Geo / Doc</button>
+            <button type="button" data-mm-mood="anime" class="mm-chip px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-obsidian-950 text-zinc-300">⚡ Peak Anime</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div>
+              <label for="mmEnergySlider" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 flex justify-between">
+                <span>Energy</span>
+                <span id="mmEnergyLabel" class="text-cinema-gold">High (4/5)</span>
+              </label>
+              <input id="mmEnergySlider" type="range" min="1" max="5" value="4" class="w-full accent-amber-400 mt-1" />
+            </div>
+            <select id="mmFormatSelect" class="h-9 px-3 rounded-full bg-obsidian-950 border border-white/15 text-xs font-bold text-white">
+              <option value="all">Any Format</option>
+              <option value="movie">Movies Only</option>
+              <option value="series">TV Series</option>
+              <option value="anime">Anime</option>
+              <option value="cartoon">Cartoons</option>
+              <option value="doc">Nat Geo &amp; Discovery</option>
+            </select>
+          </div>
+
+          <button id="mmPickBtn" type="button" class="w-full h-10 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-black transition shadow-lg shadow-red-600/30">🎲 Pick For Me</button>
+
+          <div id="mmResultCard" class="rounded-2xl p-4 bg-obsidian-950/90 border border-white/10 min-h-[180px] flex items-center justify-center text-center text-xs text-zinc-500">
+            Choose a mood and hit Pick For Me!
+          </div>
+        </section>
+      </div>
     </main>
   </div>
 
@@ -1136,6 +1307,30 @@
         <!-- Song Results List -->
         <div id="musicResultsList" class="divide-y divide-white/5 pt-1"></div>
       </section>
+    </main>
+  </div>
+
+  <!-- VIEW 9: 🌌 FLOATING POSTER GALAXY -->
+  <div id="view-galaxy" class="app-view hidden">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+      <section class="glass-panel rounded-3xl p-4 sm:p-5 border border-cinema-gold/30 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-cinema-gold">🌌 Infinite Floating Poster Wall</div>
+          <h2 class="font-cinema text-3xl sm:text-4xl text-white leading-none">Cinema Galaxy</h2>
+          <p class="text-xs text-zinc-400 mt-1">Hover any floating poster to zoom big &amp; inspect • Click to open full Details, Trailer &amp; Cast.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="galaxyFilterBar">
+          <button type="button" data-galaxy-filter="all" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-extrabold bg-cinema-red text-white">All</button>
+          <button type="button" data-galaxy-filter="movie" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">🎬 Movies</button>
+          <button type="button" data-galaxy-filter="series" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">📺 Series</button>
+          <button type="button" data-galaxy-filter="anime" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">⚡ Anime</button>
+          <button type="button" data-galaxy-filter="cartoon" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">🎨 Cartoons</button>
+          <button type="button" data-galaxy-filter="doc" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-amber-400/35 text-amber-300 hover:text-white">🌍 Nat Geo &amp; Discovery</button>
+          <button type="button" id="galaxyShuffleBtn" class="px-3.5 py-1 rounded-full text-xs font-black bg-cinema-gold hover:bg-amber-400 text-black transition ml-1">↻ Spawn Fresh</button>
+        </div>
+      </section>
+
+      <section id="galaxyStage" class="relative w-full min-h-[76vh] rounded-3xl bg-obsidian-950/85 border border-white/10 overflow-hidden p-4"></section>
     </main>
   </div>
 
@@ -3318,6 +3513,18 @@
 
         if (universeSortOrder === 'newest') {
           shown.sort((a, b) => (b.year || 0) - (a.year || 0) || b.releaseIdx - a.releaseIdx);
+        } else if (universeSortOrder === 'chrono') {
+          const chronoRank = (title) => {
+            const k = (title || '').toLowerCase();
+            const map = window.CHRONO_ORDER_MAP || {};
+            return map[k] ?? 9999;
+          };
+          shown.sort((a, b) => {
+            const ra = chronoRank(a.title), rb = chronoRank(b.title);
+            if (ra !== rb) return ra - rb;
+            return a.releaseIdx - b.releaseIdx;
+          });
+          shown.forEach((it, i) => { it.chronoIdx = i + 1; });
         } else {
           shown.sort((a, b) => a.releaseIdx - b.releaseIdx);
         }
@@ -3360,6 +3567,7 @@
             </div>
             <select id="universeSortSelect" class="h-8 px-3 rounded-full bg-obsidian-950 border border-white/15 text-xs font-bold text-zinc-200">
               <option value="release" ${universeSortOrder === 'release' ? 'selected' : ''}>Order: Release Order (#1 → Latest)</option>
+              <option value="chrono" ${universeSortOrder === 'chrono' ? 'selected' : ''}>Order: Chronological Story Timeline (#1 → Finale)</option>
               <option value="newest" ${universeSortOrder === 'newest' ? 'selected' : ''}>Order: Newest First</option>
             </select>
           </div>
@@ -10468,6 +10676,8 @@
         else if (state.activeView === 'universes') renderUniversesView();
         else if (state.activeView === 'characters') renderCharactersView();
         else if (state.activeView === 'music') renderMusicView();
+        else if (state.activeView === 'galaxy') renderGalaxyView();
+        if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
@@ -14096,6 +14306,578 @@
             ev.stopPropagation();
           }, { passive: false });
         });
+
+      // =========================================================================
+      // === PHASE 1 ENGINE: 🌌 GALAXY, 🕸️ MOVIE MAP AI, 🔀 BLEND, 🎭 MOOD MATCHER ===
+      // =========================================================================
+      window.CHRONO_ORDER_MAP = {
+        // MCU Chronological Story Order
+        'captain america: the first avenger': 1, 'captain marvel': 2, 'iron man': 3, 'iron man 2': 4,
+        'the incredible hulk': 5, 'thor': 6, 'the avengers': 7, 'thor: the dark world': 8,
+        'iron man 3': 9, 'captain america: the winter soldier': 10, 'guardians of the galaxy': 11,
+        'guardians of the galaxy vol. 2': 12, 'avengers: age of ultron': 13, 'ant-man': 14,
+        'captain america: civil war': 15, 'black widow': 16, 'black panther': 17,
+        'spider-man: homecoming': 18, 'doctor strange': 19, 'thor: ragnarok': 20,
+        'ant-man and the wasp': 21, 'avengers: infinity war': 22, 'avengers: endgame': 23,
+        'loki': 24, 'wandavision': 25, 'the falcon and the winter soldier': 26,
+        'spider-man: far from home': 27, 'shang-chi and the legend of the ten rings': 28,
+        'eternals': 29, 'spider-man: no way home': 30, 'doctor strange in the multiverse of madness': 31,
+        'hawkeye': 32, 'moon knight': 33, 'black panther: wakanda forever': 34,
+        'guardians of the galaxy vol. 3': 35, 'the marvels': 36, 'deadpool & wolverine': 37,
+        // Star Wars Chronological
+        'star wars: episode i - the phantom menace': 1, 'star wars: episode ii - attack of the clones': 2,
+        'star wars: the clone wars': 3, 'star wars: episode iii - revenge of the sith': 4,
+        'solo: a star wars story': 5, 'obi-wan kenobi': 6, 'andor': 7, 'rogue one: a star wars story': 8,
+        'star wars': 9, 'the empire strikes back': 10, 'return of the jedi': 11, 'the mandalorian': 12,
+        // Middle-earth
+        'the hobbit: an unexpected journey': 1, 'the hobbit: the desolation of smaug': 2,
+        'the hobbit: the battle of the five armies': 3,
+        'the lord of the rings: the fellowship of the ring': 4,
+        'the lord of the rings: the two towers': 5, 'the lord of the rings: the return of the king': 6,
+        // MonsterVerse
+        'kong: skull island': 1, 'godzilla': 2, 'godzilla: king of the monsters': 3,
+        'godzilla vs. kong': 4, 'godzilla x kong: the new empire': 5,
+        // Conjuring Universe
+        'the nun': 1, 'annabelle: creation': 2, 'the nun ii': 3, 'annabelle': 4,
+        'the conjuring': 5, 'annabelle comes home': 6, 'the conjuring 2': 7, 'the conjuring: the devil made me do it': 8
+      };
+
+      const GALAXY_CURATED_POOL = [
+        // 🌍 Nat Geo & Discovery Shows & Docs
+        { title: 'Cosmos: A Spacetime Odyssey', type: 'series', galaxyCat: 'doc', year: 2014, rating: 9.3, genres: ['Documentary', 'Sci-Fi', 'Nat Geo'], synopsis: 'Astrophysicist Neil deGrasse Tyson explores the laws of nature and our place in the universe.' },
+        { title: 'Planet Earth II', type: 'series', galaxyCat: 'doc', year: 2016, rating: 9.5, genres: ['Documentary', 'Nature', 'BBC / Nat Geo'], synopsis: 'David Attenborough narrates breathtaking wildlife journeys across islands, mountains, and jungles.' },
+        { title: 'Free Solo', type: 'movie', galaxyCat: 'doc', year: 2018, rating: 8.2, genres: ['Documentary', 'Nat Geo', 'Adventure'], synopsis: 'Alex Honnold attempts to become the first person to free solo climb El Capitan\'s 3,000-foot wall.' },
+        { title: 'MythBusters', type: 'series', galaxyCat: 'doc', year: 2003, rating: 8.4, genres: ['Documentary', 'Science', 'Discovery'], synopsis: 'Adam Savage and Jamie Hyneman test urban legends and movie physics using real explosions.' },
+        { title: 'Man vs. Wild', type: 'series', galaxyCat: 'doc', year: 2006, rating: 8.0, genres: ['Documentary', 'Survival', 'Discovery'], synopsis: 'Bear Grylls drops into the harshest environments on Earth to demonstrate survival techniques.' },
+        { title: 'How It\'s Made', type: 'series', galaxyCat: 'doc', year: 2001, rating: 8.1, genres: ['Documentary', 'Science', 'Discovery'], synopsis: 'Behind-the-scenes look at how everyday objects and high-tech machines are manufactured.' },
+        { title: 'Our Planet', type: 'series', galaxyCat: 'doc', year: 2019, rating: 9.3, genres: ['Documentary', 'Nature'], synopsis: 'Stunning global wildlife habitats and the urgent story of Earth\'s fragile ecosystems.' },
+        { title: 'Blue Planet II', type: 'series', galaxyCat: 'doc', year: 2017, rating: 9.3, genres: ['Documentary', 'Ocean', 'Nature'], synopsis: 'Deep-sea expeditions revealing mysterious marine life from coral reefs to the abyss.' },
+        { title: 'The Rescue', type: 'movie', galaxyCat: 'doc', year: 2021, rating: 8.3, genres: ['Documentary', 'Nat Geo', 'Thriller'], synopsis: 'The gripping inside story of the 2018 Thailand cave rescue mission.' },
+        { title: 'One Strange Rock', type: 'series', galaxyCat: 'doc', year: 2018, rating: 8.7, genres: ['Documentary', 'Nat Geo', 'Space'], synopsis: 'Astronauts share why Earth is the strangest, most magical planet in the cosmos.' },
+        { title: 'Gold Rush', type: 'series', galaxyCat: 'doc', year: 2010, rating: 7.7, genres: ['Documentary', 'Discovery', 'Reality'], synopsis: 'Miners risk everything in the Yukon wilderness hunting for gold.' },
+        { title: 'Brain Games', type: 'series', galaxyCat: 'doc', year: 2011, rating: 8.2, genres: ['Documentary', 'Nat Geo', 'Science'], synopsis: 'Interactive experiments revealing how illusions, memory, and decision-making trick your brain.' },
+        // 🎨 Cartoons & Animation
+        { title: 'Avatar: The Last Airbender', type: 'cartoon', galaxyCat: 'cartoon', year: 2005, rating: 9.3, genres: ['Animation', 'Action', 'Fantasy'], synopsis: 'A young Avatar must master all four elements to restore balance to a war-torn world.' },
+        { title: 'Arcane', type: 'cartoon', galaxyCat: 'cartoon', year: 2021, rating: 9.0, genres: ['Animation', 'Action', 'Sci-Fi'], synopsis: 'Two sisters fight on opposite sides of a war between magical technologies and clashing convictions.' },
+        { title: 'Ben 10', type: 'cartoon', galaxyCat: 'cartoon', year: 2005, rating: 7.6, genres: ['Animation', 'Action', 'Sci-Fi'], synopsis: 'Ten-year-old Ben Tennyson discovers the Omnitrix and transforms into 10 alien heroes.' },
+        { title: 'Gravity Falls', type: 'cartoon', galaxyCat: 'cartoon', year: 2012, rating: 8.9, genres: ['Animation', 'Mystery', 'Comedy'], synopsis: 'Twins Dipper and Mabel uncover supernatural secrets during summer in Gravity Falls.' },
+        { title: 'Spider-Man: Into the Spider-Verse', type: 'movie', galaxyCat: 'cartoon', year: 2018, rating: 8.4, genres: ['Animation', 'Action', 'Superhero'], synopsis: 'Miles Morales teams up with Spider-Heroes from across dimensions to save reality.' },
+        { title: 'Rick and Morty', type: 'cartoon', galaxyCat: 'cartoon', year: 2013, rating: 9.1, genres: ['Animation', 'Sci-Fi', 'Comedy'], synopsis: 'Genius scientist Rick drags his grandson Morty across bizarre multiverses.' },
+        // ⚡ Anime
+        { title: 'Attack on Titan', type: 'anime', galaxyCat: 'anime', year: 2013, rating: 9.5, genres: ['Anime', 'Action', 'Dark Fantasy'], synopsis: 'Humanity fights for survival inside giant walls against colossal Titans.' },
+        { title: 'Vinland Saga', type: 'anime', galaxyCat: 'anime', year: 2019, rating: 8.8, genres: ['Anime', 'Historical', 'Action'], synopsis: 'Young Thorfinn seeks vengeance in Viking-age Europe before discovering what it means to be a true warrior.' },
+        { title: 'Solo Leveling', type: 'anime', galaxyCat: 'anime', year: 2024, rating: 8.6, genres: ['Anime', 'Action', 'Fantasy'], synopsis: 'The weakest hunter Jinwoo Sung gains a mysterious system that lets him level up without limit.' },
+        { title: 'Jujutsu Kaisen', type: 'anime', galaxyCat: 'anime', year: 2020, rating: 8.6, genres: ['Anime', 'Action', 'Supernatural'], synopsis: 'Yuji Itadori swallows a cursed finger and joins Jujutsu sorcerers to fight deadly curses.' },
+        { title: 'Death Note', type: 'anime', galaxyCat: 'anime', year: 2006, rating: 9.0, genres: ['Anime', 'Thriller', 'Mystery'], synopsis: 'Light Yagami finds a notebook that kills anyone whose name is written inside it.' },
+        // 🎬 Movies & 📺 Series
+        { title: 'Interstellar', type: 'movie', galaxyCat: 'movie', year: 2014, rating: 9.8, genres: ['Sci-Fi', 'Drama', 'Space'], synopsis: 'A team of explorers travel through a wormhole in space to ensure humanity\'s survival.' },
+        { title: 'The Dark Knight', type: 'movie', galaxyCat: 'movie', year: 2008, rating: 10, genres: ['Action', 'Crime', 'Thriller'], synopsis: 'Batman faces his greatest psychological and physical test against the Joker.' },
+        { title: '3 Idiots', type: 'movie', galaxyCat: 'movie', year: 2009, rating: 8.4, genres: ['Comedy', 'Drama', 'Bollywood'], synopsis: 'Two friends search for their brilliant college roommate who redefined how they saw life.' },
+        { title: 'Hera Pheri', type: 'movie', galaxyCat: 'movie', year: 2000, rating: 8.2, genres: ['Comedy', 'Crime', 'Bollywood'], synopsis: 'Three unemployed men find a ransom call mistake that spirals into non-stop chaos.' },
+        { title: 'Dune: Part Two', type: 'movie', galaxyCat: 'movie', year: 2024, rating: 8.8, genres: ['Sci-Fi', 'Adventure', 'Action'], synopsis: 'Paul Atreides unites with Chani and the Fremen while seeking revenge against House Harkonnen.' },
+        { title: 'Breaking Bad', type: 'series', galaxyCat: 'series', year: 2008, rating: 9.9, genres: ['Crime', 'Drama', 'Thriller'], synopsis: 'A high school chemistry teacher turns to manufacturing meth to secure his family\'s future.' },
+        { title: 'Mirzapur', type: 'series', galaxyCat: 'series', year: 2018, rating: 8.4, genres: ['Crime', 'Action', 'Thriller'], synopsis: 'A shocking incident drags two brothers into the lawless empire of Kaleen Bhaiya.' },
+        { title: 'Panchayat', type: 'series', galaxyCat: 'series', year: 2020, rating: 9.0, genres: ['Comedy', 'Drama', 'Feel-Good'], synopsis: 'An engineering graduate reluctantly takes a job as a panchayat secretary in a remote village.' },
+        { title: 'Stranger Things', type: 'series', galaxyCat: 'series', year: 2016, rating: 8.7, genres: ['Sci-Fi', 'Horror', 'Mystery'], synopsis: 'Kids in Hawkins uncover a secret government lab and the terrifying Upside Down.' }
+      ];
+
+      let galaxyActiveFilter = 'all';
+      let galaxyDeckSeed = 0;
+
+      function getUnifiedDiscoveryPool() {
+        const seen = new Set();
+        const out = [];
+        const pushItem = (it) => {
+          const k = (it.title || '').trim().toLowerCase();
+          if (!k || seen.has(k)) return;
+          seen.add(k);
+          out.push(it);
+        };
+        GALAXY_CURATED_POOL.forEach(pushItem);
+        (state.vault || []).forEach(v => pushItem({
+          id: v.id,
+          title: v.title,
+          type: v.type || 'movie',
+          galaxyCat: v.type || 'movie',
+          year: v.year || 2024,
+          rating: v.rating || 8.5,
+          genres: v.genres || ['Cinema'],
+          director: v.director || '',
+          synopsis: v.synopsis || '',
+          poster: v.poster || ''
+        }));
+        if (typeof COMPARE_INDUSTRY_CURATED !== 'undefined') {
+          Object.values(COMPARE_INDUSTRY_CURATED).flat().forEach(c => pushItem({
+            title: c.title,
+            type: c.type || 'movie',
+            galaxyCat: c.type || 'movie',
+            year: c.year || 2022,
+            rating: c.rating || 8.0,
+            genres: c.genres || ['Cinema'],
+            synopsis: c.synopsis || '',
+            poster: c.poster || ''
+          }));
+        }
+        return out;
+      }
+
+      window.renderGalaxyView = function () {
+        const stage = document.getElementById('galaxyStage');
+        if (!stage) return;
+
+        document.querySelectorAll('.galaxy-f-btn').forEach(btn => {
+          const on = btn.getAttribute('data-galaxy-filter') === galaxyActiveFilter;
+          btn.className = on
+            ? 'galaxy-f-btn px-3 py-1 rounded-full text-xs font-extrabold bg-cinema-red text-white transition'
+            : 'galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white transition';
+        });
+
+        let pool = getUnifiedDiscoveryPool().filter(it => {
+          if (galaxyActiveFilter === 'all') return true;
+          if (galaxyActiveFilter === 'doc') return it.galaxyCat === 'doc' || (it.genres || []).some(g => /doc|nat geo|discovery|nature/i.test(g));
+          return it.galaxyCat === galaxyActiveFilter || it.type === galaxyActiveFilter;
+        });
+
+        // Deterministic-yet-shuffleable selection up to 18 floating cards so stage stays lush & readable
+        const shuffled = pool.slice().sort((a, b) => {
+          const ha = ((a.title.length * 31 + galaxyDeckSeed * 17 + (a.year || 2000)) % 97);
+          const hb = ((b.title.length * 31 + galaxyDeckSeed * 17 + (b.year || 2000)) % 97);
+          return ha - hb;
+        }).slice(0, 18);
+
+        const isMobile = window.innerWidth < 768;
+        const cols = isMobile ? 3 : 6;
+        const rows = Math.ceil(shuffled.length / cols);
+        stage.style.minHeight = isMobile ? `${Math.max(760, rows * 200)}px` : `${Math.max(660, rows * 235)}px`;
+
+        const anims = ['anim-a', 'anim-b', 'anim-c'];
+        stage.innerHTML = shuffled.map((it, idx) => {
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const leftPct = Math.min(82, Math.max(3, (col * (92 / cols)) + (((idx * 13 + galaxyDeckSeed * 7) % 5) - 2)));
+          const topPct = Math.min(76, Math.max(4, (row * (86 / Math.max(1, rows))) + (((idx * 19) % 6) - 3)));
+          const poster = getPosterUrl(it.title, it.type, it.poster || '');
+          const catLabel = it.galaxyCat === 'doc' ? '🌍 DOC' : (it.type || 'movie').toUpperCase();
+          return `
+            <div data-galaxy-idx="${idx}" class="galaxy-node ${anims[idx % 3]}" style="left:${leftPct}%;top:${topPct}%;width:${isMobile ? '106px' : '142px'};animation-delay:-${(idx * 1.1).toFixed(1)}s;z-index:${10 + (idx % 6)};">
+              <div class="galaxy-card rounded-2xl overflow-hidden bg-obsidian-900 border border-white/15 shadow-2xl">
+                <div class="relative aspect-[2/3] w-full bg-obsidian-950 overflow-hidden">
+                  <img src="${poster}" data-poster-title="${escHtml(it.title)}" data-poster-type="${escHtml(it.type || 'movie')}" data-poster-year="${it.year || ''}" alt="${escHtml(it.title)}" class="w-full h-full object-cover" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent"></div>
+                  <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/75 border border-white/15 text-[8.5px] font-black uppercase text-cinema-gold">${catLabel}</div>
+                  <div class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-black text-amber-300">★ ${Number(it.rating || 8).toFixed(1)}</div>
+                  <div class="absolute bottom-2 left-2 right-2">
+                    <div class="text-[11px] font-extrabold text-white leading-tight line-clamp-2">${escHtml(it.title)}</div>
+                    <div class="text-[9px] text-zinc-400 mt-0.5">${it.year || ''}</div>
+                    <div class="galaxy-hover-cta mt-1 inline-block px-2 py-0.5 rounded-full bg-cinema-gold text-black text-[8.5px] font-black uppercase">Inspect ↗</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        window._galaxyCurrentItems = shuffled;
+        shuffled.forEach(it => {
+          if (!state.posterCache[it.title.toLowerCase()] && typeof fetchKeylessPoster === 'function') {
+            fetchKeylessPoster(it.title, it.type || 'movie', it.year);
+          }
+        });
+      };
+
+      // === 🕸️ MOVIE MAP AI ===
+      let movieMapHistory = [];
+      let movieMapCurrentCenter = null;
+
+      async function getMovieMapNeighbors(centerItem) {
+        const neighbors = [];
+        const seen = new Set([centerItem.title.toLowerCase()]);
+
+        // Try live TMDB recommendations if key active
+        if (state.tmdbKey && !window.__tmdbApiBlocked) {
+          try {
+            const mType = (centerItem.type === 'series' || centerItem.type === 'anime' || centerItem.type === 'cartoon') ? 'tv' : 'movie';
+            let tmdbId = centerItem.tmdbId;
+            if (!tmdbId) {
+              const sr = await fetch(`https://api.themoviedb.org/3/search/${mType}?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(centerItem.title)}`);
+              const sd = await sr.json();
+              tmdbId = sd?.results?.[0]?.id;
+            }
+            if (tmdbId) {
+              const rr = await fetch(`https://api.themoviedb.org/3/${mType}/${tmdbId}/recommendations?api_key=${encodeURIComponent(state.tmdbKey)}`);
+              const rd = await rr.json();
+              for (const r of (rd?.results || []).slice(0, 8)) {
+                const t = r.title || r.name;
+                if (!t || seen.has(t.toLowerCase())) continue;
+                seen.add(t.toLowerCase());
+                neighbors.push({
+                  title: t,
+                  type: mType === 'tv' ? (centerItem.type === 'anime' ? 'anime' : 'series') : 'movie',
+                  year: parseInt((r.release_date || r.first_air_date || '2022').slice(0, 4), 10) || 2022,
+                  rating: Number(r.vote_average || 8.0).toFixed(1),
+                  poster: r.poster_path ? `https://image.tmdb.org/t/p/w500${r.poster_path}` : '',
+                  synopsis: r.overview || '',
+                  tmdbId: r.id,
+                  reason: 'TMDB AI Match'
+                });
+                if (neighbors.length >= 6) break;
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (neighbors.length < 6) {
+          const cGenres = new Set((centerItem.genres || []).map(g => g.toLowerCase()));
+          const scored = getUnifiedDiscoveryPool()
+            .filter(it => !seen.has(it.title.toLowerCase()))
+            .map(it => {
+              let score = 0;
+              let reason = 'Taste DNA';
+              const overlap = (it.genres || []).filter(g => cGenres.has(g.toLowerCase()));
+              score += overlap.length * 4;
+              if (overlap.length) reason = overlap[0];
+              if (it.type === centerItem.type) score += 2;
+              if (centerItem.director && it.director && it.director === centerItem.director) { score += 10; reason = 'Same Director'; }
+              return { it, score, reason };
+            })
+            .sort((a, b) => b.score - a.score);
+
+          for (const s of scored) {
+            if (neighbors.length >= 6) break;
+            seen.add(s.it.title.toLowerCase());
+            neighbors.push({ ...s.it, reason: s.reason });
+          }
+        }
+        return neighbors.slice(0, 6);
+      }
+
+      async function renderMovieMap(seedItem, pushHistory = true) {
+        const canvas = document.getElementById('movieMapCanvas');
+        if (!canvas || !seedItem) return;
+        if (pushHistory && movieMapCurrentCenter && movieMapCurrentCenter.title.toLowerCase() !== seedItem.title.toLowerCase()) {
+          movieMapHistory.push(movieMapCurrentCenter);
+        }
+        movieMapCurrentCenter = seedItem;
+        const backBtn = document.getElementById('movieMapBackBtn');
+        if (backBtn) backBtn.classList.toggle('hidden', movieMapHistory.length === 0);
+
+        canvas.innerHTML = '<div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-cinema-gold animate-pulse">🕸️ Mapping cinematic connections...</div>';
+        const neighbors = await getMovieMapNeighbors(seedItem);
+        window._movieMapNodes = [seedItem, ...neighbors];
+
+        const centerPoster = getPosterUrl(seedItem.title, seedItem.type || 'movie', seedItem.poster || '');
+        const coords = [
+          { x: 20, y: 22 }, { x: 50, y: 15 }, { x: 80, y: 22 },
+          { x: 20, y: 78 }, { x: 50, y: 85 }, { x: 80, y: 78 }
+        ];
+
+        const svgLines = neighbors.map((_, i) => {
+          const p = coords[i];
+          return `<line x1="50%" y1="50%" x2="${p.x}%" y2="${p.y}%" stroke="rgba(245,197,24,0.38)" stroke-width="2" stroke-dasharray="5 4" />`;
+        }).join('');
+
+        const outerHtml = neighbors.map((n, i) => {
+          const p = coords[i];
+          const nPoster = getPosterUrl(n.title, n.type || 'movie', n.poster || '');
+          return `
+            <div class="map-node-card absolute -translate-x-1/2 -translate-y-1/2 w-28 sm:w-36 rounded-2xl bg-obsidian-900/95 border border-white/20 p-2 shadow-2xl cursor-pointer" style="left:${p.x}%;top:${p.y}%;z-index:20;">
+              <div class="flex items-center gap-2" data-map-expand="${i + 1}">
+                <img src="${nPoster}" data-poster-title="${escHtml(n.title)}" data-poster-type="${escHtml(n.type || 'movie')}" class="w-10 h-14 rounded-lg object-cover shrink-0 bg-obsidian-950" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+                <div class="min-w-0 flex-1">
+                  <div class="text-[8.5px] font-black uppercase text-cinema-gold truncate">${escHtml(n.reason || 'Match')}</div>
+                  <div class="text-[11px] font-extrabold text-white leading-tight line-clamp-2">${escHtml(n.title)}</div>
+                  <div class="text-[9px] text-zinc-400">${n.year || ''}</div>
+                </div>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between gap-1 pt-1 border-t border-white/10">
+                <button type="button" data-map-expand="${i + 1}" class="text-[9px] font-extrabold text-cinema-gold hover:underline">Branch →</button>
+                <button type="button" data-map-inspect="${i + 1}" class="text-[9px] font-extrabold text-zinc-300 hover:text-white">Inspect ↗</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        canvas.innerHTML = `
+          <svg class="absolute inset-0 w-full h-full pointer-events-none">${svgLines}</svg>
+          <div class="map-node-card absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 sm:w-48 rounded-2xl bg-obsidian-900 border-2 border-cinema-gold p-2.5 shadow-[0_0_40px_rgba(245,197,24,0.3)] text-center" style="z-index:30;">
+            <img src="${centerPoster}" data-poster-title="${escHtml(seedItem.title)}" data-poster-type="${escHtml(seedItem.type || 'movie')}" class="w-16 h-24 mx-auto rounded-xl object-cover shadow-lg bg-obsidian-950" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+            <div class="text-[9px] font-black uppercase tracking-wider text-cinema-gold mt-1.5">CENTER NODE</div>
+            <div class="text-xs sm:text-sm font-black text-white leading-tight line-clamp-2 mt-0.5">${escHtml(seedItem.title)}</div>
+            <button type="button" data-map-inspect="0" class="mt-1.5 px-3 py-1 rounded-full bg-cinema-red hover:bg-red-500 text-white text-[10px] font-extrabold transition">Open Details ↗</button>
+          </div>
+          ${outerHtml}
+        `;
+      }
+
+      // === 🔀 2-MOVIE BLEND ===
+      let blendSlotA = null;
+      let blendSlotB = null;
+
+      function updateBlendBadges() {
+        const box = document.getElementById('blendSelectedBadges');
+        if (!box) return;
+        const tag = (it, lbl) => it
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-bold">${lbl}: ${escHtml(it.title)}</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-obsidian-950 border border-white/10 text-zinc-500">${lbl}: Empty</span>`;
+        box.innerHTML = `${tag(blendSlotA, 'A')} ${tag(blendSlotB, 'B')}`;
+      }
+
+      function runTwoMovieBlend() {
+        const grid = document.getElementById('blendResultsGrid');
+        if (!grid) return;
+        if (!blendSlotA || !blendSlotB) {
+          showToast('Pick both Title A and Title B to blend!');
+          return;
+        }
+        const genresA = new Set((blendSlotA.genres || []).map(g => g.toLowerCase()));
+        const genresB = new Set((blendSlotB.genres || []).map(g => g.toLowerCase()));
+        const exclude = new Set([blendSlotA.title.toLowerCase(), blendSlotB.title.toLowerCase()]);
+
+        const results = getUnifiedDiscoveryPool()
+          .filter(it => !exclude.has(it.title.toLowerCase()))
+          .map(it => {
+            const gSet = (it.genres || []).map(g => g.toLowerCase());
+            const hitA = gSet.filter(g => genresA.has(g));
+            const hitB = gSet.filter(g => genresB.has(g));
+            const score = (hitA.length * 14) + (hitB.length * 14) + ((hitA.length && hitB.length) ? 25 : 0) + Math.round((it.rating || 7.5) * 2);
+            const pct = Math.min(99, Math.max(58, 48 + score));
+            const why = (hitA.length && hitB.length)
+              ? `Bridges ${hitA[0]} + ${hitB[0]}`
+              : (hitA[0] || hitB[0] ? `Shares ${hitA[0] || hitB[0]} DNA` : 'Taste DNA Crossover');
+            return { it, score, pct, why };
+          })
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 6);
+
+        window._blendResultItems = results.map(r => r.it);
+        grid.innerHTML = results.map((r, i) => {
+          const poster = getPosterUrl(r.it.title, r.it.type || 'movie', r.it.poster || '');
+          return `
+            <button type="button" data-blend-open="${i}" class="rounded-2xl p-2.5 bg-obsidian-950/90 hover:bg-obsidian-900 border border-white/10 hover:border-emerald-400/50 text-left flex items-center gap-3 transition">
+              <img src="${poster}" data-poster-title="${escHtml(r.it.title)}" data-poster-type="${escHtml(r.it.type || 'movie')}" class="w-12 h-16 rounded-xl object-cover shrink-0 bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+              <div class="min-w-0 flex-1">
+                <div class="text-[9.5px] font-black text-emerald-300">${r.pct}% BLEND MATCH</div>
+                <div class="text-xs font-extrabold text-white truncate">${escHtml(r.it.title)}</div>
+                <div class="text-[10px] text-zinc-400 truncate">${escHtml(r.why)}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // === 🎭 MOOD MATCHER & PICK FOR ME ===
+      let mmActiveMood = 'mind';
+
+      function runMoodMatcherPick() {
+        const box = document.getElementById('mmResultCard');
+        if (!box) return;
+        const fmt = document.getElementById('mmFormatSelect')?.value || 'all';
+        const energy = parseInt(document.getElementById('mmEnergySlider')?.value || '4', 10);
+
+        const moodRegex = {
+          mind: /sci-fi|mystery|thriller|psych|mind/i,
+          hype: /action|adventure|superhero|war|crime/i,
+          comedy: /comedy|bollywood|laugh/i,
+          dark: /crime|thriller|horror|dark|noir/i,
+          scifi: /sci-fi|space|fantasy|future/i,
+          chill: /feel-good|comedy|drama|family|romance/i,
+          doc: /doc|nat geo|discovery|nature|science|space/i,
+          anime: /anime/i
+        }[mmActiveMood] || /cinema/i;
+
+        let pool = getUnifiedDiscoveryPool().filter(it => {
+          if (fmt === 'doc') return it.galaxyCat === 'doc' || (it.genres || []).some(g => /doc|nat geo|discovery/i.test(g));
+          if (fmt !== 'all') return it.type === fmt || it.galaxyCat === fmt;
+          return true;
+        });
+
+        let matched = pool.filter(it =>
+          (it.genres || []).some(g => moodRegex.test(g)) ||
+          (mmActiveMood === 'anime' && it.type === 'anime') ||
+          (mmActiveMood === 'doc' && it.galaxyCat === 'doc')
+        );
+        if (!matched.length) matched = pool;
+
+        const pick = matched[Math.floor(Math.random() * matched.length)];
+        if (!pick) return;
+        window._mmCurrentPick = pick;
+        const poster = getPosterUrl(pick.title, pick.type || 'movie', pick.poster || '');
+        const matchPct = Math.min(99, 82 + energy * 3);
+
+        box.innerHTML = `
+          <div class="flex items-center gap-4 text-left w-full">
+            <img src="${poster}" data-poster-title="${escHtml(pick.title)}" data-poster-type="${escHtml(pick.type || 'movie')}" class="w-20 h-28 rounded-xl object-cover shrink-0 shadow-lg bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[9.5px] font-black">${matchPct}% VIBE MATCH</span>
+                <span class="text-[10px] font-bold text-zinc-400">${(pick.type || 'movie').toUpperCase()} • ${pick.year || ''}</span>
+              </div>
+              <div class="font-cinema text-2xl text-white leading-tight">${escHtml(pick.title)}</div>
+              <p class="text-[11px] text-zinc-400 line-clamp-2">${escHtml(pick.synopsis || 'Curated for your exact mood tonight.')}</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" id="mmOpenDetailBtn" class="px-3 py-1 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-[11px] font-black transition">🎬 Open Details</button>
+                <button type="button" id="mmRerollBtn" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition">↻ Roll Another</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      let phase1ArenaInited = false;
+      window.initPhase1ArenaLab = function () {
+        if (phase1ArenaInited) return;
+        phase1ArenaInited = true;
+        const pool = getUnifiedDiscoveryPool();
+        const defaultSeed = pool.find(x => x.title === 'Interstellar') || pool[0];
+        if (defaultSeed) renderMovieMap(defaultSeed, false);
+        blendSlotA = pool.find(x => x.title === 'Interstellar') || pool[0];
+        blendSlotB = pool.find(x => x.title === 'The Dark Knight') || pool[1];
+        if (blendSlotA && blendSlotB) {
+          const ia = document.getElementById('blendInputA');
+          const ib = document.getElementById('blendInputB');
+          if (ia) ia.value = blendSlotA.title;
+          if (ib) ib.value = blendSlotB.title;
+          updateBlendBadges();
+          runTwoMovieBlend();
+        }
+      };
+
+      // Wire Galaxy, Movie Map, Blend & Mood Matcher events
+      document.getElementById('galaxyFilterBar')?.addEventListener('click', e => {
+        const fb = e.target.closest('.galaxy-f-btn');
+        if (fb) {
+          galaxyActiveFilter = fb.getAttribute('data-galaxy-filter') || 'all';
+          renderGalaxyView();
+          return;
+        }
+        if (e.target.closest('#galaxyShuffleBtn')) {
+          galaxyDeckSeed += 1;
+          renderGalaxyView();
+        }
+      });
+
+      document.getElementById('galaxyStage')?.addEventListener('click', e => {
+        const card = e.target.closest('[data-galaxy-idx]');
+        if (!card) return;
+        const idx = parseInt(card.getAttribute('data-galaxy-idx'), 10);
+        const it = (window._galaxyCurrentItems || [])[idx];
+        if (it) openExternalPreviewModal(it);
+      });
+
+      document.getElementById('movieMapSection')?.addEventListener('click', e => {
+        const chip = e.target.closest('.map-seed-chip');
+        if (chip) {
+          const t = chip.getAttribute('data-map-seed');
+          const found = getUnifiedDiscoveryPool().find(x => x.title.toLowerCase() === t.toLowerCase()) || { title: t, type: 'movie', genres: ['Cinema'] };
+          renderMovieMap(found, true);
+          return;
+        }
+        if (e.target.closest('#movieMapBackBtn')) {
+          const prev = movieMapHistory.pop();
+          if (prev) renderMovieMap(prev, false);
+          return;
+        }
+        if (e.target.closest('#movieMapRandomBtn')) {
+          const pool = getUnifiedDiscoveryPool();
+          renderMovieMap(pool[Math.floor(Math.random() * pool.length)], true);
+          return;
+        }
+        const insp = e.target.closest('[data-map-inspect]');
+        if (insp) {
+          const idx = parseInt(insp.getAttribute('data-map-inspect'), 10);
+          const node = (window._movieMapNodes || [])[idx];
+          if (node) openExternalPreviewModal(node);
+          return;
+        }
+        const exp = e.target.closest('[data-map-expand]');
+        if (exp) {
+          const idx = parseInt(exp.getAttribute('data-map-expand'), 10);
+          const node = (window._movieMapNodes || [])[idx];
+          if (node) renderMovieMap(node, true);
+        }
+      });
+
+      function bindLiveMiniSearch(inputId, dropdownId, onSelect) {
+        const inp = document.getElementById(inputId);
+        const dd = document.getElementById(dropdownId);
+        if (!inp || !dd) return;
+        inp.addEventListener('input', () => {
+          const q = inp.value.trim().toLowerCase();
+          if (q.length < 2) { dd.classList.add('hidden'); return; }
+          const hits = getUnifiedDiscoveryPool().filter(x => x.title.toLowerCase().includes(q)).slice(0, 8);
+          if (!hits.length) { dd.classList.add('hidden'); return; }
+          dd.innerHTML = hits.map((h, i) => `
+            <button type="button" data-ms-idx="${i}" class="w-full px-3 py-2 text-left hover:bg-white/10 flex items-center justify-between gap-2 text-xs text-white">
+              <span class="font-bold truncate">${escHtml(h.title)}</span>
+              <span class="text-[10px] text-zinc-400 shrink-0">${(h.type || 'movie').toUpperCase()} • ${h.year || ''}</span>
+            </button>
+          `).join('');
+          dd._hits = hits;
+          dd.classList.remove('hidden');
+        });
+        dd.addEventListener('click', e => {
+          const btn = e.target.closest('[data-ms-idx]');
+          if (!btn) return;
+          const hit = (dd._hits || [])[parseInt(btn.getAttribute('data-ms-idx'), 10)];
+          if (hit) {
+            inp.value = hit.title;
+            dd.classList.add('hidden');
+            onSelect(hit);
+          }
+        });
+      }
+
+      bindLiveMiniSearch('movieMapSearchInput', 'movieMapDropdown', hit => renderMovieMap(hit, true));
+      bindLiveMiniSearch('blendInputA', 'blendDropdownA', hit => { blendSlotA = hit; updateBlendBadges(); });
+      bindLiveMiniSearch('blendInputB', 'blendDropdownB', hit => { blendSlotB = hit; updateBlendBadges(); });
+
+      document.getElementById('blendRandomBtn')?.addEventListener('click', () => {
+        const pool = getUnifiedDiscoveryPool();
+        blendSlotA = pool[Math.floor(Math.random() * pool.length)];
+        blendSlotB = pool[Math.floor(Math.random() * pool.length)];
+        const ia = document.getElementById('blendInputA');
+        const ib = document.getElementById('blendInputB');
+        if (ia) ia.value = blendSlotA.title;
+        if (ib) ib.value = blendSlotB.title;
+        updateBlendBadges();
+        runTwoMovieBlend();
+      });
+
+      document.getElementById('runBlendBtn')?.addEventListener('click', runTwoMovieBlend);
+      document.getElementById('blendResultsGrid')?.addEventListener('click', e => {
+        const b = e.target.closest('[data-blend-open]');
+        if (!b) return;
+        const it = (window._blendResultItems || [])[parseInt(b.getAttribute('data-blend-open'), 10)];
+        if (it) openExternalPreviewModal(it);
+      });
+
+      document.getElementById('moodChipsWrap')?.addEventListener('click', e => {
+        const chip = e.target.closest('.mm-chip');
+        if (!chip) return;
+        mmActiveMood = chip.getAttribute('data-mm-mood') || 'mind';
+        document.querySelectorAll('.mm-chip').forEach(c => {
+          const on = c.getAttribute('data-mm-mood') === mmActiveMood;
+          c.className = on
+            ? 'mm-chip px-3 py-1 rounded-full text-xs font-bold border border-cinema-gold bg-cinema-gold/15 text-cinema-gold'
+            : 'mm-chip px-3 py-1 rounded-full text-xs font-bold border border-white/15 bg-obsidian-950 text-zinc-300';
+        });
+      });
+
+      document.getElementById('mmEnergySlider')?.addEventListener('input', e => {
+        const v = parseInt(e.target.value, 10);
+        const labels = { 1: 'Chill (1/5)', 2: 'Easy (2/5)', 3: 'Balanced (3/5)', 4: 'High (4/5)', 5: 'Max Intensity (5/5)' };
+        const lbl = document.getElementById('mmEnergyLabel');
+        if (lbl) lbl.textContent = labels[v] || `${v}/5`;
+      });
+
+      document.getElementById('mmPickBtn')?.addEventListener('click', runMoodMatcherPick);
+      document.getElementById('mmResultCard')?.addEventListener('click', e => {
+        if (e.target.closest('#mmRerollBtn')) { runMoodMatcherPick(); return; }
+        if (e.target.closest('#mmOpenDetailBtn') && window._mmCurrentPick) {
+          openExternalPreviewModal(window._mmCurrentPick);
+        }
+      });
+
       })();
 </script>
 <script>
