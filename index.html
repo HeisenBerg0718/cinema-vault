@@ -188,6 +188,31 @@
       border-color: rgba(245, 197, 24, 0.95) !important;
       box-shadow: 0 18px 42px rgba(0,0,0,0.9), 0 0 22px rgba(245,197,24,0.35);
     }
+
+    /* === 🔀 2-MOVIE BLEND FUSION ANIMATION === */
+    @keyframes blendCollideL {
+      0% { transform: translateX(-44px) rotate(-8deg) scale(0.9); opacity: 0.35; }
+      55% { transform: translateX(18px) rotate(5deg) scale(1.08); opacity: 1; }
+      100% { transform: translateX(0) rotate(-3deg) scale(1); opacity: 1; }
+    }
+    @keyframes blendCollideR {
+      0% { transform: translateX(44px) rotate(8deg) scale(0.9); opacity: 0.35; }
+      55% { transform: translateX(-18px) rotate(-5deg) scale(1.08); opacity: 1; }
+      100% { transform: translateX(0) rotate(3deg) scale(1); opacity: 1; }
+    }
+    @keyframes blendCorePulse {
+      0% { transform: scale(0.5) rotate(0deg); opacity: 0.4; box-shadow: 0 0 0 rgba(16,185,129,0); }
+      50% { transform: scale(1.3) rotate(180deg); opacity: 1; box-shadow: 0 0 36px rgba(16,185,129,0.85), 0 0 60px rgba(245,197,24,0.45); }
+      100% { transform: scale(1) rotate(360deg); opacity: 1; box-shadow: 0 0 22px rgba(16,185,129,0.55); }
+    }
+    @keyframes blendCardPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .blend-collide-l { animation: blendCollideL 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .blend-collide-r { animation: blendCollideR 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .blend-core-orb { animation: blendCorePulse 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .blend-card-pop { opacity: 0; animation: blendCardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -228,7 +253,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v28</div>
+          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v34</div>
         </div>
       </button>
 
@@ -1072,6 +1097,7 @@
             <button id="runBlendBtn" type="button" class="h-9 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition shadow-lg shadow-emerald-500/25">🔀 Blend These Two</button>
           </div>
 
+          <div id="blendAnimStage" class="hidden rounded-2xl p-4 bg-gradient-to-r from-emerald-950/50 via-obsidian-950 to-amber-950/40 border border-emerald-400/30 items-center justify-center gap-4 sm:gap-7 overflow-hidden"></div>
           <div id="blendResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 border-t border-white/10"></div>
         </section>
 
@@ -8807,23 +8833,36 @@
       };
 
       const ARCADE_CURATED_LINKS = [
-        { person: 'Christopher Nolan', role: 'Director', type: 'movie', titles: ['The Dark Knight', 'Interstellar', 'Inception', 'Oppenheimer', 'The Prestige'] },
-        { person: 'Cillian Murphy', role: 'Actor', type: 'all', titles: ['Oppenheimer', 'Inception', 'Peaky Blinders', 'The Dark Knight Rises'] },
-        { person: 'Christian Bale', role: 'Actor', type: 'movie', titles: ['The Dark Knight', 'The Prestige', 'Ford v Ferrari', 'American Psycho'] },
-        { person: 'Leonardo DiCaprio', role: 'Actor', type: 'movie', titles: ['Inception', 'Shutter Island', 'Django Unchained', 'The Departed'] },
-        { person: 'Denis Villeneuve', role: 'Director', type: 'movie', titles: ['Dune: Part Two', 'Blade Runner 2049', 'Prisoners', 'Arrival', 'Sicario'] },
-        { person: 'Jake Gyllenhaal', role: 'Actor', type: 'movie', titles: ['Prisoners', 'Nightcrawler', 'Zodiac', 'Spider-Man: Far From Home'] },
-        { person: 'Quentin Tarantino', role: 'Director', type: 'movie', titles: ['Django Unchained', 'Inglourious Basterds', 'Pulp Fiction', 'Kill Bill'] },
-        { person: 'David Fincher', role: 'Director', type: 'movie', titles: ['Se7en', 'Fight Club', 'Zodiac', 'Gone Girl'] },
-        { person: 'Vince Gilligan', role: 'Creator', type: 'series', titles: ['Breaking Bad', 'Better Call Saul', 'El Camino'] },
-        { person: 'Pankaj Tripathi', role: 'Actor', type: 'series', titles: ['Mirzapur', 'Sacred Games', 'Criminal Justice', 'Gangs of Wasseypur'] },
-        { person: 'Raj & DK', role: 'Creators', type: 'series', titles: ['The Family Man', 'Farzi', 'Guns & Gulaabs'] },
-        { person: 'Hans Zimmer', role: 'Composer', type: 'movie', titles: ['Interstellar', 'The Dark Knight', 'Inception', 'Dune: Part Two', 'Gladiator'] },
-        { person: 'Hiroyuki Sawano', role: 'Composer', type: 'anime', titles: ['Attack on Titan', 'Solo Leveling', 'Kill la Kill', '86'] },
-        { person: 'Studio MAPPA', role: 'Anime Studio', type: 'anime', titles: ['Jujutsu Kaisen', 'Chainsaw Man', 'Attack on Titan', 'Vinland Saga'] },
-        { person: 'Madhouse Studio', role: 'Anime Studio', type: 'anime', titles: ['Death Note', 'Monster', 'Hunter x Hunter', 'One Punch Man'] },
-        { person: 'Genndy Tartakovsky', role: 'Creator', type: 'cartoon', titles: ['Samurai Jack', 'Primal', 'Dexter’s Laboratory'] },
-        { person: 'Phil Lord & Christopher Miller', role: 'Creators', type: 'cartoon', titles: ['Spider-Man: Into the Spider-Verse', 'The Lego Movie', 'The Mitchells vs. the Machines'] }
+        // Hollywood
+        { person: 'Christopher Nolan', role: 'Director', type: 'movie', industry: 'hollywood', titles: ['The Dark Knight', 'Interstellar', 'Inception', 'Oppenheimer', 'The Prestige'] },
+        { person: 'Cillian Murphy', role: 'Actor', type: 'all', industry: 'hollywood', titles: ['Oppenheimer', 'Inception', 'Peaky Blinders', 'The Dark Knight Rises'] },
+        { person: 'Christian Bale', role: 'Actor', type: 'movie', industry: 'hollywood', titles: ['The Dark Knight', 'The Prestige', 'Ford v Ferrari', 'American Psycho'] },
+        { person: 'Leonardo DiCaprio', role: 'Actor', type: 'movie', industry: 'hollywood', titles: ['Inception', 'Shutter Island', 'Django Unchained', 'The Departed'] },
+        { person: 'Denis Villeneuve', role: 'Director', type: 'movie', industry: 'hollywood', titles: ['Dune: Part Two', 'Blade Runner 2049', 'Prisoners', 'Arrival', 'Sicario'] },
+        { person: 'Jake Gyllenhaal', role: 'Actor', type: 'movie', industry: 'hollywood', titles: ['Prisoners', 'Nightcrawler', 'Zodiac', 'Spider-Man: Far From Home'] },
+        { person: 'Quentin Tarantino', role: 'Director', type: 'movie', industry: 'hollywood', titles: ['Django Unchained', 'Inglourious Basterds', 'Pulp Fiction', 'Kill Bill'] },
+        { person: 'David Fincher', role: 'Director', type: 'movie', industry: 'hollywood', titles: ['Se7en', 'Fight Club', 'Zodiac', 'Gone Girl'] },
+        { person: 'Vince Gilligan', role: 'Creator', type: 'series', industry: 'hollywood', titles: ['Breaking Bad', 'Better Call Saul', 'El Camino'] },
+        { person: 'Hans Zimmer', role: 'Composer', type: 'movie', industry: 'hollywood', titles: ['Interstellar', 'The Dark Knight', 'Inception', 'Dune: Part Two', 'Gladiator'] },
+        { person: 'Genndy Tartakovsky', role: 'Creator', type: 'cartoon', industry: 'hollywood', titles: ['Samurai Jack', 'Primal', "Dexter's Laboratory"] },
+        { person: 'Phil Lord & Christopher Miller', role: 'Creators', type: 'cartoon', industry: 'hollywood', titles: ['Spider-Man: Into the Spider-Verse', 'The Lego Movie', 'The Mitchells vs. the Machines'] },
+        // Bollywood (Hindi)
+        { person: 'Priyadarshan', role: 'Director', type: 'movie', industry: 'bollywood', titles: ['Hera Pheri', 'Hungama', 'Bhool Bhulaiyaa', 'Hulchul', 'De Dana Dan'] },
+        { person: 'Rajkumar Hirani', role: 'Director', type: 'movie', industry: 'bollywood', titles: ['3 Idiots', 'Munna Bhai M.B.B.S.', 'PK', 'Dunki'] },
+        { person: 'Rohit Shetty', role: 'Director', type: 'movie', industry: 'bollywood', titles: ['Golmaal: Fun Unlimited', 'Simmba', 'Singham'] },
+        { person: 'Akshay Kumar', role: 'Actor', type: 'movie', industry: 'bollywood', titles: ['Hera Pheri', 'Welcome', 'Bhool Bhulaiyaa', 'Bhagam Bhag'] },
+        { person: 'Paresh Rawal', role: 'Actor', type: 'movie', industry: 'bollywood', titles: ['Hera Pheri', 'Hungama', 'Malamaal Weekly', 'Chup Chup Ke'] },
+        { person: 'Rajpal Yadav', role: 'Actor', type: 'movie', industry: 'bollywood', titles: ['Chup Chup Ke', 'Bhool Bhulaiyaa', 'Hungama', 'Dhol'] },
+        { person: 'Shah Rukh Khan', role: 'Actor', type: 'movie', industry: 'bollywood', titles: ['Dunki', 'Chak De! India', 'Om Shanti Om', 'Jawan'] },
+        { person: 'Aamir Khan', role: 'Actor', type: 'movie', industry: 'bollywood', titles: ['3 Idiots', 'Dangal', 'PK', 'Andaz Apna Apna'] },
+        { person: 'Ayushmann Khurrana', role: 'Actor', type: 'movie', industry: 'bollywood', titles: ['Andhadhun', 'Vicky Donor', 'Badhaai Do', 'Doctor G'] },
+        { person: 'Rajkummar Rao', role: 'Actor', type: 'movie', industry: 'bollywood', titles: ['Stree', 'Stree 2', 'Bareilly Ki Barfi', 'Ludo'] },
+        { person: 'Pankaj Tripathi', role: 'Actor', type: 'all', industry: 'bollywood', titles: ['Mirzapur', 'Stree', 'Bareilly Ki Barfi', 'Gangs of Wasseypur'] },
+        { person: 'Raj & DK', role: 'Creators', type: 'series', industry: 'bollywood', titles: ['The Family Man', 'Farzi', 'Guns & Gulaabs'] },
+        // Anime
+        { person: 'Hiroyuki Sawano', role: 'Composer', type: 'anime', industry: 'anime', titles: ['Attack on Titan', 'Solo Leveling', 'Kill la Kill', '86'] },
+        { person: 'Studio MAPPA', role: 'Anime Studio', type: 'anime', industry: 'anime', titles: ['Jujutsu Kaisen', 'Chainsaw Man', 'Attack on Titan', 'Vinland Saga'] },
+        { person: 'Madhouse Studio', role: 'Anime Studio', type: 'anime', industry: 'anime', titles: ['Death Note', 'Monster', 'Hunter x Hunter', 'One-Punch Man'] }
       ];
 
       function stopArcadeAudio() {
@@ -8969,6 +9008,8 @@
           ARCADE_CURATED_LINKS.forEach(c => {
             if (seenPerson.has(c.person.toLowerCase())) return;
             if (typeF !== 'all' && c.type !== 'all' && c.type !== typeF) return;
+            const indF = document.getElementById('arcadeIndustrySelect')?.value || 'all';
+            if (indF !== 'all' && c.industry && c.industry !== indF) return;
             if (scope === 'watched') {
               const watchedSet = new Set(state.vault.filter(v => v.status === 'watched').map(v => v.title.toLowerCase()));
               const matched = c.titles.filter(t => watchedSet.has(t.toLowerCase()));
@@ -9306,6 +9347,9 @@
             renderArcadeStage();
           });
           document.getElementById('arcadeNextBtn')?.addEventListener('click', startNewArcadeRound);
+          if (typeof hydratePhase1Posters === 'function') {
+            hydratePhase1Posters(target.titles.map(t => ({ title: t, type: target.type === 'all' ? 'movie' : (target.type || 'movie') })), stage);
+          }
           return;
         }
 
@@ -9315,8 +9359,9 @@
           const cardsHtml = target.titles.map(t => {
             const p = getPosterUrl(t);
             return `<div class="rounded-xl p-2 bg-obsidian-950/90 border border-white/10 text-center space-y-1.5">
-              <div class="w-full aspect-[2/3] rounded-lg overflow-hidden bg-obsidian-900 border border-white/10">
-                ${p ? `<img src="${p}" alt="${escHtml(t)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center p-2 text-[11px] font-bold text-cinema-gold">${escHtml(t)}</div>`}
+              <div class="w-full aspect-[2/3] rounded-lg overflow-hidden bg-obsidian-900 border border-white/10 relative">
+                <img src="${p || ''}" data-poster-title="${escHtml(t)}" data-poster-type="${escHtml(target.type === 'all' ? 'movie' : (target.type || 'movie'))}" alt="${escHtml(t)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+                ${!p ? `<div class="pointer-events-none absolute inset-0 flex items-center justify-center p-2 text-[11px] font-bold text-cinema-gold/75">${escHtml(t)}</div>` : ''}
               </div>
               <div class="text-[11px] font-bold text-zinc-200 truncate">${escHtml(t)}</div>
             </div>`;
@@ -9403,7 +9448,7 @@
           const lvl = answered ? 5 : (arcadeRound.clueLevel || 1);
           const pts = Math.max(100, 600 - lvl * 100);
           const clues = [
-            `1. Era & Genre: ${target.year || 'Classic'} • ${target.type.toUpperCase()}${target.genres?.length ? ' • ' + target.genres.join(', ') : ''}`,
+            `1. Era & Genre: ${target.year ? Math.floor(target.year / 10) * 10 + 's' : 'Classic Era'} • ${target.type.toUpperCase()}${target.genres?.length ? ' • ' + target.genres.join(', ') : ''}`,
             `2. Director / Creator: ${target.director || (target.type === 'anime' ? 'Acclaimed Anime Studio' : 'Renowned Filmmaker')}`,
             `3. Cast / Stars: ${(target.cast && target.cast.length) ? target.cast.slice(0, 3).join(', ') : (target.rating ? `Rated ★ ${target.rating}/10` : 'Ensemble Cast')}`,
             `4. Redacted Plot: ${redactTitleInText(target.synopsis || target.quote, target.title)}`
@@ -9437,7 +9482,7 @@
                 else cls = 'bg-obsidian-950/50 border-white/5 text-zinc-500';
               }
               return `<button type="button" data-arcade-pick="${opt.id}" ${answered ? 'disabled' : ''} class="arcade-opt-btn p-3.5 rounded-xl border text-left text-xs sm:text-sm font-extrabold transition ${cls}">
-                ${escHtml(opt.title)} <span class="block text-[10px] font-normal opacity-70 mt-0.5">${opt.year ? opt.year + ' • ' : ''}${opt.type.toUpperCase()}</span>
+                ${escHtml(opt.title)} <span class="block text-[10px] font-normal opacity-70 mt-0.5">${(mode !== 'clues' || answered) && opt.year ? opt.year + ' • ' : ''}${opt.type.toUpperCase()}</span>
               </button>`;
             }).join('')}
           </div>
@@ -14304,6 +14349,42 @@
       };
 
       const GALAXY_CURATED_POOL = [
+        // ⚡ Expanded Anime Universe (30+ iconic anime)
+        { title: 'Naruto: Shippuden', type: 'anime', galaxyCat: 'anime', year: 2007, rating: 8.7, genres: ['Anime', 'Action', 'Adventure'], synopsis: 'Naruto Uzumaki returns stronger than ever to protect his friends and fulfill his dream of becoming Hokage.' },
+        { title: 'One Piece', type: 'anime', galaxyCat: 'anime', year: 1999, rating: 9.0, genres: ['Anime', 'Adventure', 'Action'], synopsis: 'Monkey D. Luffy sets sail with the Straw Hat Pirates to find the legendary treasure One Piece.' },
+        { title: 'Demon Slayer: Kimetsu no Yaiba', type: 'anime', galaxyCat: 'anime', year: 2019, rating: 8.7, genres: ['Anime', 'Action', 'Dark Fantasy'], synopsis: 'Tanjiro Kamado becomes a demon slayer to avenge his family and cure his sister Nezuko.' },
+        { title: 'Hunter x Hunter', type: 'anime', galaxyCat: 'anime', year: 2011, rating: 9.0, genres: ['Anime', 'Adventure', 'Action'], synopsis: 'Gon Freecss embarks on a journey to become a Hunter and find his missing father.' },
+        { title: 'Steins;Gate', type: 'anime', galaxyCat: 'anime', year: 2011, rating: 9.1, genres: ['Anime', 'Sci-Fi', 'Thriller'], synopsis: 'An eccentric scientist accidentally invents a way to send text messages into the past.' },
+        { title: 'Code Geass', type: 'anime', galaxyCat: 'anime', year: 2006, rating: 8.7, genres: ['Anime', 'Sci-Fi', 'Thriller'], synopsis: 'Exiled prince Lelouch gains the power of absolute obedience to overthrow the Britannian Empire.' },
+        { title: 'Chainsaw Man', type: 'anime', galaxyCat: 'anime', year: 2022, rating: 8.4, genres: ['Anime', 'Action', 'Dark Fantasy'], synopsis: 'Denji merges with his devil dog Pochita to become Chainsaw Man and hunt devils.' },
+        { title: 'Frieren: Beyond Journey\'s End', type: 'anime', galaxyCat: 'anime', year: 2023, rating: 9.1, genres: ['Anime', 'Fantasy', 'Adventure'], synopsis: 'An immortal elf mage reflects on mortality and companionship after her hero party defeats the Demon King.' },
+        { title: 'One-Punch Man', type: 'anime', galaxyCat: 'anime', year: 2015, rating: 8.7, genres: ['Anime', 'Action', 'Comedy'], synopsis: 'Saitama is a hero who can defeat any enemy with a single punch, leaving him bored of fighting.' },
+        { title: 'Mob Psycho 100', type: 'anime', galaxyCat: 'anime', year: 2016, rating: 8.6, genres: ['Anime', 'Action', 'Comedy'], synopsis: 'A quiet middle-school psychic tries to live normally while keeping his explosive powers in check.' },
+        { title: 'Cowboy Bebop', type: 'anime', galaxyCat: 'anime', year: 1998, rating: 8.9, genres: ['Anime', 'Sci-Fi', 'Crime'], synopsis: 'Bounty hunters drift through space in 2071 chasing criminals and running from their pasts.' },
+        { title: 'Bleach: Thousand-Year Blood War', type: 'anime', galaxyCat: 'anime', year: 2022, rating: 9.0, genres: ['Anime', 'Action', 'Supernatural'], synopsis: 'Ichigo Kurosaki faces the ancient Quincy empire in an all-out war for the Soul Society.' },
+        { title: 'Dragon Ball Z', type: 'anime', galaxyCat: 'anime', year: 1989, rating: 8.8, genres: ['Anime', 'Action', 'Adventure'], synopsis: 'Goku and the Z Fighters defend Earth against cosmic warlords, androids, and Majin Buu.' },
+        { title: 'My Hero Academia', type: 'anime', galaxyCat: 'anime', year: 2016, rating: 8.3, genres: ['Anime', 'Action', 'Superhero'], synopsis: 'Quirkless boy Izuku Midoriya inherits the greatest hero\'s power to attend U.A. High.' },
+        { title: 'Spy x Family', type: 'anime', galaxyCat: 'anime', year: 2022, rating: 8.3, genres: ['Anime', 'Comedy', 'Action'], synopsis: 'A master spy, an assassin, and a telepathic child form a fake family with hilarious secrets.' },
+        { title: 'Cyberpunk: Edgerunners', type: 'anime', galaxyCat: 'anime', year: 2022, rating: 8.3, genres: ['Anime', 'Sci-Fi', 'Action'], synopsis: 'A street kid tries to survive in a body-modification obsessed Night City by becoming an edgerunner.' },
+        { title: 'Monster', type: 'anime', galaxyCat: 'anime', year: 2004, rating: 8.7, genres: ['Anime', 'Thriller', 'Crime'], synopsis: 'A brilliant neurosurgeon hunts down the former child patient who grew into a charismatic killer.' },
+        { title: 'Haikyuu!!', type: 'anime', galaxyCat: 'anime', year: 2014, rating: 8.7, genres: ['Anime', 'Sports', 'Drama'], synopsis: 'Shoyo Hinata joins Karasuno High\'s volleyball team to soar past towering rivals.' },
+        { title: 'Dandadan', type: 'anime', galaxyCat: 'anime', year: 2024, rating: 8.5, genres: ['Anime', 'Action', 'Comedy'], synopsis: 'Two teens clash over ghosts and aliens—only to discover both are wildly real.' },
+        // 🎨 Expanded Cartoons & Animation
+        { title: 'Invincible', type: 'cartoon', galaxyCat: 'cartoon', year: 2021, rating: 8.7, genres: ['Animation', 'Superhero', 'Action'], synopsis: 'Mark Grayson inherits superpowers from Earth\'s greatest hero—only to learn a dark truth.' },
+        { title: 'Adventure Time', type: 'cartoon', galaxyCat: 'cartoon', year: 2010, rating: 8.6, genres: ['Animation', 'Fantasy', 'Comedy'], synopsis: 'Finn the human and Jake the shape-shifting dog explore the magical Land of Ooo.' },
+        { title: 'Samurai Jack', type: 'cartoon', galaxyCat: 'cartoon', year: 2001, rating: 8.5, genres: ['Animation', 'Action', 'Sci-Fi'], synopsis: 'A displaced samurai fights through a dystopian future ruled by the demon Aku.' },
+        { title: 'Batman: The Animated Series', type: 'cartoon', galaxyCat: 'cartoon', year: 1992, rating: 9.0, genres: ['Animation', 'Crime', 'Action'], synopsis: 'The Dark Knight battles Gotham\'s iconic rogues in timeless noir animation.' },
+        { title: 'X-Men \'97', type: 'cartoon', galaxyCat: 'cartoon', year: 2024, rating: 8.8, genres: ['Animation', 'Superhero', 'Action'], synopsis: 'The X-Men face dangerous new challenges in a world that still fears and hates mutants.' },
+        { title: 'Love, Death & Robots', type: 'cartoon', galaxyCat: 'cartoon', year: 2019, rating: 8.4, genres: ['Animation', 'Sci-Fi', 'Thriller'], synopsis: 'Mind-bending animated anthology spanning cyberpunk, horror, and dark comedy.' },
+        { title: 'Courage the Cowardly Dog', type: 'cartoon', galaxyCat: 'cartoon', year: 1999, rating: 8.3, genres: ['Animation', 'Comedy', 'Mystery'], synopsis: 'A timid pink dog rescues his owners from bizarre supernatural monsters in Nowhere.' },
+        { title: 'Regular Show', type: 'cartoon', galaxyCat: 'cartoon', year: 2010, rating: 8.5, genres: ['Animation', 'Comedy', 'Sci-Fi'], synopsis: 'Park groundskeepers Mordecai and Rigby turn mundane chores into cosmic chaos.' },
+        // 🌍 Expanded Nat Geo & Discovery
+        { title: 'Cosmos: Possible Worlds', type: 'series', galaxyCat: 'doc', year: 2020, rating: 9.1, genres: ['Documentary', 'Nat Geo', 'Space'], synopsis: 'Neil deGrasse Tyson journeys into lost worlds and future horizons of science.' },
+        { title: 'Planet Earth III', type: 'series', galaxyCat: 'doc', year: 2023, rating: 9.2, genres: ['Documentary', 'Nature', 'BBC'], synopsis: 'A breathtaking look at how wildlife adapts to a rapidly changing planet.' },
+        { title: 'Prehistoric Planet', type: 'series', galaxyCat: 'doc', year: 2022, rating: 8.5, genres: ['Documentary', 'Nature', 'Science'], synopsis: 'Photorealistic dinosaurs brought to life across Cretaceous coastlines and deserts.' },
+        { title: 'Deadliest Catch', type: 'series', galaxyCat: 'doc', year: 2005, rating: 7.9, genres: ['Documentary', 'Discovery', 'Reality'], synopsis: 'Crab fishermen battle freezing Bering Sea storms in one of the world\'s toughest jobs.' },
+        { title: 'Hostile Planet', type: 'series', galaxyCat: 'doc', year: 2019, rating: 8.3, genres: ['Documentary', 'Nat Geo', 'Nature'], synopsis: 'Wildlife survival across Earth\'s six most extreme, unforgiving biomes.' },
+
         // 🌍 Nat Geo & Discovery Shows & Docs
         { title: 'Cosmos: A Spacetime Odyssey', type: 'series', galaxyCat: 'doc', year: 2014, rating: 9.3, genres: ['Documentary', 'Sci-Fi', 'Nat Geo'], synopsis: 'Astrophysicist Neil deGrasse Tyson explores the laws of nature and our place in the universe.' },
         { title: 'Planet Earth II', type: 'series', galaxyCat: 'doc', year: 2016, rating: 9.5, genres: ['Documentary', 'Nature', 'BBC / Nat Geo'], synopsis: 'David Attenborough narrates breathtaking wildlife journeys across islands, mountains, and jungles.' },
@@ -14382,6 +14463,90 @@
         return out;
       }
 
+      window._galaxyLivePool = [];
+      async function fetchGalaxyInfiniteBoost(cat) {
+        try {
+          if (cat === 'anime' || cat === 'all') {
+            const page = 1 + (galaxyDeckSeed % 12);
+            const q = `query ($p:Int) { Page(page:$p, perPage:16) { media(type:ANIME, sort:POPULARITY_DESC, isAdult:false) { id title { english romaji } startDate { year } averageScore genres description(asHtml:false) coverImage { large } } } }`;
+            const res = await fetch('https://graphql.anilist.co', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ query: q, variables: { p: page } })
+            });
+            if (res.ok) {
+              const json = await res.json();
+              const list = json?.data?.Page?.media || [];
+              list.forEach(m => {
+                const t = m.title?.english || m.title?.romaji;
+                if (!t) return;
+                if (m.coverImage?.large) state.posterCache[t.toLowerCase()] = m.coverImage.large;
+                window._galaxyLivePool.push({
+                  title: t,
+                  type: 'anime',
+                  galaxyCat: 'anime',
+                  year: m.startDate?.year || 2020,
+                  rating: m.averageScore ? Number((m.averageScore / 10).toFixed(1)) : 8.4,
+                  genres: ['Anime', ...(m.genres || []).slice(0, 2)],
+                  synopsis: (m.description || '').replace(/<[^>]+>/g, '').slice(0, 220),
+                  poster: m.coverImage?.large || ''
+                });
+              });
+              if (state.activeView === 'galaxy' && galaxyActiveFilter === 'anime') renderGalaxyView();
+            }
+          }
+          if (state.tmdbKey && !window.__tmdbApiBlocked && cat !== 'anime') {
+            const page = 1 + (galaxyDeckSeed % 8);
+            const isTv = cat === 'series' || cat === 'cartoon' || cat === 'doc';
+            const ep = isTv ? 'tv' : 'movie';
+            const genreQ = cat === 'doc' ? '&with_genres=99' : (cat === 'cartoon' ? '&with_genres=16' : '');
+            const r = await fetch(`https://api.themoviedb.org/3/discover/${ep}?api_key=${encodeURIComponent(state.tmdbKey)}&sort_by=popularity.desc&page=${page}${genreQ}`);
+            if (r.ok) {
+              const d = await r.json();
+              (d.results || []).slice(0, 16).forEach(x => {
+                const t = x.title || x.name;
+                if (!t) return;
+                const pUrl = x.poster_path ? `https://image.tmdb.org/t/p/w500${x.poster_path}` : '';
+                if (pUrl) state.posterCache[t.toLowerCase()] = pUrl;
+                window._galaxyLivePool.push({
+                  title: t,
+                  type: cat === 'cartoon' ? 'cartoon' : (isTv ? 'series' : 'movie'),
+                  galaxyCat: cat === 'all' ? (isTv ? 'series' : 'movie') : cat,
+                  year: parseInt((x.release_date || x.first_air_date || '2022').slice(0, 4), 10) || 2022,
+                  rating: Number(x.vote_average || 8.0).toFixed(1),
+                  genres: cat === 'doc' ? ['Documentary', 'Nat Geo'] : ['Cinema'],
+                  synopsis: x.overview || '',
+                  poster: pUrl,
+                  tmdbId: x.id
+                });
+              });
+              if (state.activeView === 'galaxy') renderGalaxyView();
+            }
+          }
+        } catch (e) {}
+      }
+
+      function hydratePhase1Posters(items, containerEl) {
+        if (!Array.isArray(items) || typeof fetchKeylessPoster !== 'function') return;
+        items.forEach(it => {
+          const key = (it.title || '').toLowerCase();
+          if (!key) return;
+          if (state.posterCache[key]) return;
+          fetchKeylessPoster({ title: it.title, type: it.type || 'movie', year: it.year }).then(res => {
+            if (!res || !res.poster) return;
+            state.posterCache[key] = res.poster;
+            if (res.backdrop) state.backdropCache[key] = res.backdrop;
+            saveState();
+            const root = containerEl || document;
+            root.querySelectorAll('img[data-poster-title]').forEach(img => {
+              if ((img.getAttribute('data-poster-title') || '').toLowerCase() === key) {
+                img.src = res.poster;
+              }
+            });
+          }).catch(() => {});
+        });
+      }
+
       window.renderGalaxyView = function () {
         const stage = document.getElementById('galaxyStage');
         if (!stage) return;
@@ -14399,12 +14564,25 @@
           return it.galaxyCat === galaxyActiveFilter || it.type === galaxyActiveFilter;
         });
 
-        // Deterministic-yet-shuffleable selection up to 18 floating cards so stage stays lush & readable
+        // Merge any live-fetched infinite Galaxy items into pool
+        if (Array.isArray(window._galaxyLivePool) && window._galaxyLivePool.length) {
+          const seenT = new Set(pool.map(x => x.title.toLowerCase()));
+          window._galaxyLivePool.forEach(lp => {
+            if (!seenT.has(lp.title.toLowerCase())) {
+              if (galaxyActiveFilter === 'all' || lp.galaxyCat === galaxyActiveFilter || lp.type === galaxyActiveFilter) {
+                pool.push(lp);
+                seenT.add(lp.title.toLowerCase());
+              }
+            }
+          });
+        }
+
+        // Deterministic-yet-shuffleable selection up to 24 floating cards so stage stays lush & readable
         const shuffled = pool.slice().sort((a, b) => {
-          const ha = ((a.title.length * 31 + galaxyDeckSeed * 17 + (a.year || 2000)) % 97);
-          const hb = ((b.title.length * 31 + galaxyDeckSeed * 17 + (b.year || 2000)) % 97);
+          const ha = ((a.title.length * 31 + galaxyDeckSeed * 17 + (a.year || 2000)) % 131);
+          const hb = ((b.title.length * 31 + galaxyDeckSeed * 17 + (b.year || 2000)) % 131);
           return ha - hb;
-        }).slice(0, 18);
+        }).slice(0, 24);
 
         const isMobile = window.innerWidth < 768;
         const cols = isMobile ? 3 : 6;
@@ -14439,11 +14617,7 @@
         }).join('');
 
         window._galaxyCurrentItems = shuffled;
-        shuffled.forEach(it => {
-          if (!state.posterCache[it.title.toLowerCase()] && typeof fetchKeylessPoster === 'function') {
-            fetchKeylessPoster({ title: it.title, type: it.type || 'movie', year: it.year });
-          }
-        });
+        hydratePhase1Posters(shuffled, stage);
       };
 
       // === 🕸️ MOVIE MAP AI ===
@@ -14459,27 +14633,44 @@
           try {
             const mType = (centerItem.type === 'series' || centerItem.type === 'anime' || centerItem.type === 'cartoon') ? 'tv' : 'movie';
             let tmdbId = centerItem.tmdbId;
-            if (!tmdbId) {
+            let centerLang = centerItem.original_language || '';
+            if (!tmdbId || !centerLang) {
               const sr = await fetch(`https://api.themoviedb.org/3/search/${mType}?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(centerItem.title)}`);
               const sd = await sr.json();
-              tmdbId = sd?.results?.[0]?.id;
+              const hit = sd?.results?.[0];
+              if (!tmdbId) tmdbId = hit?.id;
+              if (!centerLang) centerLang = hit?.original_language || '';
             }
             if (tmdbId) {
               const rr = await fetch(`https://api.themoviedb.org/3/${mType}/${tmdbId}/recommendations?api_key=${encodeURIComponent(state.tmdbKey)}`);
               const rd = await rr.json();
-              for (const r of (rd?.results || []).slice(0, 8)) {
+              const rawRecs = (rd?.results || []).filter(r => (r.title || r.name) && (r.vote_count || 0) >= 20);
+              // Prioritize same language (e.g. Hindi -> Hindi, Japanese -> Japanese) & modern/popular hits
+              rawRecs.sort((a, b) => {
+                const la = (centerLang && a.original_language === centerLang) ? 1 : 0;
+                const lb = (centerLang && b.original_language === centerLang) ? 1 : 0;
+                if (la !== lb) return lb - la;
+                return (b.popularity || 0) - (a.popularity || 0);
+              });
+              const filteredRecs = centerLang && rawRecs.some(r => r.original_language === centerLang)
+                ? rawRecs.filter(r => r.original_language === centerLang || (r.vote_count || 0) >= 400)
+                : rawRecs;
+              for (const r of filteredRecs.slice(0, 8)) {
                 const t = r.title || r.name;
                 if (!t || seen.has(t.toLowerCase())) continue;
                 seen.add(t.toLowerCase());
+                const pUrl = r.poster_path ? `https://image.tmdb.org/t/p/w500${r.poster_path}` : '';
+                if (pUrl) state.posterCache[t.toLowerCase()] = pUrl;
                 neighbors.push({
                   title: t,
                   type: mType === 'tv' ? (centerItem.type === 'anime' ? 'anime' : 'series') : 'movie',
                   year: parseInt((r.release_date || r.first_air_date || '2022').slice(0, 4), 10) || 2022,
                   rating: Number(r.vote_average || 8.0).toFixed(1),
-                  poster: r.poster_path ? `https://image.tmdb.org/t/p/w500${r.poster_path}` : '',
+                  poster: pUrl,
                   synopsis: r.overview || '',
                   tmdbId: r.id,
-                  reason: 'TMDB AI Match'
+                  original_language: r.original_language || centerLang,
+                  reason: (centerLang && r.original_language === centerLang) ? 'Same-Industry AI' : 'TMDB AI Match'
                 });
                 if (neighbors.length >= 6) break;
               }
@@ -14525,6 +14716,7 @@
         canvas.innerHTML = '<div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-cinema-gold animate-pulse">🕸️ Mapping cinematic connections...</div>';
         const neighbors = await getMovieMapNeighbors(seedItem);
         window._movieMapNodes = [seedItem, ...neighbors];
+        setTimeout(() => hydratePhase1Posters(window._movieMapNodes, canvas), 20);
 
         const centerPoster = getPosterUrl(seedItem.title, seedItem.type || 'movie', seedItem.poster || '');
         const coords = [
@@ -14610,11 +14802,39 @@
           .sort((a, b) => b.score - a.score)
           .slice(0, 6);
 
+        const animStage = document.getElementById('blendAnimStage');
+        if (animStage) {
+          const pA = getPosterUrl(blendSlotA.title, blendSlotA.type || 'movie', blendSlotA.poster || '');
+          const pB = getPosterUrl(blendSlotB.title, blendSlotB.type || 'movie', blendSlotB.poster || '');
+          animStage.classList.remove('hidden');
+          animStage.classList.add('flex');
+          animStage.innerHTML = `
+            <div class="blend-collide-l flex flex-col items-center gap-1 w-20 sm:w-24 text-center">
+              <img src="${pA}" data-poster-title="${escHtml(blendSlotA.title)}" data-poster-type="${escHtml(blendSlotA.type || 'movie')}" class="w-16 h-24 sm:w-20 sm:h-28 rounded-xl object-cover border-2 border-emerald-400/70 shadow-2xl bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+              <span class="text-[10px] font-extrabold text-white truncate w-full">${escHtml(blendSlotA.title)}</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 shrink-0">
+              <div class="blend-core-orb w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-400 via-teal-300 to-amber-400 flex items-center justify-center text-black font-black text-lg sm:text-xl border-2 border-white/60">⚡</div>
+              <span id="blendStatusTxt" class="text-[9px] font-black uppercase tracking-[0.2em] text-emerald-300 animate-pulse">FUSING DNA...</span>
+            </div>
+            <div class="blend-collide-r flex flex-col items-center gap-1 w-20 sm:w-24 text-center">
+              <img src="${pB}" data-poster-title="${escHtml(blendSlotB.title)}" data-poster-type="${escHtml(blendSlotB.type || 'movie')}" class="w-16 h-24 sm:w-20 sm:h-28 rounded-xl object-cover border-2 border-amber-400/70 shadow-2xl bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+              <span class="text-[10px] font-extrabold text-white truncate w-full">${escHtml(blendSlotB.title)}</span>
+            </div>
+          `;
+          setTimeout(() => hydratePhase1Posters([blendSlotA, blendSlotB], animStage), 20);
+          setTimeout(() => {
+            const st = document.getElementById('blendStatusTxt');
+            if (st) { st.textContent = 'DNA FUSED ✓'; st.classList.remove('animate-pulse'); }
+          }, 820);
+        }
+
         window._blendResultItems = results.map(r => r.it);
+        setTimeout(() => hydratePhase1Posters(window._blendResultItems, grid), 20);
         grid.innerHTML = results.map((r, i) => {
           const poster = getPosterUrl(r.it.title, r.it.type || 'movie', r.it.poster || '');
           return `
-            <button type="button" data-blend-open="${i}" class="rounded-2xl p-2.5 bg-obsidian-950/90 hover:bg-obsidian-900 border border-white/10 hover:border-emerald-400/50 text-left flex items-center gap-3 transition">
+            <button type="button" data-blend-open="${i}" style="animation-delay:${(0.25 + i * 0.08).toFixed(2)}s" class="blend-card-pop rounded-2xl p-2.5 bg-obsidian-950/90 hover:bg-obsidian-900 border border-white/10 hover:border-emerald-400/50 text-left flex items-center gap-3 transition">
               <img src="${poster}" data-poster-title="${escHtml(r.it.title)}" data-poster-type="${escHtml(r.it.type || 'movie')}" class="w-12 h-16 rounded-xl object-cover shrink-0 bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
               <div class="min-w-0 flex-1">
                 <div class="text-[9.5px] font-black text-emerald-300">${r.pct}% BLEND MATCH</div>
@@ -14662,6 +14882,7 @@
         const pick = matched[Math.floor(Math.random() * matched.length)];
         if (!pick) return;
         window._mmCurrentPick = pick;
+        setTimeout(() => hydratePhase1Posters([pick], box), 20);
         const poster = getPosterUrl(pick.title, pick.type || 'movie', pick.poster || '');
         const matchPct = Math.min(99, 82 + energy * 3);
 
@@ -14709,11 +14930,13 @@
         if (fb) {
           galaxyActiveFilter = fb.getAttribute('data-galaxy-filter') || 'all';
           renderGalaxyView();
+          fetchGalaxyInfiniteBoost(galaxyActiveFilter);
           return;
         }
         if (e.target.closest('#galaxyShuffleBtn')) {
           galaxyDeckSeed += 1;
           renderGalaxyView();
+          fetchGalaxyInfiniteBoost(galaxyActiveFilter);
         }
       });
 
@@ -14842,6 +15065,7 @@
 
       document.addEventListener('DOMContentLoaded', () => {
         loadState();
+        if (!localStorage.getItem('ac_poster_fix_v29')) { try { delete state.posterCache['welcome']; delete state.posterCache['dhamaal']; saveState(); localStorage.setItem('ac_poster_fix_v29', '1'); } catch (e) {} }
         applyCinemaTheme();
         bindEvents();
         initFirebaseCloudSync();
