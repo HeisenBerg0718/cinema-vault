@@ -480,7 +480,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v50</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v51</div>
         </div>
       </button>
 
@@ -3904,7 +3904,7 @@
               return `<button type="button" data-uni-item-idx="${idx}" class="uni-item-card group text-left rounded-2xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-cinema-gold/60 transition flex flex-col">
                 <div class="relative aspect-[2/3] w-full bg-obsidian-950 overflow-hidden">
                   ${poster
-                    ? `<img src="${poster}" alt="${escHtml(it.title)}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+                    ? `<img src="${poster}" data-poster-title="${escHtml(it.title)}" data-poster-type="${escHtml(it.type || 'movie')}" data-poster-year="${it.year || ''}" alt="${escHtml(it.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
                     : `<div class="w-full h-full flex items-center justify-center p-3 text-center font-cinema text-2xl text-zinc-500">${escHtml(it.title)}</div>`}
                   <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-black/40"></div>
                   <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1">
@@ -3928,8 +3928,12 @@
         if (!missing.length) return;
         await Promise.all(missing.slice(0, 24).map(async it => {
           try {
-            const p = await fetchKeylessPoster({ title: it.title, type: it.type || 'movie', year: it.year });
-            if (p) it.poster = p;
+            const res = await fetchKeylessPoster({ title: it.title, type: it.type || 'movie', year: it.year });
+            const pUrl = typeof res === 'string' ? res : (res && res.poster ? res.poster : '');
+            if (pUrl) {
+              it.poster = pUrl;
+              state.posterCache[it.title.toLowerCase()] = pUrl;
+            }
           } catch (e) {}
         }));
         if (activeUniverseData && activeUniverseData.id === uni.id) renderUniverseModalBody();
