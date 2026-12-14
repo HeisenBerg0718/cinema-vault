@@ -220,6 +220,42 @@
     .blend-core-orb { animation: blendCorePulse 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .blend-shockwave { animation: blendShockwave 0.9s ease-out 0.35s forwards; }
     .blend-card-pop { opacity: 0; animation: blendCardPop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* === 💬 FLOATING QUOTES STREAM (LTR / RTL LANES) === */
+    @keyframes quoteStreamRTL {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes quoteStreamLTR {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    .quotes-lane-wrap {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    }
+    .quotes-lane-track {
+      display: flex;
+      gap: 1rem;
+      width: max-content;
+      will-change: transform;
+    }
+    .quotes-lane-rtl { animation: quoteStreamRTL var(--lane-dur, 52s) linear infinite; }
+    .quotes-lane-ltr { animation: quoteStreamLTR var(--lane-dur, 56s) linear infinite; }
+    .quotes-lane-wrap:hover .quotes-lane-track,
+    .quotes-paused .quotes-lane-track {
+      animation-play-state: paused !important;
+    }
+    .quote-float-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .quote-float-card:hover {
+      transform: scale(1.06) translateY(-3px);
+      border-color: rgba(245, 197, 24, 0.9) !important;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.9), 0 0 24px rgba(245,197,24,0.3);
+      z-index: 20;
+    }
   </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -260,7 +296,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v36</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v37</div>
         </div>
       </button>
 
@@ -275,6 +311,7 @@
         <button type="button" data-nav-view="characters" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Characters</button>
         <button type="button" data-nav-view="music" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Music</button>
         <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">🌌 Galaxy</button>
+        <button type="button" data-nav-view="quotes" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">💬 Quotes</button>
       </nav>
 
       <!-- Search (Row 2 full-width on mobile, inline on sm+) -->
@@ -323,6 +360,7 @@
       <button type="button" data-nav-view="characters" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Characters</button>
       <button type="button" data-nav-view="music" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Music</button>
       <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Galaxy</button>
+      <button type="button" data-nav-view="quotes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">💬 Quotes</button>
     </div>
   </header>
 
@@ -1364,6 +1402,45 @@
       </section>
 
       <section id="galaxyStage" class="relative w-full min-h-[76vh] rounded-3xl bg-obsidian-950/85 border border-white/10 overflow-hidden p-4"></section>
+    </main>
+  </div>
+
+  <!-- VIEW 10: 💬 FLOATING QUOTES STREAM -->
+  <div id="view-quotes" class="app-view hidden">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+      <section class="glass-panel rounded-3xl p-5 border border-cinema-gold/30 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-cinema-gold">💬 Live Dialogue Streams</div>
+            <h2 class="font-cinema text-3xl sm:text-4xl text-white leading-none">Famous Quotes Universe</h2>
+            <p class="text-xs text-zinc-400 mt-1">Dialogues glide left ↔ right across 4 live lanes • Hover to pause &amp; read • Click any quote to copy or open its movie/show.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="quotesFilterBar">
+            <button type="button" data-qf="all" class="qf-btn px-3 py-1 rounded-full text-xs font-extrabold bg-cinema-red text-white">All</button>
+            <button type="button" data-qf="hollywood" class="qf-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">🎬 Hollywood</button>
+            <button type="button" data-qf="bollywood" class="qf-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">🇮🇳 Bollywood</button>
+            <button type="button" data-qf="anime" class="qf-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">⚡ Anime</button>
+            <button type="button" data-qf="series" class="qf-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">📺 Series</button>
+            <button type="button" data-qf="cartoon" class="qf-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">🎨 Cartoons &amp; Docs</button>
+            <button type="button" data-qf="vault" class="qf-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-amber-400/35 text-amber-300 hover:text-white">⭐ My Vault</button>
+            <button type="button" id="quotesRefreshBtn" class="px-3.5 py-1 rounded-full text-xs font-black bg-cinema-gold hover:bg-amber-400 text-black transition ml-1">↻ Refresh</button>
+            <button type="button" id="quotesPauseBtn" class="px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/20 text-zinc-200 hover:text-white transition">⏸ Pause</button>
+          </div>
+        </div>
+
+        <form id="quotesPageAddForm" class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-2 border-t border-white/10">
+          <input id="qpQuoteText" type="text" required placeholder="Pin your own iconic dialogue..." class="flex-1 min-w-[180px] h-9 px-3.5 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500" />
+          <input id="qpQuoteChar" type="text" required placeholder="Character" class="w-32 sm:w-40 h-9 px-3.5 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500" />
+          <input id="qpQuoteTitle" type="text" required placeholder="Movie / Show / Anime" class="w-36 sm:w-44 h-9 px-3.5 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500" />
+          <button type="submit" class="h-9 px-4 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold shrink-0">+ Pin Quote</button>
+        </form>
+      </section>
+
+      <!-- Selected Quote Spotlight Bar (appears when you click any floating quote) -->
+      <section id="quoteSpotlightBar" class="hidden glass-panel rounded-2xl p-4 border border-cinema-gold/50 flex-col sm:flex-row sm:items-center justify-between gap-3"></section>
+
+      <!-- 4 Opposite-Moving Floating Dialogue Lanes -->
+      <section id="quotesStreamStage" class="space-y-4 py-2"></section>
     </main>
   </div>
 
@@ -10729,6 +10806,7 @@
         else if (state.activeView === 'characters') renderCharactersView();
         else if (state.activeView === 'music') renderMusicView();
         else if (state.activeView === 'galaxy') renderGalaxyView();
+        else if (state.activeView === 'quotes') renderQuotesPage();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -15165,6 +15243,236 @@
         if (e.target.closest('#mmOpenDetailBtn') && window._mmCurrentPick) {
           openExternalPreviewModal(window._mmCurrentPick);
         }
+      });
+
+
+
+      // =========================================================================
+      // === 💬 FAMOUS QUOTES UNIVERSE (4-LANE LTR/RTL FLOATING DIALOGUE ENGINE) ===
+      // =========================================================================
+      const GLOBAL_QUOTES_BANK = [
+        // 🎬 Hollywood
+        { text: "Why so serious?", char: "The Joker", title: "The Dark Knight", cat: "hollywood", type: "movie" },
+        { text: "It doesn't matter who we are, what matters is our plan.", char: "Bane", title: "The Dark Knight Rises", cat: "hollywood", type: "movie" },
+        { text: "Do not go gentle into that good night.", char: "Professor Brand", title: "Interstellar", cat: "hollywood", type: "movie" },
+        { text: "Mankind was born on Earth. It was never meant to die here.", char: "Cooper", title: "Interstellar", cat: "hollywood", type: "movie" },
+        { text: "You mustn't be afraid to dream a little bigger, darling.", char: "Eames", title: "Inception", cat: "hollywood", type: "movie" },
+        { text: "I am Iron Man.", char: "Tony Stark", title: "Avengers: Endgame", cat: "hollywood", type: "movie" },
+        { text: "I can do this all day.", char: "Steve Rogers", title: "Captain America: Civil War", cat: "hollywood", type: "movie" },
+        { text: "With great power comes great responsibility.", char: "Uncle Ben", title: "Spider-Man", cat: "hollywood", type: "movie" },
+        { text: "What we do in life echoes in eternity.", char: "Maximus", title: "Gladiator", cat: "hollywood", type: "movie" },
+        { text: "I'm gonna make him an offer he can't refuse.", char: "Don Vito Corleone", title: "The Godfather", cat: "hollywood", type: "movie" },
+        { text: "The first rule of Fight Club is: you do not talk about Fight Club.", char: "Tyler Durden", title: "Fight Club", cat: "hollywood", type: "movie" },
+        { text: "Hope is a good thing, maybe the best of things, and no good thing ever dies.", char: "Andy Dufresne", title: "The Shawshank Redemption", cat: "hollywood", type: "movie" },
+        { text: "I know kung fu.", char: "Neo", title: "The Matrix", cat: "hollywood", type: "movie" },
+        { text: "May the Force be with you.", char: "Obi-Wan Kenobi", title: "Star Wars", cat: "hollywood", type: "movie" },
+        { text: "Even the smallest person can change the course of the future.", char: "Galadriel", title: "The Lord of the Rings: The Fellowship of the Ring", cat: "hollywood", type: "movie" },
+        // 🇮🇳 Bollywood
+        { text: "All is well!", char: "Rancho", title: "3 Idiots", cat: "bollywood", type: "movie" },
+        { text: "Success ke peeche mat bhaago, excellence ka peecha karo — success jhak maarke peeche aayegi.", char: "Rancho", title: "3 Idiots", cat: "bollywood", type: "movie" },
+        { text: "Utha le re baba, mere ko nahi re, in dono ko utha le!", char: "Babu Rao", title: "Hera Pheri", cat: "bollywood", type: "movie" },
+        { text: "Yeh Babu Rao ka style hai!", char: "Babu Rao", title: "Hera Pheri", cat: "bollywood", type: "movie" },
+        { text: "Kitne aadmi the?", char: "Gabbar Singh", title: "Sholay", cat: "bollywood", type: "movie" },
+        { text: "Mere paas maa hai.", char: "Vijay", title: "Deewaar", cat: "bollywood", type: "movie" },
+        { text: "Tension lene ka nahi, sirf dene ka.", char: "Munna Bhai", title: "Munna Bhai M.B.B.S.", cat: "bollywood", type: "movie" },
+        { text: "Sattar minute hai tumhare paas.", char: "Kabir Khan", title: "Chak De! India", cat: "bollywood", type: "movie" },
+        { text: "Picture abhi baaki hai mere dost.", char: "Om Prakash Makhija", title: "Om Shanti Om", cat: "bollywood", type: "movie" },
+        { text: "Teja main hoon, mark idhar hai!", char: "Teja", title: "Andaz Apna Apna", cat: "bollywood", type: "movie" },
+        { text: "Control Uday, control!", char: "Uday Shetty", title: "Welcome", cat: "bollywood", type: "movie" },
+        { text: "Main udna chahta hoon, daudna chahta hoon, girna bhi chahta hoon... bas rukna nahi chahta.", char: "Bunny", title: "Yeh Jawaani Hai Deewani", cat: "bollywood", type: "movie" },
+        { text: "Pushpa, I hate tears.", char: "Anand Babu", title: "Amar Prem", cat: "bollywood", type: "movie" },
+        // ⚡ Anime
+        { text: "If you win, you live. If you lose, you die. If you don't fight, you can't win!", char: "Eren Yeager", title: "Attack on Titan", cat: "anime", type: "anime" },
+        { text: "I'm not gonna run away, I never go back on my word! That's my nindo: my ninja way!", char: "Naruto Uzumaki", title: "Naruto: Shippuden", cat: "anime", type: "anime" },
+        { text: "I'm going to be King of the Pirates!", char: "Monkey D. Luffy", title: "One Piece", cat: "anime", type: "anime" },
+        { text: "I'll take a potato chip... AND EAT IT!", char: "Light Yagami", title: "Death Note", cat: "anime", type: "anime" },
+        { text: "Throughout Heaven and Earth, I alone am the honored one.", char: "Satoru Gojo", title: "Jujutsu Kaisen", cat: "anime", type: "anime" },
+        { text: "You have no enemies. No one has any enemies.", char: "Thors", title: "Vinland Saga", cat: "anime", type: "anime" },
+        { text: "Arise.", char: "Sung Jinwoo", title: "Solo Leveling", cat: "anime", type: "anime" },
+        { text: "Set your heart ablaze.", char: "Kyojuro Rengoku", title: "Demon Slayer: Kimetsu no Yaiba", cat: "anime", type: "anime" },
+        { text: "Power comes in response to a need, not a desire.", char: "Goku", title: "Dragon Ball Z", cat: "anime", type: "anime" },
+        { text: "The only ones who should kill are those prepared to be killed.", char: "Lelouch vi Britannia", title: "Code Geass", cat: "anime", type: "anime" },
+        { text: "A lesson without pain is meaningless.", char: "Edward Elric", title: "Fullmetal Alchemist: Brotherhood", cat: "anime", type: "anime" },
+        // 📺 Series
+        { text: "I am not in danger, Skyler. I am the danger. I am the one who knocks!", char: "Walter White", title: "Breaking Bad", cat: "series", type: "series" },
+        { text: "By order of the Peaky Blinders.", char: "Tommy Shelby", title: "Peaky Blinders", cat: "series", type: "series" },
+        { text: "Winter is coming.", char: "Ned Stark", title: "Game of Thrones", cat: "series", type: "series" },
+        { text: "Better call Saul!", char: "Saul Goodman", title: "Better Call Saul", cat: "series", type: "series" },
+        { text: "Friends don't lie.", char: "Eleven", title: "Stranger Things", cat: "series", type: "series" },
+        { text: "Chacha vidhayak hain humare.", char: "Munna Bhaiya", title: "Mirzapur", cat: "series", type: "series" },
+        { text: "Kabhi kabhi lagta hai apun hi Bhagwan hai.", char: "Ganesh Gaitonde", title: "Sacred Games", cat: "series", type: "series" },
+        { text: "Dekh raha hai Binod...", char: "Bhushan", title: "Panchayat", cat: "series", type: "series" },
+        { text: "The beginning is the end and the end is the beginning.", char: "Adam", title: "Dark", cat: "series", type: "series" },
+        // 🎨 Cartoons & 🌍 Nat Geo / Discovery
+        { text: "When we hit our lowest point, we are open to the greatest change.", char: "Avatar Aang", title: "Avatar: The Last Airbender", cat: "cartoon", type: "cartoon" },
+        { text: "In the darkest times, hope is something you give yourself.", char: "Uncle Iroh", title: "Avatar: The Last Airbender", cat: "cartoon", type: "cartoon" },
+        { text: "Yesterday is history, tomorrow is a mystery, but today is a gift. That is why it is called the present.", char: "Master Oogway", title: "Kung Fu Panda", cat: "cartoon", type: "movie" },
+        { text: "The cosmos is within us. We are made of star-stuff.", char: "Carl Sagan / Neil deGrasse Tyson", title: "Cosmos: A Spacetime Odyssey", cat: "cartoon", type: "series" },
+        { text: "I reject your reality and substitute my own!", char: "Adam Savage", title: "MythBusters", cat: "cartoon", type: "series" },
+        { text: "It's hero time!", char: "Ben Tennyson", title: "Ben 10", cat: "cartoon", type: "cartoon" }
+      ];
+
+      let quotesActiveCat = 'all';
+      let quotesShuffleSeed = 0;
+      let quotesPaused = false;
+
+      function getAllFloatingQuotes() {
+        const seen = new Set();
+        const out = [];
+        const addQ = (q) => {
+          const k = (q.text || '').trim().toLowerCase();
+          if (!k || seen.has(k)) return;
+          seen.add(k);
+          out.push(q);
+        };
+        (state.extraQuotes || []).forEach(q => addQ({ ...q, cat: 'vault', type: 'movie' }));
+        (state.vault || []).filter(v => v.quote).forEach(v => addQ({
+          text: v.quote,
+          char: v.quoteChar || 'Iconic Line',
+          title: v.title,
+          cat: 'vault',
+          type: v.type || 'movie'
+        }));
+        GLOBAL_QUOTES_BANK.forEach(addQ);
+        return out;
+      }
+
+      window.renderQuotesPage = function () {
+        const stage = document.getElementById('quotesStreamStage');
+        if (!stage) return;
+
+        document.querySelectorAll('.qf-btn').forEach(btn => {
+          const on = btn.getAttribute('data-qf') === quotesActiveCat;
+          btn.className = on
+            ? 'qf-btn px-3 py-1 rounded-full text-xs font-extrabold bg-cinema-red text-white transition'
+            : 'qf-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white transition';
+        });
+
+        stage.classList.toggle('quotes-paused', quotesPaused);
+        const pauseBtn = document.getElementById('quotesPauseBtn');
+        if (pauseBtn) pauseBtn.textContent = quotesPaused ? '▶ Resume' : '⏸ Pause';
+
+        let pool = getAllFloatingQuotes().filter(q => quotesActiveCat === 'all' || q.cat === quotesActiveCat);
+        if (!pool.length) pool = getAllFloatingQuotes();
+
+        // Shuffle deterministically with quotesShuffleSeed
+        const shuffled = pool.slice().sort((a, b) => {
+          const ha = ((a.text.length * 37 + quotesShuffleSeed * 23 + a.title.length * 13) % 109);
+          const hb = ((b.text.length * 37 + quotesShuffleSeed * 23 + b.title.length * 13) % 109);
+          return ha - hb;
+        });
+
+        window._floatingQuotesList = shuffled;
+
+        // Split across 4 opposite-moving lanes (LTR, RTL, LTR, RTL)
+        const lanes = [[], [], [], []];
+        shuffled.forEach((q, idx) => lanes[idx % 4].push({ ...q, _qIdx: idx }));
+
+        const durations = ['52s', '60s', '46s', '56s'];
+        const borderColors = [
+          'border-cinema-gold/30 hover:border-cinema-gold',
+          'border-cinema-red/30 hover:border-cinema-gold',
+          'border-emerald-400/30 hover:border-cinema-gold',
+          'border-sky-400/30 hover:border-cinema-gold'
+        ];
+
+        stage.innerHTML = lanes.map((laneItems, lIdx) => {
+          if (!laneItems.length) return '';
+          // Ensure enough cards per lane so loop is seamless
+          let padded = laneItems.slice();
+          while (padded.length < 6) padded = padded.concat(laneItems);
+          const doubled = padded.concat(padded);
+          const dirClass = lIdx % 2 === 0 ? 'quotes-lane-ltr' : 'quotes-lane-rtl';
+          const dirLabel = lIdx % 2 === 0 ? '→ DRIFTING RIGHT' : '← DRIFTING LEFT';
+
+          return `
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between px-2">
+                <span class="text-[9px] font-black uppercase tracking-[0.22em] text-zinc-500">Lane ${lIdx + 1} • ${dirLabel}</span>
+              </div>
+              <div class="quotes-lane-wrap py-2">
+                <div class="quotes-lane-track ${dirClass}" style="--lane-dur:${durations[lIdx]};">
+                  ${doubled.map(q => `
+                    <button type="button" data-q-idx="${q._qIdx}" class="quote-float-card w-72 sm:w-80 shrink-0 rounded-2xl p-4 bg-obsidian-900/90 border ${borderColors[lIdx]} text-left flex flex-col justify-between gap-3 cursor-pointer">
+                      <p class="text-xs sm:text-sm text-zinc-100 italic leading-relaxed line-clamp-3">“${escHtml(q.text)}”</p>
+                      <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px]">
+                        <span class="font-extrabold text-cinema-gold truncate">— ${escHtml(q.char)}</span>
+                        <span class="text-zinc-400 truncate max-w-[130px]">${escHtml(q.title)}</span>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      };
+
+      document.getElementById('quotesFilterBar')?.addEventListener('click', e => {
+        const fb = e.target.closest('.qf-btn');
+        if (fb) {
+          quotesActiveCat = fb.getAttribute('data-qf') || 'all';
+          renderQuotesPage();
+          return;
+        }
+        if (e.target.closest('#quotesRefreshBtn')) {
+          quotesShuffleSeed += 1;
+          renderQuotesPage();
+          showToast('↻ Fresh dialogues spawned!');
+          return;
+        }
+        if (e.target.closest('#quotesPauseBtn')) {
+          quotesPaused = !quotesPaused;
+          renderQuotesPage();
+        }
+      });
+
+      document.getElementById('quotesStreamStage')?.addEventListener('click', e => {
+        const card = e.target.closest('[data-q-idx]');
+        if (!card) return;
+        const q = (window._floatingQuotesList || [])[parseInt(card.getAttribute('data-q-idx'), 10)];
+        if (!q) return;
+        const bar = document.getElementById('quoteSpotlightBar');
+        if (!bar) return;
+        window._activeSpotlightQuote = q;
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        bar.innerHTML = `
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="text-[10px] font-black uppercase tracking-widest text-cinema-gold">💬 Selected Dialogue • ${escHtml(q.title)}</div>
+            <p class="text-sm sm:text-base text-white italic font-semibold">“${escHtml(q.text)}”</p>
+            <div class="text-xs text-zinc-400">— ${escHtml(q.char)}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="qSpotCopyBtn" class="h-8 px-3.5 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/20 text-xs font-bold text-white transition">📋 Copy</button>
+            <button type="button" id="qSpotOpenBtn" class="h-8 px-4 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-black transition">🎬 Open Title ↗</button>
+          </div>
+        `;
+      });
+
+      document.getElementById('quoteSpotlightBar')?.addEventListener('click', e => {
+        const q = window._activeSpotlightQuote;
+        if (!q) return;
+        if (e.target.closest('#qSpotCopyBtn')) {
+          try { navigator.clipboard.writeText(`"${q.text}" — ${q.char} (${q.title})`); showToast('📋 Quote copied!'); } catch (err) {}
+          return;
+        }
+        if (e.target.closest('#qSpotOpenBtn')) {
+          openExternalPreviewModal({ title: q.title, type: q.type || 'movie', quote: q.text, quoteChar: q.char });
+        }
+      });
+
+      document.getElementById('quotesPageAddForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const textVal = document.getElementById('qpQuoteText')?.value.trim();
+        const charVal = document.getElementById('qpQuoteChar')?.value.trim();
+        const titleVal = document.getElementById('qpQuoteTitle')?.value.trim();
+        if (!textVal || !charVal || !titleVal) return;
+        state.extraQuotes.unshift({ text: textVal, char: charVal, title: titleVal });
+        saveState();
+        e.target.reset();
+        renderQuotesPage();
+        showToast('💬 Quote pinned to the stream!');
       });
 
 
