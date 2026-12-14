@@ -296,7 +296,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v43</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v44</div>
         </div>
       </button>
 
@@ -11759,30 +11759,53 @@
             }
           }
 
-          // Top 3 Live Songs (JioSaavn 320kbps) for Top Bar Song Search
-          try {
-            const ctrl = new AbortController();
-            const t = setTimeout(() => ctrl.abort(), 2200);
-            const sRes = await fetch(`https://jiosaavn-api-privatecvc2.vercel.app/search/songs?query=${encodeURIComponent(q)}&limit=8`, { signal: ctrl.signal });
-            clearTimeout(t);
-            if (sRes.ok) {
-              const sJson = await sRes.json();
-              (sJson?.data?.results || []).slice(0, 8).forEach(s => {
-                const nm = (s.name || s.title || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim();
-                if (!nm) return;
-                const artists = (s.artists?.primary?.map(x => x.name).join(', ') || s.primaryArtists || '').replace(/&amp;/g, '&');
-                const al = (s.album?.name || s.album || '').replace(/&amp;/g, '&');
-                const imgArr = Array.isArray(s.image) ? s.image : [];
-                liveItems.push({
-                  kind: 'song',
-                  title: nm,
-                  subtitle: `${artists}${al ? ' · ' + al : ''}`,
-                  poster: imgArr[imgArr.length - 1]?.url || imgArr[imgArr.length - 1]?.link || '',
-                  songQuery: `${nm} ${al || artists}`.trim()
+          // Live Songs (JioSaavn Multi-Mirror Race + Apple iTunes IN Backup) for Top Bar Song Search
+          const songSeen = new Set();
+          await Promise.all([
+            (async () => {
+              try {
+                const rows = typeof fetchSaavnSongsRaw === 'function' ? await fetchSaavnSongsRaw(q, 8) : [];
+                (rows || []).slice(0, 8).forEach((s, i) => {
+                  const parsed = typeof parseSaavnSongRow === 'function' ? parseSaavnSongRow(s, `sp_${i}`) : null;
+                  if (!parsed || !parsed.name) return;
+                  const sk = parsed.name.toLowerCase();
+                  if (songSeen.has(sk)) return;
+                  songSeen.add(sk);
+                  liveItems.push({
+                    kind: 'song',
+                    title: parsed.name,
+                    subtitle: `${parsed.artist || ''}${parsed.album ? ' · ' + parsed.album : ''}`.replace(/^ · /, ''),
+                    poster: parsed.artwork || '',
+                    songQuery: `${parsed.name} ${parsed.album || parsed.artist || ''}`.trim()
+                  });
                 });
-              });
-            }
-          } catch (e) {}
+              } catch (e) {}
+            })(),
+            (async () => {
+              try {
+                const itRes = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=song&country=IN&limit=8`);
+                if (itRes.ok) {
+                  const itJson = await itRes.json();
+                  (itJson?.results || []).slice(0, 8).forEach(s => {
+                    const nm = (s.trackName || '').trim();
+                    if (!nm) return;
+                    const sk = nm.toLowerCase();
+                    if (songSeen.has(sk)) return;
+                    songSeen.add(sk);
+                    const al = (s.collectionName || '').trim();
+                    const ar = (s.artistName || '').trim();
+                    liveItems.push({
+                      kind: 'song',
+                      title: nm,
+                      subtitle: `${ar}${al ? ' · ' + al : ''}`.replace(/^ · /, ''),
+                      poster: (s.artworkUrl100 || '').replace(/100x100bb/i, '200x200bb'),
+                      songQuery: `${nm} ${ar || al}`.trim()
+                    });
+                  });
+                }
+              } catch (e) {}
+            })()
+          ]);
 
           if (seq !== globalSearchSeq) return;
           renderGlobalSearchDropdown(q, liveItems, false);
