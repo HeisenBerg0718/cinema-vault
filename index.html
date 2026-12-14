@@ -480,7 +480,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v75</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v76</div>
         </div>
       </button>
 
@@ -776,10 +776,11 @@
           <div class="space-y-2 max-w-xl">
             <div class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-cinema-gold">AI-Style Taste Engine</div>
             <h2 class="font-cinema text-4xl sm:text-5xl text-white">Your Cinema Taste DNA</h2>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Computed directly from your highest-rated Movies, Series &amp; Anime—surfacing intense psychological, sci-fi, crime drama, and peak anime recommendations ranked by Match %.</p>
+            <p id="tasteDnaSubtitle" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Computed live from your highest-rated Movies, Series, Anime &amp; Cartoons—surfacing recommendations ranked by Match %.</p>
           </div>
           <div id="tasteDnaBars" class="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:w-[460px] shrink-0"></div>
         </div>
+        <div id="tasteDnaExtraStats" class="mt-5 pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- Live Global Search (Jikan Anime + TMDB Movies/TV) -->
@@ -849,6 +850,8 @@
             <button type="button" data-rec-filter="movie" class="rec-filter-btn px-3 py-1 rounded-full transition">Movies</button>
             <button type="button" data-rec-filter="series" class="rec-filter-btn px-3 py-1 rounded-full transition">Series</button>
             <button type="button" data-rec-filter="anime" class="rec-filter-btn px-3 py-1 rounded-full transition">Anime</button>
+            <button type="button" data-rec-filter="cartoon" class="rec-filter-btn px-3 py-1 rounded-full transition">Cartoons</button>
+            <button type="button" data-rec-filter="sitcom" class="rec-filter-btn px-3 py-1 rounded-full transition">Sitcoms</button>
           </div>
         </div>
         <div id="recommendationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -2725,6 +2728,15 @@
       ];
 
       const CURATED_RECOMMENDATIONS = [
+        { id: 'rec_gravity_falls', title: 'Gravity Falls', type: 'cartoon', year: 2012, runtimeHrs: 15, genres: ['Animation', 'Mystery', 'Comedy', 'Adventure'], director: 'Alex Hirsch', cast: ['Jason Ritter', 'Kristen Schaal', 'Alex Hirsch'], reason: 'Mystery-box storytelling, clever humor, and cult animated lore.', quote: 'Reality is an illusion, the universe is a hologram!', quoteChar: 'Bill Cipher', synopsis: 'Twin siblings Dipper and Mabel spend the summer with their eccentric Great Uncle Stan in a town full of paranormal secrets.', palette: 2 },
+        { id: 'rec_avatar_tla', title: 'Avatar: The Last Airbender', type: 'cartoon', year: 2005, runtimeHrs: 24, genres: ['Animation', 'Action', 'Adventure', 'Fantasy'], director: 'Michael Dante DiMartino', cast: ['Zach Tyler Eisen', 'Mae Whitman', 'Jack De Sena'], reason: 'All-time peak animated worldbuilding, character arcs, and action choreography.', quote: 'Pride is not the opposite of shame, but its source.', quoteChar: 'Uncle Iroh', synopsis: 'A young Airbender awakens after a century to master the four elements and restore balance to a war-torn world.', palette: 0 },
+        { id: 'rec_over_garden', title: 'Over the Garden Wall', type: 'cartoon', year: 2014, runtimeHrs: 2, genres: ['Animation', 'Mystery', 'Fantasy', 'Comedy'], director: 'Patrick McHale', cast: ['Elijah Wood', 'Collin Dean', 'Melanie Lynskey'], reason: 'Bite-sized eerie autumn masterpiece with unforgettable music and twists.', quote: 'And that’s a rock fact!', quoteChar: 'Greg', synopsis: 'Two half-brothers wander through a strange, haunted forest trying to find their way back home.', palette: 4 },
+        { id: 'rec_adventure_time', title: 'Adventure Time', type: 'cartoon', year: 2010, runtimeHrs: 52, genres: ['Animation', 'Adventure', 'Comedy', 'Sci-Fi'], director: 'Pendleton Ward', cast: ['Jeremy Shada', 'John DiMaggio', 'Hynden Walch'], reason: 'Starts goofy and evolves into deep sci-fi lore and emotional storytelling.', quote: 'Suckin’ at something is the first step to being sorta good at something.', quoteChar: 'Jake the Dog', synopsis: 'Finn the human and his shape-shifting dog Jake explore the post-apocalyptic Land of Ooo.', palette: 1 },
+        { id: 'rec_community', title: 'Community', type: 'series', subType: 'sitcom', year: 2009, runtimeHrs: 40, genres: ['Comedy', 'Sitcom'], director: 'Dan Harmon', cast: ['Joel McHale', 'Alison Brie', 'Donald Glover', 'Danny Pudi'], reason: 'Meta genre-parody sitcom from Dan Harmon with legendary paintball & timeline episodes.', quote: 'Six seasons and a movie!', quoteChar: 'Abed Nadir', synopsis: 'A suspended lawyer enrolls at a quirky community college and forms an unlikely study group.', palette: 3 },
+        { id: 'rec_parks_rec', title: 'Parks and Recreation', type: 'series', subType: 'sitcom', year: 2009, runtimeHrs: 45, genres: ['Comedy', 'Sitcom'], director: 'Greg Daniels', cast: ['Amy Poehler', 'Nick Offerman', 'Aubrey Plaza', 'Chris Pratt'], reason: 'Warm, endlessly rewatchable ensemble comedy with iconic characters.', quote: 'Never half-ass two things. Whole-ass one thing.', quoteChar: 'Ron Swanson', synopsis: 'An endlessly optimistic mid-level bureaucrat tries to turn an abandoned pit into a community park in Pawnee, Indiana.', palette: 5 },
+        { id: 'rec_b99', title: 'Brooklyn Nine-Nine', type: 'series', subType: 'sitcom', year: 2013, runtimeHrs: 56, genres: ['Comedy', 'Crime', 'Sitcom'], director: 'Michael Schur', cast: ['Andy Samberg', 'Andre Braugher', 'Stephanie Beatriz', 'Terry Crews'], reason: 'Fast-paced cold opens, tight ensemble chemistry, and zero-skip comfort rewatch.', quote: 'Cool, cool, cool, cool, cool. No doubt, no doubt.', quoteChar: 'Jake Peralta', synopsis: 'An immature but brilliant NYPD detective clashes with his deadpan new commanding officer.', palette: 2 },
+        { id: 'rec_good_place', title: 'The Good Place', type: 'series', subType: 'sitcom', year: 2016, runtimeHrs: 19, genres: ['Comedy', 'Fantasy', 'Sitcom'], director: 'Michael Schur', cast: ['Kristen Bell', 'Ted Danson', 'William Jackson Harper', 'Jameela Jamil'], reason: 'High-concept afterlife comedy packed with philosophy and Season 1’s all-timer twist.', quote: 'What matters isn’t if people are good or bad. What matters is if they try to be better.', quoteChar: 'Michael', synopsis: 'A selfish woman wakes up in a utopian afterlife and realizes she was sent there by mistake.', palette: 0 },
+        { id: 'rec_schitts_creek', title: 'Schitt’s Creek', type: 'series', subType: 'sitcom', year: 2015, runtimeHrs: 29, genres: ['Comedy', 'Drama', 'Sitcom'], director: 'Dan Levy', cast: ['Eugene Levy', 'Catherine O’Hara', 'Dan Levy', 'Annie Murphy'], reason: 'Heartfelt, razor-sharp character comedy with one of TV’s cleanest endings.', quote: 'Ew, David!', quoteChar: 'Alexis Rose', synopsis: 'After losing their fortune, a pampered family is forced to rebuild their lives in a small rural town they once bought as a joke.', palette: 4 },
         { id: 'rec_prisoners', title: 'Prisoners', type: 'movie', year: 2013, runtimeHrs: 2.5, genres: ['Psychological', 'Thriller', 'Mystery'], director: 'Denis Villeneuve', cast: ['Hugh Jackman', 'Jake Gyllenhaal', 'Paul Dano'], reason: 'Matches your love for Shutter Island & The Dark Knight moral tension.', quote: 'Pray for the best, prepare for the worst.', quoteChar: 'Keller Dover', synopsis: 'When two young girls go missing, a desperate father takes matters into his own hands while a relentless detective closes in on the truth.', palette: 3 },
         { id: 'rec_se7en', title: 'Se7en', type: 'movie', year: 1995, runtimeHrs: 2.1, genres: ['Crime', 'Mystery', 'Psychological'], director: 'David Fincher', cast: ['Brad Pitt', 'Morgan Freeman', 'Kevin Spacey'], reason: 'Dark noir detective masterpiece tailored to Death Note & Shutter Island fans.', quote: 'Ernest Hemingway once wrote, "The world is a fine place and worth fighting for."', quoteChar: 'Somerset', synopsis: 'Two detectives hunt a methodical serial killer who uses the seven deadly sins as his motives.', palette: 1 },
         { id: 'rec_prestige', title: 'The Prestige', type: 'movie', year: 2006, runtimeHrs: 2.2, genres: ['Mystery', 'Thriller', 'Sci-Fi'], director: 'Christopher Nolan', cast: ['Christian Bale', 'Hugh Jackman', 'Scarlett Johansson', 'Michael Caine'], reason: 'Christopher Nolan + Christian Bale at peak obsession and twists.', quote: 'Are you watching closely?', quoteChar: 'Alfred Borden', synopsis: 'Two rival stage magicians in 1890s London engage in an escalating battle to create the ultimate illusion.', palette: 2 },
@@ -3634,6 +3646,71 @@
           }).join('');
         }
 
+        // Dynamic Taste DNA Subtitle & Extra Stats
+        const watchedPool = state.vault.filter(v => v.status === 'watched');
+        const dnaPool = watchedPool.length ? watchedPool : state.vault;
+        const top3G = sortedGenres.slice(0, 3).map(x => x[0]);
+        const fmtCounts = { movie: 0, series: 0, anime: 0, cartoon: 0 };
+        const decCounts = {};
+        const vibeCounts = {};
+        let perfCount = 0;
+        dnaPool.forEach(v => {
+          const t = (v.type || 'movie').toLowerCase();
+          if (fmtCounts[t] !== undefined) fmtCounts[t]++;
+          else fmtCounts.movie++;
+          const yr = Number(v.year);
+          if (yr >= 1950 && yr <= 2030) {
+            const dec = `${Math.floor(yr / 10) * 10}s`;
+            decCounts[dec] = (decCounts[dec] || 0) + 1;
+          }
+          if (v.verdict === 'perfection') perfCount++;
+          (v.vibeTags || []).forEach(tg => { vibeCounts[tg] = (vibeCounts[tg] || 0) + 1; });
+        });
+        const fmtLabels = { movie: 'Movies', series: 'Series', anime: 'Anime', cartoon: 'Cartoons' };
+        const activeFmts = Object.entries(fmtCounts).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
+        const domFmt = activeFmts[0] ? `${fmtLabels[activeFmts[0][0]]} (${Math.round((activeFmts[0][1] / Math.max(1, dnaPool.length)) * 100)}%)` : 'Movies';
+        const favDec = Object.entries(decCounts).sort((a, b) => b[1] - a[1])[0];
+        const topVibe = Object.entries(vibeCounts).sort((a, b) => b[1] - a[1])[0];
+        const perfPct = dnaPool.length ? Math.round((perfCount / dnaPool.length) * 100) : 0;
+
+        const g1 = (top3G[0] || 'Action').toLowerCase();
+        const g2 = (top3G[1] || 'Sci-Fi').toLowerCase();
+        let persona = 'All-Round Cinephile';
+        if (g1.includes('action') && (g2.includes('sci') || g2.includes('adventure'))) persona = 'Blockbuster & Sci-Fi Maverick';
+        else if (g1.includes('action')) persona = 'Adrenaline & Action Purist';
+        else if (g1.includes('drama') || g1.includes('crime')) persona = 'Prestige Drama Connoisseur';
+        else if (g1.includes('comedy') || g1.includes('sitcom')) persona = 'Sitcom & Comedy Aficionado';
+        else if (g1.includes('anim')) persona = 'Animation & Lore Explorer';
+        else if (g1.includes('thriller') || g1.includes('mystery') || g1.includes('psych')) persona = 'Mind-Bender Detective';
+
+        const subEl = document.getElementById('tasteDnaSubtitle');
+        if (subEl) {
+          const fmtStr = activeFmts.map(([k]) => fmtLabels[k]).join(', ') || 'Movies, Series & Anime';
+          const gStr = top3G.length ? top3G.join(', ') : 'Action, Sci-Fi & Drama';
+          subEl.textContent = `Computed live from your ${dnaPool.length} ${watchedPool.length ? 'watched' : 'vault'} ${fmtStr}—highlighting your ${gStr} taste and ranking fresh Movies, Series, Anime, Cartoons & Sitcoms by Match %.`;
+        }
+        const extraEl = document.getElementById('tasteDnaExtraStats');
+        if (extraEl) {
+          extraEl.innerHTML = `
+            <div class="rounded-xl px-3.5 py-2.5 bg-obsidian-950/75 border border-white/10">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Cinema Persona</div>
+              <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5 truncate">${escHtml(persona)}</div>
+            </div>
+            <div class="rounded-xl px-3.5 py-2.5 bg-obsidian-950/75 border border-white/10">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Favorite Era</div>
+              <div class="text-xs sm:text-sm font-extrabold text-cinema-gold mt-0.5 tabular-nums">${favDec ? `${escHtml(favDec[0])} (${favDec[1]} titles)` : 'All Eras'}</div>
+            </div>
+            <div class="rounded-xl px-3.5 py-2.5 bg-obsidian-950/75 border border-white/10">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Dominant Format</div>
+              <div class="text-xs sm:text-sm font-extrabold text-emerald-300 mt-0.5 truncate">${escHtml(domFmt)}</div>
+            </div>
+            <div class="rounded-xl px-3.5 py-2.5 bg-obsidian-950/75 border border-white/10">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">${topVibe ? 'Top Vibe Tag' : 'Perfection Rate'}</div>
+              <div class="text-xs sm:text-sm font-extrabold text-purple-300 mt-0.5 truncate">${topVibe ? escHtml(topVibe[0]) : `${perfPct}% Perfection`}</div>
+            </div>
+          `;
+        }
+
         document.querySelectorAll('.rec-filter-btn').forEach(btn => {
           const active = btn.getAttribute('data-rec-filter') === state.recFilter;
           btn.className = active
@@ -3644,7 +3721,11 @@
         const existingTitles = new Set(state.vault.map(v => v.title.toLowerCase()));
         const recs = CURATED_RECOMMENDATIONS
           .filter(r => !existingTitles.has(r.title.toLowerCase()))
-          .filter(r => state.recFilter === 'all' || r.type === state.recFilter)
+          .filter(r => {
+            if (state.recFilter === 'all') return true;
+            if (state.recFilter === 'sitcom') return r.subType === 'sitcom' || (r.genres || []).includes('Sitcom');
+            return r.type === state.recFilter;
+          })
           .map(r => {
             const overlap = (r.genres || []).reduce((acc, g) => acc + (weights[g] || 10), 0);
             const matchPct = Math.min(99, Math.max(84, Math.round(78 + (overlap / (maxW * 2.4)) * 21)));
