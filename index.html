@@ -480,7 +480,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v68</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v69</div>
         </div>
       </button>
 
@@ -3454,6 +3454,23 @@
         if (trailer) trailer.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title + ' official trailer')}`;
       }
 
+      // Auto-rotate Hero Spotlight every 5 seconds (pauses on hover or when away from Vault)
+      if (!window.__heroAutoTimer) {
+        window.__heroHoverPaused = false;
+        const heroSec = document.getElementById('heroBackdropImg')?.closest('section');
+        if (heroSec) {
+          heroSec.addEventListener('mouseenter', () => { window.__heroHoverPaused = true; });
+          heroSec.addEventListener('mouseleave', () => { window.__heroHoverPaused = false; });
+        }
+        window.__heroAutoTimer = setInterval(() => {
+          if (window.__heroHoverPaused || document.hidden) return;
+          if (typeof state !== 'undefined' && state.activeView === 'vault') {
+            state.heroIdx = (state.heroIdx || 0) + 1;
+            if (typeof renderHero === 'function') renderHero();
+          }
+        }, 5000);
+      }
+
       function renderVaultView() {
         if (typeof renderContinueWatching === 'function') renderContinueWatching();
         // Hall of Fame Rail
@@ -5720,6 +5737,28 @@
             { title: 'Sarabhai vs Sarabhai', year: 2004, type: 'series', phase: 'Indian Sitcom' },
             { title: 'Taarak Mehta Ka Ooltah Chashmah', year: 2008, type: 'series', phase: 'Indian Sitcom' },
             { title: 'Panchayat', year: 2020, type: 'series', phase: 'Indian Sitcom' }
+          ]
+        },
+        {
+          id: 'uni_doraemon',
+          name: 'Doraemon Movies Universe',
+          tag: 'Anime Feature Films • Release Order',
+          industry: 'anime',
+          aliases: ['doraemon', 'nobita', 'shizuka', 'gian', 'suneo'],
+          desc: 'Classic & modern Doraemon feature films in release order.',
+          items: [
+            { title: 'Doraemon: Nobita and the Castle of the Undersea Devil', year: 1983, type: 'anime', phase: 'Classic Era' },
+            { title: 'Doraemon: Nobita’s Dorabian Nights', year: 1991, type: 'anime', phase: 'Classic Era' },
+            { title: 'Doraemon: Nobita and the Tin Labyrinth', year: 1993, type: 'anime', phase: 'Classic Era' },
+            { title: 'Doraemon: Nobita’s Three Visionary Swordsmen', year: 1994, type: 'anime', phase: 'Classic Era' },
+            { title: 'Doraemon: Nobita and the Galaxy Super-express', year: 1996, type: 'anime', phase: 'Classic Era' },
+            { title: 'Doraemon: Nobita’s Drift in the Universe', year: 1999, type: 'anime', phase: 'Classic Era' },
+            { title: 'Doraemon: Nobita and the Robot Kingdom', year: 2002, type: 'anime', phase: 'Classic Era' },
+            { title: 'Doraemon: Nobita and the Island of Miracles – Animal Adventure', year: 2012, type: 'anime', phase: 'Modern Era' },
+            { title: 'Doraemon: Nobita’s Secret Gadget Museum', year: 2013, type: 'anime', phase: 'Modern Era' },
+            { title: 'Doraemon: New Nobita’s Great Demon – Peko and the Exploration Party of Five', year: 2014, type: 'anime', phase: 'Modern Era' },
+            { title: 'Stand by Me Doraemon', year: 2014, type: 'anime', phase: '3D CGI' },
+            { title: 'Stand by Me Doraemon 2', year: 2020, type: 'anime', phase: '3D CGI' }
           ]
         }
       ];
@@ -8281,7 +8320,7 @@
             const done = u.items.filter(it => watchedSet.has((it.title || '').trim().toLowerCase())).length;
             if (!done) return null;
             return { id: u.id, name: u.name, done, total, pct: Math.round((done / total) * 100) };
-          }).filter(Boolean).sort((a, b) => b.pct - a.pct || b.done - a.done).slice(0, 8);
+          }).filter(Boolean).sort((a, b) => b.pct - a.pct || b.done - a.done);
 
           uniEl.innerHTML = uniStats.length ? uniStats.map(u => `
             <button type="button" data-wrap-uni="${u.id}" class="text-left rounded-2xl p-3.5 bg-obsidian-950/90 border ${u.pct === 100 ? 'border-cinema-gold/60' : 'border-white/10 hover:border-cinema-gold/40'} transition space-y-2">
