@@ -480,7 +480,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v51</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v56</div>
         </div>
       </button>
 
@@ -1401,10 +1401,28 @@
       <section class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-red">Movies + TV Shows + Anime Combined</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-red">Movies + TV Shows + Anime + Cartoons</div>
             <h3 class="font-cinema text-3xl text-white">Complete Shared Universes</h3>
           </div>
           <span class="text-xs text-zinc-400">Click any universe to view every entry in Release Order &amp; track completion.</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 glass-panel rounded-2xl p-3 border border-white/10">
+          <div class="flex flex-wrap items-center gap-1.5" id="uniIndustryFilterBar">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 mr-1">Industry:</span>
+            <button type="button" data-uni-ind="all" class="uni-ind-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-red text-white border border-cinema-red transition">All</button>
+            <button type="button" data-uni-ind="hollywood" class="uni-ind-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition">🇺🇸 Hollywood</button>
+            <button type="button" data-uni-ind="bollywood" class="uni-ind-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition">🇮🇳 Bollywood</button>
+            <button type="button" data-uni-ind="south" class="uni-ind-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition">🔥 South</button>
+            <button type="button" data-uni-ind="anime" class="uni-ind-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition">⚡ Anime</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="uniFormatFilterBar">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 mr-1">Format:</span>
+            <button type="button" data-uni-fmt="all" class="uni-fmt-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black border border-cinema-gold transition">All</button>
+            <button type="button" data-uni-fmt="movie" class="uni-fmt-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition">🎬 Movies</button>
+            <button type="button" data-uni-fmt="series" class="uni-fmt-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition">📺 Shows</button>
+            <button type="button" data-uni-fmt="anime" class="uni-fmt-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition">⚡ Anime</button>
+            <button type="button" data-uni-fmt="cartoon" class="uni-fmt-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition">🎨 Cartoons</button>
+          </div>
         </div>
         <div id="universeHubCuratedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </section>
@@ -3614,17 +3632,17 @@
           aliases: ['harry potter', 'wizarding world', 'hogwarts', 'fantastic beasts'],
           desc: 'All 8 Harry Potter films and the 3 Fantastic Beasts prequels in release order.',
           items: [
-            { title: "Harry Potter and the Philosopher's Stone", year: 2001, type: 'movie', phase: 'Year 1' },
+            { title: 'Harry Potter and the Philosopher’s Stone', year: 2001, type: 'movie', phase: 'Year 1' },
             { title: 'Harry Potter and the Chamber of Secrets', year: 2002, type: 'movie', phase: 'Year 2' },
             { title: 'Harry Potter and the Prisoner of Azkaban', year: 2004, type: 'movie', phase: 'Year 3' },
             { title: 'Harry Potter and the Goblet of Fire', year: 2005, type: 'movie', phase: 'Year 4' },
             { title: 'Harry Potter and the Order of the Phoenix', year: 2007, type: 'movie', phase: 'Year 5' },
             { title: 'Harry Potter and the Half-Blood Prince', year: 2009, type: 'movie', phase: 'Year 6' },
-            { title: 'Harry Potter and the Deathly Hallows: Part 1', year: 2010, type: 'movie', phase: 'Year 7' },
-            { title: 'Harry Potter and the Deathly Hallows: Part 2', year: 2011, type: 'movie', phase: 'Year 7' },
-            { title: 'Fantastic Beasts and Where to Find Them', year: 2016, type: 'movie', phase: 'Prequel' },
-            { title: 'Fantastic Beasts: The Crimes of Grindelwald', year: 2018, type: 'movie', phase: 'Prequel' },
-            { title: 'Fantastic Beasts: The Secrets of Dumbledore', year: 2022, type: 'movie', phase: 'Prequel' }
+            { title: 'Harry Potter and the Deathly Hallows: Part 1', year: 2010, type: 'movie', phase: 'Year 7A' },
+            { title: 'Harry Potter and the Deathly Hallows: Part 2', year: 2011, type: 'movie', phase: 'Year 7B' },
+            { title: 'Fantastic Beasts and Where to Find Them', year: 2016, type: 'movie', phase: 'Prequel 1' },
+            { title: 'Fantastic Beasts: The Crimes of Grindelwald', year: 2018, type: 'movie', phase: 'Prequel 2' },
+            { title: 'Fantastic Beasts: The Secrets of Dumbledore', year: 2022, type: 'movie', phase: 'Prequel 3' }
           ]
         },
         {
@@ -3638,12 +3656,16 @@
             { title: 'Batman Returns', year: 1992, type: 'movie', phase: 'Burton Era' },
             { title: 'Batman: The Animated Series', year: 1992, type: 'series', phase: 'DCAU' },
             { title: 'Batman: Mask of the Phantasm', year: 1993, type: 'movie', phase: 'DCAU' },
+            { title: 'Batman Forever', year: 1995, type: 'movie', phase: 'Schumacher Era' },
+            { title: 'Batman & Robin', year: 1997, type: 'movie', phase: 'Schumacher Era' },
             { title: 'Batman Begins', year: 2005, type: 'movie', phase: 'Nolan Trilogy' },
             { title: 'The Dark Knight', year: 2008, type: 'movie', phase: 'Nolan Trilogy' },
             { title: 'The Dark Knight Rises', year: 2012, type: 'movie', phase: 'Nolan Trilogy' },
+            { title: 'The Lego Batman Movie', year: 2017, type: 'cartoon', phase: 'Animated' },
             { title: 'Joker', year: 2019, type: 'movie', phase: 'Elseworlds' },
             { title: 'The Batman', year: 2022, type: 'movie', phase: 'Reevesverse' },
             { title: 'The Penguin', year: 2024, type: 'series', phase: 'Reevesverse' },
+            { title: 'Joker: Folie à Deux', year: 2024, type: 'movie', phase: 'Elseworlds' },
             { title: 'The Batman Part II', year: 2027, type: 'movie', phase: 'Reevesverse' }
           ]
         },
@@ -3657,13 +3679,19 @@
             { title: 'Spider-Man', year: 2002, type: 'movie', phase: 'Raimi Trilogy' },
             { title: 'Spider-Man 2', year: 2004, type: 'movie', phase: 'Raimi Trilogy' },
             { title: 'Spider-Man 3', year: 2007, type: 'movie', phase: 'Raimi Trilogy' },
-            { title: 'The Amazing Spider-Man', year: 2012, type: 'movie', phase: 'Webb Duology' },
-            { title: 'The Amazing Spider-Man 2', year: 2014, type: 'movie', phase: 'Webb Duology' },
+            { title: 'The Amazing Spider-Man', year: 2012, type: 'movie', phase: 'Webb Era' },
+            { title: 'The Amazing Spider-Man 2', year: 2014, type: 'movie', phase: 'Webb Era' },
             { title: 'Spider-Man: Homecoming', year: 2017, type: 'movie', phase: 'MCU' },
+            { title: 'Venom', year: 2018, type: 'movie', phase: 'Sony-Verse' },
             { title: 'Spider-Man: Into the Spider-Verse', year: 2018, type: 'movie', phase: 'Spider-Verse' },
             { title: 'Spider-Man: Far From Home', year: 2019, type: 'movie', phase: 'MCU' },
+            { title: 'Venom: Let There Be Carnage', year: 2021, type: 'movie', phase: 'Sony-Verse' },
             { title: 'Spider-Man: No Way Home', year: 2021, type: 'movie', phase: 'MCU' },
+            { title: 'Morbius', year: 2022, type: 'movie', phase: 'Sony-Verse' },
             { title: 'Spider-Man: Across the Spider-Verse', year: 2023, type: 'movie', phase: 'Spider-Verse' },
+            { title: 'Madame Web', year: 2024, type: 'movie', phase: 'Sony-Verse' },
+            { title: 'Venom: The Last Dance', year: 2024, type: 'movie', phase: 'Sony-Verse' },
+            { title: 'Kraven the Hunter', year: 2024, type: 'movie', phase: 'Sony-Verse' },
             { title: 'Spider-Man: Brand New Day', year: 2026, type: 'movie', phase: 'MCU' }
           ]
         },
@@ -3689,12 +3717,13 @@
           aliases: ['yrf', 'yrf spy universe', 'spy universe', 'tiger', 'pathaan', 'war'],
           desc: 'Tiger, Kabir, and Pathaan crossover spy thrillers in release order.',
           items: [
-            { title: 'Ek Tha Tiger', year: 2012, type: 'movie', phase: 'Tiger' },
-            { title: 'Tiger Zinda Hai', year: 2017, type: 'movie', phase: 'Tiger' },
-            { title: 'War', year: 2019, type: 'movie', phase: 'Kabir' },
-            { title: 'Pathaan', year: 2023, type: 'movie', phase: 'Pathaan' },
-            { title: 'Tiger 3', year: 2023, type: 'movie', phase: 'Tiger' },
-            { title: 'War 2', year: 2025, type: 'movie', phase: 'Kabir' }
+            { title: 'Ek Tha Tiger', year: 2012, type: 'movie', phase: 'Spy 1' },
+            { title: 'Tiger Zinda Hai', year: 2017, type: 'movie', phase: 'Spy 2' },
+            { title: 'War', year: 2019, type: 'movie', phase: 'Spy 3' },
+            { title: 'Pathaan', year: 2023, type: 'movie', phase: 'Spy 4' },
+            { title: 'Tiger 3', year: 2023, type: 'movie', phase: 'Spy 5' },
+            { title: 'War 2', year: 2025, type: 'movie', phase: 'Spy 6' },
+            { title: 'Alpha', year: 2025, type: 'movie', phase: 'Spy 7' }
           ]
         },
         {
@@ -3716,10 +3745,12 @@
           aliases: ['maddock', 'stree', 'bhediya', 'munjya', 'horror comedy'],
           desc: 'Stree, Bhediya, Munjya, and Stree 2 in official release order.',
           items: [
-            { title: 'Stree', year: 2018, type: 'movie', phase: 'Chapter 1' },
-            { title: 'Bhediya', year: 2022, type: 'movie', phase: 'Chapter 2' },
-            { title: 'Munjya', year: 2024, type: 'movie', phase: 'Chapter 3' },
-            { title: 'Stree 2', year: 2024, type: 'movie', phase: 'Chapter 4' }
+            { title: 'Stree', year: 2018, type: 'movie', phase: 'MHCU 1' },
+            { title: 'Roohi', year: 2021, type: 'movie', phase: 'MHCU Adjacent' },
+            { title: 'Bhediya', year: 2022, type: 'movie', phase: 'MHCU 2' },
+            { title: 'Munjya', year: 2024, type: 'movie', phase: 'MHCU 3' },
+            { title: 'Stree 2', year: 2024, type: 'movie', phase: 'MHCU 4' },
+            { title: 'Thama', year: 2025, type: 'movie', phase: 'MHCU 5' }
           ]
         },
         {
@@ -3801,6 +3832,1614 @@
             { title: 'Dune', year: 2021, type: 'movie', phase: 'Part One' },
             { title: 'Dune: Part Two', year: 2024, type: 'movie', phase: 'Part Two' },
             { title: 'Dune: Prophecy', year: 2024, type: 'series', phase: 'Prequel Series' }
+          ]
+        },
+        {
+          id: 'uni_lost',
+          name: 'LOST: The Island Universe',
+          tag: 'Mystery TV Series + Epilogue • Release Order',
+          aliases: ['lost', 'oceanic 815', 'dharma initiative', 'the new man in charge', 'lost missing pieces'],
+          desc: 'Complete LOST island saga: Seasons 1–6, Missing Pieces mobisodes, and The New Man in Charge epilogue in release order.',
+          items: [
+            { title: 'Lost', year: 2004, type: 'series', phase: 'Season 1–6 (2004–2010)' },
+            { title: 'Lost: Missing Pieces', year: 2007, type: 'series', phase: '13 Mobisodes (Between S3 & S4)' },
+            { title: 'The New Man in Charge', year: 2010, type: 'movie', phase: 'Official Series Epilogue' }
+          ]
+        },
+        {
+          id: 'uni_cop',
+          name: 'Rohit Shetty Cop Universe',
+          tag: 'Bollywood Action Movies + Series • Release Order',
+          industry: 'bollywood',
+          aliases: ['singham', 'simmba', 'sooryavanshi', 'cop universe', 'rohit shetty'],
+          desc: 'Singham, Simmba, Sooryavanshi, and Indian Police Force in release order.',
+          items: [
+            { title: 'Singham', year: 2011, type: 'movie', phase: 'Chapter 1' },
+            { title: 'Singham Returns', year: 2014, type: 'movie', phase: 'Chapter 2' },
+            { title: 'Simmba', year: 2018, type: 'movie', phase: 'Chapter 3' },
+            { title: 'Sooryavanshi', year: 2021, type: 'movie', phase: 'Chapter 4' },
+            { title: 'Indian Police Force', year: 2024, type: 'series', phase: 'Prime Series' },
+            { title: 'Singham Again', year: 2024, type: 'movie', phase: 'Chapter 5' }
+          ]
+        },
+        {
+          id: 'uni_neel',
+          name: 'K.G.F & Salaar (Neel Universe)',
+          tag: 'South Indian Mass Action • Release Order',
+          industry: 'south',
+          aliases: ['kgf', 'k.g.f', 'salaar', 'prashanth neel', 'rocky bhai'],
+          desc: 'Prashanth Neel interconnected action universe spanning K.G.F and Salaar.',
+          items: [
+            { title: 'K.G.F: Chapter 1', year: 2018, type: 'movie', phase: 'KGF 1' },
+            { title: 'K.G.F: Chapter 2', year: 2022, type: 'movie', phase: 'KGF 2' },
+            { title: 'Salaar: Part 1 - Ceasefire', year: 2023, type: 'movie', phase: 'Salaar 1' }
+          ]
+        },
+        {
+          id: 'uni_naruto',
+          name: 'Naruto & Shippuden Universe',
+          tag: 'Anime Series + Canon Films • Release Order',
+          industry: 'anime',
+          aliases: ['naruto', 'shippuden', 'boruto', 'the last naruto'],
+          desc: 'Complete Naruto, Shippuden, The Last, and Boruto saga in release order.',
+          items: [
+            { title: 'Naruto', year: 2002, type: 'anime', phase: 'Part I (220 Eps)' },
+            { title: 'Naruto: Shippuden', year: 2007, type: 'anime', phase: 'Part II (500 Eps)' },
+            { title: 'The Last: Naruto the Movie', year: 2014, type: 'anime', phase: 'Canon Epilogue Film' },
+            { title: 'Boruto: Naruto Next Generations', year: 2017, type: 'anime', phase: 'Next Gen' }
+          ]
+        },
+        {
+          id: 'uni_ben10',
+          name: 'Ben 10 Classic Continuity',
+          tag: 'Animated Cartoon Series • Release Order',
+          industry: 'hollywood',
+          aliases: ['ben 10', 'alien force', 'ultimate alien', 'omniverse'],
+          desc: 'The full original Ben Tennyson animated continuity from Classic to Omniverse.',
+          items: [
+            { title: 'Ben 10', year: 2005, type: 'cartoon', phase: 'Original Series' },
+            { title: 'Ben 10: Secret of the Omnitrix', year: 2007, type: 'cartoon', phase: 'Animated Movie' },
+            { title: 'Ben 10: Race Against Time', year: 2007, type: 'movie', phase: 'Live-Action Movie' },
+            { title: 'Ben 10: Alien Force', year: 2008, type: 'cartoon', phase: 'Alien Force' },
+            { title: 'Ben 10: Alien Swarm', year: 2009, type: 'movie', phase: 'Live-Action Movie' },
+            { title: 'Ben 10: Ultimate Alien', year: 2010, type: 'cartoon', phase: 'Ultimate Alien' },
+            { title: 'Ben 10: Omniverse', year: 2012, type: 'cartoon', phase: 'Omniverse' },
+            { title: 'Ben 10', year: 2016, type: 'cartoon', phase: '2016 Reboot' }
+          ]
+        },
+        {
+          id: 'uni_avatar',
+          name: 'Avatar: The Last Airbender Universe',
+          tag: 'Animated Cartoon Series • Release Order',
+          industry: 'hollywood',
+          aliases: ['avatar', 'aang', 'korra', 'last airbender', 'legend of korra'],
+          desc: 'The complete Avatar bending saga from Aang to Korra in release order.',
+          items: [
+            { title: 'Avatar: The Last Airbender', year: 2005, type: 'cartoon', phase: 'Book 1–3 (Aang)' },
+            { title: 'The Legend of Korra', year: 2012, type: 'cartoon', phase: 'Book 1–4 (Korra)' }
+          ]
+        },
+        {
+          id: 'uni_fast',
+          name: 'Fast & Furious Saga',
+          tag: 'Hollywood High-Octane Action • Release Order',
+          industry: 'hollywood',
+          aliases: ['fast and furious', 'fast & furious', 'f9', 'fast x', 'hobbs and shaw'],
+          desc: 'Every Fast & Furious chapter plus Hobbs & Shaw in release order.',
+          items: [
+            { title: 'The Fast and the Furious', year: 2001, type: 'movie', phase: 'Chapter 1' },
+            { title: '2 Fast 2 Furious', year: 2003, type: 'movie', phase: 'Chapter 2' },
+            { title: 'The Fast and the Furious: Tokyo Drift', year: 2006, type: 'movie', phase: 'Chapter 3' },
+            { title: 'Fast & Furious', year: 2009, type: 'movie', phase: 'Chapter 4' },
+            { title: 'Fast Five', year: 2011, type: 'movie', phase: 'Chapter 5' },
+            { title: 'Fast & Furious 6', year: 2013, type: 'movie', phase: 'Chapter 6' },
+            { title: 'Furious 7', year: 2015, type: 'movie', phase: 'Chapter 7' },
+            { title: 'The Fate of the Furious', year: 2017, type: 'movie', phase: 'Chapter 8' },
+            { title: 'Fast & Furious Presents: Hobbs & Shaw', year: 2019, type: 'movie', phase: 'Spin-Off' },
+            { title: 'F9', year: 2021, type: 'movie', phase: 'Chapter 9' },
+            { title: 'Fast X', year: 2023, type: 'movie', phase: 'Chapter 10' }
+          ]
+        },
+        {
+          id: 'uni_mi',
+          name: 'Mission: Impossible Saga',
+          tag: 'Hollywood Spy Action • Release Order',
+          industry: 'hollywood',
+          aliases: ['mission impossible', 'ethan hunt', 'dead reckoning', 'fallout'],
+          desc: 'All Ethan Hunt IMF missions from 1996 to The Final Reckoning.',
+          items: [
+            { title: 'Mission: Impossible', year: 1996, type: 'movie', phase: 'IMF #1' },
+            { title: 'Mission: Impossible II', year: 2000, type: 'movie', phase: 'IMF #2' },
+            { title: 'Mission: Impossible III', year: 2006, type: 'movie', phase: 'IMF #3' },
+            { title: 'Mission: Impossible - Ghost Protocol', year: 2011, type: 'movie', phase: 'IMF #4' },
+            { title: 'Mission: Impossible - Rogue Nation', year: 2015, type: 'movie', phase: 'IMF #5' },
+            { title: 'Mission: Impossible - Fallout', year: 2018, type: 'movie', phase: 'IMF #6' },
+            { title: 'Mission: Impossible - Dead Reckoning Part One', year: 2023, type: 'movie', phase: 'IMF #7' },
+            { title: 'Mission: Impossible - The Final Reckoning', year: 2025, type: 'movie', phase: 'IMF #8' }
+          ]
+        },
+        {
+          id: 'uni_jurassic',
+          name: 'Jurassic Park & World',
+          tag: 'Hollywood Sci-Fi Adventure • Release Order',
+          industry: 'hollywood',
+          aliases: ['jurassic park', 'jurassic world', 'dinosaurs'],
+          desc: 'Complete Jurassic Park trilogy, Jurassic World trilogy, and Rebirth.',
+          items: [
+            { title: 'Jurassic Park', year: 1993, type: 'movie', phase: 'Park #1' },
+            { title: 'The Lost World: Jurassic Park', year: 1997, type: 'movie', phase: 'Park #2' },
+            { title: 'Jurassic Park III', year: 2001, type: 'movie', phase: 'Park #3' },
+            { title: 'Jurassic World', year: 2015, type: 'movie', phase: 'World #1' },
+            { title: 'Jurassic World: Fallen Kingdom', year: 2018, type: 'movie', phase: 'World #2' },
+            { title: 'Jurassic World Dominion', year: 2022, type: 'movie', phase: 'World #3' },
+            { title: 'Jurassic World Rebirth', year: 2025, type: 'movie', phase: 'New Era' }
+          ]
+        },
+        {
+          id: 'uni_xmen',
+          name: 'X-Men & Deadpool Universe',
+          tag: 'Mutant Saga • Release Order',
+          industry: 'hollywood',
+          aliases: ['x-men', 'xmen', 'wolverine', 'logan', 'deadpool'],
+          desc: 'The Fox X-Men films, Wolverine solo trilogy, and Deadpool saga.',
+          items: [
+            { title: 'X-Men', year: 2000, type: 'movie', phase: 'Original Trilogy' },
+            { title: 'X2', year: 2003, type: 'movie', phase: 'Original Trilogy' },
+            { title: 'X-Men: The Last Stand', year: 2006, type: 'movie', phase: 'Original Trilogy' },
+            { title: 'X-Men Origins: Wolverine', year: 2009, type: 'movie', phase: 'Wolverine' },
+            { title: 'X-Men: First Class', year: 2011, type: 'movie', phase: 'First Class' },
+            { title: 'The Wolverine', year: 2013, type: 'movie', phase: 'Wolverine' },
+            { title: 'X-Men: Days of Future Past', year: 2014, type: 'movie', phase: 'Timeline Merge' },
+            { title: 'Deadpool', year: 2016, type: 'movie', phase: 'Deadpool' },
+            { title: 'X-Men: Apocalypse', year: 2016, type: 'movie', phase: 'First Class' },
+            { title: 'Logan', year: 2017, type: 'movie', phase: 'Wolverine Finale' },
+            { title: 'Deadpool 2', year: 2018, type: 'movie', phase: 'Deadpool' },
+            { title: 'Dark Phoenix', year: 2019, type: 'movie', phase: 'First Class' },
+            { title: 'The New Mutants', year: 2020, type: 'movie', phase: 'Spin-Off' },
+            { title: 'Deadpool & Wolverine', year: 2024, type: 'movie', phase: 'MCU Multiverse' }
+          ]
+        },
+        {
+          id: 'uni_transformers',
+          name: 'Transformers Universe',
+          tag: 'Autobots & Decepticons • Release Order',
+          industry: 'hollywood',
+          aliases: ['transformers', 'bumblebee', 'optimus prime'],
+          desc: 'Live-action Transformers saga, Bumblebee, and Transformers One.',
+          items: [
+            { title: 'Transformers', year: 2007, type: 'movie', phase: 'Film #1' },
+            { title: 'Transformers: Revenge of the Fallen', year: 2009, type: 'movie', phase: 'Film #2' },
+            { title: 'Transformers: Dark of the Moon', year: 2011, type: 'movie', phase: 'Film #3' },
+            { title: 'Transformers: Age of Extinction', year: 2014, type: 'movie', phase: 'Film #4' },
+            { title: 'Bumblebee', year: 2018, type: 'movie', phase: 'Reboot Prequel' },
+            { title: 'Transformers: Rise of the Beasts', year: 2023, type: 'movie', phase: 'Maximals' },
+            { title: 'Transformers One', year: 2024, type: 'cartoon', phase: 'Animated Origin' }
+          ]
+        },
+        {
+          id: 'uni_bond',
+          name: 'James Bond (007 Complete Saga)',
+          tag: 'MI6 Spy Thriller • Release Order',
+          industry: 'hollywood',
+          aliases: ['james bond', '007', 'skyfall', 'casino royale', 'no time to die'],
+          desc: 'Daniel Craig complete 007 arc from Casino Royale to No Time to Die.',
+          items: [
+            { title: 'Dr. No', year: 1962, type: 'movie', phase: 'Connery Era' },
+            { title: 'From Russia with Love', year: 1963, type: 'movie', phase: 'Connery Era' },
+            { title: 'Goldfinger', year: 1964, type: 'movie', phase: 'Connery Era' },
+            { title: 'Thunderball', year: 1965, type: 'movie', phase: 'Connery Era' },
+            { title: 'You Only Live Twice', year: 1967, type: 'movie', phase: 'Connery Era' },
+            { title: 'On Her Majesty’s Secret Service', year: 1969, type: 'movie', phase: 'Lazenby Era' },
+            { title: 'Diamonds Are Forever', year: 1971, type: 'movie', phase: 'Connery Era' },
+            { title: 'Live and Let Die', year: 1973, type: 'movie', phase: 'Moore Era' },
+            { title: 'The Man with the Golden Gun', year: 1974, type: 'movie', phase: 'Moore Era' },
+            { title: 'The Spy Who Loved Me', year: 1977, type: 'movie', phase: 'Moore Era' },
+            { title: 'Moonraker', year: 1979, type: 'movie', phase: 'Moore Era' },
+            { title: 'For Your Eyes Only', year: 1981, type: 'movie', phase: 'Moore Era' },
+            { title: 'Octopussy', year: 1983, type: 'movie', phase: 'Moore Era' },
+            { title: 'A View to a Kill', year: 1985, type: 'movie', phase: 'Moore Era' },
+            { title: 'The Living Daylights', year: 1987, type: 'movie', phase: 'Dalton Era' },
+            { title: 'Licence to Kill', year: 1989, type: 'movie', phase: 'Dalton Era' },
+            { title: 'GoldenEye', year: 1995, type: 'movie', phase: 'Brosnan Era' },
+            { title: 'Tomorrow Never Dies', year: 1997, type: 'movie', phase: 'Brosnan Era' },
+            { title: 'The World Is Not Enough', year: 1999, type: 'movie', phase: 'Brosnan Era' },
+            { title: 'Die Another Day', year: 2002, type: 'movie', phase: 'Brosnan Era' },
+            { title: 'Casino Royale', year: 2006, type: 'movie', phase: 'Craig Era' },
+            { title: 'Quantum of Solace', year: 2008, type: 'movie', phase: 'Craig Era' },
+            { title: 'Skyfall', year: 2012, type: 'movie', phase: 'Craig Era' },
+            { title: 'Spectre', year: 2015, type: 'movie', phase: 'Craig Era' },
+            { title: 'No Time to Die', year: 2021, type: 'movie', phase: 'Craig Era' }
+          ]
+        },
+        {
+          id: 'uni_apes',
+          name: 'Planet of the Apes Saga',
+          tag: 'Sci-Fi Drama • Release Order',
+          industry: 'hollywood',
+          aliases: ['planet of the apes', 'caesar', 'kingdom of the planet of the apes'],
+          desc: 'Modern Caesar and Kingdom of the Planet of the Apes quadrilogy.',
+          items: [
+            { title: 'Planet of the Apes', year: 1968, type: 'movie', phase: 'Classic Era' },
+            { title: 'Beneath the Planet of the Apes', year: 1970, type: 'movie', phase: 'Classic Era' },
+            { title: 'Escape from the Planet of the Apes', year: 1971, type: 'movie', phase: 'Classic Era' },
+            { title: 'Conquest of the Planet of the Apes', year: 1972, type: 'movie', phase: 'Classic Era' },
+            { title: 'Battle for the Planet of the Apes', year: 1973, type: 'movie', phase: 'Classic Era' },
+            { title: 'Planet of the Apes', year: 2001, type: 'movie', phase: 'Burton Reboot' },
+            { title: 'Rise of the Planet of the Apes', year: 2011, type: 'movie', phase: 'Caesar Era' },
+            { title: 'Dawn of the Planet of the Apes', year: 2014, type: 'movie', phase: 'Caesar Era' },
+            { title: 'War for the Planet of the Apes', year: 2017, type: 'movie', phase: 'Caesar Era' },
+            { title: 'Kingdom of the Planet of the Apes', year: 2024, type: 'movie', phase: 'New Era' }
+          ]
+        },
+        {
+          id: 'uni_matrix',
+          name: 'The Matrix Universe',
+          tag: 'Cyberpunk Sci-Fi + Anime • Release Order',
+          industry: 'hollywood',
+          aliases: ['matrix', 'neo', 'animatrix', 'resurrections'],
+          desc: 'The Matrix trilogy, The Animatrix anthology, and Resurrections.',
+          items: [
+            { title: 'The Matrix', year: 1999, type: 'movie', phase: 'Part 1' },
+            { title: 'The Animatrix', year: 2003, type: 'anime', phase: 'Animated Anthology' },
+            { title: 'The Matrix Reloaded', year: 2003, type: 'movie', phase: 'Part 2' },
+            { title: 'The Matrix Revolutions', year: 2003, type: 'movie', phase: 'Part 3' },
+            { title: 'The Matrix Resurrections', year: 2021, type: 'movie', phase: 'Part 4' }
+          ]
+        },
+        {
+          id: 'uni_avatar_pandora',
+          name: 'Avatar (Pandora Saga)',
+          tag: 'James Cameron Sci-Fi • Release Order',
+          industry: 'hollywood',
+          aliases: ['pandora', 'way of water', 'fire and ash', 'jake sully'],
+          desc: 'James Cameron Pandora epic across land, ocean, and fire.',
+          items: [
+            { title: 'Avatar', year: 2009, type: 'movie', phase: 'Chapter 1' },
+            { title: 'Avatar: The Way of Water', year: 2022, type: 'movie', phase: 'Chapter 2' },
+            { title: 'Avatar: Fire and Ash', year: 2025, type: 'movie', phase: 'Chapter 3' }
+          ]
+        },
+        {
+          id: 'uni_toystory',
+          name: 'Toy Story Universe',
+          tag: 'Pixar Animated Classics • Release Order',
+          industry: 'hollywood',
+          aliases: ['toy story', 'woody', 'buzz lightyear'],
+          desc: 'All four Toy Story films plus Lightyear in release order.',
+          items: [
+            { title: 'Toy Story', year: 1995, type: 'cartoon', phase: 'Film #1' },
+            { title: 'Toy Story 2', year: 1999, type: 'cartoon', phase: 'Film #2' },
+            { title: 'Toy Story 3', year: 2010, type: 'cartoon', phase: 'Film #3' },
+            { title: 'Toy Story 4', year: 2019, type: 'cartoon', phase: 'Film #4' },
+            { title: 'Lightyear', year: 2022, type: 'cartoon', phase: 'Spin-Off' }
+          ]
+        },
+        {
+          id: 'uni_twd',
+          name: 'The Walking Dead Universe',
+          tag: 'Survival Horror TV Shows • Release Order',
+          industry: 'hollywood',
+          aliases: ['walking dead', 'twd', 'rick grimes', 'daryl dixon'],
+          desc: 'The Walking Dead flagship series and its major spin-off shows.',
+          items: [
+            { title: 'The Walking Dead', year: 2010, type: 'series', phase: 'Flagship (11 Seasons)' },
+            { title: 'Fear the Walking Dead', year: 2015, type: 'series', phase: 'Spin-Off #1' },
+            { title: 'The Walking Dead: Dead City', year: 2023, type: 'series', phase: 'Maggie & Negan' },
+            { title: 'The Walking Dead: Daryl Dixon', year: 2023, type: 'series', phase: 'Daryl in Europe' },
+            { title: 'The Walking Dead: The Ones Who Live', year: 2024, type: 'series', phase: 'Rick & Michonne' }
+          ]
+        },
+        {
+          id: 'uni_arrowverse',
+          name: 'Arrowverse (DC TV)',
+          tag: 'DC Superhero TV Shows • Release Order',
+          industry: 'hollywood',
+          aliases: ['arrowverse', 'arrow', 'the flash', 'supergirl', 'legends of tomorrow'],
+          desc: 'Connected DC television universe led by Arrow and The Flash.',
+          items: [
+            { title: 'Arrow', year: 2012, type: 'series', phase: 'Arrowverse' },
+            { title: 'The Flash', year: 2014, type: 'series', phase: 'Arrowverse' },
+            { title: 'Constantine', year: 2014, type: 'series', phase: 'Arrowverse' },
+            { title: 'Supergirl', year: 2015, type: 'series', phase: 'Arrowverse' },
+            { title: 'DC’s Legends of Tomorrow', year: 2016, type: 'series', phase: 'Arrowverse' },
+            { title: 'Black Lightning', year: 2018, type: 'series', phase: 'Arrowverse' },
+            { title: 'Batwoman', year: 2019, type: 'series', phase: 'Arrowverse' },
+            { title: 'Stargirl', year: 2020, type: 'series', phase: 'Earth-2' },
+            { title: 'Superman & Lois', year: 2021, type: 'series', phase: 'Arrowverse' }
+          ]
+        },
+        {
+          id: 'uni_startrek',
+          name: 'Star Trek Universe',
+          tag: 'Iconic Sci-Fi Shows • Release Order',
+          industry: 'hollywood',
+          aliases: ['star trek', 'enterprise', 'picard', 'strange new worlds'],
+          desc: 'Essential Star Trek series across classic and modern eras.',
+          items: [
+            { title: 'Star Trek', year: 1966, type: 'series', phase: 'Original Series' },
+            { title: 'Star Trek: The Motion Picture', year: 1979, type: 'movie', phase: 'TOS Film' },
+            { title: 'Star Trek II: The Wrath of Khan', year: 1982, type: 'movie', phase: 'TOS Film' },
+            { title: 'Star Trek III: The Search for Spock', year: 1984, type: 'movie', phase: 'TOS Film' },
+            { title: 'Star Trek IV: The Voyage Home', year: 1986, type: 'movie', phase: 'TOS Film' },
+            { title: 'Star Trek: The Next Generation', year: 1987, type: 'series', phase: 'TNG Era' },
+            { title: 'Star Trek V: The Final Frontier', year: 1989, type: 'movie', phase: 'TOS Film' },
+            { title: 'Star Trek VI: The Undiscovered Country', year: 1991, type: 'movie', phase: 'TOS Film' },
+            { title: 'Star Trek: Deep Space Nine', year: 1993, type: 'series', phase: 'TNG Era' },
+            { title: 'Star Trek Generations', year: 1994, type: 'movie', phase: 'TNG Film' },
+            { title: 'Star Trek: Voyager', year: 1995, type: 'series', phase: 'TNG Era' },
+            { title: 'Star Trek: First Contact', year: 1996, type: 'movie', phase: 'TNG Film' },
+            { title: 'Star Trek: Insurrection', year: 1998, type: 'movie', phase: 'TNG Film' },
+            { title: 'Star Trek: Enterprise', year: 2001, type: 'series', phase: 'Prequel Era' },
+            { title: 'Star Trek: Nemesis', year: 2002, type: 'movie', phase: 'TNG Film' },
+            { title: 'Star Trek', year: 2009, type: 'movie', phase: 'Kelvin Timeline' },
+            { title: 'Star Trek Into Darkness', year: 2013, type: 'movie', phase: 'Kelvin Timeline' },
+            { title: 'Star Trek Beyond', year: 2016, type: 'movie', phase: 'Kelvin Timeline' },
+            { title: 'Star Trek: Discovery', year: 2017, type: 'series', phase: 'Modern Era' },
+            { title: 'Star Trek: Picard', year: 2020, type: 'series', phase: 'Modern Era' },
+            { title: 'Star Trek: Lower Decks', year: 2020, type: 'cartoon', phase: 'Animated' },
+            { title: 'Star Trek: Prodigy', year: 2021, type: 'cartoon', phase: 'Animated' },
+            { title: 'Star Trek: Strange New Worlds', year: 2022, type: 'series', phase: 'Modern Era' }
+          ]
+        },
+        {
+          id: 'uni_dhoom',
+          name: 'Dhoom Franchise',
+          tag: 'Bollywood Heist Action • Release Order',
+          industry: 'bollywood',
+          aliases: ['dhoom', 'dhoom 2', 'dhoom 3', 'jai dixit'],
+          desc: 'YRF’s high-speed Bollywood heist action trilogy.',
+          items: [
+            { title: 'Dhoom', year: 2004, type: 'movie', phase: 'Dhoom 1' },
+            { title: 'Dhoom 2', year: 2006, type: 'movie', phase: 'Dhoom 2' },
+            { title: 'Dhoom 3', year: 2013, type: 'movie', phase: 'Dhoom 3' }
+          ]
+        },
+        {
+          id: 'uni_krrish',
+          name: 'Krrish Superhero Universe',
+          tag: 'Bollywood Sci-Fi Superhero • Release Order',
+          industry: 'bollywood',
+          aliases: ['krrish', 'koi mil gaya', 'jadoo', 'rohit mehra'],
+          desc: 'India’s iconic sci-fi superhero trilogy from Koi... Mil Gaya to Krrish 3.',
+          items: [
+            { title: 'Koi... Mil Gaya', year: 2003, type: 'movie', phase: 'Origin (Jadoo)' },
+            { title: 'Krrish', year: 2006, type: 'movie', phase: 'Hero Rises' },
+            { title: 'Krrish 3', year: 2013, type: 'movie', phase: 'Kaal Showdown' }
+          ]
+        },
+        {
+          id: 'uni_golmaal',
+          name: 'Golmaal Comedy Universe',
+          tag: 'Bollywood Comedy • Release Order',
+          industry: 'bollywood',
+          aliases: ['golmaal', 'golmaal returns', 'golmaal again'],
+          desc: 'Rohit Shetty’s flagship Bollywood comedy franchise.',
+          items: [
+            { title: 'Golmaal: Fun Unlimited', year: 2006, type: 'movie', phase: 'Part 1' },
+            { title: 'Golmaal Returns', year: 2008, type: 'movie', phase: 'Part 2' },
+            { title: 'Golmaal 3', year: 2010, type: 'movie', phase: 'Part 3' },
+            { title: 'Golmaal Again', year: 2017, type: 'movie', phase: 'Part 4' }
+          ]
+        },
+        {
+          id: 'uni_herapheri',
+          name: 'Hera Pheri & Welcome',
+          tag: 'Bollywood Cult Comedies • Release Order',
+          industry: 'bollywood',
+          aliases: ['hera pheri', 'baburao', 'welcome', 'majnu bhai'],
+          desc: 'Iconic Raju-Shyam-Baburao & Uday-Majnu comedy classics.',
+          items: [
+            { title: 'Hera Pheri', year: 2000, type: 'movie', phase: 'Hera Pheri 1' },
+            { title: 'Phir Hera Pheri', year: 2006, type: 'movie', phase: 'Hera Pheri 2' },
+            { title: 'Welcome', year: 2007, type: 'movie', phase: 'Welcome 1' },
+            { title: 'Welcome Back', year: 2015, type: 'movie', phase: 'Welcome 2' }
+          ]
+        },
+        {
+          id: 'uni_pvcu',
+          name: 'Prasanth Varma Universe (PVCU)',
+          tag: 'South Indian Superhero • Release Order',
+          industry: 'south',
+          aliases: ['pvcu', 'hanuman', 'hanu-man', 'jai hanuman', 'prasanth varma'],
+          desc: 'Mythology-inspired Indian superhero cinematic universe.',
+          items: [
+            { title: 'Hanu-Man', year: 2024, type: 'movie', phase: 'Origin Chapter' },
+            { title: 'Jai Hanuman', year: 2026, type: 'movie', phase: 'Chapter 2' }
+          ]
+        },
+        {
+          id: 'uni_hit',
+          name: 'HIT Crime Universe',
+          tag: 'South Indian Investigative Thrillers • Release Order',
+          industry: 'south',
+          aliases: ['hit', 'hitverse', 'hit first case', 'hit second case', 'hit third case'],
+          desc: 'Homicide Intervention Team investigative thriller franchise.',
+          items: [
+            { title: 'HIT: The First Case', year: 2020, type: 'movie', phase: 'Case #1' },
+            { title: 'HIT: The Second Case', year: 2022, type: 'movie', phase: 'Case #2' },
+            { title: 'HIT: The Third Case', year: 2025, type: 'movie', phase: 'Case #3' }
+          ]
+        },
+        {
+          id: 'uni_baahubali',
+          name: 'Baahubali Epic Saga',
+          tag: 'South Indian Magnum Opus • Release Order',
+          industry: 'south',
+          aliases: ['baahubali', 'bahubali', 'mahishmati', 'kattappa'],
+          desc: 'S. S. Rajamouli’s two-part Mahishmati epic.',
+          items: [
+            { title: 'Baahubali: The Beginning', year: 2015, type: 'movie', phase: 'Part 1' },
+            { title: 'Baahubali 2: The Conclusion', year: 2017, type: 'movie', phase: 'Part 2' }
+          ]
+        },
+        {
+          id: 'uni_drishyam',
+          name: 'Drishyam Thriller Saga',
+          tag: 'South Indian Mystery Thriller • Release Order',
+          industry: 'south',
+          aliases: ['drishyam', 'georgekutty', 'vijay salgaonkar'],
+          desc: 'Mastermind family thriller saga by Jeethu Joseph.',
+          items: [
+            { title: 'Drishyam', year: 2013, type: 'movie', phase: 'Part 1' },
+            { title: 'Drishyam 2', year: 2021, type: 'movie', phase: 'Part 2' }
+          ]
+        },
+        {
+          id: 'uni_kalki',
+          name: 'Kalki Cinematic Universe',
+          tag: 'South Indian Sci-Fi Mytho • Release Order',
+          industry: 'south',
+          aliases: ['kalki', 'kalki 2898', 'bujji', 'bhairava'],
+          desc: 'Nag Ashwin’s futuristic Mahabharata sci-fi universe.',
+          items: [
+            { title: 'Bujji and Bhairava', year: 2024, type: 'cartoon', phase: 'Animated Prelude' },
+            { title: 'Kalki 2898 AD', year: 2024, type: 'movie', phase: 'Part 1' }
+          ]
+        },
+        {
+          id: 'uni_dragonball',
+          name: 'Dragon Ball Universe',
+          tag: 'Anime Series + Films • Release Order',
+          industry: 'anime',
+          aliases: ['dragon ball', 'dbz', 'goku', 'vegeta', 'super hero', 'daima'],
+          desc: 'Goku’s complete journey from Dragon Ball to Super and Daima.',
+          items: [
+            { title: 'Dragon Ball', year: 1986, type: 'anime', phase: 'Original' },
+            { title: 'Dragon Ball Z', year: 1989, type: 'anime', phase: 'DBZ' },
+            { title: 'Dragon Ball GT', year: 1996, type: 'anime', phase: 'GT Era' },
+            { title: 'Dragon Ball Z Kai', year: 2009, type: 'anime', phase: 'Remaster' },
+            { title: 'Dragon Ball Z: Battle of Gods', year: 2013, type: 'anime', phase: 'DBZ Film' },
+            { title: 'Dragon Ball Z: Resurrection ‘F’', year: 2015, type: 'anime', phase: 'DBZ Film' },
+            { title: 'Dragon Ball Super', year: 2015, type: 'anime', phase: 'Super' },
+            { title: 'Dragon Ball Super: Broly', year: 2018, type: 'anime', phase: 'Super Film' },
+            { title: 'Dragon Ball Super: Super Hero', year: 2022, type: 'anime', phase: 'Super Film' },
+            { title: 'Dragon Ball Daima', year: 2024, type: 'anime', phase: 'Daima' }
+          ]
+        },
+        {
+          id: 'uni_onepiece',
+          name: 'One Piece Universe',
+          tag: 'Anime + Live Action • Release Order',
+          industry: 'anime',
+          aliases: ['one piece', 'luffy', 'straw hats', 'film red'],
+          desc: 'Monkey D. Luffy’s Grand Line adventure across anime, Film: Red, and live action.',
+          items: [
+            { title: 'One Piece', year: 1999, type: 'anime', phase: 'Main Anime' },
+            { title: 'One Piece Film: Strong World', year: 2009, type: 'anime', phase: 'Film' },
+            { title: 'One Piece Film: Z', year: 2012, type: 'anime', phase: 'Film' },
+            { title: 'One Piece Film: Gold', year: 2016, type: 'anime', phase: 'Film' },
+            { title: 'One Piece: Stampede', year: 2019, type: 'anime', phase: 'Film' },
+            { title: 'One Piece Film: Red', year: 2022, type: 'anime', phase: 'Film' },
+            { title: 'One Piece', year: 2023, type: 'series', phase: 'Live-Action' }
+          ]
+        },
+        {
+          id: 'uni_aot',
+          name: 'Attack on Titan Universe',
+          tag: 'Dark Fantasy Anime • Release Order',
+          industry: 'anime',
+          aliases: ['attack on titan', 'aot', 'eren yeager', 'shingeki no kyojin', 'levi'],
+          desc: 'Complete Attack on Titan saga plus No Regrets OVA.',
+          items: [
+            { title: 'Attack on Titan', year: 2013, type: 'anime', phase: 'Main Series' },
+            { title: 'Attack on Titan: No Regrets', year: 2014, type: 'anime', phase: 'Levi OVA' },
+            { title: 'Attack on Titan: Lost Girls', year: 2017, type: 'anime', phase: 'OVA' },
+            { title: 'Attack on Titan: THE LAST ATTACK', year: 2024, type: 'anime', phase: 'Finale Movie' }
+          ]
+        },
+        {
+          id: 'uni_demonslayer',
+          name: 'Demon Slayer Universe',
+          tag: 'Anime Series + Mugen Train • Release Order',
+          industry: 'anime',
+          aliases: ['demon slayer', 'kimetsu no yaiba', 'tanjiro', 'mugen train'],
+          desc: 'Tanjiro and Nezuko’s complete Demon Slayer Corps saga.',
+          items: [
+            { title: 'Demon Slayer: Kimetsu no Yaiba', year: 2019, type: 'anime', phase: 'Main Series' },
+            { title: 'Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train', year: 2020, type: 'anime', phase: 'Mugen Train' },
+            { title: 'Demon Slayer: Kimetsu no Yaiba -To the Swordsmith Village-', year: 2023, type: 'anime', phase: 'Special' },
+            { title: 'Demon Slayer: Kimetsu no Yaiba -To the Hashira Training-', year: 2024, type: 'anime', phase: 'Special' },
+            { title: 'Demon Slayer: Kimetsu no Yaiba Infinity Castle', year: 2025, type: 'anime', phase: 'Finale Trilogy' }
+          ]
+        },
+        {
+          id: 'uni_jjk',
+          name: 'Jujutsu Kaisen Universe',
+          tag: 'Anime Series + JJK 0 • Release Order',
+          industry: 'anime',
+          aliases: ['jujutsu kaisen', 'jjk', 'gojo', 'sukuna', 'yuta'],
+          desc: 'Jujutsu Kaisen series and the prequel film Jujutsu Kaisen 0.',
+          items: [
+            { title: 'Jujutsu Kaisen', year: 2020, type: 'anime', phase: 'Seasons 1–2' },
+            { title: 'Jujutsu Kaisen 0', year: 2021, type: 'anime', phase: 'Prequel Film (Yuta)' }
+          ]
+        },
+        {
+          id: 'uni_bleach',
+          name: 'Bleach Universe',
+          tag: 'Anime Series + TYBW • Release Order',
+          industry: 'anime',
+          aliases: ['bleach', 'ichigo', 'thousand year blood war', 'tybw'],
+          desc: 'Ichigo Kurosaki’s Soul Reaper saga through Thousand-Year Blood War.',
+          items: [
+            { title: 'Bleach', year: 2004, type: 'anime', phase: 'Original Series' },
+            { title: 'Bleach: Thousand-Year Blood War', year: 2022, type: 'anime', phase: 'Final Arc' }
+          ]
+        },
+        {
+          id: 'uni_dcau',
+          name: 'DC Animated Universe (DCAU)',
+          tag: 'Classic Animated Cartoons • Release Order',
+          industry: 'hollywood',
+          aliases: ['dcau', 'batman tas', 'justice league', 'batman beyond', 'superman tas'],
+          desc: 'Bruce Timm & Paul Dini’s iconic connected DC animated series.',
+          items: [
+            { title: 'Batman: The Animated Series', year: 1992, type: 'cartoon', phase: 'Gotham Origin' },
+            { title: 'Superman: The Animated Series', year: 1996, type: 'cartoon', phase: 'Metropolis' },
+            { title: 'Batman Beyond', year: 1999, type: 'cartoon', phase: 'Neo-Gotham' },
+            { title: 'Justice League', year: 2001, type: 'cartoon', phase: 'Team Assembly' },
+            { title: 'Justice League Unlimited', year: 2004, type: 'cartoon', phase: 'Unlimited' }
+          ]
+        },
+        {
+          id: 'uni_kfp',
+          name: 'Kung Fu Panda Universe',
+          tag: 'DreamWorks Animated Saga • Release Order',
+          industry: 'hollywood',
+          aliases: ['kung fu panda', 'po', 'master shifu', 'oogway'],
+          desc: 'Po’s complete Dragon Warrior journey across all four films.',
+          items: [
+            { title: 'Kung Fu Panda', year: 2008, type: 'cartoon', phase: 'Chapter 1' },
+            { title: 'Kung Fu Panda 2', year: 2011, type: 'cartoon', phase: 'Chapter 2' },
+            { title: 'Kung Fu Panda 3', year: 2016, type: 'cartoon', phase: 'Chapter 3' },
+            { title: 'Kung Fu Panda 4', year: 2024, type: 'cartoon', phase: 'Chapter 4' }
+          ]
+        },
+        {
+          id: 'uni_httyd',
+          name: 'How to Train Your Dragon',
+          tag: 'DreamWorks Animated Trilogy • Release Order',
+          industry: 'hollywood',
+          aliases: ['how to train your dragon', 'toothless', 'hiccup', 'httyd'],
+          desc: 'Hiccup and Toothless’s complete Berk trilogy.',
+          items: [
+            { title: 'How to Train Your Dragon', year: 2010, type: 'cartoon', phase: 'Part 1' },
+            { title: 'Dragons: Race to the Edge', year: 2015, type: 'cartoon', phase: 'Series' },
+            { title: 'How to Train Your Dragon 2', year: 2014, type: 'cartoon', phase: 'Part 2' },
+            { title: 'How to Train Your Dragon: The Hidden World', year: 2019, type: 'cartoon', phase: 'Part 3' },
+            { title: 'How to Train Your Dragon', year: 2025, type: 'movie', phase: 'Live-Action' }
+          ]
+        },
+        {
+          id: 'uni_dceu',
+          name: 'DC Extended Universe & DCU',
+          tag: 'Movies + Max Series • Release Order',
+          industry: 'hollywood',
+          aliases: ['dc', 'dceu', 'dcu', 'justice league', 'superman', 'wonder woman', 'aquaman', 'flash', 'shazam', 'peacemaker', 'suicide squad'],
+          desc: 'Complete DC cinematic & streaming timeline from Man of Steel (2013) through James Gunn’s DCU.',
+          items: [
+            { title: 'Man of Steel', year: 2013, type: 'movie', phase: 'DCEU' },
+            { title: 'Batman v Superman: Dawn of Justice', year: 2016, type: 'movie', phase: 'DCEU' },
+            { title: 'Suicide Squad', year: 2016, type: 'movie', phase: 'DCEU' },
+            { title: 'Wonder Woman', year: 2017, type: 'movie', phase: 'DCEU' },
+            { title: 'Justice League', year: 2017, type: 'movie', phase: 'DCEU' },
+            { title: 'Aquaman', year: 2018, type: 'movie', phase: 'DCEU' },
+            { title: 'Shazam!', year: 2019, type: 'movie', phase: 'DCEU' },
+            { title: 'Birds of Prey', year: 2020, type: 'movie', phase: 'DCEU' },
+            { title: 'Wonder Woman 1984', year: 2020, type: 'movie', phase: 'DCEU' },
+            { title: 'Zack Snyder’s Justice League', year: 2021, type: 'movie', phase: 'Snyder Cut' },
+            { title: 'The Suicide Squad', year: 2021, type: 'movie', phase: 'DCEU' },
+            { title: 'Peacemaker', year: 2022, type: 'series', phase: 'DCEU / DCU' },
+            { title: 'Black Adam', year: 2022, type: 'movie', phase: 'DCEU' },
+            { title: 'Shazam! Fury of the Gods', year: 2023, type: 'movie', phase: 'DCEU' },
+            { title: 'The Flash', year: 2023, type: 'movie', phase: 'DCEU' },
+            { title: 'Blue Beetle', year: 2023, type: 'movie', phase: 'DCEU' },
+            { title: 'Aquaman and the Lost Kingdom', year: 2023, type: 'movie', phase: 'DCEU' },
+            { title: 'Creature Commandos', year: 2024, type: 'series', phase: 'DCU Chapter 1' },
+            { title: 'Superman', year: 2025, type: 'movie', phase: 'DCU Chapter 1' }
+          ]
+        },
+        {
+          id: 'uni_pirates',
+          name: 'Pirates of the Caribbean',
+          tag: 'Adventure Movie Saga • Release Order',
+          industry: 'hollywood',
+          aliases: ['pirates of the caribbean', 'jack sparrow', 'black pearl', 'davy jones'],
+          desc: 'Captain Jack Sparrow’s swashbuckling adventures across all five films.',
+          items: [
+            { title: 'Pirates of the Caribbean: The Curse of the Black Pearl', year: 2003, type: 'movie', phase: 'Part 1' },
+            { title: 'Pirates of the Caribbean: Dead Man’s Chest', year: 2006, type: 'movie', phase: 'Part 2' },
+            { title: 'Pirates of the Caribbean: At World’s End', year: 2007, type: 'movie', phase: 'Part 3' },
+            { title: 'Pirates of the Caribbean: On Stranger Tides', year: 2011, type: 'movie', phase: 'Part 4' },
+            { title: 'Pirates of the Caribbean: Dead Men Tell No Tales', year: 2017, type: 'movie', phase: 'Part 5' }
+          ]
+        },
+        {
+          id: 'uni_madmax',
+          name: 'Mad Max Wasteland Saga',
+          tag: 'Post-Apocalyptic Action • Release Order',
+          industry: 'hollywood',
+          aliases: ['mad max', 'fury road', 'furiosa', 'wasteland', 'george miller'],
+          desc: 'George Miller’s high-octane Wasteland saga from 1979 to Furiosa.',
+          items: [
+            { title: 'Mad Max', year: 1979, type: 'movie', phase: 'Original' },
+            { title: 'Mad Max 2: The Road Warrior', year: 1981, type: 'movie', phase: 'Part 2' },
+            { title: 'Mad Max Beyond Thunderdome', year: 1985, type: 'movie', phase: 'Part 3' },
+            { title: 'Mad Max: Fury Road', year: 2015, type: 'movie', phase: 'Revival' },
+            { title: 'Furiosa: A Mad Max Saga', year: 2024, type: 'movie', phase: 'Prequel' }
+          ]
+        },
+        {
+          id: 'uni_terminator',
+          name: 'The Terminator Saga',
+          tag: 'Sci-Fi Action Franchise • Release Order',
+          industry: 'hollywood',
+          aliases: ['terminator', 'skynet', 'sarah connor', 't-800', 'judgment day'],
+          desc: 'Humans vs. Skynet across all six Terminator films.',
+          items: [
+            { title: 'The Terminator', year: 1984, type: 'movie', phase: 'Original' },
+            { title: 'Terminator 2: Judgment Day', year: 1991, type: 'movie', phase: 'Sequel' },
+            { title: 'Terminator 3: Rise of the Machines', year: 2003, type: 'movie', phase: 'Part 3' },
+            { title: 'Terminator Salvation', year: 2009, type: 'movie', phase: 'Part 4' },
+            { title: 'Terminator Genisys', year: 2015, type: 'movie', phase: 'Part 5' },
+            { title: 'Terminator: Dark Fate', year: 2019, type: 'movie', phase: 'Part 6' }
+          ]
+        },
+        {
+          id: 'uni_alien_predator',
+          name: 'Alien & Predator Universe',
+          tag: 'Sci-Fi Horror Crossover • Release Order',
+          industry: 'hollywood',
+          aliases: ['alien', 'predator', 'xenomorph', 'prometheus', 'prey', 'romulus', 'avp'],
+          desc: 'Every Alien, Predator, and AVP crossover film in release order.',
+          items: [
+            { title: 'Alien', year: 1979, type: 'movie', phase: 'Alien' },
+            { title: 'Aliens', year: 1986, type: 'movie', phase: 'Alien' },
+            { title: 'Predator', year: 1987, type: 'movie', phase: 'Predator' },
+            { title: 'Predator 2', year: 1990, type: 'movie', phase: 'Predator' },
+            { title: 'Alien 3', year: 1992, type: 'movie', phase: 'Alien' },
+            { title: 'Alien Resurrection', year: 1997, type: 'movie', phase: 'Alien' },
+            { title: 'Alien vs. Predator', year: 2004, type: 'movie', phase: 'Crossover' },
+            { title: 'Aliens vs. Predator: Requiem', year: 2007, type: 'movie', phase: 'Crossover' },
+            { title: 'Predators', year: 2010, type: 'movie', phase: 'Predator' },
+            { title: 'Prometheus', year: 2012, type: 'movie', phase: 'Prequel' },
+            { title: 'Alien: Covenant', year: 2017, type: 'movie', phase: 'Prequel' },
+            { title: 'The Predator', year: 2018, type: 'movie', phase: 'Predator' },
+            { title: 'Prey', year: 2022, type: 'movie', phase: 'Predator' },
+            { title: 'Alien: Romulus', year: 2024, type: 'movie', phase: 'Alien' }
+          ]
+        },
+        {
+          id: 'uni_indiana_jones',
+          name: 'Indiana Jones Saga',
+          tag: 'Adventure Franchise • Release Order',
+          industry: 'hollywood',
+          aliases: ['indiana jones', 'raiders of the lost ark', 'harrison ford'],
+          desc: 'Dr. Henry Jones Jr.’s globe-trotting archaeological adventures.',
+          items: [
+            { title: 'Raiders of the Lost Ark', year: 1981, type: 'movie', phase: 'Part 1' },
+            { title: 'Indiana Jones and the Temple of Doom', year: 1984, type: 'movie', phase: 'Part 2' },
+            { title: 'Indiana Jones and the Last Crusade', year: 1989, type: 'movie', phase: 'Part 3' },
+            { title: 'Indiana Jones and the Kingdom of the Crystal Skull', year: 2008, type: 'movie', phase: 'Part 4' },
+            { title: 'Indiana Jones and the Dial of Destiny', year: 2023, type: 'movie', phase: 'Part 5' }
+          ]
+        },
+        {
+          id: 'uni_rocky_creed',
+          name: 'Rocky & Creed Saga',
+          tag: 'Sports Drama Universe • Release Order',
+          industry: 'hollywood',
+          aliases: ['rocky', 'creed', 'balboa', 'apollo creed', 'adonis creed'],
+          desc: 'The complete Philadelphia boxing legacy from Rocky Balboa to Adonis Creed.',
+          items: [
+            { title: 'Rocky', year: 1976, type: 'movie', phase: 'Rocky' },
+            { title: 'Rocky II', year: 1979, type: 'movie', phase: 'Rocky' },
+            { title: 'Rocky III', year: 1982, type: 'movie', phase: 'Rocky' },
+            { title: 'Rocky IV', year: 1985, type: 'movie', phase: 'Rocky' },
+            { title: 'Rocky V', year: 1990, type: 'movie', phase: 'Rocky' },
+            { title: 'Rocky Balboa', year: 2006, type: 'movie', phase: 'Rocky' },
+            { title: 'Creed', year: 2015, type: 'movie', phase: 'Creed' },
+            { title: 'Creed II', year: 2018, type: 'movie', phase: 'Creed' },
+            { title: 'Creed III', year: 2023, type: 'movie', phase: 'Creed' }
+          ]
+        },
+        {
+          id: 'uni_hunger_games',
+          name: 'The Hunger Games (Panem)',
+          tag: 'Dystopian Movie Saga • Release Order',
+          industry: 'hollywood',
+          aliases: ['hunger games', 'panem', 'katniss everdeen', 'mockingjay'],
+          desc: 'Every chapter in Panem from Katniss Everdeen’s rebellion to Coriolanus Snow’s prequel.',
+          items: [
+            { title: 'The Hunger Games', year: 2012, type: 'movie', phase: 'Part 1' },
+            { title: 'The Hunger Games: Catching Fire', year: 2013, type: 'movie', phase: 'Part 2' },
+            { title: 'The Hunger Games: Mockingjay – Part 1', year: 2014, type: 'movie', phase: 'Part 3' },
+            { title: 'The Hunger Games: Mockingjay – Part 2', year: 2015, type: 'movie', phase: 'Part 4' },
+            { title: 'The Hunger Games: The Ballad of Songbirds & Snakes', year: 2023, type: 'movie', phase: 'Prequel' }
+          ]
+        },
+        {
+          id: 'uni_bttf',
+          name: 'Back to the Future Trilogy',
+          tag: 'Time-Travel Classic • Release Order',
+          industry: 'hollywood',
+          aliases: ['back to the future', 'marty mcfly', 'doc brown', 'delorean'],
+          desc: 'Marty McFly and Doc Brown’s iconic time-travel trilogy.',
+          items: [
+            { title: 'Back to the Future', year: 1985, type: 'movie', phase: 'Part 1' },
+            { title: 'Back to the Future Part II', year: 1989, type: 'movie', phase: 'Part 2' },
+            { title: 'Back to the Future Part III', year: 1990, type: 'movie', phase: 'Part 3' }
+          ]
+        },
+        {
+          id: 'uni_bourne',
+          name: 'Jason Bourne Saga',
+          tag: 'Espionage Action • Release Order',
+          industry: 'hollywood',
+          aliases: ['bourne', 'jason bourne', 'treadstone', 'matt damon'],
+          desc: 'Treadstone espionage thrillers across all five Bourne films.',
+          items: [
+            { title: 'The Bourne Identity', year: 2002, type: 'movie', phase: 'Part 1' },
+            { title: 'The Bourne Supremacy', year: 2004, type: 'movie', phase: 'Part 2' },
+            { title: 'The Bourne Ultimatum', year: 2007, type: 'movie', phase: 'Part 3' },
+            { title: 'The Bourne Legacy', year: 2012, type: 'movie', phase: 'Spin-Off' },
+            { title: 'Jason Bourne', year: 2016, type: 'movie', phase: 'Part 5' }
+          ]
+        },
+        {
+          id: 'uni_die_hard',
+          name: 'Die Hard Franchise',
+          tag: 'Action Classic • Release Order',
+          industry: 'hollywood',
+          aliases: ['die hard', 'john mcclane', 'nakatomi plaza'],
+          desc: 'John McClane’s explosive action saga across all five films.',
+          items: [
+            { title: 'Die Hard', year: 1988, type: 'movie', phase: 'Part 1' },
+            { title: 'Die Hard 2', year: 1990, type: 'movie', phase: 'Part 2' },
+            { title: 'Die Hard with a Vengeance', year: 1995, type: 'movie', phase: 'Part 3' },
+            { title: 'Live Free or Die Hard', year: 2007, type: 'movie', phase: 'Part 4' },
+            { title: 'A Good Day to Die Hard', year: 2013, type: 'movie', phase: 'Part 5' }
+          ]
+        },
+        {
+          id: 'uni_ghostbusters',
+          name: 'Ghostbusters Universe',
+          tag: 'Supernatural Comedy • Release Order',
+          industry: 'hollywood',
+          aliases: ['ghostbusters', 'slimer', 'ecto-1'],
+          desc: 'The main Ghostbusters continuity from 1984 NYC to Frozen Empire.',
+          items: [
+            { title: 'Ghostbusters', year: 1984, type: 'movie', phase: 'Classic' },
+            { title: 'Ghostbusters II', year: 1989, type: 'movie', phase: 'Classic' },
+            { title: 'Ghostbusters: Afterlife', year: 2021, type: 'movie', phase: 'Revival' },
+            { title: 'Ghostbusters: Frozen Empire', year: 2024, type: 'movie', phase: 'Revival' }
+          ]
+        },
+        {
+          id: 'uni_blade_runner',
+          name: 'Blade Runner Universe',
+          tag: 'Cyberpunk Neo-Noir • Release Order',
+          industry: 'hollywood',
+          aliases: ['blade runner', 'deckard', 'replicant', '2049'],
+          desc: 'Ridley Scott and Denis Villeneuve’s landmark cyberpunk saga.',
+          items: [
+            { title: 'Blade Runner', year: 1982, type: 'movie', phase: 'Original' },
+            { title: 'Blade Runner 2049', year: 2017, type: 'movie', phase: 'Sequel' }
+          ]
+        },
+        {
+          id: 'uni_men_in_black',
+          name: 'Men in Black (MIB)',
+          tag: 'Sci-Fi Action Comedy • Release Order',
+          industry: 'hollywood',
+          aliases: ['men in black', 'mib', 'agent j', 'agent k'],
+          desc: 'Protecting Earth from the scum of the universe across all four MIB films.',
+          items: [
+            { title: 'Men in Black', year: 1997, type: 'movie', phase: 'Part 1' },
+            { title: 'Men in Black II', year: 2002, type: 'movie', phase: 'Part 2' },
+            { title: 'Men in Black 3', year: 2012, type: 'movie', phase: 'Part 3' },
+            { title: 'Men in Black: International', year: 2019, type: 'movie', phase: 'Spin-Off' }
+          ]
+        },
+        {
+          id: 'uni_oceans',
+          name: 'Ocean’s Heist Universe',
+          tag: 'Heist Comedy Saga • Release Order',
+          industry: 'hollywood',
+          aliases: ['oceans eleven', 'ocean’s', 'danny ocean'],
+          desc: 'Danny and Debbie Ocean’s stylish casino and Met Gala heists.',
+          items: [
+            { title: 'Ocean’s Eleven', year: 2001, type: 'movie', phase: 'Part 1' },
+            { title: 'Ocean’s Twelve', year: 2004, type: 'movie', phase: 'Part 2' },
+            { title: 'Ocean’s Thirteen', year: 2007, type: 'movie', phase: 'Part 3' },
+            { title: 'Ocean’s 8', year: 2018, type: 'movie', phase: 'Spin-Off' }
+          ]
+        },
+        {
+          id: 'uni_kingsman',
+          name: 'Kingsman Spy Universe',
+          tag: 'Spy Action Franchise • Release Order',
+          industry: 'hollywood',
+          aliases: ['kingsman', 'eggsy', 'harry hart', 'statesman'],
+          desc: 'Manners maketh man — Matthew Vaughn’s stylish spy trilogy.',
+          items: [
+            { title: 'Kingsman: The Secret Service', year: 2014, type: 'movie', phase: 'Part 1' },
+            { title: 'Kingsman: The Golden Circle', year: 2017, type: 'movie', phase: 'Part 2' },
+            { title: 'The King’s Man', year: 2021, type: 'movie', phase: 'Prequel' }
+          ]
+        },
+        {
+          id: 'uni_sonic',
+          name: 'Sonic the Hedgehog Universe',
+          tag: 'Live-Action + Series • Release Order',
+          industry: 'hollywood',
+          aliases: ['sonic', 'knuckles', 'shadow', 'tails', 'robotnik'],
+          desc: 'Paramount’s Sonic cinematic universe including the Knuckles spin-off series.',
+          items: [
+            { title: 'Sonic the Hedgehog', year: 2020, type: 'movie', phase: 'Part 1' },
+            { title: 'Sonic the Hedgehog 2', year: 2022, type: 'movie', phase: 'Part 2' },
+            { title: 'Knuckles', year: 2024, type: 'series', phase: 'Spin-Off Series' },
+            { title: 'Sonic the Hedgehog 3', year: 2024, type: 'movie', phase: 'Part 3' }
+          ]
+        },
+        {
+          id: 'uni_scream',
+          name: 'Scream (Ghostface Saga)',
+          tag: 'Slasher Horror • Release Order',
+          industry: 'hollywood',
+          aliases: ['scream', 'ghostface', 'woodsboro', 'sidney prescott'],
+          desc: 'Wes Craven’s meta-slasher franchise from Woodsboro to New York.',
+          items: [
+            { title: 'Scream', year: 1996, type: 'movie', phase: 'Part 1' },
+            { title: 'Scream 2', year: 1997, type: 'movie', phase: 'Part 2' },
+            { title: 'Scream 3', year: 2000, type: 'movie', phase: 'Part 3' },
+            { title: 'Scream 4', year: 2011, type: 'movie', phase: 'Part 4' },
+            { title: 'Scream', year: 2022, type: 'movie', phase: 'Part 5' },
+            { title: 'Scream VI', year: 2023, type: 'movie', phase: 'Part 6' }
+          ]
+        },
+        {
+          id: 'uni_saw',
+          name: 'Saw (Jigsaw Universe)',
+          tag: 'Horror Thriller Saga • Release Order',
+          industry: 'hollywood',
+          aliases: ['saw', 'jigsaw', 'john kramer', 'spiral'],
+          desc: 'All ten chapters of John Kramer’s twisted Jigsaw legacy.',
+          items: [
+            { title: 'Saw', year: 2004, type: 'movie', phase: 'Part 1' },
+            { title: 'Saw II', year: 2005, type: 'movie', phase: 'Part 2' },
+            { title: 'Saw III', year: 2006, type: 'movie', phase: 'Part 3' },
+            { title: 'Saw IV', year: 2007, type: 'movie', phase: 'Part 4' },
+            { title: 'Saw V', year: 2008, type: 'movie', phase: 'Part 5' },
+            { title: 'Saw VI', year: 2009, type: 'movie', phase: 'Part 6' },
+            { title: 'Saw 3D', year: 2010, type: 'movie', phase: 'Part 7' },
+            { title: 'Jigsaw', year: 2017, type: 'movie', phase: 'Part 8' },
+            { title: 'Spiral', year: 2021, type: 'movie', phase: 'Spin-Off' },
+            { title: 'Saw X', year: 2023, type: 'movie', phase: 'Part 10' }
+          ]
+        },
+        {
+          id: 'uni_resident_evil',
+          name: 'Resident Evil Film Saga',
+          tag: 'Zombie Sci-Fi Action • Release Order',
+          industry: 'hollywood',
+          aliases: ['resident evil', 'umbrella corporation', 'alice', 'raccoon city'],
+          desc: 'Alice’s battle against the Umbrella Corporation plus Welcome to Raccoon City.',
+          items: [
+            { title: 'Resident Evil', year: 2002, type: 'movie', phase: 'Part 1' },
+            { title: 'Resident Evil: Apocalypse', year: 2004, type: 'movie', phase: 'Part 2' },
+            { title: 'Resident Evil: Extinction', year: 2007, type: 'movie', phase: 'Part 3' },
+            { title: 'Resident Evil: Afterlife', year: 2010, type: 'movie', phase: 'Part 4' },
+            { title: 'Resident Evil: Retribution', year: 2012, type: 'movie', phase: 'Part 5' },
+            { title: 'Resident Evil: The Final Chapter', year: 2016, type: 'movie', phase: 'Part 6' },
+            { title: 'Resident Evil: Welcome to Raccoon City', year: 2021, type: 'movie', phase: 'Reboot' }
+          ]
+        },
+        {
+          id: 'uni_twilight',
+          name: 'The Twilight Saga',
+          tag: 'Fantasy Romance • Release Order',
+          industry: 'hollywood',
+          aliases: ['twilight', 'edward cullen', 'bella swan', 'jacob black'],
+          desc: 'All five chapters of The Twilight Saga.',
+          items: [
+            { title: 'Twilight', year: 2008, type: 'movie', phase: 'Part 1' },
+            { title: 'The Twilight Saga: New Moon', year: 2009, type: 'movie', phase: 'Part 2' },
+            { title: 'The Twilight Saga: Eclipse', year: 2010, type: 'movie', phase: 'Part 3' },
+            { title: 'The Twilight Saga: Breaking Dawn – Part 1', year: 2011, type: 'movie', phase: 'Part 4' },
+            { title: 'The Twilight Saga: Breaking Dawn – Part 2', year: 2012, type: 'movie', phase: 'Part 5' }
+          ]
+        },
+        {
+          id: 'uni_maze_runner',
+          name: 'The Maze Runner Trilogy',
+          tag: 'YA Sci-Fi Action • Release Order',
+          industry: 'hollywood',
+          aliases: ['maze runner', 'gladers', 'wickd', 'scorch trials'],
+          desc: 'Thomas and the Gladers’ escape across all three Maze Runner films.',
+          items: [
+            { title: 'The Maze Runner', year: 2014, type: 'movie', phase: 'Part 1' },
+            { title: 'Maze Runner: The Scorch Trials', year: 2015, type: 'movie', phase: 'Part 2' },
+            { title: 'Maze Runner: The Death Cure', year: 2018, type: 'movie', phase: 'Part 3' }
+          ]
+        },
+        {
+          id: 'uni_narnia',
+          name: 'The Chronicles of Narnia',
+          tag: 'Fantasy Trilogy • Release Order',
+          industry: 'hollywood',
+          aliases: ['narnia', 'aslan', 'pevensie', 'wardrobe'],
+          desc: 'The Pevensie siblings’ journeys through the magical land of Narnia.',
+          items: [
+            { title: 'The Chronicles of Narnia: The Lion, the Witch and the Wardrobe', year: 2005, type: 'movie', phase: 'Part 1' },
+            { title: 'The Chronicles of Narnia: Prince Caspian', year: 2008, type: 'movie', phase: 'Part 2' },
+            { title: 'The Chronicles of Narnia: The Voyage of the Dawn Treader', year: 2010, type: 'movie', phase: 'Part 3' }
+          ]
+        },
+        {
+          id: 'uni_underworld',
+          name: 'Underworld Saga',
+          tag: 'Dark Fantasy Action • Release Order',
+          industry: 'hollywood',
+          aliases: ['underworld', 'selene', 'lycans', 'vampires'],
+          desc: 'Selene’s centuries-long war between Vampires and Lycans.',
+          items: [
+            { title: 'Underworld', year: 2003, type: 'movie', phase: 'Part 1' },
+            { title: 'Underworld: Evolution', year: 2006, type: 'movie', phase: 'Part 2' },
+            { title: 'Underworld: Rise of the Lycans', year: 2009, type: 'movie', phase: 'Prequel' },
+            { title: 'Underworld: Awakening', year: 2012, type: 'movie', phase: 'Part 4' },
+            { title: 'Underworld: Blood Wars', year: 2016, type: 'movie', phase: 'Part 5' }
+          ]
+        },
+        {
+          id: 'uni_stranger_things',
+          name: 'Stranger Things (Hawkins Universe)',
+          tag: 'Netflix Sci-Fi Horror • Series',
+          industry: 'hollywood',
+          aliases: ['stranger things', 'hawkins', 'upside down', 'eleven', 'vecna'],
+          desc: 'Hawkins, Indiana and the Upside Down across Stranger Things.',
+          items: [
+            { title: 'Stranger Things', year: 2016, type: 'series', phase: 'Main Series (S1–S5)' }
+          ]
+        },
+        {
+          id: 'uni_doctor_who',
+          name: 'Doctor Who (Whoniverse)',
+          tag: 'Sci-Fi TV Universe • Release Order',
+          industry: 'hollywood',
+          aliases: ['doctor who', 'whoniverse', 'tardis', 'torchwood', 'dalek'],
+          desc: 'The modern Whoniverse including Doctor Who, Torchwood, and The Sarah Jane Adventures.',
+          items: [
+            { title: 'Doctor Who', year: 2005, type: 'series', phase: 'Modern Revival' },
+            { title: 'Torchwood', year: 2006, type: 'series', phase: 'Spin-Off' },
+            { title: 'The Sarah Jane Adventures', year: 2007, type: 'series', phase: 'Spin-Off' },
+            { title: 'Doctor Who', year: 2023, type: 'series', phase: 'New Era' }
+          ]
+        },
+        {
+          id: 'uni_money_heist',
+          name: 'Money Heist (La Casa de Papel)',
+          tag: 'Heist Thriller Universe • Release Order',
+          industry: 'hollywood',
+          aliases: ['money heist', 'la casa de papel', 'professor', 'berlin', 'tokyo'],
+          desc: 'The Professor’s global heist universe including Berlin and Money Heist: Korea.',
+          items: [
+            { title: 'Money Heist', year: 2017, type: 'series', phase: 'Original Series' },
+            { title: 'Money Heist: Korea - Joint Economic Area', year: 2022, type: 'series', phase: 'Korea Adaptation' },
+            { title: 'Berlin', year: 2023, type: 'series', phase: 'Prequel Spin-Off' }
+          ]
+        },
+        {
+          id: 'uni_dexter',
+          name: 'Dexter Universe',
+          tag: 'Crime Thriller Universe • Release Order',
+          industry: 'hollywood',
+          aliases: ['dexter', 'dexter morgan', 'new blood', 'original sin'],
+          desc: 'Dexter Morgan’s complete dark passenger timeline.',
+          items: [
+            { title: 'Dexter', year: 2006, type: 'series', phase: 'Original Series' },
+            { title: 'Dexter: New Blood', year: 2021, type: 'series', phase: 'Sequel Miniseries' },
+            { title: 'Dexter: Original Sin', year: 2024, type: 'series', phase: 'Prequel Series' }
+          ]
+        },
+        {
+          id: 'uni_witcher',
+          name: 'The Witcher Universe',
+          tag: 'Dark Fantasy Universe • Release Order',
+          industry: 'hollywood',
+          aliases: ['witcher', 'geralt', 'yennefer', 'ciri', 'vesemir'],
+          desc: 'The Continent across Netflix’s live-action series and animated prequel.',
+          items: [
+            { title: 'The Witcher', year: 2019, type: 'series', phase: 'Main Series' },
+            { title: 'The Witcher: Nightmare of the Wolf', year: 2021, type: 'anime', phase: 'Animated Prequel' },
+            { title: 'The Witcher: Blood Origin', year: 2022, type: 'series', phase: 'Prequel Miniseries' }
+          ]
+        },
+        {
+          id: 'uni_vikings',
+          name: 'Vikings & Valhalla',
+          tag: 'Historical Action Drama • Release Order',
+          industry: 'hollywood',
+          aliases: ['vikings', 'ragnar lothbrok', 'valhalla', 'kattegat'],
+          desc: 'From Ragnar Lothbrok’s raids to a century later in Vikings: Valhalla.',
+          items: [
+            { title: 'Vikings', year: 2013, type: 'series', phase: 'Original Saga' },
+            { title: 'Vikings: Valhalla', year: 2022, type: 'series', phase: 'Sequel Series' }
+          ]
+        },
+        {
+          id: 'uni_sherlock',
+          name: 'Sherlock & Enola Holmes',
+          tag: 'Detective Mystery • Release Order',
+          industry: 'hollywood',
+          aliases: ['sherlock', 'sherlock holmes', 'enola holmes', 'benedict cumberbatch'],
+          desc: 'Modern and Victorian Holmes mysteries across BBC Sherlock and Enola Holmes.',
+          items: [
+            { title: 'Sherlock', year: 2010, type: 'series', phase: 'BBC Series' },
+            { title: 'Enola Holmes', year: 2020, type: 'movie', phase: 'Movie 1' },
+            { title: 'Enola Holmes 2', year: 2022, type: 'movie', phase: 'Movie 2' }
+          ]
+        },
+        {
+          id: 'uni_peaky_blinders',
+          name: 'Peaky Blinders',
+          tag: 'British Crime Saga • Series',
+          industry: 'hollywood',
+          aliases: ['peaky blinders', 'tommy shelby', 'birmingham'],
+          desc: 'Tommy Shelby and the Shelby crime family’s rise in Birmingham.',
+          items: [
+            { title: 'Peaky Blinders', year: 2013, type: 'series', phase: 'Main Series (S1–S6)' }
+          ]
+        },
+        {
+          id: 'uni_dark',
+          name: 'Dark (Winden Time Loop)',
+          tag: 'Sci-Fi Mystery • Series',
+          industry: 'hollywood',
+          aliases: ['dark', 'winden', 'jonas kahnwald', 'sic mundus'],
+          desc: 'Netflix’s mind-bending three-cycle German time-travel masterpiece.',
+          items: [
+            { title: 'Dark', year: 2017, type: 'series', phase: '3-Cycle Series' }
+          ]
+        },
+        {
+          id: 'uni_yellowstone',
+          name: 'Yellowstone (Dutton Ranch)',
+          tag: 'Western Drama Universe • Release Order',
+          industry: 'hollywood',
+          aliases: ['yellowstone', 'dutton', '1883', '1923', 'taylor sheridan'],
+          desc: 'The Dutton family’s generational saga across Yellowstone, 1883, and 1923.',
+          items: [
+            { title: 'Yellowstone', year: 2018, type: 'series', phase: 'Main Series' },
+            { title: '1883', year: 2021, type: 'series', phase: 'Prequel' },
+            { title: '1923', year: 2022, type: 'series', phase: 'Prequel' }
+          ]
+        },
+        {
+          id: 'uni_power',
+          name: 'Power Universe',
+          tag: 'Crime Drama Universe • Release Order',
+          industry: 'hollywood',
+          aliases: ['power', 'ghost', 'tariq', 'kanan', 'tommy egan'],
+          desc: 'The complete Starz Power crime saga and all its Book spin-offs.',
+          items: [
+            { title: 'Power', year: 2014, type: 'series', phase: 'Original Series' },
+            { title: 'Power Book II: Ghost', year: 2020, type: 'series', phase: 'Book II' },
+            { title: 'Power Book III: Raising Kanan', year: 2021, type: 'series', phase: 'Book III' },
+            { title: 'Power Book IV: Force', year: 2022, type: 'series', phase: 'Book IV' }
+          ]
+        },
+        {
+          id: 'uni_bosch',
+          name: 'Bosch Universe',
+          tag: 'Detective Crime Drama • Release Order',
+          industry: 'hollywood',
+          aliases: ['bosch', 'harry bosch', 'bosch legacy'],
+          desc: 'Harry Bosch’s LAPD and private investigator career.',
+          items: [
+            { title: 'Bosch', year: 2014, type: 'series', phase: 'Original Series' },
+            { title: 'Bosch: Legacy', year: 2022, type: 'series', phase: 'Sequel Series' }
+          ]
+        },
+        {
+          id: 'uni_raj_dk',
+          name: 'Raj & DK Spy Universe',
+          tag: 'Indian OTT Action Universe • Release Order',
+          industry: 'bollywood',
+          aliases: ['family man', 'farzi', 'citadel honey bunny', 'raj and dk', 'srikant tiwari'],
+          desc: 'Connected Indian thriller universe linking The Family Man, Farzi, and Citadel: Honey Bunny.',
+          items: [
+            { title: 'The Family Man', year: 2019, type: 'series', phase: 'Core Series' },
+            { title: 'Farzi', year: 2023, type: 'series', phase: 'Shared World' },
+            { title: 'Citadel: Honey Bunny', year: 2024, type: 'series', phase: 'Prequel Spy' }
+          ]
+        },
+        {
+          id: 'uni_don',
+          name: 'Don Franchise',
+          tag: 'Bollywood Action Thriller • Release Order',
+          industry: 'bollywood',
+          aliases: ['don', 'shah rukh khan', 'amitabh bachchan', 'farhan akhtar'],
+          desc: 'Don ko pakadna mushkil hi nahi, namumkin hai — from 1978 to SRK’s Don 2.',
+          items: [
+            { title: 'Don', year: 1978, type: 'movie', phase: 'Classic' },
+            { title: 'Don', year: 2006, type: 'movie', phase: 'Reboot' },
+            { title: 'Don 2', year: 2011, type: 'movie', phase: 'Sequel' }
+          ]
+        },
+        {
+          id: 'uni_housefull',
+          name: 'Housefull Comedy Franchise',
+          tag: 'Bollywood Comedy • Release Order',
+          industry: 'bollywood',
+          aliases: ['housefull', 'akshay kumar', 'riteish deshmukh', 'aakhri pasta'],
+          desc: 'Bollywood’s chaotic multi-starrer comedy franchise.',
+          items: [
+            { title: 'Housefull', year: 2010, type: 'movie', phase: 'Part 1' },
+            { title: 'Housefull 2', year: 2012, type: 'movie', phase: 'Part 2' },
+            { title: 'Housefull 3', year: 2016, type: 'movie', phase: 'Part 3' },
+            { title: 'Housefull 4', year: 2019, type: 'movie', phase: 'Part 4' }
+          ]
+        },
+        {
+          id: 'uni_bhool_bhulaiyaa',
+          name: 'Bhool Bhulaiyaa Franchise',
+          tag: 'Bollywood Horror Comedy • Release Order',
+          industry: 'bollywood',
+          aliases: ['bhool bhulaiyaa', 'manjulika', 'rooh baba', 'akshay kumar', 'kartik aaryan'],
+          desc: 'Manjulika’s haunting legacy across all three Bhool Bhulaiyaa films.',
+          items: [
+            { title: 'Bhool Bhulaiyaa', year: 2007, type: 'movie', phase: 'Part 1' },
+            { title: 'Bhool Bhulaiyaa 2', year: 2022, type: 'movie', phase: 'Part 2' },
+            { title: 'Bhool Bhulaiyaa 3', year: 2024, type: 'movie', phase: 'Part 3' }
+          ]
+        },
+        {
+          id: 'uni_munna_bhai',
+          name: 'Munna Bhai Duology',
+          tag: 'Bollywood Comedy Drama • Release Order',
+          industry: 'bollywood',
+          aliases: ['munna bhai', 'circuit', 'sanjay dutt', 'rajkumar hirani'],
+          desc: 'Munna and Circuit’s legendary Jadoo Ki Jhappi and Gandhigiri classics.',
+          items: [
+            { title: 'Munna Bhai M.B.B.S.', year: 2003, type: 'movie', phase: 'Part 1' },
+            { title: 'Lage Raho Munna Bhai', year: 2006, type: 'movie', phase: 'Part 2' }
+          ]
+        },
+        {
+          id: 'uni_baaghi',
+          name: 'Baaghi Action Franchise',
+          tag: 'Bollywood Martial Arts Action • Release Order',
+          industry: 'bollywood',
+          aliases: ['baaghi', 'ronnie', 'tiger shroff'],
+          desc: 'Ronnie’s high-octane martial arts action trilogy.',
+          items: [
+            { title: 'Baaghi', year: 2016, type: 'movie', phase: 'Part 1' },
+            { title: 'Baaghi 2', year: 2018, type: 'movie', phase: 'Part 2' },
+            { title: 'Baaghi 3', year: 2020, type: 'movie', phase: 'Part 3' }
+          ]
+        },
+        {
+          id: 'uni_race',
+          name: 'Race Thriller Franchise',
+          tag: 'Bollywood Twist Action • Release Order',
+          industry: 'bollywood',
+          aliases: ['race', 'saif ali khan', 'abbas mustan'],
+          desc: 'High-stakes betrayals, fast cars, and twists across all three Race films.',
+          items: [
+            { title: 'Race', year: 2008, type: 'movie', phase: 'Part 1' },
+            { title: 'Race 2', year: 2013, type: 'movie', phase: 'Part 2' },
+            { title: 'Race 3', year: 2018, type: 'movie', phase: 'Part 3' }
+          ]
+        },
+        {
+          id: 'uni_dabangg',
+          name: 'Dabangg (Chulbul Pandey)',
+          tag: 'Bollywood Masala Action • Release Order',
+          industry: 'bollywood',
+          aliases: ['dabangg', 'chulbul pandey', 'salman khan'],
+          desc: 'Robinhood Pandey’s action trilogy.',
+          items: [
+            { title: 'Dabangg', year: 2010, type: 'movie', phase: 'Part 1' },
+            { title: 'Dabangg 2', year: 2012, type: 'movie', phase: 'Part 2' },
+            { title: 'Dabangg 3', year: 2019, type: 'movie', phase: 'Prequel / Part 3' }
+          ]
+        },
+        {
+          id: 'uni_mirzapur',
+          name: 'Mirzapur Crime Saga',
+          tag: 'Indian Crime Series • Release Order',
+          industry: 'bollywood',
+          aliases: ['mirzapur', 'kaleen bhaiya', 'guddu pandit', 'munna bhaiya'],
+          desc: 'The throne of Purvanchal in Amazon Prime’s flagship crime series.',
+          items: [
+            { title: 'Mirzapur', year: 2018, type: 'series', phase: 'Main Series' }
+          ]
+        },
+        {
+          id: 'uni_astraverse',
+          name: 'Astraverse',
+          tag: 'Indian Mythological Sci-Fi • Release Order',
+          industry: 'bollywood',
+          aliases: ['astraverse', 'brahmastra', 'shiva', 'agniastra'],
+          desc: 'Ayan Mukerji’s Astraverse of ancient Indian celestial weapons.',
+          items: [
+            { title: 'Brahmāstra: Part One – Shiva', year: 2022, type: 'movie', phase: 'Part 1' }
+          ]
+        },
+        {
+          id: 'uni_pushpa',
+          name: 'Pushpa Universe',
+          tag: 'South Indian Action Saga • Release Order',
+          industry: 'south',
+          aliases: ['pushpa', 'pushpa raj', 'allu arjun', 'sukumar'],
+          desc: 'Pushpa Raj’s rise from red sandalwood smuggler to syndicate boss.',
+          items: [
+            { title: 'Pushpa: The Rise', year: 2021, type: 'movie', phase: 'Part 1' },
+            { title: 'Pushpa 2: The Rule', year: 2024, type: 'movie', phase: 'Part 2' }
+          ]
+        },
+        {
+          id: 'uni_kantara',
+          name: 'Kantara Universe',
+          tag: 'Folklore Action Saga • Release Order',
+          industry: 'south',
+          aliases: ['kantara', 'rishab shetty', 'panjurli'],
+          desc: 'Rishab Shetty’s visceral folklore universe.',
+          items: [
+            { title: 'Kantara', year: 2022, type: 'movie', phase: 'Original' },
+            { title: 'Kantara: Chapter 1', year: 2025, type: 'movie', phase: 'Prequel' }
+          ]
+        },
+        {
+          id: 'uni_ponniyin_selvan',
+          name: 'Ponniyin Selvan Saga',
+          tag: 'Tamil Historical Epic • Release Order',
+          industry: 'south',
+          aliases: ['ponniyin selvan', 'ps1', 'ps2', 'chola', 'mani ratnam'],
+          desc: 'Mani Ratnam’s two-part Chola dynasty historical epic.',
+          items: [
+            { title: 'Ponniyin Selvan: Part I', year: 2022, type: 'movie', phase: 'Part 1' },
+            { title: 'Ponniyin Selvan: Part II', year: 2023, type: 'movie', phase: 'Part 2' }
+          ]
+        },
+        {
+          id: 'uni_kanchana',
+          name: 'Muni & Kanchana Universe',
+          tag: 'Tamil Horror Comedy • Release Order',
+          industry: 'south',
+          aliases: ['muni', 'kanchana', 'raghava lawrence'],
+          desc: 'Raghava Lawrence’s blockbuster horror-comedy franchise.',
+          items: [
+            { title: 'Muni', year: 2007, type: 'movie', phase: 'Part 1' },
+            { title: 'Kanchana', year: 2011, type: 'movie', phase: 'Part 2' },
+            { title: 'Kanchana 2', year: 2015, type: 'movie', phase: 'Part 3' },
+            { title: 'Kanchana 3', year: 2019, type: 'movie', phase: 'Part 4' }
+          ]
+        },
+        {
+          id: 'uni_karthikeya',
+          name: 'Karthikeya Mystery Saga',
+          tag: 'Telugu Mystery Adventure • Release Order',
+          industry: 'south',
+          aliases: ['karthikeya', 'nikhil siddhartha', 'dwarka'],
+          desc: 'Dr. Karthikeya’s mythological mystery adventures.',
+          items: [
+            { title: 'Karthikeya', year: 2014, type: 'movie', phase: 'Part 1' },
+            { title: 'Karthikeya 2', year: 2022, type: 'movie', phase: 'Part 2' }
+          ]
+        },
+        {
+          id: 'uni_rajamouli_epic',
+          name: 'SS Rajamouli Epic Worlds',
+          tag: 'Pan-India Blockbusters • Release Order',
+          industry: 'south',
+          aliases: ['rajamouli', 'rrr', 'magadheera', 'eega', 'baahubali'],
+          desc: 'SS Rajamouli’s legendary theatrical spectacles.',
+          items: [
+            { title: 'Magadheera', year: 2009, type: 'movie', phase: 'Epic' },
+            { title: 'Eega', year: 2012, type: 'movie', phase: 'Fantasy' },
+            { title: 'Baahubali: The Beginning', year: 2015, type: 'movie', phase: 'Mahishmati 1' },
+            { title: 'Baahubali 2: The Conclusion', year: 2017, type: 'movie', phase: 'Mahishmati 2' },
+            { title: 'RRR', year: 2022, type: 'movie', phase: 'Global Blockbuster' }
+          ]
+        },
+        {
+          id: 'uni_mha',
+          name: 'My Hero Academia Universe',
+          tag: 'Anime Series + Movies • Release Order',
+          industry: 'anime',
+          aliases: ['my hero academia', 'boku no hero', 'deku', 'all might', 'bakugo'],
+          desc: 'Deku’s journey from Quirkless to the greatest hero across series and films.',
+          items: [
+            { title: 'My Hero Academia', year: 2016, type: 'anime', phase: 'Main Series' },
+            { title: 'My Hero Academia: Two Heroes', year: 2018, type: 'anime', phase: 'Movie 1' },
+            { title: 'My Hero Academia: Heroes Rising', year: 2019, type: 'anime', phase: 'Movie 2' },
+            { title: 'My Hero Academia: World Heroes’ Mission', year: 2021, type: 'anime', phase: 'Movie 3' },
+            { title: 'My Hero Academia: You’re Next', year: 2024, type: 'anime', phase: 'Movie 4' }
+          ]
+        },
+        {
+          id: 'uni_jojo',
+          name: 'JoJo’s Bizarre Adventure',
+          tag: 'Anime Parts 1–6 • Release Order',
+          industry: 'anime',
+          aliases: ['jojo', 'jojos bizarre adventure', 'dio', 'jotaro', 'giorno', 'stand'],
+          desc: 'The Joestar bloodline across every animated Part from Phantom Blood to Stone Ocean.',
+          items: [
+            { title: 'JoJo’s Bizarre Adventure', year: 2012, type: 'anime', phase: 'Parts 1–2' },
+            { title: 'JoJo’s Bizarre Adventure: Stardust Crusaders', year: 2014, type: 'anime', phase: 'Part 3' },
+            { title: 'JoJo’s Bizarre Adventure: Diamond Is Unbreakable', year: 2016, type: 'anime', phase: 'Part 4' },
+            { title: 'JoJo’s Bizarre Adventure: Golden Wind', year: 2018, type: 'anime', phase: 'Part 5' },
+            { title: 'JoJo’s Bizarre Adventure: Stone Ocean', year: 2021, type: 'anime', phase: 'Part 6' }
+          ]
+        },
+        {
+          id: 'uni_fate',
+          name: 'Fate / Type-Moon Universe',
+          tag: 'Anime Series + Film Trilogy • Release Order',
+          industry: 'anime',
+          aliases: ['fate', 'fate stay night', 'fate zero', 'unlimited blade works', 'saber', 'gilgamesh'],
+          desc: 'The Holy Grail Wars across Fate/Zero, Unlimited Blade Works, Heaven’s Feel, and Grand Order.',
+          items: [
+            { title: 'Fate/Zero', year: 2011, type: 'anime', phase: '4th Grail War' },
+            { title: 'Fate/stay night: Unlimited Blade Works', year: 2014, type: 'anime', phase: 'UBW Route' },
+            { title: 'Fate/Apocrypha', year: 2017, type: 'anime', phase: 'Great Grail War' },
+            { title: 'Fate/stay night: Heaven’s Feel I. Presage Flower', year: 2017, type: 'anime', phase: 'HF Part 1' },
+            { title: 'Fate/stay night: Heaven’s Feel II. Lost Butterfly', year: 2019, type: 'anime', phase: 'HF Part 2' },
+            { title: 'Fate/stay night: Heaven’s Feel III. Spring Song', year: 2020, type: 'anime', phase: 'HF Part 3' },
+            { title: 'Fate/Grand Order: Absolute Demonic Front – Babylonia', year: 2019, type: 'anime', phase: 'Grand Order' }
+          ]
+        },
+        {
+          id: 'uni_pokemon',
+          name: 'Pokémon Universe',
+          tag: 'Anime + Live-Action • Release Order',
+          industry: 'anime',
+          aliases: ['pokemon', 'pikachu', 'ash ketchum', 'detective pikachu'],
+          desc: 'Ash Ketchum’s journey, Pokémon Horizons, and Detective Pikachu.',
+          items: [
+            { title: 'Pokémon', year: 1997, type: 'anime', phase: 'Original Series' },
+            { title: 'Pokémon the First Movie: Mewtwo Strikes Back', year: 1998, type: 'anime', phase: 'Movie 1' },
+            { title: 'Pokémon Detective Pikachu', year: 2019, type: 'movie', phase: 'Live-Action' },
+            { title: 'Pokémon Horizons: The Series', year: 2023, type: 'anime', phase: 'New Era' }
+          ]
+        },
+        {
+          id: 'uni_gundam',
+          name: 'Mobile Suit Gundam Universe',
+          tag: 'Mecha Anime Saga • Release Order',
+          industry: 'anime',
+          aliases: ['gundam', 'mobile suit gundam', 'unicorn', 'iron blooded orphans', 'witch from mercury'],
+          desc: 'Key pillars of the Universal Century and alternate Gundam timelines.',
+          items: [
+            { title: 'Mobile Suit Gundam', year: 1979, type: 'anime', phase: 'UC 0079' },
+            { title: 'Mobile Suit Zeta Gundam', year: 1985, type: 'anime', phase: 'UC 0087' },
+            { title: 'Mobile Suit Gundam Unicorn', year: 2010, type: 'anime', phase: 'UC 0096' },
+            { title: 'Mobile Suit Gundam: Iron-Blooded Orphans', year: 2015, type: 'anime', phase: 'Post Disaster' },
+            { title: 'Mobile Suit Gundam: The Witch from Mercury', year: 2022, type: 'anime', phase: 'Ad Stella' }
+          ]
+        },
+        {
+          id: 'uni_fmab',
+          name: 'Fullmetal Alchemist',
+          tag: 'Anime Classic • Release Order',
+          industry: 'anime',
+          aliases: ['fullmetal alchemist', 'fmab', 'edward elric', 'alphonse'],
+          desc: 'Edward and Alphonse Elric’s quest for the Philosopher’s Stone.',
+          items: [
+            { title: 'Fullmetal Alchemist', year: 2003, type: 'anime', phase: '2003 Series' },
+            { title: 'Fullmetal Alchemist the Movie: Conqueror of Shamballa', year: 2005, type: 'anime', phase: 'Movie' },
+            { title: 'Fullmetal Alchemist: Brotherhood', year: 2009, type: 'anime', phase: 'Canon Series' }
+          ]
+        },
+        {
+          id: 'uni_hunter',
+          name: 'Hunter × Hunter',
+          tag: 'Shonen Anime • Release Order',
+          industry: 'anime',
+          aliases: ['hunter x hunter', 'hxh', 'gon', 'killua', 'hisoka'],
+          desc: 'Gon Freecss’s Hunter journey across the 1999 and 2011 adaptations.',
+          items: [
+            { title: 'Hunter × Hunter', year: 1999, type: 'anime', phase: '1999 Classic' },
+            { title: 'Hunter × Hunter', year: 2011, type: 'anime', phase: '2011 Definitive' }
+          ]
+        },
+        {
+          id: 'uni_chainsaw_man',
+          name: 'Chainsaw Man Universe',
+          tag: 'Dark Fantasy Anime • Release Order',
+          industry: 'anime',
+          aliases: ['chainsaw man', 'denji', 'makima', 'pochita', 'reze'],
+          desc: 'Denji’s devil-hunting chaos in MAPPA’s Chainsaw Man.',
+          items: [
+            { title: 'Chainsaw Man', year: 2022, type: 'anime', phase: 'Season 1' },
+            { title: 'Chainsaw Man – The Movie: Reze Arc', year: 2025, type: 'anime', phase: 'Reze Arc Film' }
+          ]
+        },
+        {
+          id: 'uni_solo_leveling',
+          name: 'Solo Leveling',
+          tag: 'Action Fantasy Anime • Release Order',
+          industry: 'anime',
+          aliases: ['solo leveling', 'sung jinwoo', 'arise', 'shadow monarch'],
+          desc: 'Sung Jinwoo’s rise from the Weakest Hunter to the Shadow Monarch.',
+          items: [
+            { title: 'Solo Leveling', year: 2024, type: 'anime', phase: 'Season 1' }
+          ]
+        },
+        {
+          id: 'uni_evangelion',
+          name: 'Neon Genesis Evangelion',
+          tag: 'Mecha Psychological Anime • Release Order',
+          industry: 'anime',
+          aliases: ['evangelion', 'nge', 'shinji', 'asuka', 'rei', 'rebuild'],
+          desc: 'Hideaki Anno’s iconic series, The End of Evangelion, and the four Rebuild films.',
+          items: [
+            { title: 'Neon Genesis Evangelion', year: 1995, type: 'anime', phase: 'TV Series' },
+            { title: 'The End of Evangelion', year: 1997, type: 'anime', phase: 'Finale Film' },
+            { title: 'Evangelion: 1.0 You Are (Not) Alone', year: 2007, type: 'anime', phase: 'Rebuild 1' },
+            { title: 'Evangelion: 2.0 You Can (Not) Advance', year: 2009, type: 'anime', phase: 'Rebuild 2' },
+            { title: 'Evangelion: 3.0 You Can (Not) Redo', year: 2012, type: 'anime', phase: 'Rebuild 3' },
+            { title: 'Evangelion: 3.0+1.0 Thrice Upon a Time', year: 2021, type: 'anime', phase: 'Rebuild 4' }
+          ]
+        },
+        {
+          id: 'uni_shrek',
+          name: 'Shrek & Puss in Boots Universe',
+          tag: 'DreamWorks Animation • Release Order',
+          industry: 'hollywood',
+          aliases: ['shrek', 'puss in boots', 'donkey', 'far far away'],
+          desc: 'Far Far Away’s complete animated universe including The Last Wish.',
+          items: [
+            { title: 'Shrek', year: 2001, type: 'cartoon', phase: 'Part 1' },
+            { title: 'Shrek 2', year: 2004, type: 'cartoon', phase: 'Part 2' },
+            { title: 'Shrek the Third', year: 2007, type: 'cartoon', phase: 'Part 3' },
+            { title: 'Shrek Forever After', year: 2010, type: 'cartoon', phase: 'Part 4' },
+            { title: 'Puss in Boots', year: 2011, type: 'cartoon', phase: 'Spin-Off 1' },
+            { title: 'Puss in Boots: The Last Wish', year: 2022, type: 'cartoon', phase: 'Spin-Off 2' }
+          ]
+        },
+        {
+          id: 'uni_despicable_me',
+          name: 'Despicable Me & Minions',
+          tag: 'Illumination Animated Saga • Release Order',
+          industry: 'hollywood',
+          aliases: ['despicable me', 'minions', 'gru', 'illumination'],
+          desc: 'Gru and the Minions across all six animated features.',
+          items: [
+            { title: 'Despicable Me', year: 2010, type: 'cartoon', phase: 'Part 1' },
+            { title: 'Despicable Me 2', year: 2013, type: 'cartoon', phase: 'Part 2' },
+            { title: 'Minions', year: 2015, type: 'cartoon', phase: 'Prequel' },
+            { title: 'Despicable Me 3', year: 2017, type: 'cartoon', phase: 'Part 3' },
+            { title: 'Minions: The Rise of Gru', year: 2022, type: 'cartoon', phase: 'Prequel 2' },
+            { title: 'Despicable Me 4', year: 2024, type: 'cartoon', phase: 'Part 4' }
+          ]
+        },
+        {
+          id: 'uni_tmnt',
+          name: 'Teenage Mutant Ninja Turtles (TMNT)',
+          tag: 'Animated Series + Movies • Release Order',
+          industry: 'hollywood',
+          aliases: ['tmnt', 'ninja turtles', 'leonardo', 'michelangelo', 'shredder'],
+          desc: 'Every major animated era of the Heroes in a Half Shell.',
+          items: [
+            { title: 'Teenage Mutant Ninja Turtles', year: 1987, type: 'cartoon', phase: '1987 Classic' },
+            { title: 'Teenage Mutant Ninja Turtles', year: 2003, type: 'cartoon', phase: '2003 Series' },
+            { title: 'Teenage Mutant Ninja Turtles', year: 2012, type: 'cartoon', phase: 'Nickelodeon' },
+            { title: 'Rise of the Teenage Mutant Ninja Turtles', year: 2018, type: 'cartoon', phase: 'Rise Era' },
+            { title: 'Teenage Mutant Ninja Turtles: Mutant Mayhem', year: 2023, type: 'cartoon', phase: 'Movie' }
+          ]
+        },
+        {
+          id: 'uni_marvel_90s',
+          name: '90s Marvel Animated Universe',
+          tag: 'Classic Cartoons + Revival • Release Order',
+          industry: 'hollywood',
+          aliases: ['x-men 97', 'spider-man animated', 'x-men tas', 'marvel animated'],
+          desc: 'The beloved 90s Marvel Saturday morning universe through X-Men ’97.',
+          items: [
+            { title: 'X-Men: The Animated Series', year: 1992, type: 'cartoon', phase: '1992 Classic' },
+            { title: 'Spider-Man: The Animated Series', year: 1994, type: 'cartoon', phase: '1994 Classic' },
+            { title: 'X-Men ’97', year: 2024, type: 'cartoon', phase: 'Revival' }
+          ]
+        },
+        {
+          id: 'uni_ice_age',
+          name: 'Ice Age Saga',
+          tag: 'Animated Adventure • Release Order',
+          industry: 'hollywood',
+          aliases: ['ice age', 'scrat', 'manny', 'sid', 'diego'],
+          desc: 'Manny, Sid, Diego, and Scrat across all five Ice Age films.',
+          items: [
+            { title: 'Ice Age', year: 2002, type: 'cartoon', phase: 'Part 1' },
+            { title: 'Ice Age: The Meltdown', year: 2006, type: 'cartoon', phase: 'Part 2' },
+            { title: 'Ice Age: Dawn of the Dinosaurs', year: 2009, type: 'cartoon', phase: 'Part 3' },
+            { title: 'Ice Age: Continental Drift', year: 2012, type: 'cartoon', phase: 'Part 4' },
+            { title: 'Ice Age: Collision Course', year: 2016, type: 'cartoon', phase: 'Part 5' }
+          ]
+        },
+        {
+          id: 'uni_incredibles',
+          name: 'The Incredibles',
+          tag: 'Pixar Superhero Duology • Release Order',
+          industry: 'hollywood',
+          aliases: ['incredibles', 'mr incredible', 'elastigirl', 'frozone'],
+          desc: 'The Parr family’s Pixar superhero adventures.',
+          items: [
+            { title: 'The Incredibles', year: 2004, type: 'cartoon', phase: 'Part 1' },
+            { title: 'Incredibles 2', year: 2018, type: 'cartoon', phase: 'Part 2' }
+          ]
+        },
+        {
+          id: 'uni_cars',
+          name: 'Cars World',
+          tag: 'Pixar Animated Trilogy • Release Order',
+          industry: 'hollywood',
+          aliases: ['cars', 'lightning mcqueen', 'mater', 'radiator springs'],
+          desc: 'Lightning McQueen’s Piston Cup journey across Radiator Springs and beyond.',
+          items: [
+            { title: 'Cars', year: 2006, type: 'cartoon', phase: 'Part 1' },
+            { title: 'Cars 2', year: 2011, type: 'cartoon', phase: 'Part 2' },
+            { title: 'Cars 3', year: 2017, type: 'cartoon', phase: 'Part 3' }
+          ]
+        },
+        {
+          id: 'uni_madagascar',
+          name: 'Madagascar & Penguins',
+          tag: 'DreamWorks Animation • Release Order',
+          industry: 'hollywood',
+          aliases: ['madagascar', 'penguins of madagascar', 'alex', 'marty', 'skipper'],
+          desc: 'From Central Park Zoo to Madagascar and the Penguins’ solo mission.',
+          items: [
+            { title: 'Madagascar', year: 2005, type: 'cartoon', phase: 'Part 1' },
+            { title: 'Madagascar: Escape 2 Africa', year: 2008, type: 'cartoon', phase: 'Part 2' },
+            { title: 'Madagascar 3: Europe’s Most Wanted', year: 2012, type: 'cartoon', phase: 'Part 3' },
+            { title: 'Penguins of Madagascar', year: 2014, type: 'cartoon', phase: 'Spin-Off' }
+          ]
+        },
+        {
+          id: 'uni_scooby_doo',
+          name: 'Scooby-Doo Mystery Universe',
+          tag: 'Classic Animation • Release Order',
+          industry: 'hollywood',
+          aliases: ['scooby doo', 'mystery inc', 'shaggy', 'velma'],
+          desc: 'Mystery Inc.’s iconic animated runs from 1969 to Mystery Incorporated.',
+          items: [
+            { title: 'Scooby-Doo, Where Are You!', year: 1969, type: 'cartoon', phase: '1969 Classic' },
+            { title: 'Scooby-Doo! Mystery Incorporated', year: 2010, type: 'cartoon', phase: 'Modern Classic' },
+            { title: 'Scoob!', year: 2020, type: 'cartoon', phase: 'Animated Film' }
+          ]
+        },
+        {
+          id: 'uni_arcane',
+          name: 'Arcane (League of Legends)',
+          tag: 'Animated Steampunk Epic • Series',
+          industry: 'hollywood',
+          aliases: ['arcane', 'jinx', 'vi', 'piltover', 'zaun', 'league of legends'],
+          desc: 'Piltover and Zaun’s masterpiece animated saga following Vi and Jinx.',
+          items: [
+            { title: 'Arcane', year: 2021, type: 'cartoon', phase: 'Main Series (S1–S2)' }
           ]
         }
       ];
@@ -3993,19 +5632,102 @@
         }
       }
 
+      async function openTmdbTvUniverse(tvId, fallbackName) {
+        const m = document.getElementById('universeModal');
+        const box = document.getElementById('universeModalContent');
+        universeFilterTab = 'all';
+        universeSortOrder = 'release';
+        m?.classList.remove('hidden');
+        m?.classList.add('flex');
+        if (box) box.innerHTML = `<div class="text-center py-14 text-xs text-cinema-gold animate-pulse">Loading ${escHtml(fallbackName || 'TV Series')} Seasons &amp; Specials from TMDB...</div>`;
+        if (!state.tmdbKey) {
+          if (box) box.innerHTML = `<div class="text-center py-12 text-xs text-amber-300">Connect your free TMDB key (top right) to load full TV series timelines!</div>`;
+          return;
+        }
+        try {
+          const res = await fetch(`https://api.themoviedb.org/3/tv/${encodeURIComponent(tvId)}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+          if (!res.ok) throw new Error('TMDB TV fetch failed');
+          const data = await res.json();
+          const showName = data.name || fallbackName || 'TV Series Universe';
+          const seasons = (data.seasons || []).slice().sort((a, b) => {
+            if (a.season_number === 0) return 1;
+            if (b.season_number === 0) return -1;
+            return (a.season_number || 0) - (b.season_number || 0);
+          });
+          const items = seasons.map(s => ({
+            title: `${showName}: ${s.name || ('Season ' + s.season_number)}`,
+            year: Number((s.air_date || data.first_air_date || '').slice(0, 4)) || '',
+            type: 'series',
+            phase: `${s.episode_count || '?'} Episodes`,
+            poster: s.poster_path ? `https://image.tmdb.org/t/p/w500${s.poster_path}` : (data.poster_path ? `https://image.tmdb.org/t/p/w500${data.poster_path}` : ''),
+            tmdbId: tvId
+          }));
+          if (!items.length) {
+            items.push({
+              title: showName,
+              year: Number((data.first_air_date || '').slice(0, 4)) || '',
+              type: 'series',
+              phase: `${data.number_of_seasons || 1} Seasons`,
+              poster: data.poster_path ? `https://image.tmdb.org/t/p/w500${data.poster_path}` : '',
+              tmdbId: tvId
+            });
+          }
+          activeUniverseData = {
+            id: 'tmdb_tv_' + tvId,
+            name: showName,
+            desc: data.overview || `Complete ${showName} season-by-season release order.`,
+            items
+          };
+          renderUniverseModalBody();
+        } catch (e) {
+          if (box) box.innerHTML = `<div class="text-center py-12 text-xs text-rose-400">Could not load TV series details right now.</div>`;
+        }
+      }
+
       let uniHubSearchTimer = null;
       let uniHubSearchSeq = 0;
+      let uniIndustryFilter = 'all';
+      let uniFormatFilter = 'all';
+
+      function inferUniverseIndustry(u) {
+        if (u.industry) return u.industry;
+        if (u.id === 'uni_yrf' || u.id === 'uni_maddock' || u.id === 'uni_cop') return 'bollywood';
+        if (u.id === 'uni_lcu' || u.id === 'uni_neel') return 'south';
+        if (u.items.every(x => x.type === 'anime')) return 'anime';
+        return 'hollywood';
+      }
 
       function renderUniversesView() {
+        document.querySelectorAll('.uni-ind-btn').forEach(b => {
+          const on = b.getAttribute('data-uni-ind') === uniIndustryFilter;
+          b.className = on
+            ? 'uni-ind-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-red text-white border border-cinema-red transition'
+            : 'uni-ind-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition';
+        });
+        document.querySelectorAll('.uni-fmt-btn').forEach(b => {
+          const on = b.getAttribute('data-uni-fmt') === uniFormatFilter;
+          b.className = on
+            ? 'uni-fmt-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black border border-cinema-gold transition'
+            : 'uni-fmt-btn px-3 py-1 rounded-full text-[11px] font-bold bg-obsidian-950 text-zinc-300 border border-white/15 hover:text-white transition';
+        });
         const grid = document.getElementById('universeHubCuratedGrid');
         if (!grid) return;
         const watchedSet = new Set(state.vault.filter(v => v.status === 'watched').map(v => v.title.toLowerCase()));
-        grid.innerHTML = CURATED_UNIVERSES.map(u => {
+        const filteredUnis = CURATED_UNIVERSES.filter(u => {
+          if (uniIndustryFilter !== 'all' && inferUniverseIndustry(u) !== uniIndustryFilter) return false;
+          if (uniFormatFilter !== 'all' && !u.items.some(it => it.type === uniFormatFilter)) return false;
+          return true;
+        });
+        if (!filteredUnis.length) {
+          grid.innerHTML = '<div class="col-span-full text-center py-8 text-xs text-zinc-400">No shared universes match that combination — try switching Industry or Format above, or search any title live!</div>';
+          return;
+        }
+        grid.innerHTML = filteredUnis.map(u => {
           const total = u.items.length;
           const done = u.items.filter(it => watchedSet.has(it.title.toLowerCase())).length;
           const pct = total ? Math.round((done / total) * 100) : 0;
           const mCount = u.items.filter(x => x.type === 'movie').length;
-          const tvCount = u.items.filter(x => x.type === 'series' || x.type === 'anime').length;
+          const tvCount = u.items.filter(x => x.type === 'series' || x.type === 'anime' || x.type === 'cartoon').length;
           const previewTitles = u.items.slice(0, 3).map(x => x.title).join(' · ');
           return `<button type="button" data-hub-curated-uni="${u.id}" class="hub-uni-card group text-left rounded-2xl p-4 bg-obsidian-900/90 hover:bg-obsidian-800/90 border border-white/10 hover:border-cinema-gold/55 transition flex flex-col justify-between gap-3">
             <div class="space-y-1.5">
@@ -4049,14 +5771,28 @@
         box.innerHTML = `<div class="col-span-full text-xs text-cinema-gold py-3 animate-pulse">Searching universes &amp; live TMDB franchises for “${escHtml(q)}”...</div>`;
 
         let tmdbCols = [];
+        let tmdbTvs = [];
         if (state.tmdbKey) {
-          try {
-            const res = await fetch(`https://api.themoviedb.org/3/search/collection?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(q)}`);
-            if (res.ok) {
-              const json = await res.json();
-              tmdbCols = (json.results || []).slice(0, 12);
-            }
-          } catch (e) {}
+          await Promise.all([
+            (async () => {
+              try {
+                const res = await fetch(`https://api.themoviedb.org/3/search/collection?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(q)}`);
+                if (res.ok) {
+                  const json = await res.json();
+                  tmdbCols = (json.results || []).slice(0, 8);
+                }
+              } catch (e) {}
+            })(),
+            (async () => {
+              try {
+                const tRes = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(q)}`);
+                if (tRes.ok) {
+                  const tJson = await tRes.json();
+                  tmdbTvs = (tJson.results || []).slice(0, 6);
+                }
+              } catch (e) {}
+            })()
+          ]);
         }
 
         if (seq !== uniHubSearchSeq) return;
@@ -4069,6 +5805,20 @@
               <div class="text-[10px] text-cinema-gold truncate">${u.items.length} Movies &amp; Shows · Release Order</div>
             </div>
             <span class="px-2 py-0.5 rounded-full bg-cinema-gold text-black text-[9px] font-black uppercase shrink-0">UNIVERSE</span>
+          </button>`);
+        });
+        tmdbTvs.forEach(tv => {
+          if (!tv?.id || !tv?.name) return;
+          const yr = (tv.first_air_date || '').slice(0, 4);
+          cards.push(`<button type="button" data-hub-tmdb-tv="${tv.id}" data-hub-tmdb-name="${escHtml(tv.name)}" class="hub-tmdb-tv-card text-left flex items-center gap-3 p-3 rounded-2xl bg-obsidian-950/90 hover:bg-sky-500/15 border border-sky-400/25 hover:border-sky-400/60 transition">
+            <div class="w-10 h-14 rounded-lg overflow-hidden bg-obsidian-900 border border-white/15 shrink-0 flex items-center justify-center text-xs font-bold text-sky-400">
+              ${tv.poster_path ? `<img src="https://image.tmdb.org/t/p/w185${tv.poster_path}" alt="${escHtml(tv.name)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />` : '📺'}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-extrabold text-white truncate">${escHtml(tv.name)}</div>
+              <div class="text-[10px] text-zinc-400 truncate">${yr ? yr + ' · ' : ''}TMDB TV Series · All Seasons</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[9px] font-black uppercase shrink-0">TV SERIES</span>
           </button>`);
         });
         tmdbCols.forEach(col => {
@@ -13438,9 +15188,26 @@
           if (v.length >= 2) uniHubSearchTimer = setTimeout(runUniverseHubSearch, 300);
         });
         document.getElementById('view-universes')?.addEventListener('click', e => {
+          const indBtn = e.target.closest('.uni-ind-btn');
+          if (indBtn) {
+            uniIndustryFilter = indBtn.getAttribute('data-uni-ind') || 'all';
+            renderUniversesView();
+            return;
+          }
+          const fmtBtn = e.target.closest('.uni-fmt-btn');
+          if (fmtBtn) {
+            uniFormatFilter = fmtBtn.getAttribute('data-uni-fmt') || 'all';
+            renderUniversesView();
+            return;
+          }
           const cur = e.target.closest('.hub-uni-card');
           if (cur) {
             openCuratedUniverse(cur.getAttribute('data-hub-curated-uni'));
+            return;
+          }
+          const tvCard = e.target.closest('.hub-tmdb-tv-card');
+          if (tvCard) {
+            openTmdbTvUniverse(tvCard.getAttribute('data-hub-tmdb-tv'), tvCard.getAttribute('data-hub-tmdb-name'));
             return;
           }
           const col = e.target.closest('.hub-tmdb-col-card');
