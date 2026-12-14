@@ -506,7 +506,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v47</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v48</div>
         </div>
       </button>
 
@@ -1607,6 +1607,15 @@
           <button type="button" data-galaxy-filter="anime" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">⚡ Anime</button>
           <button type="button" data-galaxy-filter="cartoon" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white">🎨 Cartoons</button>
           <button type="button" data-galaxy-filter="doc" class="galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-amber-400/35 text-amber-300 hover:text-white">🌍 Nat Geo &amp; Discovery</button>
+          <select id="galaxyIndustrySelect" aria-label="Filter Galaxy by Cinema Industry" class="px-3 py-1 rounded-full text-xs font-extrabold bg-obsidian-900 border border-cinema-gold/45 text-cinema-gold focus:outline-none focus:border-cinema-gold cursor-pointer">
+            <option value="all">🌍 All Cinema</option>
+            <option value="bollywood">🇮🇳 Bollywood</option>
+            <option value="hollywood">🇺🇸 Hollywood</option>
+            <option value="south">🔥 South Indian</option>
+            <option value="korean">🇰🇷 Korean</option>
+            <option value="japanese">🇯🇵 Japanese</option>
+            <option value="european">🇪🇸 European &amp; Spanish</option>
+          </select>
           <button type="button" id="galaxyShuffleBtn" class="px-3.5 py-1 rounded-full text-xs font-black bg-cinema-gold hover:bg-amber-400 text-black transition ml-1">↻ Spawn Fresh</button>
         </div>
       </section>
@@ -14915,11 +14924,43 @@
         { title: 'Dune: Part Two', type: 'movie', galaxyCat: 'movie', year: 2024, rating: 8.8, genres: ['Sci-Fi', 'Adventure', 'Action'], synopsis: 'Paul Atreides unites with Chani and the Fremen while seeking revenge against House Harkonnen.' },
         { title: 'Breaking Bad', type: 'series', galaxyCat: 'series', year: 2008, rating: 9.9, genres: ['Crime', 'Drama', 'Thriller'], synopsis: 'A high school chemistry teacher turns to manufacturing meth to secure his family\'s future.' },
         { title: 'Mirzapur', type: 'series', galaxyCat: 'series', year: 2018, rating: 8.4, genres: ['Crime', 'Action', 'Thriller'], synopsis: 'A shocking incident drags two brothers into the lawless empire of Kaleen Bhaiya.' },
-        { title: 'Panchayat', type: 'series', galaxyCat: 'series', year: 2020, rating: 9.0, genres: ['Comedy', 'Drama', 'Feel-Good'], synopsis: 'An engineering graduate reluctantly takes a job as a panchayat secretary in a remote village.' },
-        { title: 'Stranger Things', type: 'series', galaxyCat: 'series', year: 2016, rating: 8.7, genres: ['Sci-Fi', 'Horror', 'Mystery'], synopsis: 'Kids in Hawkins uncover a secret government lab and the terrifying Upside Down.' }
+        { title: 'Panchayat', type: 'series', galaxyCat: 'series', industry: 'bollywood', year: 2020, rating: 9.0, genres: ['Comedy', 'Drama', 'Feel-Good'], synopsis: 'An engineering graduate reluctantly takes a job as a panchayat secretary in a remote village.' },
+        { title: 'Stranger Things', type: 'series', galaxyCat: 'series', industry: 'hollywood', year: 2016, rating: 8.7, genres: ['Sci-Fi', 'Horror', 'Mystery'], synopsis: 'Kids in Hawkins uncover a secret government lab and the terrifying Upside Down.' },
+        // 🔥 South Indian Cinema
+        { title: 'RRR', type: 'movie', galaxyCat: 'movie', industry: 'south', year: 2022, rating: 8.8, genres: ['Action', 'Drama', 'South Indian'], synopsis: 'Two legendary Indian revolutionaries forge an unstoppable bond against British rule.' },
+        { title: 'Baahubali 2: The Conclusion', type: 'movie', galaxyCat: 'movie', industry: 'south', year: 2017, rating: 8.7, genres: ['Action', 'Epic', 'South Indian'], synopsis: 'Amarendra Baahubali’s son learns his royal heritage and rises to reclaim Mahishmati.' },
+        { title: 'K.G.F: Chapter 2', type: 'movie', galaxyCat: 'movie', industry: 'south', year: 2022, rating: 8.4, genres: ['Action', 'Crime', 'South Indian'], synopsis: 'Rocky Bhai defends his gold empire against political rivals and ruthless enforcers.' },
+        { title: 'Kantara', type: 'movie', galaxyCat: 'movie', industry: 'south', year: 2022, rating: 8.3, genres: ['Action', 'Folklore', 'South Indian'], synopsis: 'A fiery villager clashes with forest officers as ancient guardian spirits awaken.' },
+        { title: 'Vikram', type: 'movie', galaxyCat: 'movie', industry: 'south', year: 2022, rating: 8.3, genres: ['Action', 'Thriller', 'South Indian'], synopsis: 'A masked vigilante investigation pulls a black-ops legend into a cartel war.' },
+        { title: 'Pushpa: The Rise', type: 'movie', galaxyCat: 'movie', industry: 'south', year: 2021, rating: 7.6, genres: ['Action', 'Crime', 'South Indian'], synopsis: 'A fearless laborer rises through the red sandalwood smuggling syndicate.' },
+        { title: 'Maharaja', type: 'movie', galaxyCat: 'movie', industry: 'south', year: 2024, rating: 8.5, genres: ['Thriller', 'Mystery', 'South Indian'], synopsis: 'A quiet barber’s obsessive hunt for a stolen iron dustbin hides a shattering twist.' },
+        { title: 'Aavesham', type: 'movie', galaxyCat: 'movie', industry: 'south', year: 2024, rating: 8.0, genres: ['Action', 'Comedy', 'South Indian'], synopsis: 'College freshmen recruit an eccentric local gangster to settle a campus score.' },
+        // 🇰🇷 Korean Cinema & K-Drama
+        { title: 'Parasite', type: 'movie', galaxyCat: 'movie', industry: 'korean', year: 2019, rating: 8.5, genres: ['Thriller', 'Drama', 'Korean'], synopsis: 'A struggling family infiltrates a wealthy household with darkly unpredictable consequences.' },
+        { title: 'Oldboy', type: 'movie', galaxyCat: 'movie', industry: 'korean', year: 2003, rating: 8.4, genres: ['Thriller', 'Mystery', 'Korean'], synopsis: 'Imprisoned for 15 years without explanation, a man gets 5 days to uncover why.' },
+        { title: 'Train to Busan', type: 'movie', galaxyCat: 'movie', industry: 'korean', year: 2016, rating: 7.6, genres: ['Action', 'Horror', 'Korean'], synopsis: 'Passengers fight to survive a sudden zombie outbreak aboard a speeding bullet train.' },
+        { title: 'Memories of Murder', type: 'movie', galaxyCat: 'movie', industry: 'korean', year: 2003, rating: 8.1, genres: ['Crime', 'Mystery', 'Korean'], synopsis: 'Two detectives clash while hunting South Korea’s first recorded serial killer.' },
+        { title: 'Squid Game', type: 'series', galaxyCat: 'series', industry: 'korean', year: 2021, rating: 8.0, genres: ['Thriller', 'Drama', 'Korean'], synopsis: 'Debt-ridden contestants risk their lives in deadly childhood games for 45.6 billion won.' },
+        { title: 'All of Us Are Dead', type: 'series', galaxyCat: 'series', industry: 'korean', year: 2022, rating: 7.5, genres: ['Horror', 'Action', 'Korean'], synopsis: 'High school students trapped in a zombie virus epicenter fight for survival.' },
+        { title: 'Vincenzo', type: 'series', galaxyCat: 'series', industry: 'korean', year: 2021, rating: 8.4, genres: ['Crime', 'Comedy', 'Korean'], synopsis: 'A Korean-Italian mafia consigliere brings ruthless justice to a corrupt conglomerate.' },
+        { title: 'Kingdom', type: 'series', galaxyCat: 'series', industry: 'korean', year: 2019, rating: 8.3, genres: ['Horror', 'Historical', 'Korean'], synopsis: 'A Joseon crown prince investigates a mysterious plague turning the dead into monsters.' },
+        // 🇯🇵 Japanese Cinema
+        { title: 'Godzilla Minus One', type: 'movie', galaxyCat: 'movie', industry: 'japanese', year: 2023, rating: 8.3, genres: ['Sci-Fi', 'Action', 'Japanese'], synopsis: 'Postwar Japan faces a towering nuclear nightmare as a scarred pilot seeks redemption.' },
+        { title: 'Spirited Away', type: 'movie', galaxyCat: 'movie', industry: 'japanese', year: 2001, rating: 8.6, genres: ['Animation', 'Fantasy', 'Japanese'], synopsis: 'Young Chihiro enters a magical spirit world to rescue her transformed parents.' },
+        { title: 'Your Name', type: 'movie', galaxyCat: 'movie', industry: 'japanese', year: 2016, rating: 8.4, genres: ['Animation', 'Romance', 'Japanese'], synopsis: 'Two strangers mysteriously swap bodies across distance and time.' },
+        { title: 'Seven Samurai', type: 'movie', galaxyCat: 'movie', industry: 'japanese', year: 1954, rating: 8.6, genres: ['Action', 'Classic', 'Japanese'], synopsis: 'A desperate farming village hires seven masterless samurai to fend off bandits.' },
+        { title: 'Alice in Borderland', type: 'series', galaxyCat: 'series', industry: 'japanese', year: 2020, rating: 7.8, genres: ['Sci-Fi', 'Thriller', 'Japanese'], synopsis: 'Players stranded in an empty Tokyo must beat lethal card-suit survival games.' },
+        // 🇪🇸 European & Spanish Cinema
+        { title: 'Money Heist', type: 'series', galaxyCat: 'series', industry: 'european', year: 2017, rating: 8.2, genres: ['Crime', 'Thriller', 'Spanish'], synopsis: 'The Professor leads a crew in red jumpsuits to pull off Spain’s biggest heists.' },
+        { title: 'Dark', type: 'series', galaxyCat: 'series', industry: 'european', year: 2017, rating: 8.7, genres: ['Sci-Fi', 'Mystery', 'German'], synopsis: 'A missing child in a German town unravels a four-family time-travel conspiracy.' },
+        { title: 'The Platform', type: 'movie', galaxyCat: 'movie', industry: 'european', year: 2019, rating: 7.0, genres: ['Sci-Fi', 'Thriller', 'Spanish'], synopsis: 'Inside a vertical prison, food descends level by level, testing human survival.' },
+        { title: 'Pan’s Labyrinth', type: 'movie', galaxyCat: 'movie', industry: 'european', year: 2006, rating: 8.2, genres: ['Fantasy', 'Drama', 'Spanish'], synopsis: 'In post-Civil War Spain, young Ofelia discovers a dark mythical labyrinth.' },
+        { title: 'All Quiet on the Western Front', type: 'movie', galaxyCat: 'movie', industry: 'european', year: 2022, rating: 7.8, genres: ['War', 'Drama', 'German'], synopsis: 'A young German soldier’s idealism shatters in the trenches of World War I.' },
+        { title: 'Lupin', type: 'series', galaxyCat: 'series', industry: 'european', year: 2021, rating: 7.5, genres: ['Crime', 'Mystery', 'French'], synopsis: 'Inspired by Arsène Lupin, gentleman thief Assane Diop plots a Louvre heist for revenge.' }
       ];
 
       let galaxyActiveFilter = 'all';
+      let galaxyActiveIndustry = 'all';
       let galaxyDeckSeed = 0;
 
       function getUnifiedDiscoveryPool() {
@@ -14959,10 +15000,22 @@
         return out;
       }
 
+      function inferGalaxyIndustry(it) {
+        if (it.industry) return it.industry;
+        const gBlob = (it.genres || []).join(' ').toLowerCase();
+        const tBlob = (it.title || '').toLowerCase();
+        if (/bollywood|hindi/.test(gBlob) || /3 idiots|hera pheri|munna bhai|andaz apna|chhichhore|good newwz|jugjugg|mirzapur|panchayat|sholay|ddlj|dangal|jawan|pathaan|stree|animal|kabir singh/.test(tBlob)) return 'bollywood';
+        if (/south indian|telugu|tamil|malayalam|kannada|tollywood|kollywood/.test(gBlob) || /rrr|baahubali|k\.g\.f|kgf|kantara|vikram|pushpa|jailer|drishyam|maharaja|aavesham|kalki|salaar|kaithi/.test(tBlob)) return 'south';
+        if (/korean|k-drama|kdrama/.test(gBlob) || /parasite|oldboy|train to busan|squid game|vincenzo|all of us are dead|memories of murder|crash landing/.test(tBlob)) return 'korean';
+        if (it.type === 'anime' || it.galaxyCat === 'anime' || /japanese|anime/.test(gBlob) || /godzilla minus|spirited away|your name|seven samurai|alice in borderland/.test(tBlob)) return 'japanese';
+        if (/spanish|german|french|italian|european/.test(gBlob) || /money heist|dark|lupin|pan's labyrinth|cinema paradiso|amélie|the platform/.test(tBlob)) return 'european';
+        return 'hollywood';
+      }
+
       window._galaxyLivePool = [];
-      async function fetchGalaxyInfiniteBoost(cat) {
+      async function fetchGalaxyInfiniteBoost(cat, ind = 'all') {
         try {
-          if (cat === 'anime' || cat === 'all') {
+          if ((cat === 'anime' || cat === 'all') && (ind === 'all' || ind === 'japanese')) {
             const page = 1 + (galaxyDeckSeed % 12);
             const q = `query ($p:Int) { Page(page:$p, perPage:16) { media(type:ANIME, sort:POPULARITY_DESC, isAdult:false) { id title { english romaji } startDate { year } averageScore genres description(asHtml:false) coverImage { large } } } }`;
             const res = await fetch('https://graphql.anilist.co', {
@@ -14981,6 +15034,7 @@
                   title: t,
                   type: 'anime',
                   galaxyCat: 'anime',
+                  industry: 'japanese',
                   year: m.startDate?.year || 2020,
                   rating: m.averageScore ? Number((m.averageScore / 10).toFixed(1)) : 8.4,
                   genres: ['Anime', ...(m.genres || []).slice(0, 2)],
@@ -14988,7 +15042,7 @@
                   poster: m.coverImage?.large || ''
                 });
               });
-              if (state.activeView === 'galaxy' && galaxyActiveFilter === 'anime') renderGalaxyView();
+              if (state.activeView === 'galaxy' && (galaxyActiveFilter === 'anime' || galaxyActiveIndustry === 'japanese')) renderGalaxyView();
             }
           }
           if (state.tmdbKey && !window.__tmdbApiBlocked && cat !== 'anime') {
@@ -14996,7 +15050,9 @@
             const isTv = cat === 'series' || cat === 'cartoon' || cat === 'doc';
             const ep = isTv ? 'tv' : 'movie';
             const genreQ = cat === 'doc' ? '&with_genres=99' : (cat === 'cartoon' ? '&with_genres=16' : '');
-            const r = await fetch(`https://api.themoviedb.org/3/discover/${ep}?api_key=${encodeURIComponent(state.tmdbKey)}&sort_by=popularity.desc&page=${page}${genreQ}`);
+            const langMap = { bollywood: 'hi', hollywood: 'en', south: 'te|ta|ml|kn', korean: 'ko', japanese: 'ja', european: 'es|fr|de|it' };
+            const langQ = langMap[ind] ? `&with_original_language=${encodeURIComponent(langMap[ind])}` : '';
+            const r = await fetch(`https://api.themoviedb.org/3/discover/${ep}?api_key=${encodeURIComponent(state.tmdbKey)}&sort_by=popularity.desc&vote_count.gte=40&page=${page}${genreQ}${langQ}`);
             if (r.ok) {
               const d = await r.json();
               (d.results || []).slice(0, 16).forEach(x => {
@@ -15004,10 +15060,13 @@
                 if (!t) return;
                 const pUrl = x.poster_path ? `https://image.tmdb.org/t/p/w500${x.poster_path}` : '';
                 if (pUrl) state.posterCache[t.toLowerCase()] = pUrl;
+                const ol = x.original_language || '';
+                const inferredInd = ind !== 'all' ? ind : (ol === 'hi' ? 'bollywood' : (/^(te|ta|ml|kn)$/.test(ol) ? 'south' : (ol === 'ko' ? 'korean' : (ol === 'ja' ? 'japanese' : (/^(es|fr|de|it)$/.test(ol) ? 'european' : 'hollywood')))));
                 window._galaxyLivePool.push({
                   title: t,
                   type: cat === 'cartoon' ? 'cartoon' : (isTv ? 'series' : 'movie'),
                   galaxyCat: cat === 'all' ? (isTv ? 'series' : 'movie') : cat,
+                  industry: inferredInd,
                   year: parseInt((x.release_date || x.first_air_date || '2022').slice(0, 4), 10) || 2022,
                   rating: Number(x.vote_average || 8.0).toFixed(1),
                   genres: cat === 'doc' ? ['Documentary', 'Nat Geo'] : ['Cinema'],
@@ -15054,21 +15113,22 @@
             : 'galaxy-f-btn px-3 py-1 rounded-full text-xs font-bold bg-obsidian-900 border border-white/15 text-zinc-300 hover:text-white transition';
         });
 
-        let pool = getUnifiedDiscoveryPool().filter(it => {
+        const matchesGalaxyCat = (it) => {
           if (galaxyActiveFilter === 'all') return true;
           if (galaxyActiveFilter === 'doc') return it.galaxyCat === 'doc' || (it.genres || []).some(g => /doc|nat geo|discovery|nature/i.test(g));
           return it.galaxyCat === galaxyActiveFilter || it.type === galaxyActiveFilter;
-        });
+        };
+        const matchesGalaxyInd = (it) => galaxyActiveIndustry === 'all' || inferGalaxyIndustry(it) === galaxyActiveIndustry;
+
+        let pool = getUnifiedDiscoveryPool().filter(it => matchesGalaxyCat(it) && matchesGalaxyInd(it));
 
         // Merge any live-fetched infinite Galaxy items into pool
         if (Array.isArray(window._galaxyLivePool) && window._galaxyLivePool.length) {
           const seenT = new Set(pool.map(x => x.title.toLowerCase()));
           window._galaxyLivePool.forEach(lp => {
-            if (!seenT.has(lp.title.toLowerCase())) {
-              if (galaxyActiveFilter === 'all' || lp.galaxyCat === galaxyActiveFilter || lp.type === galaxyActiveFilter) {
-                pool.push(lp);
-                seenT.add(lp.title.toLowerCase());
-              }
+            if (!seenT.has(lp.title.toLowerCase()) && matchesGalaxyCat(lp) && matchesGalaxyInd(lp)) {
+              pool.push(lp);
+              seenT.add(lp.title.toLowerCase());
             }
           });
         }
@@ -15480,14 +15540,19 @@
         if (fb) {
           galaxyActiveFilter = fb.getAttribute('data-galaxy-filter') || 'all';
           renderGalaxyView();
-          fetchGalaxyInfiniteBoost(galaxyActiveFilter);
+          fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry);
           return;
         }
         if (e.target.closest('#galaxyShuffleBtn')) {
           galaxyDeckSeed += 1;
           renderGalaxyView();
-          fetchGalaxyInfiniteBoost(galaxyActiveFilter);
+          fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry);
         }
+      });
+      document.getElementById('galaxyIndustrySelect')?.addEventListener('change', e => {
+        galaxyActiveIndustry = e.target.value || 'all';
+        renderGalaxyView();
+        fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry);
       });
 
       document.getElementById('galaxyStage')?.addEventListener('click', e => {
