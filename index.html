@@ -260,7 +260,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8.5px] uppercase tracking-[0.22em] text-zinc-400 font-semibold hidden sm:block mt-0.5">Personal Film • TV • Anime Vault • v35</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v36</div>
         </div>
       </button>
 
@@ -313,7 +313,7 @@
     </div>
 
     <!-- Mobile Compact Navigation Strip -->
-    <div class="lg:hidden border-t border-white/5 px-3 py-2 flex items-center gap-1.5 overflow-x-auto rail-scroll">
+    <div class="lg:hidden border-t border-white/5 px-2.5 py-2 flex flex-wrap items-center justify-center gap-1.5">
       <button type="button" data-nav-view="vault" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Vault</button>
       <button type="button" data-nav-view="dna" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Taste DNA</button>
       <button type="button" data-nav-view="actors" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Actors</button>
@@ -1104,7 +1104,7 @@
             <button id="runBlendBtn" type="button" class="h-9 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition shadow-lg shadow-emerald-500/25">🔀 Blend These Two</button>
           </div>
 
-          <div id="blendAnimStage" class="hidden rounded-2xl p-4 bg-gradient-to-r from-emerald-950/50 via-obsidian-950 to-amber-950/40 border border-emerald-400/30 items-center justify-center gap-4 sm:gap-7 overflow-hidden"></div>
+          <div id="blendAnimStage" class="hidden flex-wrap rounded-2xl p-4 bg-gradient-to-r from-emerald-950/50 via-obsidian-950 to-amber-950/40 border border-emerald-400/30 items-center justify-center gap-3 sm:gap-7 overflow-hidden"></div>
           <div id="blendResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2 border-t border-white/10"></div>
         </section>
 
@@ -14726,6 +14726,42 @@
         setTimeout(() => hydratePhase1Posters(window._movieMapNodes, canvas), 20);
 
         const centerPoster = getPosterUrl(seedItem.title, seedItem.type || 'movie', seedItem.poster || '');
+        if (window.innerWidth < 640) {
+          canvas.style.height = 'auto';
+          canvas.innerHTML = `
+            <div class="p-4 space-y-4">
+              <div class="mx-auto w-44 rounded-2xl bg-obsidian-900 border-2 border-cinema-gold p-2.5 shadow-[0_0_30px_rgba(245,197,24,0.28)] text-center">
+                <img src="${centerPoster}" data-poster-title="${escHtml(seedItem.title)}" data-poster-type="${escHtml(seedItem.type || 'movie')}" class="w-16 h-24 mx-auto rounded-xl object-cover shadow-lg bg-obsidian-950" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+                <div class="text-[9px] font-black uppercase tracking-wider text-cinema-gold mt-1.5">CENTER NODE</div>
+                <div class="text-xs font-black text-white leading-tight line-clamp-2 mt-0.5">${escHtml(seedItem.title)}</div>
+                <button type="button" data-map-inspect="0" class="mt-1.5 px-3 py-1 rounded-full bg-cinema-red hover:bg-red-500 text-white text-[10px] font-extrabold transition">Open Details ↗</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${neighbors.map((n, i) => {
+                  const nPoster = getPosterUrl(n.title, n.type || 'movie', n.poster || '');
+                  return `
+                    <div class="rounded-2xl bg-obsidian-900/95 border border-white/20 p-2 shadow-xl">
+                      <div class="flex items-center gap-2" data-map-expand="${i + 1}">
+                        <img src="${nPoster}" data-poster-title="${escHtml(n.title)}" data-poster-type="${escHtml(n.type || 'movie')}" class="w-10 h-14 rounded-lg object-cover shrink-0 bg-obsidian-950" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+                        <div class="min-w-0 flex-1">
+                          <div class="text-[8.5px] font-black uppercase text-cinema-gold truncate">${escHtml(n.reason || 'Match')}</div>
+                          <div class="text-[11px] font-extrabold text-white leading-tight line-clamp-2">${escHtml(n.title)}</div>
+                          <div class="text-[9px] text-zinc-400">${n.year || ''}</div>
+                        </div>
+                      </div>
+                      <div class="mt-1.5 flex items-center justify-between gap-1 pt-1 border-t border-white/10">
+                        <button type="button" data-map-expand="${i + 1}" class="text-[9px] font-extrabold text-cinema-gold">Branch →</button>
+                        <button type="button" data-map-inspect="${i + 1}" class="text-[9px] font-extrabold text-zinc-300">Inspect ↗</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+          return;
+        }
+        canvas.style.height = '';
         const coords = [
           { x: 20, y: 22 }, { x: 50, y: 15 }, { x: 80, y: 22 },
           { x: 20, y: 78 }, { x: 50, y: 85 }, { x: 80, y: 78 }
@@ -14838,7 +14874,7 @@
             </div>
             ${topPick ? `
               <div class="hidden sm:flex items-center text-emerald-400 font-black text-lg px-1">→</div>
-              <button type="button" data-blend-open="0" style="animation-delay:0.45s" class="blend-card-pop hidden sm:flex flex-col items-center gap-1 w-24 text-center group">
+              <button type="button" data-blend-open="0" style="animation-delay:0.45s" class="blend-card-pop flex flex-col items-center gap-1 w-24 text-center group">
                 <div class="relative">
                   <img src="${pTop}" data-poster-title="${escHtml(topPick.title)}" data-poster-type="${escHtml(topPick.type || 'movie')}" class="w-20 h-28 rounded-xl object-cover border-2 border-cinema-gold shadow-[0_0_24px_rgba(245,197,24,0.45)] group-hover:scale-105 transition bg-obsidian-900" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
                   <span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-cinema-gold text-black text-[8px] font-black whitespace-nowrap">#1 FUSION</span>
