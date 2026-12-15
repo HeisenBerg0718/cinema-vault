@@ -376,6 +376,26 @@
       38% { opacity: 1; transform: scale(1) translateZ(0); }
       100% { opacity: 1; transform: scale(1.06) translateZ(0); }
     }
+    /* Interactive Timeline Hover Popup */
+    .tl-node-wrap .tl-hover-pop {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px) scale(0.97);
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .tl-node-wrap:hover .tl-hover-pop,
+    .tl-node-wrap.is-open .tl-hover-pop {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .tl-node-wrap:hover .tl-dot,
+    .tl-node-wrap.is-open .tl-dot {
+      transform: scale(1.35);
+      box-shadow: 0 0 18px rgba(245, 197, 24, 0.85);
+    }
   </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -480,7 +500,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v85</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v89</div>
         </div>
       </button>
 
@@ -492,6 +512,7 @@
         <button type="button" data-nav-view="wrapped" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Wrapped</button>
         <button type="button" data-nav-view="arena" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Arena</button>
         <button type="button" data-nav-view="universes" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Universes</button>
+        <button type="button" data-nav-view="timelines" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">⏳ Timelines</button>
         <button type="button" data-nav-view="characters" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Characters</button>
         <button type="button" data-nav-view="music" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Music</button>
         <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">🌌 Galaxy</button>
@@ -541,6 +562,7 @@
       <button type="button" data-nav-view="wrapped" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Wrapped</button>
       <button type="button" data-nav-view="arena" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Arena</button>
       <button type="button" data-nav-view="universes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Universes</button>
+      <button type="button" data-nav-view="timelines" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">⏳ Timelines</button>
       <button type="button" data-nav-view="characters" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Characters</button>
       <button type="button" data-nav-view="music" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Music</button>
       <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Galaxy</button>
@@ -1732,6 +1754,49 @@
       <!-- 4 Opposite-Moving Floating Dialogue Lanes -->
       <section id="quotesStreamStage" class="space-y-4 py-2"></section>
     </main>
+    <!-- ==================== TIMELINES VIEW ==================== -->
+    <main id="view-timelines" class="app-view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-6">
+      <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">CHRONOLOGICAL LORE &amp; MAJOR STORY EVENTS • ALL 884 UNIVERSES</div>
+            <h1 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide mt-1">CINEMA TIMELINES</h1>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Search any of your 884 universes, then <span class="text-cinema-gold font-bold">hover over any point</span> (or tap on mobile) to pop up its brief story description.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="tlSpoilerShieldBtn" type="button" class="h-9 px-4 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/15 text-xs font-extrabold text-zinc-200 transition inline-flex items-center gap-1.5">
+              <span>🛡️ Spoiler Shield: OFF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Universe Search + Event Filter + AI Expand -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-white/10">
+          <input id="tlUniSearchInput" type="text" placeholder="Search any of 884 universes (e.g. MCU, KGF, Money Heist, TMKOC)..." class="h-9 px-4 rounded-full bg-obsidian-950 border border-cinema-gold/35 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
+          <input id="tlEventSearchInput" type="text" placeholder="Filter events inside timeline (e.g. Snap, Rumbling, Tokyo)..." class="h-9 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold/60" />
+          <div class="flex gap-2">
+            <input id="tlAiInput" type="text" placeholder="Custom topic or leave blank to expand current..." class="flex-1 min-w-0 h-9 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold/60" />
+            <button id="tlAiGenerateBtn" type="button" class="h-9 px-4 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold shrink-0 transition">✨ AI Expand</button>
+          </div>
+        </div>
+
+        <!-- Matching Universe Pills -->
+        <div id="tlFranchisePills" class="flex flex-wrap gap-2"></div>
+      </section>
+
+      <!-- Selected Timeline Header & Stats -->
+      <section id="tlHeaderCard" class="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></section>
+
+      <!-- Vertical Interactive Event Timeline -->
+      <section class="glass-panel rounded-3xl p-5 sm:p-8 border border-white/10">
+        <div class="text-[11px] font-bold text-zinc-400 mb-5 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-cinema-gold inline-block animate-pulse"></span>
+          Hover your mouse (or tap on mobile) on any point below to view the event popup
+        </div>
+        <div id="tlEventsList" class="relative pl-6 sm:pl-10 space-y-5 before:content-[''] before:absolute before:left-2.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-cinema-red before:via-cinema-gold before:to-emerald-500/40"></div>
+      </section>
+    </main>
+
   </div>
 
   <!-- APPLE TV+ STYLE FULL DETAIL MODAL -->
@@ -17563,16 +17628,48 @@
         const uniEl = document.getElementById('wrapUniversesGrid');
         if (uniEl && typeof CURATED_UNIVERSES !== 'undefined') {
           const watchedSet = new Set(watched.map(v => (v.title || '').trim().toLowerCase()));
+          const watchingMap = new Map(
+            state.vault
+              .filter(v => v.status === 'watching')
+              .map(v => [(v.title || '').trim().toLowerCase(), v])
+          );
           const uniStats = CURATED_UNIVERSES.map(u => {
             const total = (u.items || []).length;
             if (!total) return null;
-            const done = u.items.filter(it => watchedSet.has((it.title || '').trim().toLowerCase())).length;
-            if (!done) return null;
-            return { id: u.id, name: u.name, done, total, pct: Math.round((done / total) * 100) };
-          }).filter(Boolean).sort((a, b) => b.pct - a.pct || b.done - a.done);
+            let done = 0;
+            let watchingCount = 0;
+            let epDone = 0;
+            let epTotal = 0;
+            u.items.forEach(it => {
+              const key = (it.title || '').trim().toLowerCase();
+              if (watchedSet.has(key)) {
+                done++;
+              } else if (watchingMap.has(key)) {
+                watchingCount++;
+                const vObj = watchingMap.get(key);
+                if (vObj.seasonMeta && typeof vObj.seasonMeta === 'object') {
+                  Object.keys(vObj.seasonMeta).forEach(sk => {
+                    const wEps = Array.isArray(vObj.seasonMeta[sk]?.watchedEps) ? vObj.seasonMeta[sk].watchedEps : [];
+                    epDone += wEps.length;
+                    const cached = typeof seasonEpisodesCache !== 'undefined' ? seasonEpisodesCache[`${key}__s${sk}`] : null;
+                    if (Array.isArray(cached) && cached.length) epTotal += cached.length;
+                  });
+                }
+                if (Number(vObj.totalEpisodes) > epTotal) epTotal = Number(vObj.totalEpisodes);
+              }
+            });
+            if (!done && !watchingCount) return null;
+            const pct = (done === 0 && watchingCount > 0 && epDone > 0 && epTotal > 0)
+              ? Math.min(99, Math.max(1, Math.round((epDone / epTotal) * 100)))
+              : Math.round((done / total) * 100);
+            const sub = (done === 0 && watchingCount > 0)
+              ? (epDone > 0 ? `${epDone}${epTotal ? ' / ' + epTotal : ''} eps watching` : `${watchingCount} / ${total} watching`)
+              : `${done} / ${total} watched${watchingCount ? ` · ${watchingCount} watching` : ''}`;
+            return { id: u.id, name: u.name, done, watchingCount, total, pct, sub };
+          }).filter(Boolean).sort((a, b) => b.pct - a.pct || b.done - a.done || b.watchingCount - a.watchingCount);
 
           uniEl.innerHTML = uniStats.length ? uniStats.map(u => `
-            <button type="button" data-wrap-uni="${u.id}" class="text-left rounded-2xl p-3.5 bg-obsidian-950/90 border ${u.pct === 100 ? 'border-cinema-gold/60' : 'border-white/10 hover:border-cinema-gold/40'} transition space-y-2">
+            <button type="button" data-wrap-uni="${u.id}" class="text-left rounded-2xl p-3.5 bg-obsidian-950/90 border ${u.pct === 100 ? 'border-cinema-gold/60' : 'border-white/10 hover:border-cinema-gold/40'} transition space-y-2 cursor-pointer">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-white truncate">${escHtml(u.name)}</span>
                 <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${u.pct === 100 ? 'bg-cinema-gold text-black' : 'bg-white/10 text-cinema-gold'} shrink-0">${u.pct}%</span>
@@ -17580,14 +17677,14 @@
               <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
                 <div class="h-full rounded-full ${u.pct === 100 ? 'bg-cinema-gold' : 'bg-purple-400'}" style="width:${u.pct}%"></div>
               </div>
-              <div class="text-[10px] text-zinc-400 font-semibold">${u.done} / ${u.total} watched</div>
+              <div class="text-[10px] text-zinc-400 font-semibold">${escHtml(u.sub)}</div>
             </button>
           `).join('') : '<div class="col-span-full text-xs text-zinc-500">Watch titles from any Universe to track completion here.</div>';
 
           uniEl.querySelectorAll('[data-wrap-uni]').forEach(btn => {
             btn.addEventListener('click', () => {
               const uid = btn.getAttribute('data-wrap-uni');
-              if (typeof openUniverseModal === 'function') openUniverseModal(uid);
+              if (typeof openCuratedUniverse === 'function') openCuratedUniverse(uid);
             });
           });
         }
@@ -22037,8 +22134,9 @@
 
         if (activeStoryMode === 'wrapped') {
           const watched = state.vault.filter(v => v.status === 'watched');
-          const hrs = Math.round(watched.reduce((s, v) => s + Number(v.runtimeHrs || 2), 0));
-          const avg = watched.length ? (watched.reduce((s, v) => s + Number(v.rating || 0), 0) / watched.length).toFixed(1) : '—';
+          const hrs = Math.round(state.vault.filter(v => v.status === 'watched' || v.status === 'watching').reduce((s, v) => s + (typeof getItemWatchedHours === 'function' ? getItemWatchedHours(v) : Number(v.runtimeHrs || 2)), 0));
+          const ratedOnly = watched.filter(v => Number(v.rating) > 0);
+          const avg = ratedOnly.length ? (ratedOnly.reduce((s, v) => s + Number(v.rating || 0), 0) / ratedOnly.length).toFixed(1) : '—';
           const top4 = [...watched].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 4);
           const gCount = {};
           watched.forEach(v => (v.genres || []).forEach(g => { gCount[g] = (gCount[g] || 0) + 1; }));
@@ -22080,7 +22178,7 @@
           ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
           ctx.fillText('HALL OF FAME — TOP 4 MASTERPIECES', 96, 700);
 
-          const posters = await Promise.all(top4.map(t => loadCorsSafeImage(t.poster)));
+          const posters = await Promise.all(top4.map(t => loadCorsSafeImage(t.poster || (state.posterCache && state.posterCache[(t.title || '').toLowerCase()]) || '')));
           top4.forEach((t, idx) => {
             const y = 740 + idx * 240;
             ctx.fillStyle = 'rgba(255,255,255,0.05)';
@@ -22117,7 +22215,7 @@
         } else if (activeStoryItem) {
           const item = activeStoryItem;
           // Poster center hero
-          const pImg = await loadCorsSafeImage(item.poster);
+          const pImg = await loadCorsSafeImage(item.poster || (state.posterCache && state.posterCache[(item.title || '').toLowerCase()]) || '');
           const pW = 540, pH = 810, pX = (W - pW) / 2, pY = 190;
           ctx.save();
           ctx.shadowColor = 'rgba(0,0,0,0.75)';
@@ -22183,7 +22281,7 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = '#71717a';
         ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('heisenberg0718.github.io/absolute-cinema', W / 2, H - 92);
+        ctx.fillText('heisenberg0718.github.io/cinema-vault', W / 2, H - 92);
       }
 
       function openStoryCardGenerator(mode, item) {
@@ -22618,6 +22716,452 @@
         tm?.classList.add('flex');
       }
 
+
+      const CURATED_TIMELINES = [
+        {
+          id: 'tl_mcu',
+          name: 'Marvel Cinematic Universe (MCU)',
+          badge: '26 Major Events',
+          desc: 'Complete chronological MCU story from the Dawn of Time through Avengers: Doomsday.',
+          events: [
+            { era: 'Dawn of Time', title: 'Creation of the Six Infinity Stones', desc: 'Six singularities—Space, Mind, Reality, Power, Time, and Soul—are forged into the Infinity Stones as Celestials shape the cosmos.', refTitle: 'Avengers: Infinity War', impact: 'Cosmic Origin' },
+            { era: '965 AD', title: 'Asgard vs. Frost Giants War', desc: 'Odin defeats Laufey in Jotunheim, adopts infant Loki, and leaves the Tesseract hidden in Tønsberg, Norway.', refTitle: 'Thor', impact: 'Origin' },
+            { era: '1943–1945', title: 'Project Rebirth & Captain America', desc: 'Steve Rogers takes the Super Soldier Serum, battles Red Skull & HYDRA for the Tesseract, and crashes into the Arctic ice for 70 years.', refTitle: 'Captain America: The First Avenger', impact: 'Major' },
+            { era: '1989–1995', title: 'Captain Marvel & Kree-Skrull War', desc: 'Carol Danvers absorbs the Tesseract engine energy, breaks Kree conditioning on Earth with Nick Fury, and inspires the Avengers Initiative.', refTitle: 'Captain Marvel', impact: 'Major' },
+            { era: '2008', title: '"I Am Iron Man"', desc: 'Kidnapped in Afghanistan, Tony Stark builds the Mark I armor, defeats Obadiah Stane, and publicly reveals himself as Iron Man.', refTitle: 'Iron Man', impact: 'Turning Point' },
+            { era: '2011', title: 'Thor Banished & Bifrost Shattered', desc: 'Thor learns humility in New Mexico, stops Loki from destroying Jotunheim, and loses direct passage to Earth.', refTitle: 'Thor', impact: 'Major' },
+            { era: '2012', title: 'The Battle of New York', desc: 'Loki opens a portal above Stark Tower with the Chitauri army; Iron Man, Cap, Thor, Hulk, Widow & Hawkeye assemble for the first time.', refTitle: 'The Avengers', impact: 'Turning Point' },
+            { era: '2013', title: 'The Convergence & Aether', desc: 'Malekith awakens the Reality Stone; Frigga is killed in Asgard and Loki fakes his death to secretly take Odin’s throne.', refTitle: 'Thor: The Dark World', impact: 'Major' },
+            { era: '2014 (Spring)', title: 'Fall of S.H.I.E.L.D. & Winter Soldier', desc: 'HYDRA’s Project Insight is exposed inside S.H.I.E.L.D.; Steve Rogers discovers his best friend Bucky Barnes is the brainwashed Winter Soldier.', refTitle: 'Captain America: The Winter Soldier', impact: 'Turning Point' },
+            { era: '2014 (Summer)', title: 'Guardians of the Galaxy & Xandar', desc: 'Star-Lord, Gamora, Drax, Rocket & Groot unite to stop Ronan from using the Power Stone to destroy Xandar.', refTitle: 'Guardians of the Galaxy', impact: 'Major' },
+            { era: '2015', title: 'Age of Ultron & Sokovia', desc: 'Tony Stark’s peacekeeping AI Ultron goes rogue, Vision is born from the Mind Stone, and Sokovia is lifted into the sky and destroyed.', refTitle: 'Avengers: Age of Ultron', impact: 'Turning Point' },
+            { era: '2016 (Spring)', title: 'Sokovia Accords & Civil War', desc: 'Helmut Zemo frames Bucky for King T’Chaka’s death and reveals Bucky killed Tony’s parents—shattering the Avengers in Siberia.', refTitle: 'Captain America: Civil War', impact: 'Turning Point' },
+            { era: '2016–2017', title: 'Doctor Strange & Dormammu', desc: 'Stephen Strange masters the Mystic Arts, guards the Time Stone, and traps Dormammu in a time loop to save Earth.', refTitle: 'Doctor Strange', impact: 'Major' },
+            { era: '2017', title: 'Ragnarok & Destruction of Asgard', desc: 'Odin passes away, Hela shatters Mjolnir, and Thor unleashes Surtur to destroy Asgard—while Thanos intercepts the refugee ship.', refTitle: 'Thor: Ragnarok', impact: 'Turning Point' },
+            { era: '2018 (Early)', title: 'Wakanda Opens to the World', desc: 'T’Challa defeats Erik Killmonger for the throne and reveals Wakanda’s true vibranium technology to the world.', refTitle: 'Black Panther', impact: 'Major' },
+            { era: '2018 (Spring)', title: 'Infinity War & The Snap', desc: 'Thanos collects all six Infinity Stones—sacrificing Gamora on Vormir—and snaps away half of all life in the universe.', refTitle: 'Avengers: Infinity War', impact: 'Climax' },
+            { era: '2023 (Fall)', title: 'Time Heist, Battle of Earth & Iron Man’s Sacrifice', desc: 'Five years later, Scott Lang escapes the Quantum Realm; the Avengers retrieve the Stones through time, and Tony Stark snaps Thanos’s army away.', refTitle: 'Avengers: Endgame', impact: 'Climax' },
+            { era: '2023 (Late)', title: 'The Westview Hex & Scarlet Witch', desc: 'Grief-stricken Wanda Maximoff traps Westview in a sitcom reality, unlocking her Chaos Magic as the Scarlet Witch.', refTitle: 'WandaVision', impact: 'Major' },
+            { era: 'Outside Time', title: 'He Who Remains & The Multiverse Unleashed', desc: 'Sylvie kills He Who Remains at the Citadel at the End of Time; Loki later sacrifices himself to hold the infinite Multiverse branches together.', refTitle: 'Loki', impact: 'Turning Point' },
+            { era: '2024 (Summer)', title: 'Spider-Man: Multiverse Fracture', desc: 'Doctor Strange’s memory spell breaks open the multiverse, bringing Tobey, Andrew & villains to Earth-616 before everyone forgets Peter Parker.', refTitle: 'Spider-Man: No Way Home', impact: 'Turning Point' },
+            { era: '2024 (Fall)', title: 'Tiamut Emergence Halted', desc: 'The Eternals rebel against Arishem to stop the Celestial Tiamut from emerging and destroying Earth.', refTitle: 'Eternals', impact: 'Major' },
+            { era: '2024–2025', title: 'Multiverse of Madness', desc: 'Wanda dreamwalks across realities using the Darkhold, wiping out Earth-838’s Illuminati before destroying every Darkhold.', refTitle: 'Doctor Strange in the Multiverse of Madness', impact: 'Major' },
+            { era: '2025', title: 'Quantumania & Kang’s Defeat', desc: 'Scott Lang and Hope van Dyne trap Kang the Conqueror inside his Quantum Realm engine core.', refTitle: 'Ant-Man and the Wasp: Quantumania', impact: 'Major' },
+            { era: '2025–2026', title: 'Deadpool, Wolverine & Anchor Beings', desc: 'Deadpool teams up with a variant Wolverine in the Void to save Earth-10005 from Paradox’s Time Ripper.', refTitle: 'Deadpool & Wolverine', impact: 'Major' },
+            { era: '2026', title: 'Thunderbolts* & Fantastic Four', desc: 'Earth’s misfits form a new team while the Fantastic Four’s retro-futuristic world collides with Earth-616.', refTitle: 'The Fantastic Four: First Steps', impact: 'Setup' },
+            { era: 'Dec 18, 2026', title: 'Avengers: Doomsday', desc: 'Doctor Doom rises as multiversal incursions converge Avengers, X-Men, and Fantastic Four.', refTitle: 'Avengers: Doomsday', impact: 'Climax' }
+          ]
+        },
+        {
+          id: 'tl_aot',
+          name: 'Attack on Titan',
+          badge: '18 Major Events',
+          desc: 'Complete 2,000-year chronological history from Ymir Fritz to The Rumbling.',
+          events: [
+            { era: '2,000 Years Ago', title: 'Ymir Fritz & The Origin of Titans', desc: 'Slave girl Ymir falls into the glowing tree and bonds with the Source of All Living Matter, becoming the Founding Titan.', refTitle: 'Attack on Titan', impact: 'Origin' },
+            { era: '1,800 Years Ago', title: 'Rise of the Eldian Empire', desc: 'King Fritz forces Ymir’s daughters to inherit her spine, splitting the power into the Nine Titans and conquering Marley.', refTitle: 'Attack on Titan', impact: 'Major' },
+            { era: '100 Years Ago', title: '145th King Karl Fritz & The Three Walls', desc: 'Guilt-ridden Karl Fritz fakes the Great Titan War with the Tybur family, moves Eldians to Paradis, erases memories, and builds Walls Maria, Rose & Sina.', refTitle: 'Attack on Titan', impact: 'Turning Point' },
+            { era: 'Year 844', title: 'Grisha Yeager’s Arrival & Mikasa’s Rescue', desc: 'Grisha infiltrates the Walls, starts a family, and young Eren rescues Mikasa Ackerman from traffickers.', refTitle: 'Attack on Titan', impact: 'Origin' },
+            { era: 'Year 845', title: 'Fall of Shiganshina', desc: 'Marley Warriors Reiner & Bertholdt breach Wall Maria; Carla Yeager is eaten, and Grisha passes the Attack & Founding Titans to Eren.', refTitle: 'Attack on Titan', impact: 'Turning Point' },
+            { era: 'Year 850 (Spring)', title: 'Battle of Trost & Eren’s Titan Reveal', desc: 'Eren transforms for the first time inside Trost and seals the gate with a giant boulder, proving humanity can fight back.', refTitle: 'Attack on Titan', impact: 'Major' },
+            { era: 'Year 850 (Summer)', title: '57th Expedition & Female Titan', desc: 'Annie Leonhart decimates the Levi Squad in the Giant Forest before being captured and crystallizing herself in Stohess.', refTitle: 'Attack on Titan', impact: 'Major' },
+            { era: 'Year 850', title: 'Utgard Castle & The Armored/Colossal Betrayal', desc: 'Reiner and Bertholdt casually reveal they are the Armored and Colossal Titans atop Wall Rose, kidnapping Eren and Ymir.', refTitle: 'Attack on Titan', impact: 'Turning Point' },
+            { era: 'Year 850', title: 'Royal Government Coup & Historia Crowned', desc: 'Erwin & Levi overthrow the fake king, defeat Kenny Ackerman & Rod Reiss’s giant Titan, and crown Historia Reiss.', refTitle: 'Attack on Titan', impact: 'Major' },
+            { era: 'Year 850 (Autumn)', title: 'Return to Shiganshina & Erwin’s Charge', desc: 'Erwin leads a suicide charge against the Beast Titan; Armin inherits the Colossal Titan; Scouts reach Grisha’s basement and learn humanity survives outside.', refTitle: 'Attack on Titan', impact: 'Climax' },
+            { era: 'Year 851', title: 'The Ocean & Marleyan Time-Skip', desc: 'The Survey Corps clears Paradis of pure Titans and reaches the sea, where Eren points across the ocean at their true enemies.', refTitle: 'Attack on Titan', impact: 'Turning Point' },
+            { era: 'Year 854', title: 'Willy Tybur’s Declaration of War & Liberio Raid', desc: 'Willy Tybur unites the world against Paradis; Eren erupts from beneath the stage, eats the War Hammer Titan, and Sasha is killed.', refTitle: 'Attack on Titan', impact: 'Climax' },
+            { era: 'Year 854', title: 'Yeagerist Coup & Zeke’s Spinal Fluid Wine', desc: 'Floch & the Yeagerists seize Paradis while Marley launches a surprise airship counterattack on Shiganshina.', refTitle: 'Attack on Titan', impact: 'Major' },
+            { era: 'Year 854', title: 'Paths: Eren & Zeke Rewrite Grisha’s Choice', desc: 'Gabi shoots Eren’s head off; Zeke catches him into Paths, where Eren manipulates Grisha into killing the Reiss family.', refTitle: 'Attack on Titan', impact: 'Turning Point' },
+            { era: 'Year 854', title: 'The Rumbling Unleashed', desc: 'Eren frees Ymir, shatters all hardening on Paradis, and marches millions of Wall Titans across the ocean to flatten the world.', refTitle: 'Attack on Titan', impact: 'Climax' },
+            { era: 'Year 854', title: 'Battle at the Port & Hange’s Sacrifice', desc: 'The Paradis-Marley Alliance steals the flying boat while Hange holds off the Colossal Titans.', refTitle: 'Attack on Titan', impact: 'Major' },
+            { era: 'Year 854', title: 'Battle of Heaven and Earth', desc: 'On the Founding Titan’s spine, Levi kills Zeke, Armin nukes the skeleton, and Mikasa decapitates Eren—ending the 2,000-year Titan curse.', refTitle: 'Attack on Titan', impact: 'Climax' },
+            { era: 'Epilogue', title: 'Paradis Centuries Later', desc: 'Mikasa buries Eren under the tree on the hill; centuries later, a lone boy and dog approach the giant regenerated tree.', refTitle: 'Attack on Titan', impact: 'Ending' }
+          ]
+        },
+        {
+          id: 'tl_bb',
+          name: 'Breaking Bad & Better Call Saul',
+          badge: '16 Major Events',
+          desc: 'Complete Albuquerque crime timeline from Jimmy McGill’s origin to Gene Takavic’s confession.',
+          events: [
+            { era: '1992–2001', title: 'Slippin’ Jimmy & HHM Mailroom', desc: 'Chuck bails Jimmy out of Cicero; Jimmy moves to Albuquerque, works in HHM’s mailroom, and secretly earns a law degree.', refTitle: 'Better Call Saul', impact: 'Origin' },
+            { era: '2002', title: 'Jimmy Becomes Saul Goodman & Mike Arrives', desc: 'Chuck blocks Jimmy from HHM; Mike Ehrmantraut moves to ABQ after avenging his son Matty.', refTitle: 'Better Call Saul', impact: 'Major' },
+            { era: '2003–2004', title: 'Chicanery, Lalo Salamanca & Howard’s Tragedy', desc: 'Chuck dies in a fire; Kim & Jimmy’s scam ruins Howard Hamlin right before Lalo Salamanca murders Howard in their apartment.', refTitle: 'Better Call Saul', impact: 'Turning Point' },
+            { era: '2004', title: 'Gus Fring Eliminates Lalo', desc: 'Gus kills Lalo inside the unfinished Superlab; Kim leaves Jimmy and moves to Florida; Jimmy fully embraces Saul Goodman.', refTitle: 'Better Call Saul', impact: 'Major' },
+            { era: '2008 (Sept)', title: 'Walter White’s Cancer Diagnosis & First RV Cook', desc: 'Chemistry teacher Walt teams up with former student Jesse Pinkman in an RV to cook 99.1% pure blue meth.', refTitle: 'Breaking Bad', impact: 'Origin' },
+            { era: '2008', title: 'Krazy-8, Tuco & "This Is Not Meth"', desc: 'Walt blows up Tuco’s headquarters with fulminated mercury; Hank kills Tuco; Saul Goodman joins as their criminal lawyer.', refTitle: 'Breaking Bad', impact: 'Turning Point' },
+            { era: '2009', title: 'Jane’s Death & Wayfarer 515', desc: 'Walt lets Jesse’s girlfriend Jane choke to keep Jesse loyal, triggering her grieving father’s mid-air plane collision over ABQ.', refTitle: 'Breaking Bad', impact: 'Major' },
+            { era: '2009', title: 'Gus Fring’s Superlab & "Half Measures"', desc: 'Gus hires Walt & Gale; Walt runs over Gus’s dealers to save Jesse and orders Jesse to shoot Gale.', refTitle: 'Breaking Bad', impact: 'Turning Point' },
+            { era: '2009', title: '"Crawl Space" & "Face Off"', desc: 'Gus threatens Walt’s entire family; Walt teams up with Hector Salamanca to detonate a wheelchair bomb inside Casa Tranquila, killing Gus.', refTitle: 'Breaking Bad', impact: 'Climax' },
+            { era: '2010', title: '"Say My Name" & The 10 Prison Hits', desc: 'Walt’s empire expands with Mike & Todd; Walt kills Mike by the river and orders Jack Welker’s crew to murder 10 witnesses in 2 minutes.', refTitle: 'Breaking Bad', impact: 'Major' },
+            { era: '2010', title: 'Hank on the Toilet & "Tread Lightly"', desc: 'Hank finds Gale’s W.W. poetry book in Walt’s bathroom and realizes his brother-in-law is Heisenberg.', refTitle: 'Breaking Bad', impact: 'Turning Point' },
+            { era: '2010', title: 'Ozymandias (Desert Shootout)', desc: 'Hank & Gomez are killed by Jack’s Neo-Nazi gang; Jesse is enslaved; Walt kidnaps Holly and disappears to New Hampshire.', refTitle: 'Breaking Bad', impact: 'Climax' },
+            { era: '2010 (Sept)', title: 'Felina — M60 & Walt’s Finale', desc: 'Walt returns to ABQ, poisons Lydia, wipes out Jack’s gang with a trunk-mounted M60, frees Jesse, and dies in the meth lab.', refTitle: 'Breaking Bad', impact: 'Climax' },
+            { era: '2010 (Sept)', title: 'El Camino — Jesse’s Escape', desc: 'Jesse outsmarts Neil’s welding crew, gets a new identity from Ed the Vacuum Guy, and starts a new life in Haines, Alaska.', refTitle: 'El Camino: A Breaking Bad Movie', impact: 'Ending' },
+            { era: '2010 (Late)', title: 'Gene Takavic in Omaha & "Saul Gone"', desc: 'Captured in Nebraska, Jimmy McGill rejects a 7-year deal to confess everything to Kim, taking 86 years in prison with honor.', refTitle: 'Better Call Saul', impact: 'Ending' }
+          ]
+        },
+        {
+          id: 'tl_ff',
+          name: 'Fast & Furious Saga',
+          badge: '13 Major Events',
+          desc: 'True chronological order (including Tokyo Drift placed after Fast 6!).',
+          events: [
+            { era: '1989', title: 'Jack Toretto’s Crash', desc: 'Dom’s father dies in a stock-car crash caused by Kenny Linder; Dom attacks Linder with a wrench and goes to Lompoc Prison.', refTitle: 'F9', impact: 'Origin' },
+            { era: '2001', title: 'The Fast and the Furious (LA)', desc: 'Undercover cop Brian O’Conner infiltrates Dom Toretto’s street-racing crew and lets Dom escape in his Supra.', refTitle: 'The Fast and the Furious', impact: 'Origin' },
+            { era: '2003', title: '2 Fast 2 Furious (Miami)', desc: 'Brian teams up with Roman Pearce and Tej Parker to take down cartel boss Carter Verone in Miami.', refTitle: '2 Fast 2 Furious', impact: 'Major' },
+            { era: '2009', title: 'Fast & Furious (Mexico Tunnels)', desc: 'Letty is presumed dead; Dom & Brian reunite to bring down Braga, and Dom is sentenced to prison before Brian’s crew breaks him out.', refTitle: 'Fast & Furious', impact: 'Turning Point' },
+            { era: '2011', title: 'Fast Five — Rio Vault Heist', desc: 'The whole family assembles in Rio to drag Hernan Reyes’s $100M bank vault through the streets, winning DSS Agent Luke Hobbs’s respect.', refTitle: 'Fast Five', impact: 'Turning Point' },
+            { era: '2013', title: 'Fast & Furious 6 — Owen Shaw & Runway', desc: 'Letty is revealed alive with amnesia; Gisele sacrifices herself; Owen Shaw is defeated on an endless runway.', refTitle: 'Fast & Furious 6', impact: 'Major' },
+            { era: '2014', title: 'Tokyo Drift (True Chronological Spot)', desc: 'Sean Boswell learns drifting in Tokyo under Han; Deckard Shaw crashes into Han in revenge for Owen.', refTitle: 'The Fast and the Furious: Tokyo Drift', impact: 'Turning Point' },
+            { era: '2015', title: 'Furious 7 — Abu Dhabi & Brian’s Farewell', desc: 'Dom’s crew battles Deckard Shaw and God’s Eye; Brian O’Conner drives off into the sunset at the crossroads.', refTitle: 'Furious 7', impact: 'Climax' },
+            { era: '2017', title: 'The Fate of the Furious', desc: 'Cyberterrorist Cipher blackmails Dom using his son; Deckard Shaw teams up with the crew to stop a nuclear submarine.', refTitle: 'The Fate of the Furious', impact: 'Major' },
+            { era: '2019', title: 'Hobbs & Shaw', desc: 'Luke Hobbs and Deckard Shaw reluctantly team up against cyber-enhanced Brixton Lore.', refTitle: 'Fast & Furious Presents: Hobbs & Shaw', impact: 'Spin-Off' },
+            { era: '2021', title: 'F9 — Jakob Toretto & Fiero in Space', desc: 'Dom faces his estranged brother Jakob while Han is revealed alive; Tej and Roman launch a Pontiac Fiero into orbit.', refTitle: 'F9', impact: 'Major' },
+            { era: '2023', title: 'Fast X — Dante Reyes’s Revenge', desc: 'Hernan Reyes’s son Dante frames the family in Rome and traps Dom and Little Brian at a rigged dam.', refTitle: 'Fast X', impact: 'Climax' }
+          ]
+        },
+        {
+          id: 'tl_jp',
+          name: 'Jurassic Park & World',
+          badge: '10 Major Events',
+          desc: 'From InGen’s first dinosaur clones to dinosaurs roaming Earth.',
+          events: [
+            { era: '1980s', title: 'InGen Clones Dinosaurs on Isla Sorna', desc: 'John Hammond & Dr. Henry Wu extract dino DNA from amber mosquitoes at Site B.', refTitle: 'Jurassic Park', impact: 'Origin' },
+            { era: '1993', title: 'The Original Isla Nublar Incident', desc: 'Dennis Nedry sabotages park power; the T-Rex breaks out and Velociraptors hunt Alan Grant, Ellie Sattler, and Ian Malcolm.', refTitle: 'Jurassic Park', impact: 'Turning Point' },
+            { era: '1997', title: 'Site B Expedition & T-Rex in San Diego', desc: 'Ian Malcolm’s team survives Isla Sorna before InGen brings a bull T-Rex to mainland San Diego.', refTitle: 'The Lost World: Jurassic Park', impact: 'Major' },
+            { era: '2001', title: 'Isla Sorna Plane Crash & Spinosaurus', desc: 'Alan Grant is tricked into returning to Site B, surviving a Spinosaurus and pteranodon aviary.', refTitle: 'Jurassic Park III', impact: 'Major' },
+            { era: '2005–2015', title: 'Masrani Opens Jurassic World', desc: 'Simon Masrani builds a fully operational theme park on Isla Nublar with 20,000 daily visitors.', refTitle: 'Jurassic World', impact: 'Setup' },
+            { era: '2015', title: 'Indominus Rex Breakout & Park Fall', desc: 'The genetically engineered Indominus Rex escapes; Owen Grady’s raptors, Rexy, and the Mosasaurus defeat it as the park falls.', refTitle: 'Jurassic World', impact: 'Climax' },
+            { era: '2018', title: 'Mt. Sibo Eruption & Dinosaurs Freed', desc: 'Volcano destroys Isla Nublar; Maisie Lockwood releases the rescued dinosaurs into the California wilderness.', refTitle: 'Jurassic World: Fallen Kingdom', impact: 'Turning Point' },
+            { era: '2022', title: 'Biosyn Valley & Original + New Cast Unite', desc: 'Alan, Ellie & Ian reunite with Owen & Claire to stop Biosyn’s giant locusts as humans learn to coexist with dinosaurs.', refTitle: 'Jurassic World Dominion', impact: 'Ending' }
+          ]
+        },
+        {
+          id: 'tl_sw',
+          name: 'Star Wars',
+          badge: '12 Major Events',
+          desc: 'Skywalker Saga & key galaxy-wide events from Phantom Menace to Exegol.',
+          events: [
+            { era: '32 BBY', title: 'Invasion of Naboo & Discovery of Anakin', desc: 'Qui-Gon Jinn finds young Anakin Skywalker on Tatooine and falls to Darth Maul.', refTitle: 'Star Wars: Episode I - The Phantom Menace', impact: 'Origin' },
+            { era: '22 BBY', title: 'Battle of Geonosis & Clone Wars Begin', desc: 'Anakin & Padmé marry in secret while the Republic’s Clone Army clashes with Separatist droids.', refTitle: 'Star Wars: Episode II - Attack of the Clones', impact: 'Major' },
+            { era: '19 BBY', title: 'Order 66 & Birth of Darth Vader', desc: 'Palpatine executes Order 66, Anakin turns to the dark side, duels Obi-Wan on Mustafar, and Luke & Leia are hidden.', refTitle: 'Star Wars: Episode III - Revenge of the Sith', impact: 'Turning Point' },
+            { era: '0 BBY', title: 'Rogue One & Battle of Scarif', desc: 'Jyn Erso & Cassian Andor sacrifice themselves to transmit the Death Star plans to Princess Leia.', refTitle: 'Rogue One: A Star Wars Story', impact: 'Major' },
+            { era: '0 ABY', title: 'Battle of Yavin — Death Star Destroyed', desc: 'Luke Skywalker uses the Force to destroy the first Death Star.', refTitle: 'Star Wars: Episode IV - A New Hope', impact: 'Turning Point' },
+            { era: '3 ABY', title: 'Hoth & "I Am Your Father"', desc: 'Empire crushes Echo Base; Darth Vader reveals to Luke on Cloud City that he is his father.', refTitle: 'Star Wars: Episode V - The Empire Strikes Back', impact: 'Climax' },
+            { era: '4 ABY', title: 'Battle of Endor & Vader’s Redemption', desc: 'Anakin saves Luke by throwing Emperor Palpatine down the reactor shaft, bringing balance to the Force.', refTitle: 'Star Wars: Episode VI - Return of the Jedi', impact: 'Climax' },
+            { era: '9 ABY', title: 'The Mandalorian & Grogu', desc: 'Din Djarin protects Force-sensitive Grogu and helps reclaim Mandalore.', refTitle: 'The Mandalorian', impact: 'Major' },
+            { era: '34 ABY', title: 'Starkiller Base & Battle of Exegol', desc: 'Rey, Finn, and Poe lead the Resistance to end Palpatine’s Final Order once and for all.', refTitle: 'Star Wars: Episode IX - The Rise of Skywalker', impact: 'Ending' }
+          ]
+        },
+        {
+          id: 'tl_hp',
+          name: 'Wizarding World (Harry Potter)',
+          badge: '11 Major Events',
+          desc: 'From Grindelwald’s rise to the Battle of Hogwarts.',
+          events: [
+            { era: '1926–1945', title: 'Grindelwald & Dumbledore’s Duel', desc: 'Newt Scamander aids Albus Dumbledore against Gellert Grindelwald, ending in their legendary 1945 duel.', refTitle: 'Fantastic Beasts and Where to Find Them', impact: 'Origin' },
+            { era: '1981', title: 'Godric’s Hollow — The Boy Who Lived', desc: 'Voldemort kills James & Lily Potter, but Lily’s love rebounds the Killing Curse, leaving Harry with his lightning scar.', refTitle: "Harry Potter and the Sorcerer's Stone", impact: 'Turning Point' },
+            { era: '1991–1992', title: 'Philosopher’s Stone & Chamber of Secrets', desc: 'Harry arrives at Hogwarts, stops Quirrell, and destroys Tom Riddle’s diary—his first Horcrux.', refTitle: 'Harry Potter and the Chamber of Secrets', impact: 'Major' },
+            { era: '1993', title: 'Prisoner of Azkaban', desc: 'Harry learns Sirius Black is innocent and uses the Time-Turner with Hermione.', refTitle: 'Harry Potter and the Prisoner of Azkaban', impact: 'Major' },
+            { era: '1994–1995', title: 'Triwizard Maze & Voldemort’s Return', desc: 'Cedric Diggory is killed in the graveyard; Voldemort regains a physical body.', refTitle: 'Harry Potter and the Goblet of Fire', impact: 'Turning Point' },
+            { era: '1995–1996', title: 'Dumbledore’s Army & Department of Mysteries', desc: 'Sirius Black falls through the Veil; the wizarding world finally admits Voldemort is back.', refTitle: 'Harry Potter and the Order of the Phoenix', impact: 'Major' },
+            { era: '1997', title: 'Astronomy Tower & Dumbledore’s Death', desc: 'Snape kills Dumbledore on the Astronomy Tower as Harry & Ron begin hunting the remaining Horcruxes.', refTitle: 'Harry Potter and the Half-Blood Prince', impact: 'Turning Point' },
+            { era: '1998', title: 'The Battle of Hogwarts', desc: 'All Horcruxes are destroyed, Snape’s true loyalty is revealed, and Harry’s Elder Wand allegiance defeats Voldemort forever.', refTitle: 'Harry Potter and the Deathly Hallows: Part 2', impact: 'Climax' }
+          ]
+        },
+        {
+          id: 'tl_lotr',
+          name: 'Middle-earth (LOTR & Hobbit)',
+          badge: '10 Major Events',
+          desc: 'From the Forging of the One Ring to the Return of the King.',
+          events: [
+            { era: 'Second Age', title: 'Forging of the One Ring & Last Alliance', desc: 'Sauron forges the One Ring in Mount Doom; Isildur cuts it from his hand but fails to destroy it.', refTitle: 'The Lord of the Rings: The Fellowship of the Ring', impact: 'Origin' },
+            { era: '2941 TA', title: 'Bilbo’s Quest & Finding the Ring', desc: 'Bilbo Baggins joins Thorin’s dwarves to reclaim Erebor from Smaug and finds the Ring in Gollum’s cave.', refTitle: 'The Hobbit: An Unexpected Journey', impact: 'Major' },
+            { era: '3018 TA', title: 'Council of Elrond & Fellowship Formed', desc: 'Frodo volunteers to carry the Ring to Mordor alongside Aragorn, Gandalf, Legolas, Gimli & Sam.', refTitle: 'The Lord of the Rings: The Fellowship of the Ring', impact: 'Turning Point' },
+            { era: '3019 TA', title: 'Mines of Moria & Gandalf vs. Balrog', desc: 'Gandalf falls in Khazad-dûm and returns as Gandalf the White; Boromir dies defending Merry & Pippin.', refTitle: 'The Lord of the Rings: The Two Towers', impact: 'Major' },
+            { era: '3019 TA', title: 'Helm’s Deep & Pelennor Fields', desc: 'Rohan and Gondor survive Saruman and Sauron’s armies; Éowyn slays the Witch-king.', refTitle: 'The Lord of the Rings: The Return of the King', impact: 'Major' },
+            { era: '3019 TA', title: 'Mount Doom & Destruction of the Ring', desc: 'Sam carries Frodo up Mount Doom; Gollum falls into the lava with the Ring, destroying Sauron; Aragorn is crowned King.', refTitle: 'The Lord of the Rings: The Return of the King', impact: 'Climax' }
+          ]
+        },
+        {
+          id: 'tl_dark',
+          name: 'Dark (Winden Time Loop)',
+          badge: '9 Major Events',
+          desc: 'Untangling the 1953 / 1986 / 2019 / 2052 Winden knot.',
+          events: [
+            { era: '1986 (Origin)', title: 'Tannhaus’s Tragedy & Splitting of Worlds', desc: 'H.G. Tannhaus builds a machine to save his dead family, accidentally splitting the Origin World into Adam’s and Eva’s loop worlds.', refTitle: 'Dark', impact: 'Origin' },
+            { era: '2019 (Nov 4)', title: 'Mikkel Nielsen Vanishes to 1986', desc: 'Young Mikkel enters the Winden caves and emerges in 1986, growing up to become Michael Kahnwald—Jonas’s father.', refTitle: 'Dark', impact: 'Turning Point' },
+            { era: '1953 / 1986 / 2019', title: 'The Bootstrap Paradoxes', desc: 'Jonas discovers he becomes Adam, Charlotte & Elisabeth are each other’s mothers, and every action keeps the loop alive.', refTitle: 'Dark', impact: 'Major' },
+            { era: '2020 (June 27)', title: 'The Winden Apocalypse', desc: 'The dark matter barrels are opened inside the power plant, triggering the apocalypse.', refTitle: 'Dark', impact: 'Climax' },
+            { era: 'Finale', title: 'Breaking the Knot in the Origin World', desc: 'Claudia Tiedemann uncovers the third Origin World; Jonas and Martha save Tannhaus’s family on the bridge, erasing both loop worlds.', refTitle: 'Dark', impact: 'Ending' }
+          ]
+        },
+        {
+          id: 'tl_st',
+          name: 'Stranger Things',
+          badge: '8 Major Events',
+          desc: 'Every major Hawkins & Upside Down event from 1979 to the Season 5 climax.',
+          events: [
+            { era: '1979', title: 'Hawkins Lab Massacre & 001 Banished', desc: 'Eleven overpowers Henry Creel (001) and banishes him into Dimension X, where he becomes Vecna.', refTitle: 'Stranger Things', impact: 'Origin' },
+            { era: 'Nov 1983', title: 'Will Byers Vanishes & Gate Opens', desc: 'Eleven opens the Mothergate; the Demogorgon abducts Will into the Upside Down.', refTitle: 'Stranger Things', impact: 'Turning Point' },
+            { era: '1984', title: 'The Mind Flayer & Closing the Gate', desc: 'Will is possessed by the Mind Flayer; Eleven closes the Hawkins Lab gate.', refTitle: 'Stranger Things', impact: 'Major' },
+            { era: '1985', title: 'Battle of Starcourt Mall', desc: 'Billy sacrifices himself; Joyce closes the Russian key while Hopper is captured in Kamchatka.', refTitle: 'Stranger Things', impact: 'Major' },
+            { era: '1986', title: 'Vecna’s Four Gates Split Hawkins', desc: 'Eddie Munson shreds "Master of Puppets"; Vecna kills Max temporarily and rips open four massive gates across Hawkins.', refTitle: 'Stranger Things', impact: 'Climax' }
+          ]
+        },
+        {
+          id: 'tl_naruto',
+          name: 'Naruto & Shippuden',
+          badge: '10 Major Events',
+          desc: 'From Kaguya & Hashirama to the Fourth Great Ninja War and Final Valley.',
+          events: [
+            { era: 'Ancient', title: 'Kaguya, Sage of Six Paths & Hashirama vs. Madara', desc: 'Chakra spreads across the shinobi world; Hashirama Senju and Madara Uchiha found Konoha before clashing at the Final Valley.', refTitle: 'Naruto: Shippuden', impact: 'Origin' },
+            { era: '12 Years Pre-Series', title: 'Nine-Tails Attack & Minato’s Seal', desc: 'Obito unleashes Kurama on Konoha; Fourth Hokage Minato seals Kurama inside newborn Naruto.', refTitle: 'Naruto', impact: 'Turning Point' },
+            { era: 'Childhood', title: 'Uchiha Clan Downfall', desc: 'Itachi Uchiha eliminates his clan under Danzo’s orders to prevent a coup, sparing only little brother Sasuke.', refTitle: 'Naruto: Shippuden', impact: 'Turning Point' },
+            { era: 'Part 1', title: 'Chunin Exams & Sasuke Leaves Konoha', desc: 'Orochimaru attacks Konoha; Naruto and Sasuke clash at the Final Valley as Sasuke defects for power.', refTitle: 'Naruto', impact: 'Major' },
+            { era: 'Shippuden', title: 'Pain’s Assault on Konoha', desc: 'Nagato destroys the Leaf Village; Naruto masters Sage Mode and convinces Nagato to revive the fallen villagers.', refTitle: 'Naruto: Shippuden', impact: 'Climax' },
+            { era: 'Shippuden', title: 'Fourth Great Ninja War & Kaguya', desc: 'All Five Nations unite against Obito, Madara, and Kaguya; Naruto and Sasuke seal Kaguya and settle their rivalry at the Final Valley.', refTitle: 'Naruto: Shippuden', impact: 'Climax' }
+          ]
+        },
+        {
+          id: 'tl_kgf',
+          uniId: 'uni_neel',
+          name: 'K.G.F & Salaar (Neel Universe)',
+          badge: '8 Major Events',
+          desc: 'Prashanth Neel’s interconnected Kolar Gold Fields & Khansaar timeline.',
+          events: [
+            { era: '1951', title: 'Gold Discovered at Narachi / K.G.F', desc: 'Suryavardhan bribes officials and builds the hidden Kolar Gold Fields slave empire.', refTitle: 'K.G.F: Chapter 1', impact: 'Origin' },
+            { era: '1970s', title: 'Rocky’s Childhood Promise in Bombay', desc: 'Young Rocky vows to his dying mother that he will die as the richest and most powerful man.', refTitle: 'K.G.F: Chapter 1', impact: 'Origin' },
+            { era: '1978', title: 'Infiltration of Narachi & Garuda’s Fall', desc: 'Rocky enters K.G.F disguised as a slave, unites the workers, and beheads Garuda.', refTitle: 'K.G.F: Chapter 1', impact: 'Turning Point' },
+            { era: '1978–1981', title: 'El Dorado, Adheera & Ramika Sen', desc: 'Rocky turns K.G.F into El Dorado, defeats Adheera, and vanishes into the sea with all the gold under Prime Minister Ramika Sen’s assault.', refTitle: 'K.G.F: Chapter 2', impact: 'Climax' },
+            { era: 'Khansaar Era', title: 'Deva & Varadha Mannar in Khansaar', desc: 'Exiled warrior Deva returns to protect his blood-brother Varadha inside the brutal city-state of Khansaar.', refTitle: 'Salaar: Part 1 - Ceasefire', impact: 'Major' }
+          ]
+        },
+        {
+          id: 'tl_moneyheist',
+          uniId: 'uni_moneyheist',
+          name: 'Money Heist (La Casa de Papel)',
+          badge: '7 Major Events',
+          desc: 'The Professor’s Royal Mint & Bank of Spain heists plus Berlin’s prequel.',
+          events: [
+            { era: 'Pre-Heist', title: 'Berlin’s Paris Jewel Heist', desc: 'Andrés de Fonollosa (Berlin) pulls off a 44-million-euro jewel heist in Paris with his crew.', refTitle: 'Berlin', impact: 'Origin' },
+            { era: 'Heist 1 (Part 1–2)', title: 'Royal Mint of Spain', desc: 'The Professor leads Tokyo, Berlin, Nairobi, Rio, Denver, Moscow & Helsinki to print €984M and escape while Berlin sacrifices himself.', refTitle: 'Money Heist', impact: 'Turning Point' },
+            { era: 'Heist 2 (Part 3–4)', title: 'Bank of Spain & Nairobi’s Fall', desc: 'To rescue Rio, the gang storms the Bank of Spain to melt 90 tons of gold; Gandía kills Nairobi.', refTitle: 'Money Heist', impact: 'Turning Point' },
+            { era: 'Heist 2 Finale (Part 5)', title: 'Tokyo’s Sacrifice & Gold Brass Switch', desc: 'Tokyo blows herself up to stop the army; the Professor outsmarts Tamayo with fake gold ingots and secures freedom for the crew.', refTitle: 'Money Heist', impact: 'Climax' }
+          ]
+        },
+        {
+          id: 'tl_demonslayer',
+          uniId: 'uni_demonslayer',
+          name: 'Demon Slayer Universe',
+          badge: '7 Major Events',
+          desc: 'Tanjiro Kamado’s journey from Mt. Kumotori to the Infinity Castle.',
+          events: [
+            { era: 'Sengoku Era', title: 'Yoriichi Tsugikuni & Sun Breathing', desc: 'The first Demon Slayer nearly kills Muzan Kibutsuji, passing down the Hanafuda earrings and Hinokami Kagura.', refTitle: 'Demon Slayer: Kimetsu no Yaiba', impact: 'Origin' },
+            { era: 'Taisho Era', title: 'Kamado Family Massacre', desc: 'Muzan slaughters Tanjiro’s family and turns Nezuko into a demon; Giyu Tomioka spares them.', refTitle: 'Demon Slayer: Kimetsu no Yaiba', impact: 'Turning Point' },
+            { era: 'Mugen Train', title: 'Rengoku vs. Akaza', desc: 'Flame Hashira Kyojuro Rengoku protects 200 passengers and falls in an unforgettable duel against Upper Three Akaza.', refTitle: 'Demon Slayer: Mugen Train', impact: 'Turning Point' },
+            { era: 'Entertainment District & Swordsmith', title: 'First Upper Rank Defeats & Nezuko Conquers the Sun', desc: 'Tengen & Tanjiro slay Gyutaro & Daki; Nezuko becomes immune to sunlight, making Muzan target Ubuyashiki.', refTitle: 'Demon Slayer: Kimetsu no Yaiba', impact: 'Major' },
+            { era: 'Finale', title: 'Infinity Castle & Sunrise Countdown', desc: 'All Hashira drop into Muzan’s Infinity Castle for the final war to end demons forever.', refTitle: 'Demon Slayer: Infinity Castle', impact: 'Climax' }
+          ]
+        },
+        {
+          id: 'tl_jw',
+          name: 'John Wick',
+          badge: '7 Major Events',
+          desc: 'Baba Yaga’s complete Continental & High Table saga.',
+          events: [
+            { era: 'Pre-Film 1', title: 'The Impossible Task', desc: 'John Wick completes an impossible hit for Viggo Tarasov to retire and marry Helen.', refTitle: 'John Wick', impact: 'Origin' },
+            { era: 'Chapter 1', title: 'Daisy, Red Circle & Viggo', desc: 'Iosef Tarasov steals John’s Mustang and kills his puppy Daisy; John returns as Baba Yaga.', refTitle: 'John Wick', impact: 'Turning Point' },
+            { era: 'Chapter 2', title: 'Santino’s Marker & Excommunicado', desc: 'John kills Santino on Continental grounds, earning a $14M bounty and Excommunicado status.', refTitle: 'John Wick: Chapter 2', impact: 'Turning Point' },
+            { era: 'Chapter 3', title: 'Casablanca & The Continental Siege', desc: 'John survives waves of High Table assassins in New York before Winston shoots him off the roof.', refTitle: 'John Wick: Chapter 3 - Parabellum', impact: 'Major' },
+            { era: 'Chapter 4', title: 'Osaka, Paris Steps & High Table Duel', desc: 'John battles up the 222 steps of Sacré-Cœur and wins his freedom by outsmarting the Marquis de Gramont.', refTitle: 'John Wick: Chapter 4', impact: 'Climax' }
+          ]
+        }
+      ];
+
+      let activeTimelineId = 'tl_mcu';
+      let tlSpoilerShield = false;
+      let tlCustomTimelines = [];
+
+      function buildTimelineFromCuratedUniverse(u) {
+        if (!u) return null;
+        const items = Array.isArray(u.items) ? u.items : [];
+        return {
+          id: 'tl_u_' + u.id,
+          uniId: u.id,
+          name: u.name,
+          badge: `${items.length} Chronological ${items.length === 1 ? 'Entry' : 'Entries'}`,
+          desc: u.desc || `Chronological timeline for ${u.name}.`,
+          isAutoUniverse: true,
+          events: items.map((it, idx) => ({
+            era: String(it.year || 'Timeline') + (it.phase ? ` • ${it.phase}` : ''),
+            title: it.title,
+            desc: `${it.title} (${it.year || '—'}) — ${it.phase || u.tag || 'Key chapter'} in ${u.name}. Hover or click "AI Expand" above to generate every major plot beat!`,
+            refTitle: it.title,
+            impact: idx === 0 ? 'Origin' : (idx === items.length - 1 && items.length > 1 ? 'Climax' : 'Chapter')
+          }))
+        };
+      }
+
+      function getAllTimelines() {
+        const curatedByName = new Set(CURATED_TIMELINES.map(t => t.name.toLowerCase()));
+        const fromUnis = (typeof CURATED_UNIVERSES !== 'undefined' ? CURATED_UNIVERSES : [])
+          .filter(u => !curatedByName.has((u.name || '').toLowerCase()))
+          .map(buildTimelineFromCuratedUniverse)
+          .filter(Boolean);
+        return [...tlCustomTimelines, ...CURATED_TIMELINES, ...fromUnis];
+      }
+
+      function renderTimelinesView() {
+        const all = getAllTimelines();
+        const uq = (document.getElementById('tlUniSearchInput')?.value || '').trim().toLowerCase();
+        const matchedUnis = uq
+          ? all.filter(t => (t.name || '').toLowerCase().includes(uq) || (t.desc || '').toLowerCase().includes(uq) || (t.events || []).some(e => (e.refTitle || '').toLowerCase().includes(uq)))
+          : all;
+
+        if (uq && matchedUnis.length && !matchedUnis.some(t => t.id === activeTimelineId)) {
+          activeTimelineId = matchedUnis[0].id;
+        }
+        const current = all.find(t => t.id === activeTimelineId) || matchedUnis[0] || all[0];
+        if (!current) return;
+        activeTimelineId = current.id;
+
+        const pillsEl = document.getElementById('tlFranchisePills');
+        if (pillsEl) {
+          const pillSlice = uq ? matchedUnis.slice(0, 24) : [...tlCustomTimelines, ...CURATED_TIMELINES];
+          pillsEl.innerHTML = pillSlice.map(t => {
+            const on = t.id === activeTimelineId;
+            return `<button type="button" data-tl-id="${t.id}" class="tl-pick-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${
+              on ? 'bg-cinema-gold text-black border-cinema-gold shadow-md shadow-amber-500/20' : 'bg-obsidian-950 text-zinc-300 border-white/15 hover:text-white hover:border-cinema-gold/40'
+            }">${escHtml(t.name)} <span class="opacity-70">(${(t.events || []).length})</span></button>`;
+          }).join('') + (!uq ? `<span class="px-3 py-1.5 text-[11px] font-bold text-zinc-400">+ ${Math.max(0, all.length - pillSlice.length)} more via search above</span>` : '');
+        }
+
+        const shieldBtn = document.getElementById('tlSpoilerShieldBtn');
+        if (shieldBtn) {
+          shieldBtn.innerHTML = tlSpoilerShield ? '<span>🛡️ Spoiler Shield: ON</span>' : '<span>🛡️ Spoiler Shield: OFF</span>';
+          shieldBtn.className = tlSpoilerShield
+            ? 'h-9 px-4 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-xs font-extrabold text-emerald-300 transition inline-flex items-center gap-1.5'
+            : 'h-9 px-4 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/15 text-xs font-extrabold text-zinc-200 transition inline-flex items-center gap-1.5';
+        }
+
+        const q = (document.getElementById('tlEventSearchInput')?.value || '').trim().toLowerCase();
+        const events = (current.events || []).filter(ev =>
+          !q || ev.title.toLowerCase().includes(q) || ev.desc.toLowerCase().includes(q) || ev.era.toLowerCase().includes(q) || (ev.refTitle || '').toLowerCase().includes(q)
+        );
+
+        const hdrEl = document.getElementById('tlHeaderCard');
+        if (hdrEl) {
+          hdrEl.innerHTML = `
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-red">${escHtml(current.badge || (events.length + ' Major Events'))}</div>
+              <h2 class="font-cinema text-2xl sm:text-3xl text-white">${escHtml(current.name)}</h2>
+              <p class="text-xs text-zinc-400">${escHtml(current.desc || '')}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-bold text-cinema-gold">${events.length} points</span>
+              ${current.isAutoUniverse ? `<button type="button" id="tlExpandCurrentAiBtn" class="px-3 py-1.5 rounded-full bg-cinema-red/20 hover:bg-cinema-red/35 border border-cinema-red/45 text-[11px] font-extrabold text-red-200 transition">✨ Expand Major Events (AI)</button>` : ''}
+            </div>`;
+          document.getElementById('tlExpandCurrentAiBtn')?.addEventListener('click', () => generateCustomTimeline(current.name));
+        }
+
+        const watchedTitles = new Set(state.vault.filter(v => v.status === 'watched').map(v => (v.title || '').trim().toLowerCase()));
+        const listEl = document.getElementById('tlEventsList');
+        if (!listEl) return;
+
+        if (!events.length) {
+          listEl.innerHTML = `<div class="rounded-2xl p-6 text-center text-xs text-zinc-400">No events matched “${escHtml(q)}”.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = events.map((ev, idx) => {
+          const refLow = (ev.refTitle || '').trim().toLowerCase();
+          const isWatched = refLow && watchedTitles.has(refLow);
+          const hideSpoiler = tlSpoilerShield && refLow && !isWatched;
+          const impactBadge = ev.impact === 'Climax'
+            ? 'bg-cinema-red/20 text-red-300 border-cinema-red/40'
+            : (ev.impact === 'Turning Point'
+              ? 'bg-cinema-gold/20 text-cinema-gold border-cinema-gold/40'
+              : 'bg-white/10 text-zinc-300 border-white/15');
+          return `
+            <div class="tl-node-wrap relative group">
+              <span class="tl-dot absolute -left-[22px] sm:-left-[31px] top-4 w-3.5 h-3.5 rounded-full ${isWatched ? 'bg-emerald-400' : 'bg-cinema-gold'} border-2 border-obsidian-950 shadow transition-all cursor-pointer"></span>
+              <div class="rounded-2xl p-3.5 sm:p-4 bg-obsidian-950/90 border border-white/10 group-hover:border-cinema-gold/50 transition cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+                  <span class="px-2.5 py-0.5 rounded-full bg-cinema-gold/15 border border-cinema-gold/35 text-[10px] font-black text-cinema-gold shrink-0">#${idx + 1} • ${escHtml(ev.era)}</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-white truncate">${escHtml(ev.title)}</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${ev.impact ? `<span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${impactBadge}">${escHtml(ev.impact)}</span>` : ''}
+                  ${ev.refTitle ? `<button type="button" data-tl-open-title="${escHtml(ev.refTitle)}" class="tl-open-title-btn px-2.5 py-1 rounded-full bg-obsidian-900 hover:bg-cinema-red/20 border border-white/15 hover:border-cinema-red/50 text-[10px] font-bold text-zinc-200 transition">${isWatched ? '✓ ' : '🎬 '}${escHtml(ev.refTitle)} ↗</button>` : ''}
+                </div>
+              </div>
+
+              <!-- Interactive Hover Popup Box -->
+              <div class="tl-hover-pop absolute left-0 sm:left-8 top-full mt-2 z-30 w-full sm:w-[440px] rounded-2xl p-4 bg-obsidian-900 border border-cinema-gold/60 shadow-2xl shadow-black/95 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-black uppercase tracking-wider text-cinema-gold">${escHtml(ev.era)}${ev.impact ? ' • ' + escHtml(ev.impact) : ''}</span>
+                  ${ev.refTitle ? `<span class="text-[10px] font-bold text-zinc-400 truncate max-w-[180px]">🎬 ${escHtml(ev.refTitle)}</span>` : ''}
+                </div>
+                <div class="text-sm font-extrabold text-white">${escHtml(ev.title)}</div>
+                <p class="text-xs text-zinc-300 leading-relaxed ${hideSpoiler ? 'blur-sm select-none cursor-pointer tl-spoiler-blur' : ''}">${escHtml(ev.desc)}</p>
+                ${hideSpoiler ? '<div class="text-[10px] font-bold text-amber-300">🛡️ Spoiler Shield active (tap blurred text to peek)</div>' : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      async function generateCustomTimeline(topic) {
+        const q = (topic || '').trim();
+        if (!q) return;
+        const btn = document.getElementById('tlAiGenerateBtn');
+        const orig = btn ? btn.textContent : '✨ AI Timeline';
+        if (btn) { btn.disabled = true; btn.textContent = 'Generating...'; }
+        try {
+          let events = null;
+          if (state.geminiApiKey) {
+            const prompt = `Create a chronological in-universe major story event timeline for "${q}". Return ONLY valid JSON array of 10 to 16 objects with keys: era, title, desc, refTitle, impact (one of Origin, Major, Turning Point, Climax, Ending).`;
+            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            if (res.ok) {
+              const j = await res.json();
+              const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              const m = txt.match(/\[[\s\S]*\]/);
+              if (m) {
+                const parsed = JSON.parse(m[0]);
+                if (Array.isArray(parsed) && parsed.length) events = parsed;
+              }
+            }
+          }
+          if (!events) {
+            // Instant Wikipedia/TMDB fallback timeline
+            events = [
+              { era: 'Act I / Origin', title: `${q}: World & Inciting Incident`, desc: `Opening conflict and core protagonist introduction in ${q}.`, refTitle: q, impact: 'Origin' },
+              { era: 'Act II', title: `${q}: Escalation & Major Turning Point`, desc: `Key alliances, betrayals, and stakes rising across ${q}. Connect your Gemini API key in Settings for full AI-generated lore!`, refTitle: q, impact: 'Turning Point' },
+              { era: 'Act III', title: `${q}: Climax & Resolution`, desc: `Final showdown and aftermath of ${q}.`, refTitle: q, impact: 'Climax' }
+            ];
+          }
+          const customId = 'tl_custom_' + Date.now();
+          tlCustomTimelines.unshift({
+            id: customId,
+            name: q,
+            badge: `${events.length} Generated Events`,
+            desc: `Chronological story timeline for ${q}.`,
+            events
+          });
+          activeTimelineId = customId;
+          renderTimelinesView();
+        } catch (err) {
+          showToast('Could not generate timeline — check internet or Gemini key.');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = orig; }
+        }
+      }
+
       function renderActiveView() {
         const tmdbLbl = document.getElementById('tmdbStatusLabel');
         if (tmdbLbl) tmdbLbl.textContent = state.tmdbKey ? 'TMDB Live ✓' : 'Live TMDB';
@@ -22633,6 +23177,7 @@
         else if (state.activeView === 'music') renderMusicView();
         else if (state.activeView === 'galaxy') renderGalaxyView();
         else if (state.activeView === 'quotes') renderQuotesPage();
+        else if (state.activeView === 'timelines') renderTimelinesView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -22640,6 +23185,40 @@
 
       function bindEvents() {
         document.getElementById('brandHomeBtn')?.addEventListener('click', () => switchView('vault'));
+
+        document.getElementById('tlFranchisePills')?.addEventListener('click', e => {
+          const b = e.target.closest('.tl-pick-btn');
+          if (!b) return;
+          activeTimelineId = b.getAttribute('data-tl-id');
+          renderTimelinesView();
+        });
+        document.getElementById('tlSpoilerShieldBtn')?.addEventListener('click', () => {
+          tlSpoilerShield = !tlSpoilerShield;
+          renderTimelinesView();
+        });
+        document.getElementById('tlUniSearchInput')?.addEventListener('input', () => renderTimelinesView());
+        document.getElementById('tlEventSearchInput')?.addEventListener('input', () => renderTimelinesView());
+        document.getElementById('tlAiGenerateBtn')?.addEventListener('click', () => {
+          generateCustomTimeline((document.getElementById('tlAiInput')?.value || '').trim() || (getAllTimelines().find(t => t.id === activeTimelineId)?.name || ''));
+        });
+        document.getElementById('tlEventsList')?.addEventListener('click', e => {
+          const wrap = e.target.closest('.tl-node-wrap');
+          if (wrap && !e.target.closest('.tl-open-title-btn') && !e.target.closest('.tl-spoiler-blur')) {
+            const wasOpen = wrap.classList.contains('is-open');
+            document.querySelectorAll('#tlEventsList .tl-node-wrap.is-open').forEach(el => el.classList.remove('is-open'));
+            if (!wasOpen) wrap.classList.add('is-open');
+          }
+          const blurP = e.target.closest('.tl-spoiler-blur');
+          if (blurP) { blurP.classList.remove('blur-sm', 'select-none'); return; }
+          const openBtn = e.target.closest('.tl-open-title-btn');
+          if (openBtn) {
+            const title = openBtn.getAttribute('data-tl-open-title');
+            const v = state.vault.find(x => (x.title || '').toLowerCase() === (title || '').toLowerCase());
+            if (v && typeof openDetailModal === 'function') openDetailModal(v.id);
+            else if (typeof openExternalPreviewModal === 'function') openExternalPreviewModal({ title, type: 'movie', _autoType: true });
+          }
+        });
+    
 
         // Studio Theme Cycler
         document.getElementById('cycleThemeBtn')?.addEventListener('click', () => {
