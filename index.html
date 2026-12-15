@@ -500,7 +500,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v99</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v101</div>
         </div>
       </button>
 
@@ -2594,9 +2594,14 @@
   <!-- DEDICATED ACTOR PROFILE & COMPLETE FILMOGRAPHY PAGE MODAL -->
   <div id="actorProfileModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6">
     <div class="glass-panel rounded-3xl w-full max-w-5xl max-h-[92vh] overflow-y-auto border border-cinema-gold/35 shadow-2xl relative">
-      <button id="closeActorProfileBtn" type="button" aria-label="Close actor profile" class="sticky float-right top-4 right-4 z-40 mr-4 mt-4 -mb-12 w-9 h-9 rounded-full bg-black/80 hover:bg-cinema-red text-white border border-white/25 inline-flex items-center justify-center transition shadow-xl cursor-pointer">
-        <span class="text-lg leading-none font-bold pointer-events-none">&times;</span>
-      </button>
+      <div class="sticky float-right top-4 right-4 z-40 mr-4 mt-4 -mb-12 flex items-center gap-2">
+        <button id="actorBackStepBtn" type="button" aria-label="Go back 1 step" title="Go back 1 step" class="hidden w-9 h-9 rounded-full bg-black/80 hover:bg-cinema-gold hover:text-obsidian-950 text-white border border-white/25 inline-flex items-center justify-center transition shadow-xl cursor-pointer">
+          <span class="text-base leading-none font-black pointer-events-none">&larr;</span>
+        </button>
+        <button id="closeActorProfileBtn" type="button" aria-label="Close actor profile" class="w-9 h-9 rounded-full bg-black/80 hover:bg-cinema-red text-white border border-white/25 inline-flex items-center justify-center transition shadow-xl cursor-pointer">
+          <span class="text-lg leading-none font-bold pointer-events-none">&times;</span>
+        </button>
+      </div>
 
       <div id="actorProfileContent" class="p-6 space-y-6">
         <div class="text-center py-12 text-xs text-cinema-gold animate-pulse">Loading actor profile &amp; complete filmography...</div>
@@ -30106,6 +30111,8 @@
         const m = document.getElementById('actorProfileModal');
         m?.classList.add('hidden');
         m?.classList.remove('flex');
+        window.__actorReturnAction = null;
+        document.getElementById('actorBackStepBtn')?.classList.add('hidden');
       }
 
       function getActorActiveCreditsList() {
@@ -30282,6 +30289,13 @@
       async function openActorProfilePage(actorName) {
         const clean = (actorName || '').trim();
         if (!clean) return;
+        window.__actorReturnAction = window.__pendingActorReturnAction || null;
+        window.__pendingActorReturnAction = null;
+        const _actorBackBtn = document.getElementById('actorBackStepBtn');
+        if (_actorBackBtn) {
+          if (window.__actorReturnAction) _actorBackBtn.classList.remove('hidden');
+          else _actorBackBtn.classList.add('hidden');
+        }
         const modal = document.getElementById('actorProfileModal');
         const box = document.getElementById('actorProfileContent');
         actorFilterTab = 'all';
@@ -31854,7 +31868,7 @@
 
           const appendParts = ep === 'tv' ? 'credits,aggregate_credits,translations,alternative_titles' : 'credits,translations,alternative_titles';
           const dRes = await fetch(`https://api.themoviedb.org/3/${ep}/${hit.id}?api_key=${encodeURIComponent(state.tmdbKey)}&append_to_response=${appendParts}`);
-          if (!dRes.ok) return;
+          if (!dRes.ok) { item._aggCastLoaded = true; item._crewLoaded = true; if (activeDetailId === item.id) populateDetailModalFields(item); return; }
           const d = await dRes.json();
           item.tmdbId = hit.id;
           item.tmdbMediaType = ep;
@@ -32063,9 +32077,12 @@
         const toggleBtn = detailed.length > 10
           ? `<button type="button" id="toggleFullCastBtn" class="px-3.5 py-1.5 rounded-full bg-obsidian-950 hover:bg-white/10 border border-cinema-gold/40 text-cinema-gold text-xs font-extrabold transition">${expanded ? 'Show Less' : `+ Show All ${detailed.length} Cast`}</button>`
           : '';
-        const loadingHint = state.tmdbKey && (!Array.isArray(item.castDetailed) || item.castDetailed.length < 10)
+        const isCastLoading = state.tmdbKey && !item._aggCastLoaded && !item._tmdbNotFound;
+        const loadingHint = isCastLoading
           ? '<span class="text-[11px] text-cinema-gold animate-pulse self-center ml-1">Loading full TMDB cast...</span>'
-          : (!state.tmdbKey && detailed.length <= 5 ? '<span class="text-[11px] text-zinc-500 self-center ml-1">Connect TMDB key (top right) for full 20-person cast &amp; photos</span>' : '');
+          : ((item._aggCastLoaded || item._tmdbNotFound) && detailed.length === 0
+              ? '<span class="text-[11px] text-zinc-500 self-center ml-1">No cast listed on TMDB yet.</span>'
+              : (!state.tmdbKey && detailed.length <= 5 ? '<span class="text-[11px] text-zinc-500 self-center ml-1">Connect TMDB key (top right) for full cast &amp; photos</span>' : ''));
 
         castEl.innerHTML = cards + toggleBtn + loadingHint;
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -38626,6 +38643,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const btn = e.target.closest('.jump-actor-btn');
           if (!btn) return;
           const actor = btn.getAttribute('data-jump-actor');
+          window.__pendingActorReturnAction = (() => { const prevId = activeDetailId; const prevPreview = activePreviewItem; const prevRet = window.__detailReturnAction; return () => { window.__pendingDetailReturnAction = prevRet; if (prevId) openDetailModal(prevId); else if (prevPreview) openExternalPreviewModal(prevPreview); }; })();
           closeDetailModal();
           openActorProfilePage(actor);
         });
@@ -38633,6 +38651,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const btn = e.target.closest('.jump-actor-btn');
           if (!btn) return;
           const person = btn.getAttribute('data-jump-actor');
+          window.__pendingActorReturnAction = (() => { const prevId = activeDetailId; const prevPreview = activePreviewItem; const prevRet = window.__detailReturnAction; return () => { window.__pendingDetailReturnAction = prevRet; if (prevId) openDetailModal(prevId); else if (prevPreview) openExternalPreviewModal(prevPreview); }; })();
           closeDetailModal();
           openActorProfilePage(person);
         });
@@ -39214,6 +39233,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const btn = e.target.closest('.jump-actor-btn');
           if (!btn) return;
           const actor = btn.getAttribute('data-jump-actor');
+          window.__pendingActorReturnAction = (() => { const prevId = activeDetailId; const prevPreview = activePreviewItem; const prevRet = window.__detailReturnAction; return () => { window.__pendingDetailReturnAction = prevRet; if (prevId) openDetailModal(prevId); else if (prevPreview) openExternalPreviewModal(prevPreview); }; })();
           closeDetailModal();
           openActorProfilePage(actor);
         });
@@ -39917,6 +39937,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const actBtn = e.target.closest('.char-open-actor-btn');
           if (actBtn) {
             const actName = actBtn.getAttribute('data-char-open-actor');
+            window.__pendingActorReturnAction = () => { const cm = document.getElementById('characterModal'); if (cm) { cm.classList.remove('hidden'); cm.classList.add('flex'); } };
             closeCharacterModal();
             if (actName) openActorProfilePage(actName);
             return;
@@ -39998,6 +40019,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           }
         });
 
+        document.getElementById('actorBackStepBtn')?.addEventListener('click', () => { const ret = window.__actorReturnAction; closeActorProfileModal(); if (typeof ret === 'function') ret(); });
         document.getElementById('closeActorProfileBtn')?.addEventListener('click', closeActorProfileModal);
         document.getElementById('actorProfileModal')?.addEventListener('click', e => {
           if (e.target.id === 'actorProfileModal') closeActorProfileModal();
