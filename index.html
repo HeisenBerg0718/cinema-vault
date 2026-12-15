@@ -500,7 +500,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v92</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v93</div>
         </div>
       </button>
 
@@ -36532,20 +36532,67 @@
         return { sources: sources.length ? sources : ['Gemini AI Research'], wikiSummary, wikiSections, tmdbInfo, catalogList };
       }
 
+      let tlCachedWorkingModel = '';
       async function callGeminiJSON(promptText) {
-        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
-          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-        });
-        if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
-        const j = await res.json();
-        const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const arrM = txt.match(/\[[\s\S]*\]/);
-        if (arrM) return JSON.parse(arrM[0]);
-        const objM = txt.match(/\{[\s\S]*\}/);
-        if (objM) return JSON.parse(objM[0]);
-        throw new Error('Invalid JSON from AI');
+        const key = (state.geminiApiKey || '').trim();
+        if (!key) throw new Error('Missing Gemini API key');
+        const candidates = [];
+        if (tlCachedWorkingModel) candidates.push(tlCachedWorkingModel);
+        for (const m of ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-1.5-flash']) {
+          if (!candidates.includes(m)) candidates.push(m);
+        }
+
+        const tryModel = async (mdl) => {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: { temperature: 0.25, maxOutputTokens: 8192 }
+            })
+          });
+          if (!res.ok) {
+            let detail = '';
+            try { const ej = await res.json(); detail = ej?.error?.message || ''; } catch (_) {}
+            const err = new Error(`Gemini HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+            err.status = res.status;
+            throw err;
+          }
+          const j = await res.json();
+          const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const arrM = txt.match(/\[[\s\S]*\]/);
+          if (arrM) { tlCachedWorkingModel = mdl; return JSON.parse(arrM[0]); }
+          const objM = txt.match(/\{[\s\S]*\}/);
+          if (objM) { tlCachedWorkingModel = mdl; return JSON.parse(objM[0]); }
+          throw new Error('Invalid JSON from AI');
+        };
+
+        let lastErr = null;
+        for (const mdl of candidates) {
+          try {
+            return await tryModel(mdl);
+          } catch (err) {
+            lastErr = err;
+            if (err.status !== 404 && err.status !== 400) throw err;
+          }
+        }
+
+        // Auto-discover available generateContent model via ListModels if all defaults 404
+        try {
+          const lmRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+          if (lmRes.ok) {
+            const lm = await lmRes.json();
+            const avail = (lm.models || [])
+              .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+              .map(m => String(m.name || '').replace(/^models\//, ''))
+              .filter(n => /gemini/i.test(n) && !/embedding|vision|aqa/i.test(n));
+            for (const mdl of avail.slice(0, 4)) {
+              try { return await tryModel(mdl); } catch (e) { lastErr = e; }
+            }
+          }
+        } catch (_) {}
+
+        throw lastErr || new Error('No working Gemini model found');
       }
 
       function renderJobProgress() {
