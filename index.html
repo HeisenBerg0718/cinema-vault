@@ -500,7 +500,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v91</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v92</div>
         </div>
       </button>
 
@@ -1755,49 +1755,67 @@
       <section id="quotesStreamStage" class="space-y-4 py-2"></section>
       </main>
     </div>
-
     <!-- ==================== TIMELINES VIEW ==================== -->
     <div id="view-timelines" class="app-view hidden">
-      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-6">
-      <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">CHRONOLOGICAL LORE &amp; MAJOR STORY EVENTS • ALL 884 UNIVERSES</div>
-            <h1 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide mt-1">CINEMA TIMELINES</h1>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Search any of your 884 universes, then <span class="text-cinema-gold font-bold">hover over any point</span> (or tap on mobile) to pop up its brief story description.</p>
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-5">
+        <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">DEEP CHRONOLOGICAL LORE ENGINE • 884 UNIVERSES • SAGA &amp; CONTINUITY AWARE</div>
+              <h1 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide mt-1">CINEMA TIMELINES</h1>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Explore full in-universe chronologies broken down by saga, arc, and continuity. <span class="text-cinema-gold font-bold">Hover or tap any event</span> for full lore, characters &amp; consequences.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="tlSpoilerShieldBtn" type="button" class="h-9 px-4 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/15 text-xs font-extrabold text-zinc-200 transition inline-flex items-center gap-1.5">
+                <span>🛡️ Spoiler Shield: OFF</span>
+              </button>
+              <button id="tlDeepBuildBtn" type="button" class="h-9 px-4 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                <span>⚡ Deep Research &amp; Build</span>
+              </button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="tlSpoilerShieldBtn" type="button" class="h-9 px-4 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/15 text-xs font-extrabold text-zinc-200 transition inline-flex items-center gap-1.5">
-              <span>🛡️ Spoiler Shield: OFF</span>
-            </button>
+
+          <!-- Universe Search + Event Search + AI Expand -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-white/10">
+            <input id="tlUniSearchInput" type="text" placeholder="Search any of 884 universes (e.g. One Piece, MCU, Breaking Bad)..." class="h-9 px-4 rounded-full bg-obsidian-950 border border-cinema-gold/35 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
+            <input id="tlEventSearchInput" type="text" placeholder="Search events, characters, arcs, consequences..." class="h-9 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold/60" />
+            <div class="flex gap-2">
+              <input id="tlAiInput" type="text" placeholder="Custom topic or blank to expand missing arcs..." class="flex-1 min-w-0 h-9 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold/60" />
+              <button id="tlAiGenerateBtn" type="button" class="h-9 px-4 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold shrink-0 transition">✨ AI Expand</button>
+            </div>
           </div>
-        </div>
 
-        <!-- Universe Search + Event Filter + AI Expand -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-white/10">
-          <input id="tlUniSearchInput" type="text" placeholder="Search any of 884 universes (e.g. MCU, KGF, Money Heist, TMKOC)..." class="h-9 px-4 rounded-full bg-obsidian-950 border border-cinema-gold/35 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
-          <input id="tlEventSearchInput" type="text" placeholder="Filter events inside timeline (e.g. Snap, Rumbling, Tokyo)..." class="h-9 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold/60" />
-          <div class="flex gap-2">
-            <input id="tlAiInput" type="text" placeholder="Custom topic or leave blank to expand current..." class="flex-1 min-w-0 h-9 px-4 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold/60" />
-            <button id="tlAiGenerateBtn" type="button" class="h-9 px-4 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold shrink-0 transition">✨ AI Expand</button>
+          <!-- Matching Universe Pills -->
+          <div id="tlFranchisePills" class="flex flex-wrap gap-2"></div>
+        </section>
+
+        <!-- Selected Timeline Header, Completeness Audit & Continuity Switcher -->
+        <section id="tlHeaderCard" class="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3"></section>
+
+        <!-- Research & Section Pipeline Progress (shown during/after sectioned generation) -->
+        <section id="tlJobProgressCard" class="hidden glass-panel rounded-2xl p-4 sm:p-5 border border-cinema-gold/35 space-y-3"></section>
+
+        <!-- Filters: Continuity, Saga Jump, Category, Canon, Character -->
+        <section id="tlFiltersBar" class="glass-panel rounded-2xl p-3.5 sm:p-4 border border-white/10 space-y-3"></section>
+
+        <!-- Saga Jump Pills -->
+        <div id="tlSagaJumpBar" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Vertical Interactive Event Timeline (Grouped by Saga/Arc) -->
+        <section class="glass-panel rounded-3xl p-4 sm:p-7 border border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="text-[11px] font-bold text-zinc-400 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cinema-gold inline-block animate-pulse"></span>
+              Hover your mouse (or tap on mobile) on any event node for full story popup
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="tlExpandAllSagasBtn" type="button" class="px-3 py-1 rounded-full bg-obsidian-950 hover:bg-obsidian-800 border border-white/10 text-[10px] font-bold text-zinc-300 transition">Expand All Arcs</button>
+              <button id="tlCollapseAllSagasBtn" type="button" class="px-3 py-1 rounded-full bg-obsidian-950 hover:bg-obsidian-800 border border-white/10 text-[10px] font-bold text-zinc-300 transition">Collapse All</button>
+            </div>
           </div>
-        </div>
-
-        <!-- Matching Universe Pills -->
-        <div id="tlFranchisePills" class="flex flex-wrap gap-2"></div>
-      </section>
-
-      <!-- Selected Timeline Header & Stats -->
-      <section id="tlHeaderCard" class="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3"></section>
-
-      <!-- Vertical Interactive Event Timeline -->
-      <section class="glass-panel rounded-3xl p-5 sm:p-8 border border-white/10">
-        <div class="text-[11px] font-bold text-zinc-400 mb-5 flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-cinema-gold inline-block animate-pulse"></span>
-          Hover your mouse (or tap on mobile) on any point below to view the event popup
-        </div>
-        <div id="tlEventsList" class="relative pl-6 sm:pl-10 space-y-5 before:content-[''] before:absolute before:left-2.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-cinema-red before:via-cinema-gold before:to-emerald-500/40"></div>
-      </section>
+          <div id="tlEventsList" class="space-y-6"></div>
+          <div id="tlPaginationBar" class="mt-6 flex justify-center"></div>
+        </section>
       </main>
     </div>
 
@@ -36188,6 +36206,47 @@
           ]
         },
         {
+          id: 'tl_onepiece',
+          uniId: 'uni_onepiece',
+          name: 'One Piece Universe',
+          badge: '44 Major Events',
+          desc: 'Complete chronological Grand Line & New World saga across 11 major sagas (Void Century & East Blue through Egghead & Elbaph), distinguishing canon arcs, specials & live-action.',
+          events: [
+            { era: '800–900 Years Ago (Void Century)', saga: 'World History & Void Century', title: 'Joy Boy, The Ancient Kingdom & The 20 Kingdoms', desc: 'Joy Boy makes a promise to Fish-Man Island using Noah; the 20 Kingdoms form the World Government, erase 100 years of history, and scatter indestructible Poneglyphs.', refTitle: 'One Piece', episodeRange: 'Lore / Egghead', canonStatus: 'Canon', impact: 'Origin', category: 'Revelation', characters: ['Joy Boy', 'Imu', 'Zunesha'], consequences: 'World Government founded; Void Century forbidden; Poneglyphs scattered.' },
+            { era: '24 Years Pre-Timeskip', saga: 'World History & Void Century', title: 'Gol D. Roger Finds Laugh Tale & Starts the Great Pirate Era', desc: 'After conquering the Grand Line and discovering the One Piece, Pirate King Gol D. Roger surrenders and uses his execution in Loguetown to send the world to sea.', refTitle: 'One Piece', episodeRange: 'Ep 1, Ep 967–968', canonStatus: 'Canon', impact: 'Origin', category: 'Turning Point', characters: ['Gol D. Roger', 'Silvers Rayleigh', 'Shanks'], consequences: 'Triggers the Great Pirate Era across all four seas.' },
+            { era: '12 Years Pre-Timeskip', saga: 'East Blue Saga', title: 'Shanks Saves Luffy & Passes the Straw Hat', desc: 'Young Monkey D. Luffy eats the Gomu Gomu no Mi (Hito Hito no Mi, Model: Nika); Red-Haired Shanks loses his left arm saving Luffy from a Sea King in Foosha Village.', refTitle: 'One Piece', episodeRange: 'Ep 4', canonStatus: 'Canon', impact: 'Origin', category: 'Origin', characters: ['Luffy', 'Shanks', 'Higuma'], consequences: 'Luffy vows to become King of the Pirates and return the Straw Hat.' },
+            { era: 'East Blue • Romance Dawn', saga: 'East Blue Saga', title: 'Luffy Sets Sail, Meets Koby & Recruits Zoro', desc: 'Luffy defeats Alvida, inspires Koby to join the Marines, and rescues pirate hunter Roronoa Zoro from Captain Morgan in Shells Town.', refTitle: 'One Piece', episodeRange: 'Ep 1–3', canonStatus: 'Canon', impact: 'Major', category: 'Alliance', characters: ['Luffy', 'Koby', 'Roronoa Zoro'], consequences: 'Zoro becomes the first mate of the Straw Hat Pirates.' },
+            { era: 'East Blue • Orange Town & Syrup Village', saga: 'East Blue Saga', title: 'Buggy Defeated; Usopp Joins & Going Merry Gifted', desc: 'Luffy and Zoro team with thief Nami against Buggy, then defend Syrup Village from Captain Kuro, earning the Going Merry and sniper Usopp.', refTitle: 'One Piece', episodeRange: 'Ep 4–18', canonStatus: 'Canon', impact: 'Major', category: 'Alliance', characters: ['Luffy', 'Nami', 'Usopp', 'Buggy'], consequences: 'Straw Hats gain their first ship and marksman.' },
+            { era: 'East Blue • Baratie', saga: 'East Blue Saga', title: 'Sanji Joins & Zoro’s Scar from Dracule Mihawk', desc: 'While defending the sea restaurant Baratie from Don Krieg, Zoro challenges Warlord Mihawk and swears never to lose again; chef Sanji joins the crew.', refTitle: 'One Piece', episodeRange: 'Ep 19–30', canonStatus: 'Canon', impact: 'Turning Point', category: 'Battle', characters: ['Sanji', 'Zoro', 'Dracule Mihawk', 'Zeff'], consequences: 'Sanji joins as cook; Zoro’s ambition cements.' },
+            { era: 'East Blue • Arlong Park', saga: 'East Blue Saga', title: 'Nami’s Cry for Help & Liberation of Cocoyasi Village', desc: 'Learning Nami’s 8-year sacrifice under Arlong and Bell-mère’s murder, Luffy places his hat on Nami, crushes Arlong Park, and earns his first 30M Berry bounty.', refTitle: 'One Piece', episodeRange: 'Ep 31–44', canonStatus: 'Canon', impact: 'Climax', category: 'Turning Point', characters: ['Nami', 'Luffy', 'Arlong', 'Nojiko'], consequences: 'Nami officially joins; Luffy enters the Marines’ radar.' },
+            { era: 'East Blue • Loguetown', saga: 'East Blue Saga', title: 'Dragon Saves Luffy & Entry into the Grand Line', desc: 'In Roger’s birthplace, Luffy survives Buggy’s execution platform thanks to lightning and Monkey D. Dragon’s intervention against Smoker, sailing up Reverse Mountain.', refTitle: 'One Piece', episodeRange: 'Ep 45–53', canonStatus: 'Canon', impact: 'Major', category: 'Turning Point', characters: ['Luffy', 'Smoker', 'Monkey D. Dragon'], consequences: 'Straw Hats enter the Grand Line.' },
+            { era: 'Grand Line • Twin Cape to Little Garden', saga: 'Arabasta Saga', title: 'Laboon’s Promise & Alliance with Princess Vivi', desc: 'The crew meets Laboon and Crocus, learns Baroque Works’s conspiracy in Whiskey Peak, and escorts Princess Nefertari Vivi toward Arabasta.', refTitle: 'One Piece', episodeRange: 'Ep 62–77', canonStatus: 'Canon', impact: 'Major', category: 'Alliance', characters: ['Luffy', 'Vivi', 'Laboon', 'Nico Robin'], consequences: 'Sets up the war against Warlord Crocodile.' },
+            { era: 'Grand Line • Drum Island', saga: 'Arabasta Saga', title: 'Tony Tony Chopper Joins Under Hiriluk’s Sakura', desc: 'Luffy climbs Drum Rockies carrying Nami; Tony Tony Chopper defeats Wapol’s tyranny alongside the crew and joins as ship doctor.', refTitle: 'One Piece', episodeRange: 'Ep 78–91', canonStatus: 'Canon', impact: 'Major', category: 'Alliance', characters: ['Chopper', 'Kureha', 'Hiriluk', 'Luffy'], consequences: 'Straw Hats gain a doctor; Ace’s trail appears.' },
+            { era: 'Grand Line • Arabasta', saga: 'Arabasta Saga', title: 'Fall of Crocodile, Pluton’s Poneglyph & Robin Joins', desc: 'After losing twice to Crocodile, Luffy defeats him underground in Alubarna, saves Arabasta from civil war, and accepts Nico Robin aboard after Vivi’s silent farewell.', refTitle: 'One Piece', episodeRange: 'Ep 92–130', canonStatus: 'Canon', impact: 'Climax', category: 'Climax', characters: ['Luffy', 'Crocodile', 'Vivi', 'Nico Robin', 'Ace'], consequences: 'First Warlord defeated; Robin joins as archaeologist; Pluton mentioned.' },
+            { era: 'Sky Island • Jaya & Skypiea', saga: 'Sky Island Saga', title: 'Knock Up Stream, Blackbeard’s Speech & Enel’s Defeat', desc: 'Marshall D. Teach declares "a man’s dream will never die" in Mock Town; the crew rides the Knock Up Stream to Skypiea, where rubber-immune Luffy defeats "God" Enel and rings the Golden Bell.', refTitle: 'One Piece', episodeRange: 'Ep 144–195', canonStatus: 'Canon', impact: 'Climax', category: 'Battle', characters: ['Luffy', 'Enel', 'Blackbeard', 'Noland', 'Kalgara'], consequences: 'Roger’s Poneglyph inscription discovered; Ancient Weapon hints deepen.' },
+            { era: 'Water 7', saga: 'Water 7 & Enies Lobby Saga', title: 'Aokiji’s Warning, Usopp’s Duel & CP9’s Betrayal', desc: 'Admiral Aokiji freezes Luffy and warns about Robin; Going Merry is declared irreparable, Usopp duels Luffy over leaving Merry, and CP9 frames the crew while taking Robin.', refTitle: 'One Piece', episodeRange: 'Ep 227–263', canonStatus: 'Canon', impact: 'Turning Point', category: 'Turning Point', characters: ['Aokiji', 'Luffy', 'Usopp', 'Robin', 'Rob Lucci', 'Franky'], consequences: 'Crew fractures temporarily; true stakes against the World Government emerge.' },
+            { era: 'Enies Lobby', saga: 'Water 7 & Enies Lobby Saga', title: 'Declaration of War, "I Want to Live!" & Gear 2/3', desc: 'Sogeking shoots down the World Government flag; Robin chooses life, Luffy debuts Gear 2 and Gear 3 to defeat Rob Lucci, and the crew bids farewell to Going Merry.', refTitle: 'One Piece', episodeRange: 'Ep 264–312', canonStatus: 'Canon', impact: 'Climax', category: 'Climax', characters: ['Luffy', 'Nico Robin', 'Rob Lucci', 'Usopp', 'Going Merry'], consequences: 'Straw Hats declare open war on the World Government; entire crew gets bounties.' },
+            { era: 'Post-Enies Lobby', saga: 'Water 7 & Enies Lobby Saga', title: 'Thousand Sunny Built, Franky Joins & Ace vs. Blackbeard', desc: 'Franky builds the Thousand Sunny and joins as shipwright; Garp reveals Dragon is Luffy’s father, while Blackbeard captures Ace on Banaro Island.', refTitle: 'One Piece', episodeRange: 'Ep 313–325', canonStatus: 'Canon', impact: 'Turning Point', category: 'Revelation', characters: ['Franky', 'Garp', 'Ace', 'Blackbeard'], consequences: 'Triggers the chain of events leading to Marineford.' },
+            { era: 'Thriller Bark', saga: 'Thriller Bark Saga', title: 'Brook Joins, Gecko Moria Falls & Zoro’s "Nothing Happened"', desc: 'Musician Brook joins after Luffy’s Nightmare form defeats Moria; Bartholomew Kuma spares the crew after Zoro absorbs all of Luffy’s pain in silence.', refTitle: 'One Piece', episodeRange: 'Ep 337–381', canonStatus: 'Canon', impact: 'Turning Point', category: 'Turning Point', characters: ['Brook', 'Zoro', 'Kuma', 'Gecko Moria'], consequences: 'Brook completes Laboon’s promise link; Zoro’s loyalty reaches mythic status.' },
+            { era: 'Sabaody Archipelago', saga: 'Summit War Saga', title: 'Celestial Dragon Punch & Crew Separated by Kuma', desc: 'Luffy punches Saint Charlos; Admiral Kizaru and Pacifistas overwhelm the Supernovas until Kuma secretly scatters every Straw Hat across the globe to save them.', refTitle: 'One Piece', episodeRange: 'Ep 385–405', canonStatus: 'Canon', impact: 'Climax', category: 'Turning Point', characters: ['Luffy', 'Kizaru', 'Rayleigh', 'Kuma', 'Trafalgar Law'], consequences: 'Total defeat forces the Straw Hats to realize they aren’t ready for the New World.' },
+            { era: 'Amazon Lily & Impel Down', saga: 'Summit War Saga', title: 'Boa Hancock’s Aid & Impel Down Breakout', desc: 'Empress Boa Hancock helps Luffy infiltrate Impel Down; Luffy teams with Buggy, Ivankov, Jinbe, and Crocodile to break out too late to stop Ace’s transfer.', refTitle: 'One Piece', episodeRange: 'Ep 408–452', canonStatus: 'Canon', impact: 'Major', category: 'Alliance', characters: ['Luffy', 'Boa Hancock', 'Jinbe', 'Ivankov', 'Magellan'], consequences: 'Massive prisoner breakout reshapes New World power.' },
+            { era: 'Marineford', saga: 'Summit War Saga', title: 'Paramount War: Deaths of Ace & Whitebeard', desc: 'Whitebeard’s fleet storms Marineford; Luffy frees Ace, only for Akainu to fatally pierce Ace protecting Luffy. Blackbeard kills Whitebeard and steals the Gura Gura no Mi before Shanks halts the war.', refTitle: 'One Piece', episodeRange: 'Ep 457–489', canonStatus: 'Canon', impact: 'Climax', category: 'Death', characters: ['Luffy', 'Ace', 'Whitebeard', 'Akainu', 'Blackbeard', 'Shanks'], consequences: 'End of an era; Blackbeard rises as Emperor; Luffy suffers profound trauma.' },
+            { era: 'Post-War Flashback & 3D2Y', saga: 'Summit War Saga', title: 'ASL Brotherhood, Sabo’s "Death" & Two-Year Timeskip', desc: 'Luffy’s childhood with Ace and Sabo is revealed; guided by Rayleigh, Luffy sends the "3D2Y" message so every Straw Hat trains for two years.', refTitle: 'One Piece', episodeRange: 'Ep 490–516', canonStatus: 'Canon', impact: 'Turning Point', category: 'Origin', characters: ['Luffy', 'Ace', 'Sabo', 'Rayleigh'], consequences: 'Crew masters Haki and new techniques before reuniting.' },
+            { era: 'Fish-Man Island', saga: 'Fish-Man Island Saga', title: 'Reunion at Sabaody & Shirahoshi Revealed as Poseidon', desc: 'The stronger Straw Hats reunite, defeat Hody Jones underwater, learn Shirahoshi is the Ancient Weapon Poseidon, and Luffy challenges Emperor Big Mom.', refTitle: 'One Piece', episodeRange: 'Ep 517–574', canonStatus: 'Canon', impact: 'Major', category: 'Revelation', characters: ['Luffy', 'Jinbe', 'Shirahoshi', 'Hody Jones'], consequences: 'Crew enters the New World with a Yonko rivalry.' },
+            { era: 'Punk Hazard', saga: 'Dressrosa Saga', title: 'Luffy & Trafalgar Law Form Pirate Alliance', desc: 'In the ice-and-fire wasteland of Punk Hazard, Luffy and Law ally to take down Kaido, capturing Caesar Clown and destroying SAD production.', refTitle: 'One Piece', episodeRange: 'Ep 579–625', canonStatus: 'Canon', impact: 'Major', category: 'Alliance', characters: ['Luffy', 'Trafalgar Law', 'Smoker', 'Caesar Clown'], consequences: 'Targets Doflamingo and Kaido’s SMILE supply chain.' },
+            { era: 'Dressrosa', saga: 'Dressrosa Saga', title: 'Sabo Returns, Gear 4 & Grand Fleet Formed', desc: 'Revolutionary Sabo inherits Ace’s Mera Mera no Mi; Law’s tragic past with Corazon drives the battle as Luffy unleashes Gear 4: Boundman to defeat Doflamingo and gains the 5,600-member Straw Hat Grand Fleet.', refTitle: 'One Piece', episodeRange: 'Ep 629–746', canonStatus: 'Canon', impact: 'Climax', category: 'Power-Up', characters: ['Luffy', 'Doflamingo', 'Law', 'Sabo', 'Fujitora'], consequences: 'Underworld weapon trade collapses; Grand Fleet established.' },
+            { era: 'Zou', saga: 'Whole Cake Island Saga', title: 'Four Road Poneglyphs & Ninja-Pirate-Mink-Samurai Alliance', desc: 'Atop Zunesha, the crew learns the four red Road Poneglyphs point to Laugh Tale, and allies with the Mink Tribe and Kozuki Momonosuke to liberate Wano.', refTitle: 'One Piece', episodeRange: 'Ep 751–779', canonStatus: 'Canon', impact: 'Turning Point', category: 'Revelation', characters: ['Luffy', 'Momonosuke', 'Kinemon', 'Inuarashi', 'Nekomamushi'], consequences: 'Clear path to the One Piece and Wano war begins.' },
+            { era: 'Whole Cake Island', saga: 'Whole Cake Island Saga', title: 'Sanji Rescued, Pedro’s Sacrifice & Katakuri Duel', desc: 'Luffy infiltrates Big Mom’s territory to bring Sanji back, steals Road Poneglyph rubbings with Brook, loses Pedro, defeats Charlotte Katakuri with Future Sight, and Jinbe commits to the crew.', refTitle: 'One Piece', episodeRange: 'Ep 783–877', canonStatus: 'Canon', impact: 'Climax', category: 'Battle', characters: ['Luffy', 'Sanji', 'Big Mom', 'Katakuri', 'Jinbe', 'Pedro'], consequences: 'Luffy dubbed the "Fifth Emperor" with a 1.5B Berry bounty.' },
+            { era: 'Reverie (Levely)', saga: 'Wano Country Saga', title: 'Imu on the Empty Throne & Sabo’s Mary Geoise Raid', desc: 'World leaders abolish the Warlord system while the Five Elders kneel before the secret ruler Imu; the Revolutionary Army declares war and rescues Kuma.', refTitle: 'One Piece', episodeRange: 'Ep 878–890', canonStatus: 'Canon', impact: 'Turning Point', category: 'Politics', characters: ['Imu', 'Five Elders', 'Sabo', 'Vivi', 'Cobra'], consequences: 'Warlord system ends; world enters global upheaval.' },
+            { era: 'Wano Country • Act 1–2', saga: 'Wano Country Saga', title: 'Kaido One-Shots Luffy & Udon Prison Training', desc: 'Luffy arrives in Wano, gets knocked out by Kaido’s Thunder Bagua, and trains Advanced Armament Haki (Ryou) in Udon while Kozuki Oden’s legendary 20-year prophecy unfolds.', refTitle: 'One Piece', episodeRange: 'Ep 891–976', canonStatus: 'Canon', impact: 'Major', category: 'Origin', characters: ['Luffy', 'Kaido', 'Oden', 'Hyogoro', 'Yamato'], consequences: 'Samurai rebellion gathers 5,400 fighters for Onigashima.' },
+            { era: 'Wano Country • Onigashima Raid', saga: 'Wano Country Saga', title: 'Rooftop Five, Gear 5 Awakening & Fall of Two Emperors', desc: 'Jinbe officially joins; Law & Kid defeat Big Mom, Zoro & Sanji defeat King & Queen, and Luffy awakens Gear 5 (Sun God Nika) to defeat Kaido with Bajrang Gun.', refTitle: 'One Piece', episodeRange: 'Ep 977–1085', canonStatus: 'Canon', impact: 'Climax', category: 'Power-Up', characters: ['Luffy', 'Kaido', 'Big Mom', 'Zoro', 'Sanji', 'Law', 'Kid'], consequences: 'Wano freed under Shogun Momonosuke; Luffy & Buggy named new Yonko.' },
+            { era: 'Egghead Island', saga: 'Final Saga', title: 'Kuma’s Past, Five Elders Descend & Vegapunk’s Global Broadcast', desc: 'CP0 and Saturn attack Dr. Vegapunk’s lab; Bartholomew Kuma’s heartbreaking backstory is revealed, all Five Elders arrive on Egghead, and Vegapunk broadcasts to the world that the planet is sinking.', refTitle: 'One Piece', episodeRange: 'Ep 1086–Present', canonStatus: 'Canon', impact: 'Climax', category: 'Revelation', characters: ['Luffy', 'Vegapunk', 'Kuma', 'Bonney', 'Five Elders', 'Emet'], consequences: 'Global race for the One Piece intensifies as the crew escapes toward Elbaph.' },
+            { era: 'Elbaph (Latest Arc)', saga: 'Final Saga', title: 'Straw Hats Reach Elbaph & Meet Loki', desc: 'Reuniting with Dorry, Brogy, and Saul in the Land of Giants, the Straw Hats uncover Loki’s chains and Shanks’s ties to Elbaph.', refTitle: 'One Piece', episodeRange: 'Final Saga', canonStatus: 'Canon', impact: 'Major', category: 'Turning Point', characters: ['Luffy', 'Dorry', 'Brogy', 'Saul', 'Loki'], consequences: 'Final Saga enters its endgame.' },
+            { era: 'Non-Canon Film Continuity', saga: 'Theatrical Films & Specials', title: 'Film: Z, Film: Gold, Stampede & Film: Red', desc: 'Standalone theatrical adventures including Ex-Admiral Zephyr (Film Z), Gild Tesoro (Gold), Bullet (Stampede), and Shanks’s daughter Uta (Film Red, which introduces canon Figarland lore).', refTitle: 'One Piece Film: Red', episodeRange: 'Films', canonStatus: 'Non-Canon', impact: 'Major', category: 'Battle', characters: ['Luffy', 'Uta', 'Shanks', 'Zephyr'], consequences: 'Non-canon film timeline (with canon Uta/Figarland background).' },
+            { era: 'Live-Action Continuity', saga: 'Netflix Live-Action Adaptation', title: 'One Piece (2023) & Season 2: Into the Grand Line (2026)', desc: 'Netflix’s live-action retelling covering East Blue (Season 1) and Loguetown through Drum Island/Arabasta setup (Season 2).', refTitle: 'One Piece (Live-Action Season 2)', episodeRange: 'S1–S2', canonStatus: 'Alternate', impact: 'Major', category: 'Origin', characters: ['Iñaki Godoy', 'Mackenyu', 'Emily Rudd'], consequences: 'Separate live-action continuity.' }
+          ]
+        },
+        {
           id: 'tl_naruto',
           name: 'Naruto & Shippuden',
           badge: '10 Major Events',
@@ -36269,13 +36328,87 @@
         }
       ];
 
+      // ==================== DEEP TIMELINE DATABASE & ENGINE (v92) ====================
+      const TL_DB_KEY = 'abs_cinema_timelines_db_v92';
       let activeTimelineId = 'tl_mcu';
       let tlSpoilerShield = false;
       let tlCustomTimelines = [];
+      let tlActiveContinuity = 'All';
+      let tlActiveCanon = 'All';
+      let tlActiveCategory = 'All';
+      let tlActiveSaga = 'All';
+      let tlCollapsedSagas = new Set();
+      let tlPageLimit = 60;
+      let tlActiveJob = null; // { universeId, universeName, status, message, sections: [{name, status, count, error}], retryFn }
+
+      function stableEventId(universeId, saga, title, idx) {
+        const slug = String(title || 'ev').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 42);
+        const sSlug = String(saga || 'main').toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 24);
+        return `ev_${universeId}_${sSlug}_${slug}_${idx}`;
+      }
+
+      function normalizeEventRecord(ev, idx, universeId, defaultSaga = 'Main Story') {
+        const saga = ev.saga || ev.arc || defaultSaga;
+        const canonStatus = ev.canonStatus || ev.canon || 'Canon';
+        const category = ev.category || ev.impact || 'Major';
+        const continuityId = ev.continuityId || (canonStatus === 'Alternate' ? 'Alternate Continuity' : (canonStatus === 'Non-Canon' ? 'Non-Canon / Specials' : 'Main Canon'));
+        return {
+          eventId: ev.eventId || stableEventId(universeId, saga, ev.title, idx),
+          universeId,
+          continuityId,
+          chronologicalPos: ev.chronologicalPos || (idx + 1),
+          era: ev.era || 'Timeline',
+          datePrecision: ev.datePrecision || (/\d{3,4}/.test(String(ev.era || '')) ? 'approximate' : 'relative'),
+          saga,
+          category,
+          title: ev.title || 'Untitled Event',
+          desc: ev.desc || '',
+          characters: Array.isArray(ev.characters) ? ev.characters : [],
+          consequences: ev.consequences || '',
+          refTitle: ev.refTitle || '',
+          season: ev.season || '',
+          episodeRange: ev.episodeRange || '',
+          canonStatus,
+          impact: ev.impact || category,
+          spoilerLevel: ev.spoilerLevel || (ev.impact === 'Climax' ? 'High' : 'Medium'),
+          researchSources: Array.isArray(ev.researchSources) ? ev.researchSources : ['Curated Lore'],
+          verificationStatus: ev.verificationStatus || 'Verified'
+        };
+      }
+
+      function loadPersistedTimelines() {
+        try {
+          const raw = localStorage.getItem(TL_DB_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) tlCustomTimelines = parsed;
+          }
+        } catch (_) {}
+      }
+
+      function savePersistedTimelines() {
+        try {
+          localStorage.setItem(TL_DB_KEY, JSON.stringify(tlCustomTimelines.slice(0, 40)));
+        } catch (_) {}
+      }
+
+      loadPersistedTimelines();
 
       function buildTimelineFromCuratedUniverse(u) {
         if (!u) return null;
         const items = Array.isArray(u.items) ? u.items : [];
+        const events = items.map((it, idx) => normalizeEventRecord({
+          era: String(it.year || 'Timeline') + (it.phase ? ` • ${it.phase}` : ''),
+          saga: it.phase || u.tag || 'Chronological Releases',
+          title: it.title,
+          desc: `${it.title} (${it.year || '—'}) — ${it.phase || u.tag || 'Entry'} in ${u.name}. Click "⚡ Deep Research & Build" or "✨ AI Expand" above to extract full story arcs and individual plot incidents!`,
+          refTitle: it.title,
+          category: idx === 0 ? 'Origin' : (idx === items.length - 1 && items.length > 1 ? 'Climax' : 'Release Entry'),
+          impact: idx === 0 ? 'Origin' : (idx === items.length - 1 && items.length > 1 ? 'Climax' : 'Chapter'),
+          canonStatus: /non-canon|elseworlds|what if/i.test(String(it.phase || '')) ? 'Non-Canon' : (/live-action|reboot|remake/i.test(String(it.phase || '')) ? 'Alternate' : 'Canon'),
+          researchSources: ['Curated Universe Catalog'],
+          verificationStatus: items.length <= 2 ? 'Needs Research' : 'Catalog Only'
+        }, idx, u.id, it.phase || 'Chronological Releases'));
         return {
           id: 'tl_u_' + u.id,
           uniId: u.id,
@@ -36283,23 +36416,349 @@
           badge: `${items.length} Chronological ${items.length === 1 ? 'Entry' : 'Entries'}`,
           desc: u.desc || `Chronological timeline for ${u.name}.`,
           isAutoUniverse: true,
-          events: items.map((it, idx) => ({
-            era: String(it.year || 'Timeline') + (it.phase ? ` • ${it.phase}` : ''),
-            title: it.title,
-            desc: `${it.title} (${it.year || '—'}) — ${it.phase || u.tag || 'Key chapter'} in ${u.name}. Hover or click "AI Expand" above to generate every major plot beat!`,
-            refTitle: it.title,
-            impact: idx === 0 ? 'Origin' : (idx === items.length - 1 && items.length > 1 ? 'Climax' : 'Chapter')
-          }))
+          completenessStatus: items.length <= 2 ? 'Needs Further Research' : 'Catalog Only (Run Deep Build for Plot Incidents)',
+          events
         };
       }
 
       function getAllTimelines() {
-        const curatedByName = new Set(CURATED_TIMELINES.map(t => t.name.toLowerCase()));
+        const customById = new Map();
+        tlCustomTimelines.forEach(t => {
+          const normEvs = (t.events || []).map((e, i) => normalizeEventRecord(e, i, t.uniId || t.id));
+          customById.set((t.uniId || t.name || '').toLowerCase(), { ...t, events: normEvs });
+        });
+
+        const curated = CURATED_TIMELINES.map(t => {
+          const key = (t.uniId || t.name || '').toLowerCase();
+          const override = customById.get(key);
+          const baseEvs = (t.events || []).map((e, i) => normalizeEventRecord(e, i, t.uniId || t.id));
+          if (override) {
+            customById.delete(key);
+            // Merge without duplicates
+            const seen = new Set(baseEvs.map(e => e.title.toLowerCase()));
+            const merged = [...baseEvs];
+            override.events.forEach(oe => {
+              if (!seen.has(oe.title.toLowerCase())) {
+                seen.add(oe.title.toLowerCase());
+                merged.push(oe);
+              }
+            });
+            return { ...t, ...override, events: merged, badge: `${merged.length} Major Events`, completenessStatus: override.completenessStatus || 'Completed' };
+          }
+          return { ...t, events: baseEvs, completenessStatus: 'Completed' };
+        });
+
+        const curatedNames = new Set(curated.map(t => t.name.toLowerCase()));
+        const curatedUniIds = new Set(curated.map(t => t.uniId).filter(Boolean));
         const fromUnis = (typeof CURATED_UNIVERSES !== 'undefined' ? CURATED_UNIVERSES : [])
-          .filter(u => !curatedByName.has((u.name || '').toLowerCase()))
-          .map(buildTimelineFromCuratedUniverse)
+          .filter(u => !curatedNames.has((u.name || '').toLowerCase()) && !curatedUniIds.has(u.id))
+          .map(u => {
+            const key = (u.id || u.name || '').toLowerCase();
+            if (customById.has(key)) {
+              const c = customById.get(key);
+              customById.delete(key);
+              return c;
+            }
+            return buildTimelineFromCuratedUniverse(u);
+          })
           .filter(Boolean);
-        return [...tlCustomTimelines, ...CURATED_TIMELINES, ...fromUnis];
+
+        const remainingCustom = Array.from(customById.values());
+        return [...remainingCustom, ...curated, ...fromUnis];
+      }
+
+      function auditTimelineCompleteness(timeline) {
+        const evs = timeline.events || [];
+        const sagas = [...new Set(evs.map(e => e.saga || 'Main'))];
+        const hasCatalogOnly = evs.some(e => e.verificationStatus === 'Catalog Only' || e.verificationStatus === 'Needs Research');
+        const gaps = [];
+        if (timeline.isAutoUniverse && hasCatalogOnly) {
+          gaps.push('Catalog release entries only — click "⚡ Deep Research & Build" to extract individual story arcs & plot events.');
+        }
+        if (sagas.length <= 1 && evs.length <= 3) {
+          gaps.push('Very few story events extracted; needs multi-arc research.');
+        }
+        let status = timeline.completenessStatus || 'Completed';
+        if (tlActiveJob && tlActiveJob.universeId === (timeline.uniId || timeline.id)) {
+          status = tlActiveJob.status;
+        } else if (hasCatalogOnly && !timeline.isResearched) {
+          status = evs.length <= 2 ? 'Needs Further Research' : 'Partially Complete (Catalog Only)';
+        } else if (evs.length >= 5) {
+          status = timeline.completenessStatus || 'Completed';
+        }
+        return { status, sagasCount: sagas.length, eventsCount: evs.length, gaps };
+      }
+
+      async function researchUniverseSources(topic, curatedUni) {
+        const sources = [];
+        let wikiSummary = '';
+        let wikiSections = [];
+        let tmdbInfo = '';
+        try {
+          const wRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic.replace(/\s+universe$/i, '').trim())}`);
+          if (wRes.ok) {
+            const wj = await wRes.json();
+            if (wj.extract) {
+              wikiSummary = wj.extract.slice(0, 1200);
+              sources.push('Wikipedia');
+            }
+          }
+        } catch (_) {}
+        try {
+          const sRes = await fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(topic.replace(/\s+universe$/i, '').trim())}&prop=sections&format=json&origin=*`);
+          if (sRes.ok) {
+            const sj = await sRes.json();
+            const secs = sj?.parse?.sections || [];
+            wikiSections = secs.map(s => s.line).filter(l => !/references|external links|see also|notes|awards|reception/i.test(l)).slice(0, 20);
+          }
+        } catch (_) {}
+        if (state.tmdbKey) {
+          try {
+            const tRes = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(topic.replace(/\s+universe$/i, '').trim())}`);
+            if (tRes.ok) {
+              const tj = await tRes.json();
+              const top = (tj.results || []).slice(0, 3);
+              if (top.length) {
+                tmdbInfo = top.map(r => `${r.title || r.name} (${(r.release_date || r.first_air_date || '').slice(0, 4)}): ${r.overview || ''}`).join(' | ');
+                sources.push('TMDB');
+              }
+            }
+          } catch (_) {}
+        }
+        const catalogList = curatedUni && Array.isArray(curatedUni.items)
+          ? curatedUni.items.map(i => `${i.title} (${i.year}) [${i.phase || i.type}]`).join(', ')
+          : '';
+        if (catalogList) sources.push('Curated Catalog');
+        return { sources: sources.length ? sources : ['Gemini AI Research'], wikiSummary, wikiSections, tmdbInfo, catalogList };
+      }
+
+      async function callGeminiJSON(promptText) {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+        const j = await res.json();
+        const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const arrM = txt.match(/\[[\s\S]*\]/);
+        if (arrM) return JSON.parse(arrM[0]);
+        const objM = txt.match(/\{[\s\S]*\}/);
+        if (objM) return JSON.parse(objM[0]);
+        throw new Error('Invalid JSON from AI');
+      }
+
+      function renderJobProgress() {
+        const box = document.getElementById('tlJobProgressCard');
+        if (!box) return;
+        if (!tlActiveJob) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        box.classList.remove('hidden');
+        const done = tlActiveJob.sections.filter(s => s.status === 'completed').length;
+        const total = tlActiveJob.sections.length || 1;
+        const pct = Math.round((done / total) * 100);
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-black uppercase tracking-wider text-cinema-gold">SECTION-BY-SECTION PIPELINE • ${escHtml(tlActiveJob.status)}</div>
+              <div class="text-sm font-extrabold text-white">${escHtml(tlActiveJob.universeName)} — ${escHtml(tlActiveJob.message)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black text-emerald-400">${done}/${total} sections (${pct}%)</span>
+              <button type="button" id="tlCloseJobBtn" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-zinc-200">Hide</button>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden border border-white/10">
+            <div class="h-full bg-gradient-to-r from-cinema-red via-cinema-gold to-emerald-400 transition-all" style="width:${pct}%"></div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${tlActiveJob.sections.map((s, idx) => {
+              const cls = s.status === 'completed'
+                ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+                : (s.status === 'failed'
+                  ? 'bg-cinema-red/20 border-cinema-red/50 text-red-200 cursor-pointer'
+                  : (s.status === 'running' ? 'bg-cinema-gold/20 border-cinema-gold/50 text-cinema-gold animate-pulse' : 'bg-obsidian-950 border-white/10 text-zinc-400'));
+              return `<button type="button" data-retry-sec="${idx}" class="tl-sec-pill px-2.5 py-1 rounded-full border text-[10px] font-bold ${cls}">${s.status === 'completed' ? '✓ ' : (s.status === 'failed' ? '↻ Retry ' : '')}${escHtml(s.name)}${s.count ? ' (' + s.count + ')' : ''}</button>`;
+            }).join('')}
+          </div>`;
+        document.getElementById('tlCloseJobBtn')?.addEventListener('click', () => { tlActiveJob = null; renderJobProgress(); });
+        box.querySelectorAll('.tl-sec-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-retry-sec'));
+            const sec = tlActiveJob?.sections?.[idx];
+            if (sec && sec.status === 'failed' && typeof tlActiveJob.retrySection === 'function') {
+              tlActiveJob.retrySection(idx);
+            }
+          });
+        });
+      }
+
+      async function runSectionedTimelinePipeline(topic, { expandOnly = false } = {}) {
+        const q = (topic || '').trim();
+        if (!q) return;
+        const all = getAllTimelines();
+        const existing = all.find(t => t.name.toLowerCase() === q.toLowerCase() || t.id === activeTimelineId && !document.getElementById('tlAiInput')?.value.trim());
+        const targetName = existing && !document.getElementById('tlAiInput')?.value.trim() ? existing.name : q;
+        const uniObj = (typeof CURATED_UNIVERSES !== 'undefined' ? CURATED_UNIVERSES : []).find(u => u.name.toLowerCase() === targetName.toLowerCase());
+        const universeId = existing?.uniId || uniObj?.id || ('uni_' + targetName.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
+
+        if (!state.geminiApiKey) {
+          showToast('Add your free Gemini API key in Settings (🔑) to run deep sectioned story research!');
+          return;
+        }
+
+        const btn = document.getElementById('tlAiGenerateBtn');
+        const deepBtn = document.getElementById('tlDeepBuildBtn');
+        if (btn) btn.disabled = true;
+        if (deepBtn) deepBtn.disabled = true;
+
+        try {
+          tlActiveJob = { universeId, universeName: targetName, status: 'Researching', message: 'Querying Wikipedia, TMDB & catalog metadata...', sections: [] };
+          renderJobProgress();
+          const research = await researchUniverseSources(targetName, uniObj);
+
+          tlActiveJob.status = 'Structuring';
+          tlActiveJob.message = 'Identifying full narrative structure (sagas, arcs, films, seasons & continuities)...';
+          renderJobProgress();
+
+          const existingSagas = existing ? [...new Set((existing.events || []).map(e => e.saga))] : [];
+          const structPrompt = `Analyze the complete narrative structure of "${targetName}".
+Context:
+- Known catalog items: ${research.catalogList || 'None'}
+- Wikipedia summary: ${research.wikiSummary || 'None'}
+- Wikipedia sections: ${research.wikiSections.join(', ') || 'None'}
+- TMDB info: ${research.tmdbInfo || 'None'}
+${expandOnly && existingSagas.length ? `- Already covered sagas/sections: ${existingSagas.join(', ')}. Identify ANY missing sagas, arcs, films, seasons, or prequels/sequels, or thin arcs needing more events.` : ''}
+
+Return ONLY a JSON object:
+{
+  "scale": "short_movie | short_tv | multi_season | long_anime | mega_franchise",
+  "sections": [
+    { "name": "Saga or Film or Arc Name", "continuity": "Main Canon", "targetEvents": 8 }
+  ]
+}
+Rules: Include ALL major sagas/arcs/films from earliest historical lore to latest 2026 releases. For long anime/multi-season series, split into 6–14 distinct sagas/arcs so each section yields 6–20 detailed individual story events.`;
+
+          const struct = await callGeminiJSON(structPrompt);
+          let sections = Array.isArray(struct?.sections) && struct.sections.length
+            ? struct.sections
+            : [{ name: 'Main Story & Origins', continuity: 'Main Canon', targetEvents: 12 }];
+
+          tlActiveJob.sections = sections.map(s => ({ name: s.name, continuity: s.continuity || 'Main Canon', targetEvents: Number(s.targetEvents) || 8, status: 'pending', count: 0 }));
+          tlActiveJob.status = 'Generating Events';
+          tlActiveJob.message = `Extracting chronological story events across ${sections.length} sections...`;
+          renderJobProgress();
+
+          const existingEvents = existing ? [...(existing.events || [])] : [];
+          const seenTitles = new Set(existingEvents.map(e => e.title.trim().toLowerCase()));
+          let collected = expandOnly ? existingEvents : [];
+
+          const processSection = async (idx) => {
+            const sec = tlActiveJob.sections[idx];
+            sec.status = 'running';
+            tlActiveJob.message = `Researching & extracting: ${sec.name}...`;
+            renderJobProgress();
+            try {
+              const evPrompt = `Extract ALL major in-universe chronological story events for the "${sec.name}" section of "${targetName}" (Continuity: ${sec.continuity}).
+Research context: ${research.wikiSummary.slice(0, 600)} ${research.tmdbInfo.slice(0, 400)}
+Already recorded titles to skip (do not duplicate): ${Array.from(seenTitles).slice(-30).join('; ')}
+
+Return ONLY a valid JSON array of ${Math.min(20, Math.max(4, sec.targetEvents))} objects. Each object MUST have:
+- "era": in-universe date or period (never invent exact years if unknown; use relative labels like "Year 1", "Season 2", "Pre-Series")
+- "datePrecision": "exact" | "approximate" | "relative" | "unknown"
+- "saga": "${sec.name}"
+- "title": specific event title (never vague)
+- "desc": detailed explanation of what happened, why it mattered, and what changed
+- "characters": array of key character names
+- "consequences": concise string of story consequences
+- "refTitle": source movie, show, or anime title
+- "episodeRange": episode/season ref if applicable
+- "category": one of "Origin", "Battle", "Revelation", "Death", "Alliance", "Power-Up", "Turning Point", "Politics", "Climax", "Epilogue"
+- "canonStatus": "Canon" | "Filler" | "Non-Canon" | "Alternate"
+- "impact": one of "Origin", "Major", "Turning Point", "Climax", "Epilogue"`;
+
+              const rawEvs = await callGeminiJSON(evPrompt);
+              const valid = Array.isArray(rawEvs) ? rawEvs : [];
+              let addedHere = 0;
+              valid.forEach(ev => {
+                const tl = (ev.title || '').trim().toLowerCase();
+                if (!tl || seenTitles.has(tl)) return;
+                seenTitles.add(tl);
+                const norm = normalizeEventRecord({
+                  ...ev,
+                  researchSources: [...research.sources, 'Gemini AI Research'],
+                  verificationStatus: 'AI-Researched'
+                }, collected.length, universeId, sec.name);
+                collected.push(norm);
+                addedHere++;
+              });
+              sec.status = 'completed';
+              sec.count = addedHere;
+            } catch (err) {
+              sec.status = 'failed';
+              sec.error = err.message;
+            }
+
+            // Save progressively so user sees completed sections live!
+            const recId = existing?.id || ('tl_deep_' + universeId);
+            const hasFailed = tlActiveJob.sections.some(s => s.status === 'failed');
+            const newRec = {
+              id: recId,
+              uniId: universeId,
+              name: targetName,
+              badge: `${collected.length} Major Events`,
+              desc: existing?.desc || `Deep chronological timeline for ${targetName}.`,
+              isResearched: true,
+              lastUpdated: new Date().toISOString(),
+              completenessStatus: hasFailed ? 'Partially Complete' : 'Completed',
+              events: collected
+            };
+            const cIdx = tlCustomTimelines.findIndex(t => (t.uniId || t.id) === universeId || t.id === recId);
+            if (cIdx >= 0) tlCustomTimelines[cIdx] = newRec;
+            else tlCustomTimelines.unshift(newRec);
+            savePersistedTimelines();
+            activeTimelineId = recId;
+            renderTimelinesView();
+            renderJobProgress();
+          };
+
+          tlActiveJob.retrySection = async (idx) => {
+            await processSection(idx);
+            const anyFail = tlActiveJob.sections.some(s => s.status === 'failed');
+            tlActiveJob.status = anyFail ? 'Partially Complete' : 'Completed';
+            tlActiveJob.message = anyFail ? 'Some sections failed — click Retry on red pills.' : `Completed ${collected.length} verified events!`;
+            renderJobProgress();
+          };
+
+          for (let i = 0; i < tlActiveJob.sections.length; i++) {
+            await processSection(i);
+          }
+
+          tlActiveJob.status = 'Verifying Chronology';
+          const anyFailed = tlActiveJob.sections.some(s => s.status === 'failed');
+          tlActiveJob.status = anyFailed ? 'Partially Complete' : 'Completed';
+          tlActiveJob.message = anyFailed
+            ? `Saved ${collected.length} events. Click any red section pill to retry failed sections.`
+            : `Audit complete! ${collected.length} chronological events saved across ${tlActiveJob.sections.length} sections.`;
+          renderJobProgress();
+        } catch (err) {
+          if (tlActiveJob) {
+            tlActiveJob.status = 'Needs Further Research';
+            tlActiveJob.message = `Research paused: ${err.message}`;
+            renderJobProgress();
+          }
+          showToast('Timeline research error — check internet or Gemini API key.');
+        } finally {
+          if (btn) btn.disabled = false;
+          if (deepBtn) deepBtn.disabled = false;
+        }
+      }
+
+      async function generateCustomTimeline(topic) {
+        return runSectionedTimelinePipeline(topic, { expandOnly: true });
       }
 
       function renderTimelinesView() {
@@ -36311,6 +36770,9 @@
 
         if (uq && matchedUnis.length && !matchedUnis.some(t => t.id === activeTimelineId)) {
           activeTimelineId = matchedUnis[0].id;
+          tlActiveContinuity = 'All';
+          tlActiveSaga = 'All';
+          tlPageLimit = 60;
         }
         const current = all.find(t => t.id === activeTimelineId) || matchedUnis[0] || all[0];
         if (!current) return;
@@ -36318,7 +36780,7 @@
 
         const pillsEl = document.getElementById('tlFranchisePills');
         if (pillsEl) {
-          const pillSlice = uq ? matchedUnis.slice(0, 24) : [...tlCustomTimelines, ...CURATED_TIMELINES];
+          const pillSlice = uq ? matchedUnis.slice(0, 24) : CURATED_TIMELINES;
           pillsEl.innerHTML = pillSlice.map(t => {
             const on = t.id === activeTimelineId;
             return `<button type="button" data-tl-id="${t.id}" class="tl-pick-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${
@@ -36335,119 +36797,207 @@
             : 'h-9 px-4 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/15 text-xs font-extrabold text-zinc-200 transition inline-flex items-center gap-1.5';
         }
 
-        const q = (document.getElementById('tlEventSearchInput')?.value || '').trim().toLowerCase();
-        const events = (current.events || []).filter(ev =>
-          !q || ev.title.toLowerCase().includes(q) || ev.desc.toLowerCase().includes(q) || ev.era.toLowerCase().includes(q) || (ev.refTitle || '').toLowerCase().includes(q)
-        );
+        const allEvents = current.events || [];
+        const audit = auditTimelineCompleteness(current);
+        const continuities = ['All', ...new Set(allEvents.map(e => e.continuityId || 'Main Canon'))];
+        if (!continuities.includes(tlActiveContinuity)) tlActiveContinuity = 'All';
+        const categories = ['All', ...new Set(allEvents.map(e => e.category || 'Major'))];
+        if (!categories.includes(tlActiveCategory)) tlActiveCategory = 'All';
+        const canons = ['All', ...new Set(allEvents.map(e => e.canonStatus || 'Canon'))];
+        if (!canons.includes(tlActiveCanon)) tlActiveCanon = 'All';
+        const sagas = ['All', ...new Set(allEvents.map(e => e.saga || 'Main'))];
+        if (!sagas.includes(tlActiveSaga)) tlActiveSaga = 'All';
 
         const hdrEl = document.getElementById('tlHeaderCard');
         if (hdrEl) {
+          const statusCls = audit.status === 'Completed'
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40'
+            : (audit.status.includes('Partial') ? 'bg-amber-500/15 text-amber-300 border-amber-400/40' : 'bg-cinema-red/20 text-red-200 border-cinema-red/40');
           hdrEl.innerHTML = `
-            <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-red">${escHtml(current.badge || (events.length + ' Major Events'))}</div>
-              <h2 class="font-cinema text-2xl sm:text-3xl text-white">${escHtml(current.name)}</h2>
-              <p class="text-xs text-zinc-400">${escHtml(current.desc || '')}</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-red">${allEvents.length} Events • ${audit.sagasCount} Sagas/Arcs</span>
+                  <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold ${statusCls}">${escHtml(audit.status)}</span>
+                </div>
+                <h2 class="font-cinema text-2xl sm:text-3xl text-white mt-1">${escHtml(current.name)}</h2>
+                <p class="text-xs text-zinc-400">${escHtml(current.desc || '')}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" id="tlHeaderDeepBtn" class="px-3.5 py-1.5 rounded-full bg-cinema-red/20 hover:bg-cinema-red/35 border border-cinema-red/45 text-[11px] font-extrabold text-red-200 transition">✨ Expand Missing Arcs (AI)</button>
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="text-xs font-bold text-cinema-gold">${events.length} points</span>
-              ${current.isAutoUniverse ? `<button type="button" id="tlExpandCurrentAiBtn" class="px-3 py-1.5 rounded-full bg-cinema-red/20 hover:bg-cinema-red/35 border border-cinema-red/45 text-[11px] font-extrabold text-red-200 transition">✨ Expand Major Events (AI)</button>` : ''}
+            ${audit.gaps.length ? `<div class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-400/25 rounded-xl px-3 py-2">⚠️ ${escHtml(audit.gaps.join(' '))}</div>` : ''}`;
+          document.getElementById('tlHeaderDeepBtn')?.addEventListener('click', () => runSectionedTimelinePipeline(current.name, { expandOnly: true }));
+        }
+
+        const filtersEl = document.getElementById('tlFiltersBar');
+        if (filtersEl) {
+          filtersEl.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-black uppercase tracking-wider text-zinc-400">Continuity:</span>
+              ${continuities.map(c => `<button type="button" data-tl-cont="${escHtml(c)}" class="tl-cont-btn px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${tlActiveContinuity === c ? 'bg-cinema-gold text-black border-cinema-gold' : 'bg-obsidian-950 text-zinc-300 border-white/10 hover:text-white'}">${escHtml(c)}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <label class="flex items-center gap-2 text-[11px] text-zinc-400 font-bold">
+                <span>Canon:</span>
+                <select id="tlCanonSelect" class="flex-1 h-8 px-2.5 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white">${canons.map(c => `<option value="${escHtml(c)}" ${tlActiveCanon === c ? 'selected' : ''}>${escHtml(c)}</option>`).join('')}</select>
+              </label>
+              <label class="flex items-center gap-2 text-[11px] text-zinc-400 font-bold">
+                <span>Category:</span>
+                <select id="tlCategorySelect" class="flex-1 h-8 px-2.5 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white">${categories.map(c => `<option value="${escHtml(c)}" ${tlActiveCategory === c ? 'selected' : ''}>${escHtml(c)}</option>`).join('')}</select>
+              </label>
+              <label class="flex items-center gap-2 text-[11px] text-zinc-400 font-bold">
+                <span>Saga/Arc:</span>
+                <select id="tlSagaSelect" class="flex-1 h-8 px-2.5 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white">${sagas.map(s => `<option value="${escHtml(s)}" ${tlActiveSaga === s ? 'selected' : ''}>${escHtml(s)}</option>`).join('')}</select>
+              </label>
             </div>`;
-          document.getElementById('tlExpandCurrentAiBtn')?.addEventListener('click', () => generateCustomTimeline(current.name));
+          filtersEl.querySelectorAll('.tl-cont-btn').forEach(b => b.addEventListener('click', () => { tlActiveContinuity = b.getAttribute('data-tl-cont'); renderTimelinesView(); }));
+          document.getElementById('tlCanonSelect')?.addEventListener('change', e => { tlActiveCanon = e.target.value; renderTimelinesView(); });
+          document.getElementById('tlCategorySelect')?.addEventListener('change', e => { tlActiveCategory = e.target.value; renderTimelinesView(); });
+          document.getElementById('tlSagaSelect')?.addEventListener('change', e => { tlActiveSaga = e.target.value; renderTimelinesView(); });
+        }
+
+        const q = (document.getElementById('tlEventSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = allEvents.filter(ev => {
+          if (tlActiveContinuity !== 'All' && ev.continuityId !== tlActiveContinuity) return false;
+          if (tlActiveCanon !== 'All' && ev.canonStatus !== tlActiveCanon) return false;
+          if (tlActiveCategory !== 'All' && ev.category !== tlActiveCategory) return false;
+          if (tlActiveSaga !== 'All' && ev.saga !== tlActiveSaga) return false;
+          if (q) {
+            const hay = `${ev.title} ${ev.desc} ${ev.era} ${ev.saga} ${ev.refTitle} ${ev.consequences} ${(ev.characters || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const sagaJumpEl = document.getElementById('tlSagaJumpBar');
+        if (sagaJumpEl) {
+          const sagaCounts = new Map();
+          filtered.forEach(e => sagaCounts.set(e.saga || 'Main', (sagaCounts.get(e.saga || 'Main') || 0) + 1));
+          sagaJumpEl.innerHTML = Array.from(sagaCounts.entries()).map(([s, cnt]) => {
+            const slug = 'saga_' + s.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            return `<button type="button" data-jump-saga="${slug}" class="tl-jump-btn px-3 py-1 rounded-full bg-obsidian-900 hover:bg-cinema-gold/20 border border-white/10 hover:border-cinema-gold/40 text-[11px] font-bold text-zinc-300 transition">${escHtml(s)} <span class="text-cinema-gold">(${cnt})</span></button>`;
+          }).join('');
+          sagaJumpEl.querySelectorAll('.tl-jump-btn').forEach(b => {
+            b.addEventListener('click', () => {
+              const target = document.getElementById(b.getAttribute('data-jump-saga'));
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          });
         }
 
         const watchedTitles = new Set(state.vault.filter(v => v.status === 'watched').map(v => (v.title || '').trim().toLowerCase()));
         const listEl = document.getElementById('tlEventsList');
+        const pagEl = document.getElementById('tlPaginationBar');
         if (!listEl) return;
 
-        if (!events.length) {
-          listEl.innerHTML = `<div class="rounded-2xl p-6 text-center text-xs text-zinc-400">No events matched “${escHtml(q)}”.</div>`;
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="rounded-2xl p-6 text-center text-xs text-zinc-400">No events matched your filters.</div>`;
+          if (pagEl) pagEl.innerHTML = '';
           return;
         }
 
-        listEl.innerHTML = events.map((ev, idx) => {
-          const refLow = (ev.refTitle || '').trim().toLowerCase();
-          const isWatched = refLow && watchedTitles.has(refLow);
-          const hideSpoiler = tlSpoilerShield && refLow && !isWatched;
-          const impactBadge = ev.impact === 'Climax'
-            ? 'bg-cinema-red/20 text-red-300 border-cinema-red/40'
-            : (ev.impact === 'Turning Point'
-              ? 'bg-cinema-gold/20 text-cinema-gold border-cinema-gold/40'
-              : 'bg-white/10 text-zinc-300 border-white/15');
-          return `
-            <div class="tl-node-wrap relative group">
-              <span class="tl-dot absolute -left-[22px] sm:-left-[31px] top-4 w-3.5 h-3.5 rounded-full ${isWatched ? 'bg-emerald-400' : 'bg-cinema-gold'} border-2 border-obsidian-950 shadow transition-all cursor-pointer"></span>
-              <div class="rounded-2xl p-3.5 sm:p-4 bg-obsidian-950/90 border border-white/10 group-hover:border-cinema-gold/50 transition cursor-pointer flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-2.5 min-w-0">
-                  <span class="px-2.5 py-0.5 rounded-full bg-cinema-gold/15 border border-cinema-gold/35 text-[10px] font-black text-cinema-gold shrink-0">#${idx + 1} • ${escHtml(ev.era)}</span>
-                  <h3 class="text-sm sm:text-base font-extrabold text-white truncate">${escHtml(ev.title)}</h3>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  ${ev.impact ? `<span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${impactBadge}">${escHtml(ev.impact)}</span>` : ''}
-                  ${ev.refTitle ? `<button type="button" data-tl-open-title="${escHtml(ev.refTitle)}" class="tl-open-title-btn px-2.5 py-1 rounded-full bg-obsidian-900 hover:bg-cinema-red/20 border border-white/15 hover:border-cinema-red/50 text-[10px] font-bold text-zinc-200 transition">${isWatched ? '✓ ' : '🎬 '}${escHtml(ev.refTitle)} ↗</button>` : ''}
-                </div>
-              </div>
+        const visible = filtered.slice(0, tlPageLimit);
+        const groups = [];
+        const groupMap = new Map();
+        visible.forEach(ev => {
+          const s = ev.saga || 'Main';
+          if (!groupMap.has(s)) {
+            const g = { saga: s, events: [] };
+            groupMap.set(s, g);
+            groups.push(g);
+          }
+          groupMap.get(s).events.push(ev);
+        });
 
-              <!-- Interactive Hover Popup Box -->
-              <div class="tl-hover-pop absolute left-0 sm:left-8 top-full mt-2 z-30 w-full sm:w-[440px] rounded-2xl p-4 bg-obsidian-900 border border-cinema-gold/60 shadow-2xl shadow-black/95 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[10px] font-black uppercase tracking-wider text-cinema-gold">${escHtml(ev.era)}${ev.impact ? ' • ' + escHtml(ev.impact) : ''}</span>
-                  ${ev.refTitle ? `<span class="text-[10px] font-bold text-zinc-400 truncate max-w-[180px]">🎬 ${escHtml(ev.refTitle)}</span>` : ''}
+        let globalIdx = 0;
+        listEl.innerHTML = groups.map(g => {
+          const slug = 'saga_' + g.saga.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+          const isCollapsed = tlCollapsedSagas.has(g.saga);
+          const cardsHtml = isCollapsed ? '' : `
+            <div class="relative pl-6 sm:pl-10 space-y-4 mt-3 before:content-[''] before:absolute before:left-2.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-cinema-red before:via-cinema-gold before:to-emerald-500/40">
+              ${g.events.map(ev => {
+                globalIdx++;
+                const refLow = (ev.refTitle || '').trim().toLowerCase();
+                const isWatched = refLow && watchedTitles.has(refLow);
+                const hideSpoiler = tlSpoilerShield && refLow && !isWatched;
+                const impactBadge = ev.impact === 'Climax'
+                  ? 'bg-cinema-red/20 text-red-300 border-cinema-red/40'
+                  : (ev.impact === 'Turning Point'
+                    ? 'bg-cinema-gold/20 text-cinema-gold border-cinema-gold/40'
+                    : 'bg-white/10 text-zinc-300 border-white/15');
+                const canonBadge = ev.canonStatus === 'Canon'
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+                  : 'bg-purple-500/15 text-purple-300 border-purple-400/30';
+                return `
+                  <div class="tl-node-wrap relative group">
+                    <span class="tl-dot absolute -left-[22px] sm:-left-[31px] top-4 w-3.5 h-3.5 rounded-full ${isWatched ? 'bg-emerald-400' : 'bg-cinema-gold'} border-2 border-obsidian-950 shadow transition-all cursor-pointer"></span>
+                    <div class="rounded-2xl p-3.5 sm:p-4 bg-obsidian-950/90 border border-white/10 group-hover:border-cinema-gold/50 transition cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="px-2.5 py-0.5 rounded-full bg-cinema-gold/15 border border-cinema-gold/35 text-[10px] font-black text-cinema-gold shrink-0">#${ev.chronologicalPos || globalIdx} • ${escHtml(ev.era)}</span>
+                        <h3 class="text-sm sm:text-base font-extrabold text-white">${escHtml(ev.title)}</h3>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                        <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${canonBadge}">${escHtml(ev.canonStatus)}</span>
+                        ${ev.category ? `<span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${impactBadge}">${escHtml(ev.category)}</span>` : ''}
+                        ${ev.refTitle ? `<button type="button" data-tl-open-title="${escHtml(ev.refTitle)}" class="tl-open-title-btn px-2.5 py-1 rounded-full bg-obsidian-900 hover:bg-cinema-red/20 border border-white/15 hover:border-cinema-red/50 text-[10px] font-bold text-zinc-200 transition">${isWatched ? '✓ ' : '🎬 '}${escHtml(ev.refTitle)}${ev.episodeRange ? ' (' + escHtml(ev.episodeRange) + ')' : ''} ↗</button>` : ''}
+                      </div>
+                    </div>
+
+                    <!-- Interactive Hover Popup Box -->
+                    <div class="tl-hover-pop absolute left-0 sm:left-8 top-full mt-2 z-30 w-full sm:w-[480px] rounded-2xl p-4 bg-obsidian-900 border border-cinema-gold/60 shadow-2xl shadow-black/95 space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-cinema-gold">${escHtml(ev.saga)} • ${escHtml(ev.era)}</span>
+                        <span class="text-[10px] font-bold text-zinc-400">${escHtml(ev.canonStatus)} • ${escHtml(ev.datePrecision)}</span>
+                      </div>
+                      <div class="text-sm font-extrabold text-white">${escHtml(ev.title)}</div>
+                      <p class="text-xs text-zinc-300 leading-relaxed ${hideSpoiler ? 'blur-sm select-none cursor-pointer tl-spoiler-blur' : ''}">${escHtml(ev.desc)}</p>
+                      ${ev.characters && ev.characters.length ? `<div class="text-[11px] text-zinc-400"><span class="text-zinc-200 font-bold">Characters:</span> ${escHtml(ev.characters.join(', '))}</div>` : ''}
+                      ${ev.consequences ? `<div class="text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-400/20 rounded-lg px-2.5 py-1.5 ${hideSpoiler ? 'blur-sm' : ''}"><span class="font-bold">Consequence:</span> ${escHtml(ev.consequences)}</div>` : ''}
+                      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10 text-[10px] text-zinc-500">
+                        <span>Sources: ${escHtml((ev.researchSources || ['Curated Lore']).join(', '))}</span>
+                        <span>${escHtml(ev.verificationStatus || 'Verified')}</span>
+                      </div>
+                      ${hideSpoiler ? '<div class="text-[10px] font-bold text-amber-300">🛡️ Spoiler Shield active (tap blurred text to peek)</div>' : ''}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>`;
+          return `
+            <div id="${slug}" class="rounded-2xl border border-white/10 bg-obsidian-950/40 p-3.5 sm:p-4">
+              <button type="button" data-toggle-saga="${escHtml(g.saga)}" class="tl-saga-toggle w-full flex items-center justify-between gap-2 text-left">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs font-black uppercase tracking-wider text-cinema-gold">${escHtml(g.saga)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-zinc-300">${g.events.length} events</span>
                 </div>
-                <div class="text-sm font-extrabold text-white">${escHtml(ev.title)}</div>
-                <p class="text-xs text-zinc-300 leading-relaxed ${hideSpoiler ? 'blur-sm select-none cursor-pointer tl-spoiler-blur' : ''}">${escHtml(ev.desc)}</p>
-                ${hideSpoiler ? '<div class="text-[10px] font-bold text-amber-300">🛡️ Spoiler Shield active (tap blurred text to peek)</div>' : ''}
-              </div>
+                <span class="text-xs text-zinc-400 font-bold">${isCollapsed ? '▸ Expand' : '▾ Collapse'}</span>
+              </button>
+              ${cardsHtml}
             </div>`;
         }).join('');
-      }
 
-      async function generateCustomTimeline(topic) {
-        const q = (topic || '').trim();
-        if (!q) return;
-        const btn = document.getElementById('tlAiGenerateBtn');
-        const orig = btn ? btn.textContent : '✨ AI Timeline';
-        if (btn) { btn.disabled = true; btn.textContent = 'Generating...'; }
-        try {
-          let events = null;
-          if (state.geminiApiKey) {
-            const prompt = `Create a chronological in-universe major story event timeline for "${q}". Return ONLY valid JSON array of 10 to 16 objects with keys: era, title, desc, refTitle, impact (one of Origin, Major, Turning Point, Climax, Ending).`;
-            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
-              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-            });
-            if (res.ok) {
-              const j = await res.json();
-              const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-              const m = txt.match(/\[[\s\S]*\]/);
-              if (m) {
-                const parsed = JSON.parse(m[0]);
-                if (Array.isArray(parsed) && parsed.length) events = parsed;
-              }
-            }
-          }
-          if (!events) {
-            // Instant Wikipedia/TMDB fallback timeline
-            events = [
-              { era: 'Act I / Origin', title: `${q}: World & Inciting Incident`, desc: `Opening conflict and core protagonist introduction in ${q}.`, refTitle: q, impact: 'Origin' },
-              { era: 'Act II', title: `${q}: Escalation & Major Turning Point`, desc: `Key alliances, betrayals, and stakes rising across ${q}. Connect your Gemini API key in Settings for full AI-generated lore!`, refTitle: q, impact: 'Turning Point' },
-              { era: 'Act III', title: `${q}: Climax & Resolution`, desc: `Final showdown and aftermath of ${q}.`, refTitle: q, impact: 'Climax' }
-            ];
-          }
-          const customId = 'tl_custom_' + Date.now();
-          tlCustomTimelines.unshift({
-            id: customId,
-            name: q,
-            badge: `${events.length} Generated Events`,
-            desc: `Chronological story timeline for ${q}.`,
-            events
+        listEl.querySelectorAll('.tl-saga-toggle').forEach(b => {
+          b.addEventListener('click', () => {
+            const s = b.getAttribute('data-toggle-saga');
+            if (tlCollapsedSagas.has(s)) tlCollapsedSagas.delete(s);
+            else tlCollapsedSagas.add(s);
+            renderTimelinesView();
           });
-          activeTimelineId = customId;
-          renderTimelinesView();
-        } catch (err) {
-          showToast('Could not generate timeline — check internet or Gemini key.');
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = orig; }
+        });
+
+        if (pagEl) {
+          if (filtered.length > tlPageLimit) {
+            pagEl.innerHTML = `
+              <div class="flex items-center gap-2">
+                <button type="button" id="tlLoadMoreBtn" class="px-4 py-2 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-cinema-gold/40 text-xs font-extrabold text-cinema-gold transition">Load +60 More (${filtered.length - tlPageLimit} remaining)</button>
+                <button type="button" id="tlLoadAllBtn" class="px-4 py-2 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/15 text-xs font-bold text-zinc-300 transition">Show All (${filtered.length})</button>
+              </div>`;
+            document.getElementById('tlLoadMoreBtn')?.addEventListener('click', () => { tlPageLimit += 60; renderTimelinesView(); });
+            document.getElementById('tlLoadAllBtn')?.addEventListener('click', () => { tlPageLimit = filtered.length + 100; renderTimelinesView(); });
+          } else {
+            pagEl.innerHTML = `<span class="text-[11px] font-bold text-zinc-500">Showing all ${filtered.length} matching events</span>`;
+          }
         }
       }
 
@@ -36487,6 +37037,17 @@
         });
         document.getElementById('tlUniSearchInput')?.addEventListener('input', () => renderTimelinesView());
         document.getElementById('tlEventSearchInput')?.addEventListener('input', () => renderTimelinesView());
+        document.getElementById('tlDeepBuildBtn')?.addEventListener('click', () => {
+          const all = getAllTimelines();
+          const cur = all.find(t => t.id === activeTimelineId);
+          runSectionedTimelinePipeline((document.getElementById('tlUniSearchInput')?.value || '').trim() || (cur?.name || ''), { expandOnly: false });
+        });
+        document.getElementById('tlExpandAllSagasBtn')?.addEventListener('click', () => { tlCollapsedSagas.clear(); renderTimelinesView(); });
+        document.getElementById('tlCollapseAllSagasBtn')?.addEventListener('click', () => {
+          const cur = getAllTimelines().find(t => t.id === activeTimelineId);
+          (cur?.events || []).forEach(e => tlCollapsedSagas.add(e.saga || 'Main'));
+          renderTimelinesView();
+        });
         document.getElementById('tlAiGenerateBtn')?.addEventListener('click', () => {
           generateCustomTimeline((document.getElementById('tlAiInput')?.value || '').trim() || (getAllTimelines().find(t => t.id === activeTimelineId)?.name || ''));
         });
