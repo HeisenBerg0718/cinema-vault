@@ -480,7 +480,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v76</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v77</div>
         </div>
       </button>
 
@@ -1805,9 +1805,12 @@
         <div class="rounded-2xl p-4 bg-obsidian-900/80 border border-white/10 space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Season Rating</label>
-                <span id="seasonPageRatingVal" class="text-xs font-black text-cinema-gold tabular-nums">9 / 10</span>
+                <div class="flex items-center gap-2">
+                  <span id="seasonPageRatingVal" class="text-xs font-black text-cinema-gold tabular-nums">9 / 10</span>
+                  <button id="seasonClearRatingBtn" type="button" title="Remove season rating" class="px-1.5 py-0.5 rounded bg-white/5 hover:bg-red-500/20 border border-white/15 hover:border-red-400/50 text-[10px] font-bold text-zinc-400 hover:text-red-300 transition">Clear</button>
+                </div>
               </div>
               <input id="seasonPageRatingSlider" type="range" min="1" max="10" step="0.5" value="9" class="w-full accent-cinema-gold cursor-pointer" />
             </div>
@@ -2092,9 +2095,12 @@
             </select>
           </div>
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Your Rating</label>
-              <span id="detailRatingValue" class="text-xs font-black text-cinema-gold tabular-nums">9.5 / 10</span>
+              <div class="flex items-center gap-2">
+                <span id="detailRatingValue" class="text-xs font-black text-cinema-gold tabular-nums">9.5 / 10</span>
+                <button id="detailClearRatingBtn" type="button" title="Remove rating" class="px-1.5 py-0.5 rounded bg-white/5 hover:bg-red-500/20 border border-white/15 hover:border-red-400/50 text-[10px] font-bold text-zinc-400 hover:text-red-300 transition">Clear</button>
+              </div>
             </div>
             <input id="detailRatingSlider" type="range" min="1" max="10" step="0.5" value="9.5" class="w-full accent-cinema-gold cursor-pointer" />
           </div>
@@ -10771,8 +10777,8 @@
 
         const rSlider = document.getElementById('seasonPageRatingSlider');
         const rVal = document.getElementById('seasonPageRatingVal');
-        if (rSlider) rSlider.value = meta.rating || 9;
-        if (rVal) rVal.textContent = `${meta.rating || 9} / 10`;
+        if (rSlider) rSlider.value = meta.rating > 0 ? meta.rating : 8;
+        if (rVal) rVal.textContent = meta.rating > 0 ? `${meta.rating} / 10` : 'Not rated';
         const nInp = document.getElementById('seasonPageNoteInput');
         if (nInp) nInp.value = meta.note || '';
         const swd = document.getElementById('seasonPageWatchDate');
@@ -11025,8 +11031,9 @@
         activeDetailId = activePreviewItem.id;
         populateDetailModalFields(activePreviewItem);
         document.getElementById('detailStatusSelect').value = 'watchlist';
-        document.getElementById('detailRatingSlider').value = 9;
-        document.getElementById('detailRatingValue').textContent = '9 / 10';
+        window.__detailRatingCleared = true;
+        document.getElementById('detailRatingSlider').value = 8;
+        document.getElementById('detailRatingValue').textContent = 'Not rated';
         document.getElementById('detailRewatchCount').textContent = '0';
         document.getElementById('detailNoteInput').value = '';
         document.getElementById('detailTrailerBtn').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(activePreviewItem.title + ' official trailer')}`;
@@ -11096,8 +11103,10 @@
         }
 
         document.getElementById('detailStatusSelect').value = item.status;
-        document.getElementById('detailRatingSlider').value = item.rating || 8;
-        document.getElementById('detailRatingValue').textContent = `${item.rating || 8} / 10`;
+        const hasRating = Number(item.rating) > 0;
+        window.__detailRatingCleared = !hasRating;
+        document.getElementById('detailRatingSlider').value = hasRating ? item.rating : 8;
+        document.getElementById('detailRatingValue').textContent = hasRating ? `${item.rating} / 10` : 'Not rated';
         document.getElementById('detailRewatchCount').textContent = String(item.rewatches || 0);
         document.getElementById('detailNoteInput').value = item.note || '';
         const wdEl = document.getElementById('detailWatchDate');
@@ -14633,7 +14642,25 @@
           if (e.target.id === 'detailModal') closeDetailModal();
         });
         document.getElementById('detailRatingSlider')?.addEventListener('input', e => {
+          window.__detailRatingCleared = false;
           document.getElementById('detailRatingValue').textContent = `${e.target.value} / 10`;
+        });
+        document.getElementById('detailClearRatingBtn')?.addEventListener('click', () => {
+          window.__detailRatingCleared = true;
+          document.getElementById('detailRatingValue').textContent = 'Not rated';
+        });
+        document.getElementById('seasonClearRatingBtn')?.addEventListener('click', () => {
+          const item = getActiveDetailItem();
+          if (!item || !activeSeasonPageNum) return;
+          const meta = ensureSeasonMeta(item, activeSeasonPageNum);
+          meta.rating = 0;
+          if (item.seasonRatings) delete item.seasonRatings[activeSeasonPageNum];
+          const rVal = document.getElementById('seasonPageRatingVal');
+          if (rVal) rVal.textContent = 'Not rated';
+          saveState();
+          renderDetailSeasonTrackerUi(item);
+          if (typeof openSeasonPage === 'function') openSeasonPage(item, activeSeasonPageNum);
+          showToast(`Season ${activeSeasonPageNum} rating cleared`);
         });
         document.getElementById('detailRewatchPlus')?.addEventListener('click', () => {
           const el = document.getElementById('detailRewatchCount');
@@ -15386,7 +15413,7 @@
           }
           if (!item) return;
           item.status = document.getElementById('detailStatusSelect').value;
-          item.rating = item.status === 'watchlist' ? 0 : Number(document.getElementById('detailRatingSlider').value);
+          item.rating = (item.status === 'watchlist' || window.__detailRatingCleared) ? 0 : Number(document.getElementById('detailRatingSlider').value);
           item.rewatches = Number(document.getElementById('detailRewatchCount').textContent) || (item.status === 'watched' ? 1 : 0);
           item.note = document.getElementById('detailNoteInput').value.trim();
           item.verdict = activeDetailVerdict || '';
