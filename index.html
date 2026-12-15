@@ -500,7 +500,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v94</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v96</div>
         </div>
       </button>
 
@@ -3905,7 +3905,8 @@
             ${inVault.length ? `
               <div class="pt-2 border-t border-white/10">
                 <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">In Your Vault</div>
-                <div class="flex flex-wrap gap-1.5">
+                ${(() => { const f = tlActiveJob.sections.find(s => s.status === 'failed' && s.error); return f ? `<div class="text-[11px] text-red-300 bg-cinema-red/15 border border-cinema-red/30 rounded-xl px-3 py-1.5">⚠️ ${escHtml(f.name)}: ${escHtml(f.error)}</div>` : ''; })()}
+          <div class="flex flex-wrap gap-1.5">
                   ${inVault.map(v => `<button type="button" data-open-id="${v.id}" class="px-2.5 py-1 rounded-full bg-obsidian-900 hover:bg-cinema-red/20 border border-white/10 text-[11px] font-semibold text-zinc-200 transition">${escHtml(v.title)}</button>`).join('')}
                 </div>
               </div>` : ''}
@@ -36536,19 +36537,32 @@
       async function callGeminiJSON(promptText) {
         const key = (state.geminiApiKey || '').trim();
         if (!key) throw new Error('Missing Gemini API key');
-        const candidates = [];
-        if (tlCachedWorkingModel) candidates.push(tlCachedWorkingModel);
-        for (const m of ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
-          if (!candidates.includes(m)) candidates.push(m);
-        }
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
         const extractJSON = (rawTxt) => {
           const cleaned = String(rawTxt || '').replace(/```json\s*/gi, '').replace(/```/g, '').trim();
-          try { return JSON.parse(cleaned); } catch (_) {}
+          const unwrap = (val) => {
+            if (Array.isArray(val)) return val;
+            if (val && typeof val === 'object') {
+              for (const k of Object.keys(val)) {
+                if (Array.isArray(val[k])) return val[k];
+              }
+              return val;
+            }
+            return val;
+          };
+          try { return unwrap(JSON.parse(cleaned)); } catch (_) {}
           const arrM = cleaned.match(/\[[\s\S]*\]/);
-          if (arrM) return JSON.parse(arrM[0]);
+          if (arrM) { try { return JSON.parse(arrM[0]); } catch (_) {} }
           const objM = cleaned.match(/\{[\s\S]*\}/);
-          if (objM) return JSON.parse(objM[0]);
+          if (objM) { try { return unwrap(JSON.parse(objM[0])); } catch (_) {} }
+          // Recover partial complete objects if array was truncated
+          const objs = cleaned.match(/\{[^{}]*"title"[^{}]*\}/g);
+          if (objs && objs.length) {
+            const recovered = [];
+            for (const o of objs) { try { recovered.push(JSON.parse(o)); } catch (_) {} }
+            if (recovered.length) return recovered;
+          }
           throw new Error('Invalid JSON from AI');
         };
 
@@ -36564,12 +36578,10 @@
             })
           });
           if (!res.ok) {
-            if (res.status === 400 && useJsonMime) {
-              return await tryModel(mdl, false);
-            }
+            if (res.status === 400 && useJsonMime) return await tryModel(mdl, false);
             let detail = '';
             try { const ej = await res.json(); detail = ej?.error?.message || ''; } catch (_) {}
-            const err = new Error(`Gemini HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+            const err = new Error(`HTTP ${res.status}${detail ? ': ' + detail.slice(0, 90) : ''}`);
             err.status = res.status;
             throw err;
           }
@@ -36580,6 +36592,27 @@
           return parsed;
         };
 
+        // If we already know the working model, retry with backoff on 429/503 first
+        if (tlCachedWorkingModel) {
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              return await tryModel(tlCachedWorkingModel, true);
+            } catch (err) {
+              if (err.status === 429 || err.status === 503) {
+                await sleep(3000 * (attempt + 1));
+                continue;
+              }
+              if (err.status === 401 || err.status === 403) throw err;
+              break;
+            }
+          }
+        }
+
+        const candidates = [];
+        for (const m of ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']) {
+          if (!candidates.includes(m)) candidates.push(m);
+        }
+
         let lastErr = null;
         for (const mdl of candidates) {
           try {
@@ -36587,10 +36620,10 @@
           } catch (err) {
             lastErr = err;
             if (err.status === 401 || err.status === 403) throw err;
+            if (err.status === 429) await sleep(2500);
           }
         }
 
-        // Auto-discover available generateContent model via ListModels
         try {
           const lmRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
           if (lmRes.ok) {
@@ -36599,7 +36632,7 @@
               .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
               .map(m => String(m.name || '').replace(/^models\//, ''))
               .filter(n => /gemini/i.test(n) && !/embedding|vision|aqa/i.test(n));
-            for (const mdl of avail.slice(0, 5)) {
+            for (const mdl of avail.slice(0, 4)) {
               try { return await tryModel(mdl, true); } catch (e) { lastErr = e; }
             }
           }
@@ -36726,7 +36759,7 @@ Rules: Include ALL major sagas/arcs/films from earliest historical lore to lates
 Research context: ${research.wikiSummary.slice(0, 600)} ${research.tmdbInfo.slice(0, 400)}
 Already recorded titles to skip (do not duplicate): ${Array.from(seenTitles).slice(-30).join('; ')}
 
-Return ONLY a valid JSON array of ${Math.min(20, Math.max(4, sec.targetEvents))} objects. Each object MUST have:
+Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))} objects. Each object MUST have:
 - "era": in-universe date or period (never invent exact years if unknown; use relative labels like "Year 1", "Season 2", "Pre-Series")
 - "datePrecision": "exact" | "approximate" | "relative" | "unknown"
 - "saga": "${sec.name}"
@@ -36795,6 +36828,7 @@ Return ONLY a valid JSON array of ${Math.min(20, Math.max(4, sec.targetEvents))}
 
           for (let i = 0; i < tlActiveJob.sections.length; i++) {
             await processSection(i);
+            if (i < tlActiveJob.sections.length - 1) await new Promise(r => setTimeout(r, 1200));
           }
 
           tlActiveJob.status = 'Verifying Chronology';
