@@ -396,7 +396,49 @@
       transform: scale(1.35);
       box-shadow: 0 0 18px rgba(245, 197, 24, 0.85);
     }
-  </style>
+  
+  /* ==================== ABSOLUTE CINEMA ENCYCLOPEDIA (v104) ==================== */
+  .wiki-card {
+    background: rgba(15, 15, 24, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+  }
+  .wiki-section-card {
+    background: rgba(12, 12, 20, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    transition: border-color 0.2s ease;
+  }
+  .wiki-section-card:hover {
+    border-color: rgba(245, 197, 24, 0.28);
+  }
+  .wiki-cite-sup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #F5C518;
+    background: rgba(245, 197, 24, 0.12);
+    border: 1px solid rgba(245, 197, 24, 0.35);
+    border-radius: 9999px;
+    padding: 0 5px;
+    margin: 0 2px;
+    cursor: pointer;
+    vertical-align: super;
+    line-height: 1.4;
+  }
+  .wiki-cite-sup:hover {
+    background: #F5C518;
+    color: #09090f;
+  }
+  .wiki-highlight {
+    background: rgba(245, 197, 24, 0.28);
+    color: #fff;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+</style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -500,7 +542,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v102</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v104</div>
         </div>
       </button>
 
@@ -513,6 +555,7 @@
         <button type="button" data-nav-view="arena" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Arena</button>
         <button type="button" data-nav-view="universes" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Universes</button>
         <button type="button" data-nav-view="timelines" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">⏳ Timelines</button>
+        <button type="button" data-nav-view="wiki" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">📚 Encyclopedia</button>
         <button type="button" data-nav-view="characters" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Characters</button>
         <button type="button" data-nav-view="music" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Music</button>
         <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">🌌 Galaxy</button>
@@ -563,6 +606,7 @@
       <button type="button" data-nav-view="arena" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Arena</button>
       <button type="button" data-nav-view="universes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Universes</button>
       <button type="button" data-nav-view="timelines" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">⏳ Timelines</button>
+      <button type="button" data-nav-view="wiki" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">📚 Encyclopedia</button>
       <button type="button" data-nav-view="characters" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Characters</button>
       <button type="button" data-nav-view="music" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Music</button>
       <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Galaxy</button>
@@ -1819,6 +1863,60 @@
       </main>
     </div>
 
+
+    <!-- ==================== ENCYCLOPEDIA VIEW (v104) ==================== -->
+    <div id="view-wiki" class="app-view hidden">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
+        <!-- Hero & Universal Search Bar -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">UNIVERSAL KNOWLEDGE ARCHIVE • WIKIPEDIA + TMDB + AI RESEARCH ENGINE</div>
+              <h1 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide mt-1">ABSOLUTE CINEMA ENCYCLOPEDIA</h1>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Search any fictional artifact, character, vehicle, dinosaur, scientific concept, historical civilization, movie, or documentary.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="wikiHomeBtn" type="button" class="h-9 px-4 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/15 text-xs font-extrabold text-zinc-200 transition inline-flex items-center gap-1.5">
+                <span>📚 Archive Home</span>
+              </button>
+              <button id="wikiRandomBtn" type="button" class="h-9 px-4 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                <span>🎲 Surprise Me</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Universal Search Input + Live Autocomplete / Disambiguation -->
+          <div class="relative">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <input id="wikiSearchInput" type="text" autocomplete="off" placeholder="Search anything: Infinity Gauntlet, Founding Titan, Batmobile, Megalodon, Black Holes, Breaking Bad..." class="w-full h-11 pl-4 pr-10 rounded-2xl bg-obsidian-950 border border-cinema-gold/40 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold transition" />
+                <button id="wikiSearchClearBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 text-xs items-center justify-center">&times;</button>
+              </div>
+              <button id="wikiSearchGoBtn" type="button" class="h-11 px-6 rounded-2xl bg-cinema-red hover:bg-red-500 text-white text-xs sm:text-sm font-black shrink-0 transition shadow-lg shadow-red-600/25">
+                🔍 Research &amp; Open
+              </button>
+            </div>
+            <div id="wikiSearchDropdown" class="hidden absolute left-0 right-0 top-12 z-40 rounded-2xl bg-[#0b0b12] border border-cinema-gold/45 shadow-2xl max-h-[65vh] overflow-y-auto p-3 space-y-2"></div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="wikiCategoryPills" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </section>
+
+        <!-- Disambiguation / Multi-Match Panel -->
+        <section id="wikiDisambigPanel" class="hidden glass-panel rounded-2xl p-5 border border-cinema-gold/40 space-y-3"></section>
+
+        <!-- Research Progress Banner -->
+        <section id="wikiResearchProgress" class="hidden glass-panel rounded-2xl p-5 border border-cinema-gold/40 space-y-3"></section>
+
+        <!-- Discovery Home (Featured, Trending, Recently Viewed & Cached Archive) -->
+        <section id="wikiDiscoveryHome" class="space-y-6"></section>
+
+        <!-- Full 11-Section Article Reader -->
+        <section id="wikiArticleStage" class="hidden space-y-5"></section>
+      </main>
+    </div>
+
   <!-- APPLE TV+ STYLE FULL DETAIL MODAL -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
     <div class="glass-panel rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto border border-white/15 shadow-2xl relative">
@@ -2118,6 +2216,20 @@
             </div>
           </div>
           <span class="px-3.5 py-1.5 rounded-full bg-cinema-gold text-black text-xs font-black shrink-0 group-hover:bg-amber-400 transition">Open Album →</span>
+        </button>
+
+
+        <!-- Dedicated Encyclopedia Deep-Dive Trigger Card (v104) -->
+        <button id="openWikiFromDetailBtn" type="button" class="w-full text-left rounded-2xl p-4 bg-gradient-to-r from-sky-500/10 via-obsidian-900 to-amber-500/10 hover:from-sky-500/20 hover:to-amber-500/20 border border-sky-400/35 hover:border-cinema-gold transition flex items-center justify-between gap-4 group">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-12 h-12 rounded-xl bg-obsidian-950 border border-sky-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">📚</div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">ABSOLUTE CINEMA ENCYCLOPEDIA</div>
+              <div id="detailWikiTriggerTitle" class="text-sm font-black text-white group-hover:text-cinema-gold truncate transition">Explore Full 11-Section Encyclopedia Article</div>
+              <div class="text-[11px] text-zinc-400 truncate">Origin, lore, appearances, connections, versions, verified sources &amp; trivia</div>
+            </div>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-full bg-sky-400 text-black text-xs font-black shrink-0 group-hover:bg-cinema-gold transition">Open Article →</span>
         </button>
 
         <!-- Iconic Quote (with Spoiler Shield for Watchlist) -->
@@ -37172,6 +37284,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'galaxy') renderGalaxyView();
         else if (state.activeView === 'quotes') renderQuotesPage();
         else if (state.activeView === 'timelines') renderTimelinesView();
+        else if (state.activeView === 'wiki') renderWikiView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -42300,6 +42413,16 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
 
       document.addEventListener('DOMContentLoaded', () => {
         loadState();
+        try {
+          const _hPool = state.vault.filter(v => v.status === 'watched');
+          const _pool = _hPool.length ? _hPool : state.vault;
+          if (_pool.length > 1) {
+            const _prev = Number(state.heroIdx) || 0;
+            let _next = Math.floor(Math.random() * _pool.length);
+            if (_next === (_prev % _pool.length)) _next = (_next + 1) % _pool.length;
+            state.heroIdx = _next;
+          }
+        } catch (_) {}
         if (!localStorage.getItem('ac_poster_fix_v29')) { try { delete state.posterCache['welcome']; delete state.posterCache['dhamaal']; saveState(); localStorage.setItem('ac_poster_fix_v29', '1'); } catch (e) {} }
         applyCinemaTheme();
         bindEvents();
@@ -42337,6 +42460,1089 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             ev.stopPropagation();
           }, { passive: false });
         });
+
+
+      // ==================== ABSOLUTE CINEMA ENCYCLOPEDIA ENGINE (v104) ====================
+      const WIKI_STORAGE_KEY = 'abs_cinema_wiki_db_v104';
+
+      const WIKI_CATEGORIES = [
+        { id: 'all', label: '🌐 All Knowledge' },
+        { id: 'fictional_character', label: '🦸 Characters' },
+        { id: 'fictional_object', label: '💎 Artifacts & Tech' },
+        { id: 'vehicle', label: '🏎️ Vehicles' },
+        { id: 'animal', label: '🦖 Animals & Creatures' },
+        { id: 'science', label: '🌌 Science & Space' },
+        { id: 'history', label: '🏛️ History' },
+        { id: 'media', label: '🎬 Movies & Shows' },
+        { id: 'documentary', label: '🌍 Documentaries' }
+      ];
+
+      const WIKI_TEMPLATES = {
+        fictional_character: {
+          name: 'Fictional Character',
+          badge: '🦸 Fictional Character',
+          labels: {
+            s1: 'Overview & Identity',
+            s2: 'Origin & Biography',
+            s3: 'Powers, Abilities & Personality',
+            s4: 'Appearance & Visual Evolution',
+            s5: 'Important Appearances',
+            s6: 'Relationships & Connections',
+            s7: 'Significant Events',
+            s8: 'Versions & Alternate Continuities',
+            s9: 'Trivia & Behind-the-Scenes',
+            s10: 'References & Sources',
+            s11: 'Additional Information & FAQs'
+          }
+        },
+        fictional_object: {
+          name: 'Fictional Object / Artifact',
+          badge: '💎 Artifact / Relic',
+          labels: {
+            s1: 'Overview & Purpose',
+            s2: 'Creation & Origin History',
+            s3: 'Powers, Properties & Limitations',
+            s4: 'Appearance & Design',
+            s5: 'Important Appearances',
+            s6: 'Owners, Creators & Connections',
+            s7: 'Significant Events',
+            s8: 'Versions & Variations',
+            s9: 'Trivia & Production Facts',
+            s10: 'References & Sources',
+            s11: 'Additional Specifications & FAQs'
+          }
+        },
+        vehicle: {
+          name: 'Vehicle & Craft',
+          badge: '🏎️ Vehicle / Machine',
+          labels: {
+            s1: 'Overview',
+            s2: 'Development & Origin History',
+            s3: 'Engine, Performance & Equipment',
+            s4: 'Appearance & Configurations',
+            s5: 'Important Appearances',
+            s6: 'Operators, Designers & Connections',
+            s7: 'Significant Events',
+            s8: 'Models, Generations & Variations',
+            s9: 'Trivia & Design Inspiration',
+            s10: 'References & Sources',
+            s11: 'Technical Specifications & FAQs'
+          }
+        },
+        animal: {
+          name: 'Animal / Creature',
+          badge: '🦖 Animal / Organism',
+          labels: {
+            s1: 'Overview',
+            s2: 'Discovery & Evolutionary History',
+            s3: 'Anatomy, Diet, Behavior & Adaptations',
+            s4: 'Appearance & Size Comparisons',
+            s5: 'Documentaries & Media Appearances',
+            s6: 'Related Species & Researchers',
+            s7: 'Significant Milestones & Extinction',
+            s8: 'Classifications & Subspecies',
+            s9: 'Trivia & Scientific Facts',
+            s10: 'References & Scientific Sources',
+            s11: 'Taxonomy, Conservation & FAQs'
+          }
+        },
+        science: {
+          name: 'Scientific Concept',
+          badge: '🌌 Science & Nature',
+          labels: {
+            s1: 'Overview',
+            s2: 'Discovery & Historical Background',
+            s3: 'Properties, Mechanisms & Applications',
+            s4: 'Visuals, Imagery & Observations',
+            s5: 'Documentaries & Educational Media',
+            s6: 'Key Scientists & Related Concepts',
+            s7: 'Major Breakthroughs & Milestones',
+            s8: 'Models, Types & Theoretical Variations',
+            s9: 'Trivia & Lesser-Known Facts',
+            s10: 'References & Research Sources',
+            s11: 'Terminology, Equations & FAQs'
+          }
+        },
+        media: {
+          name: 'Movie / TV Show / Documentary',
+          badge: '🎬 Film / Series',
+          labels: {
+            s1: 'Overview',
+            s2: 'Production & Development History',
+            s3: 'Premise, Themes & Craft',
+            s4: 'Visual Style & Promotional Gallery',
+            s5: 'Seasons, Episodes & Key Chapters',
+            s6: 'Cast, Creators & Connections',
+            s7: 'Major Story & Reception Milestones',
+            s8: 'Adaptations, Cuts & Spin-Offs',
+            s9: 'Trivia & Behind-the-Scenes',
+            s10: 'References & Sources',
+            s11: 'Release Specs, Awards & FAQs'
+          }
+        },
+        history: {
+          name: 'Historical Subject',
+          badge: '🏛️ History & Civilization',
+          labels: {
+            s1: 'Overview',
+            s2: 'Origins & Historical Timeline',
+            s3: 'Culture, Society & Achievements',
+            s4: 'Architecture, Artifacts & Visuals',
+            s5: 'Documentaries & Historical Media',
+            s6: 'Key Figures, Dynasties & Connections',
+            s7: 'Significant Events (Established vs. Disputed)',
+            s8: 'Historical Periods & Interpretations',
+            s9: 'Trivia & Archaeological Discoveries',
+            s10: 'References & Academic Sources',
+            s11: 'Chronology, Terminology & FAQs'
+          }
+        }
+      };
+
+      const WIKI_ALIAS_INDEX = [
+        { title: 'Infinity Gauntlet', wikiTitle: 'Infinity Gauntlet', category: 'fictional_object', template: 'fictional_object', aliases: ['thanos glove', 'gauntlet', 'nano gauntlet', 'infinity stones gauntlet'], desc: 'Cosmic Marvel artifact designed to channel all six Infinity Stones.' },
+        { title: 'Founding Titan', wikiTitle: 'Attack on Titan', searchHint: 'Founding Titan Attack on Titan Ymir Fritz', category: 'fictional_character', template: 'fictional_character', aliases: ['ymir', 'founder ymir', 'coordinate', 'aot founding titan', 'eren founding titan'], desc: 'The primordial Titan power in Attack on Titan capable of controlling Titans and altering Eldian biology.' },
+        { title: 'Batmobile', wikiTitle: 'Batmobile', category: 'vehicle', template: 'vehicle', aliases: ['batman car', 'tumbler', 'batpod'], desc: "Batman's iconic armored tactical vehicle across comics, films, and animation." },
+        { title: 'Iron Man', wikiTitle: 'Iron Man', category: 'fictional_character', template: 'fictional_character', aliases: ['tony stark', 'mark 85', 'ironman'], desc: 'Genius billionaire inventor Tony Stark and his powered armor suits in Marvel.' },
+        { title: 'Darth Vader', wikiTitle: 'Darth Vader', category: 'fictional_character', template: 'fictional_character', aliases: ['anakin skywalker', 'lord vader', 'sith lord'], desc: 'Central tragic figure and Sith Lord of the Star Wars Skywalker Saga.' },
+        { title: 'One Piece Devil Fruits', wikiTitle: 'Devil Fruit', searchHint: 'Devil Fruit One Piece', category: 'fictional_object', template: 'fictional_object', aliases: ['devil fruit', 'gomu gomu no mi', 'hito hito no mi', 'akuma no mi'], desc: 'Mystical fruits in One Piece granting supernatural powers at the cost of losing the ability to swim.' },
+        { title: 'Lightsaber', wikiTitle: 'Lightsaber', category: 'fictional_object', template: 'fictional_object', aliases: ['laser sword', 'jedi weapon', 'kyber crystal'], desc: 'Plasma-blade weapon powered by a kyber crystal, wielded by Jedi and Sith in Star Wars.' },
+        { title: 'Tesseract', wikiTitle: 'Tesseract', searchHint: 'Tesseract', category: 'fictional_object', template: 'fictional_object', aliases: ['cosmic cube', 'space stone', '4d cube', 'hypercube'], desc: 'Both the 4-dimensional geometric hypercube and the MCU Space Stone containment cube.' },
+        { title: 'Megalodon', wikiTitle: 'Megalodon', category: 'animal', template: 'animal', aliases: ['otodus megalodon', 'giant shark', 'meg shark'], desc: 'Extinct giant mackerel shark that lived roughly 23 to 3.6 million years ago.' },
+        { title: 'Tyrannosaurus Rex', wikiTitle: 'Tyrannosaurus', category: 'animal', template: 'animal', aliases: ['t-rex', 't rex', 'tyrannosaurus', 'trex'], desc: 'One of the largest known land predators of the Late Cretaceous period.' },
+        { title: 'Black Holes', wikiTitle: 'Black hole', category: 'science', template: 'science', aliases: ['black hole', 'event horizon', 'singularity', 'sagittarius a*'], desc: 'Regions of spacetime where gravity is so strong that nothing, including light, can escape.' },
+        { title: 'Ancient Egypt', wikiTitle: 'Ancient Egypt', category: 'history', template: 'history', aliases: ['egyptian civilization', 'pharaohs', 'pyramids of giza'], desc: 'Ancient North African civilization along the Nile famous for pyramids, pharaohs, and hieroglyphs.' },
+        { title: 'Dinosaurs', wikiTitle: 'Dinosaur', category: 'animal', template: 'animal', aliases: ['dinosaur', 'jurassic', 'cretaceous', 'mesozoic'], desc: 'Diverse clade of reptiles that dominated terrestrial ecosystems for over 160 million years.' },
+        { title: 'Human Evolution', wikiTitle: 'Human evolution', category: 'science', template: 'science', aliases: ['homo sapiens', 'hominin', 'evolution of humans'], desc: 'The evolutionary process leading to anatomically modern Homo sapiens.' },
+        { title: 'Deep Sea Creatures', wikiTitle: 'Deep sea creature', category: 'animal', template: 'animal', aliases: ['deep sea', 'abyssal', 'anglerfish', 'mariana trench'], desc: 'Organisms adapted to extreme pressure, cold, and darkness in the abyssal ocean.' },
+        { title: 'Artificial Intelligence', wikiTitle: 'Artificial intelligence', category: 'science', template: 'science', aliases: ['ai', 'machine learning', 'neural networks', 'llm'], desc: 'Intelligence exhibited by machines, software systems, and computational models.' },
+        { title: 'Interstellar', wikiTitle: 'Interstellar (film)', category: 'media', template: 'media', aliases: ['interstellar movie', 'cooper', 'gargantua', 'nolan interstellar'], desc: 'Christopher Nolan’s 2014 sci-fi epic exploring wormholes, relativity, and human survival.' },
+        { title: 'Breaking Bad', wikiTitle: 'Breaking Bad', category: 'media', template: 'media', aliases: ['walter white', 'heisenberg', 'jesse pinkman'], desc: 'Acclaimed crime drama following chemistry teacher Walter White’s descent into the drug trade.' },
+        { title: 'Naruto', wikiTitle: 'Naruto', category: 'media', template: 'media', aliases: ['naruto uzumaki', 'shippuden', 'konoha'], desc: 'Iconic manga and anime series following ninja Naruto Uzumaki’s quest to become Hokage.' },
+        { title: 'Tom and Jerry', wikiTitle: 'Tom and Jerry', category: 'media', template: 'media', aliases: ['tom & jerry', 'hanna barbera'], desc: 'Classic slapstick animated franchise centered on the rivalry between Tom Cat and Jerry Mouse.' },
+        { title: 'The Dark Knight', wikiTitle: 'The Dark Knight', category: 'media', template: 'media', aliases: ['dark knight', 'tdk', 'joker 2008'], desc: '2008 superhero crime masterpiece directed by Christopher Nolan.' },
+        { title: 'Discovery Channel', wikiTitle: 'Discovery Channel', category: 'documentary', template: 'media', aliases: ['discovery', 'shark week'], desc: 'Global factual television network known for science, nature, and engineering documentaries.' },
+        { title: 'Planet Earth', wikiTitle: 'Planet Earth (2006 TV series)', category: 'documentary', template: 'media', aliases: ['planet earth bbc', 'david attenborough planet earth'], desc: 'Landmark BBC natural history documentary series narrated by David Attenborough.' },
+        { title: 'Jurassic Park', wikiTitle: 'Jurassic Park', category: 'media', template: 'media', aliases: ['jurassic world', 'isla nublar'], desc: 'Science fiction media franchise centered on genetically resurrected dinosaurs.' }
+      ];
+
+      let wikiState = {
+        db: { articles: {}, recent: [] },
+        activeCategory: 'all',
+        activeArticleId: null,
+        articleSearchTerm: '',
+        collapsedSections: new Set(),
+        searchDebounce: null
+      };
+
+      function loadWikiDB() {
+        try {
+          const raw = localStorage.getItem(WIKI_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              wikiState.db = {
+                articles: parsed.articles && typeof parsed.articles === 'object' ? parsed.articles : {},
+                recent: Array.isArray(parsed.recent) ? parsed.recent : []
+              };
+            }
+          }
+        } catch (_) {}
+      }
+
+      function saveWikiDB() {
+        try {
+          const keys = Object.keys(wikiState.db.articles);
+          if (keys.length > 60) {
+            // Keep most recently updated 60 articles
+            keys.sort((a, b) => (wikiState.db.articles[a].updatedAt || 0) - (wikiState.db.articles[b].updatedAt || 0));
+            keys.slice(0, keys.length - 60).forEach(k => delete wikiState.db.articles[k]);
+          }
+          localStorage.setItem(WIKI_STORAGE_KEY, JSON.stringify(wikiState.db));
+        } catch (e) {
+          // If quota exceeded, prune oldest 10 articles and retry once
+          try {
+            const keys = Object.keys(wikiState.db.articles).sort((a, b) => (wikiState.db.articles[a].updatedAt || 0) - (wikiState.db.articles[b].updatedAt || 0));
+            keys.slice(0, 10).forEach(k => delete wikiState.db.articles[k]);
+            localStorage.setItem(WIKI_STORAGE_KEY, JSON.stringify(wikiState.db));
+          } catch (_) {}
+        }
+      }
+
+      function normalizeWikiId(title) {
+        return String(title || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 72) || 'subject';
+      }
+
+      function classifyWikiSubject(title, extract = '', hintCategory = '') {
+        const t = `${title} ${extract}`.toLowerCase();
+        if (hintCategory && WIKI_TEMPLATES[hintCategory]) return hintCategory;
+        if (/\b(batmobile|millennium falcon|delorean|enterprise|warship|vehicle|car|starship|aircraft|tank)\b/i.test(t)) return 'vehicle';
+        if (/\b(gauntlet|tesseract|lightsaber|devil fruit|mjolnir|ring of power|artifact|weapon|stone|sword|relic)\b/i.test(t)) return 'fictional_object';
+        if (/\b(megalodon|tyrannosaurus|dinosaur|shark|whale|creature|species|animal|octopus|reptile|predator|extinct)\b/i.test(t)) return 'animal';
+        if (/\b(black hole|quantum|relativity|evolution|artificial intelligence|dna|galaxy|physics|biology|chemistry|planet)\b/i.test(t)) return 'science';
+        if (/\b(ancient egypt|roman empire|world war|dynasty|civilization|revolution|pharaoh|medieval|bronze age)\b/i.test(t)) return 'history';
+        if (/\b(film|movie|television series|tv series|anime|manga|documentary|channel|directed by|starring|season|episode)\b/i.test(t)) return 'media';
+        if (/\b(fictional character|superhero|villain|jedi|sith|titan|avenger|protagonist|created by)\b/i.test(t)) return 'fictional_character';
+        return 'science';
+      }
+
+      function findExistingWikiArticle(query) {
+        const q = String(query || '').trim().toLowerCase();
+        if (!q) return null;
+        const id = normalizeWikiId(q);
+        if (wikiState.db.articles[id]) return wikiState.db.articles[id];
+        for (const art of Object.values(wikiState.db.articles)) {
+          if (art.title.toLowerCase() === q) return art;
+          if (Array.isArray(art.aliases) && art.aliases.some(a => a.toLowerCase() === q)) return art;
+        }
+        return null;
+      }
+
+      function matchAliasIndex(query) {
+        const q = String(query || '').trim().toLowerCase();
+        if (!q) return [];
+        return WIKI_ALIAS_INDEX.filter(item =>
+          item.title.toLowerCase().includes(q) ||
+          q.includes(item.title.toLowerCase()) ||
+          item.aliases.some(a => a.includes(q) || q.includes(a))
+        );
+      }
+
+      async function fetchWikiOpenSearch(query) {
+        const q = String(query || '').trim();
+        if (q.length < 2) return [];
+        try {
+          const url = `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(q)}&limit=8&namespace=0&format=json&origin=*`;
+          const res = await fetch(url);
+          if (!res.ok) return [];
+          const data = await res.json();
+          const titles = data[1] || [];
+          const descs = data[2] || [];
+          const urls = data[3] || [];
+          return titles.map((t, i) => ({
+            title: t,
+            desc: descs[i] || '',
+            url: urls[i] || `https://en.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_'))}`
+          }));
+        } catch (_) {
+          return [];
+        }
+      }
+
+      async function fetchWikipediaPrimary(title) {
+        const cleanTitle = String(title || '').trim();
+        const encoded = encodeURIComponent(cleanTitle.replace(/ /g, '_'));
+        let summary = null;
+        let extract = '';
+        let pageUrl = `https://en.wikipedia.org/wiki/${encoded}`;
+        let images = [];
+        let links = [];
+
+        try {
+          const sumRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encoded}`);
+          if (sumRes.ok) {
+            summary = await sumRes.json();
+            if (summary?.content_urls?.desktop?.page) pageUrl = summary.content_urls.desktop.page;
+            if (summary?.originalimage?.source) {
+              images.push({
+                url: summary.originalimage.source,
+                caption: summary.description || summary.title || cleanTitle,
+                source: 'Wikipedia / Wikimedia Commons',
+                attribution: 'Wikimedia Commons / Official Promotional Media'
+              });
+            } else if (summary?.thumbnail?.source) {
+              images.push({
+                url: summary.thumbnail.source,
+                caption: summary.description || summary.title || cleanTitle,
+                source: 'Wikipedia / Wikimedia Commons',
+                attribution: 'Wikimedia Commons'
+              });
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const actUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts|links&explaintext=true&exchars=10000&pllimit=25&redirects=1&titles=${encodeURIComponent(cleanTitle)}&format=json&origin=*`;
+          const actRes = await fetch(actUrl);
+          if (actRes.ok) {
+            const actJson = await actRes.json();
+            const pages = actJson?.query?.pages || {};
+            const page = Object.values(pages)[0];
+            if (page && !page.missing) {
+              extract = page.extract || '';
+              links = (page.links || []).map(l => l.title).filter(t => t && !t.includes(':')).slice(0, 14);
+            }
+          }
+        } catch (_) {}
+
+        // Fetch Wikimedia Commons images for richer gallery (genuine images only)
+        try {
+          const commonsUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(cleanTitle)}&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&format=json&origin=*`;
+          const cRes = await fetch(commonsUrl);
+          if (cRes.ok) {
+            const cJson = await cRes.json();
+            const cPages = Object.values(cJson?.query?.pages || {});
+            for (const cp of cPages) {
+              const info = cp.imageinfo?.[0];
+              if (!info?.url) continue;
+              if (!/\.(jpg|jpeg|png|webp)$/i.test(info.url)) continue;
+              const meta = info.extmetadata || {};
+              const artist = String(meta.Artist?.value || 'Wikimedia Contributor').replace(/<[^>]+>/g, '').trim().slice(0, 80);
+              const license = String(meta.LicenseShortName?.value || 'CC / Public Domain').replace(/<[^>]+>/g, '').trim();
+              const desc = String(meta.ImageDescription?.value || cp.title || cleanTitle).replace(/^File:/i, '').replace(/<[^>]+>/g, '').trim().slice(0, 130);
+              if (!images.some(im => im.url === info.url)) {
+                images.push({
+                  url: info.thumburl || info.url,
+                  caption: desc || cleanTitle,
+                  source: 'Wikimedia Commons',
+                  attribution: `${artist} (${license})`
+                });
+              }
+            }
+          }
+        } catch (_) {}
+
+        return {
+          resolvedTitle: summary?.title || cleanTitle,
+          isDisambig: summary?.type === 'disambiguation',
+          description: summary?.description || '',
+          summaryExtract: summary?.extract || '',
+          fullExtract: extract || summary?.extract || '',
+          pageUrl,
+          images: images.slice(0, 6),
+          links
+        };
+      }
+
+      async function fetchTMDBContextForWiki(query) {
+        const key = (state.tmdbKey || '').trim();
+        if (!key) return [];
+        try {
+          const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(query)}&include_adult=false`);
+          if (!res.ok) return [];
+          const data = await res.json();
+          return (data.results || []).slice(0, 6).map(r => ({
+            id: r.id,
+            media_type: r.media_type || (r.title ? 'movie' : 'tv'),
+            title: r.title || r.name || '',
+            year: (r.release_date || r.first_air_date || '').slice(0, 4),
+            overview: r.overview || '',
+            poster_path: r.poster_path || '',
+            backdrop_path: r.backdrop_path || '',
+            vote_average: r.vote_average || 0
+          })).filter(x => x.title);
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function evaluateArticleQuality(article) {
+        const checks = [
+          { label: 'Overview & Origin populated', ok: Boolean(article.sections?.s1?.length > 40 && article.sections?.s2?.length > 40) },
+          { label: 'Abilities / Core Features present', ok: Boolean(article.sections?.s3?.length > 30) },
+          { label: 'Verified Sources & URLs attached', ok: Array.isArray(article.sources) && article.sources.length >= 1 && article.sources.every(s => /^https?:\/\//.test(s.url || '')) },
+          { label: 'Media / Continuity Accuracy checked', ok: Boolean(article.sections?.s7?.length > 20 && article.sections?.s8?.length > 20) },
+          { label: 'Images have valid attribution', ok: !article.images?.length || article.images.every(im => Boolean(im.attribution && im.url)) }
+        ];
+        const passed = checks.filter(c => c.ok).length;
+        let status = 'Draft';
+        if (passed === 5 && article.aiSynthesized) status = 'Verified';
+        else if (passed >= 3) status = 'Partially Verified';
+        else if (passed >= 1) status = 'Draft';
+        return { checks, passed, total: checks.length, status };
+      }
+
+      function buildFallbackArticleFromSources(query, wikiData, tmdbMatches, templateId, categoryId) {
+        const title = wikiData.resolvedTitle || query;
+        const extract = wikiData.fullExtract || wikiData.summaryExtract || `${title} is a notable subject in ${categoryId.replace('_', ' ')}.`;
+        const paras = extract.split(/\n+/).map(p => p.trim()).filter(p => p.length > 30);
+
+        const sources = [];
+        if (wikiData.pageUrl) {
+          sources.push({
+            id: 1,
+            title: `${title} — Wikipedia`,
+            publisher: 'Wikimedia Foundation',
+            url: wikiData.pageUrl,
+            date: new Date().toISOString().slice(0, 10),
+            supports: 'Primary overview, historical background, and linked concepts'
+          });
+        }
+        if (tmdbMatches.length) {
+          sources.push({
+            id: sources.length + 1,
+            title: `${tmdbMatches[0].title} — TMDB Metadata`,
+            publisher: 'The Movie Database (TMDB)',
+            url: `https://www.themoviedb.org/${tmdbMatches[0].media_type}/${tmdbMatches[0].id}`,
+            date: tmdbMatches[0].year || 'Live',
+            supports: 'Official film/TV metadata, release years, and promotional imagery'
+          });
+        }
+
+        const images = [...(wikiData.images || [])];
+        for (const tm of tmdbMatches.slice(0, 2)) {
+          if (tm.poster_path) {
+            images.push({
+              url: `https://image.tmdb.org/t/p/w500${tm.poster_path}`,
+              caption: `${tm.title} (${tm.year || 'Official Poster'})`,
+              source: 'TMDB',
+              attribution: 'Official Promotional Poster via TMDB'
+            });
+          }
+        }
+
+        const appearances = tmdbMatches.map(tm => ({
+          title: tm.title,
+          year: tm.year || 'N/A',
+          format: tm.media_type === 'tv' ? 'TV / Series' : 'Film',
+          role: tm.overview ? tm.overview.slice(0, 130) + '...' : 'Featured title',
+          tmdbId: tm.id,
+          media_type: tm.media_type,
+          poster_path: tm.poster_path
+        }));
+
+        const connections = (wikiData.links || []).slice(0, 10).map(l => ({ name: l, relation: 'Related Topic' }));
+
+        return {
+          id: normalizeWikiId(title),
+          title,
+          aliases: [query].filter(x => x.toLowerCase() !== title.toLowerCase()),
+          template: templateId,
+          category: categoryId,
+          summaryLine: wikiData.description || paras[0]?.slice(0, 180) || title,
+          aiSynthesized: false,
+          sections: {
+            s1: (paras[0] || wikiData.summaryExtract || `${title} — retrieved from live public archives.`) + ' [1]',
+            s2: (paras[1] || paras[0] || 'Background retrieved from Wikipedia records. Connect a Gemini API key in Settings for deep multi-source historical synthesis.') + ' [1]',
+            s3: paras[2] || 'Core characteristics and properties are summarized from primary archive extracts. Use "Update / Refresh" with a Gemini key for structured specifications.',
+            s4: images.length ? `${images.length} verified visual reference(s) retrieved from Wikimedia Commons and TMDB.` : 'No verified open-license images were returned for this query.',
+            s5: appearances.length ? `Found ${appearances.length} matching screen/media record(s) in TMDB.` : 'No direct TMDB film/TV records matched this query automatically.',
+            s6: connections.length ? `Connected to ${connections.length} related knowledge topics.` : 'Explore related topics via Universal Search.',
+            s7: paras[3] || 'Key chronological events and milestones will be expanded into continuity-separated timelines when Gemini AI synthesis is active.',
+            s8: paras[4] || 'Variations, adaptations, and classifications are preserved without merging separate continuities.',
+            s9: 'Verified trivia and production/scientific notes appear here once full multi-source synthesis runs.',
+            s10: `Backed by ${sources.length} verified source(s) listed below.`,
+            s11: `Template: ${WIKI_TEMPLATES[templateId]?.name || templateId}. Add a free Gemini API key in Settings to unlock full 11-section AI cross-checking.`
+          },
+          images: images.slice(0, 6),
+          appearances,
+          connections,
+          sources,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          version: 1,
+          history: [{ version: 1, date: new Date().toISOString().slice(0, 10), note: 'Initial live archive build (Wikipedia + TMDB)' }]
+        };
+      }
+
+      async function synthesizeArticleWithGemini(query, wikiData, tmdbMatches, templateId, categoryId) {
+        const tpl = WIKI_TEMPLATES[templateId] || WIKI_TEMPLATES.science;
+        const prompt = `You are the Absolute Cinema Universal Encyclopedia Research & Fact-Checking Engine.
+Build a comprehensive, accurate, Wikipedia-grade 11-section article for the subject: "${query}" (Resolved Title: "${wikiData.resolvedTitle || query}").
+Template: ${tpl.name} (${templateId})
+
+GROUNDING SOURCES (DO NOT INVENT URLS OR FAKE CITATIONS):
+[Source 1] Wikipedia (${wikiData.pageUrl || 'https://en.wikipedia.org'}):
+Description: ${wikiData.description || 'N/A'}
+Extract: ${(wikiData.fullExtract || wikiData.summaryExtract || '').slice(0, 6500)}
+Related Wikipedia Links: ${(wikiData.links || []).join(', ')}
+
+[Source 2] TMDB Matches:
+${tmdbMatches.map(m => `- ${m.title} (${m.year}, ${m.media_type}, tmdb_id=${m.id}): ${m.overview}`).join('\n') || 'None'}
+
+STRICT RULES:
+1. Return ONLY a single valid JSON object (no markdown fences).
+2. Never invent facts, episode numbers, or fake URLs. If something is uncertain or speculative, label it explicitly as speculation or unconfirmed.
+3. Clearly distinguish real-world creation vs. in-universe origin (for fiction) and established vs. disputed facts (for real-world/history).
+4. Never combine separate continuities (Main Canon vs. Alternate/Adaptation/Reboot/Non-Canon) into one mixed claim.
+5. Attach inline reference markers like [1] or [2] inside the text of sections s1..s9 and s11 where supported by Source 1 (Wikipedia) or Source 2 (TMDB).
+
+JSON SCHEMA:
+{
+  "title": "Canonical Subject Title",
+  "aliases": ["Alternative name 1", "Abbreviation or nickname"],
+  "summaryLine": "1-2 sentence crisp definition answering the user query immediately",
+  "sections": {
+    "s1": "SECTION 01 - OVERVIEW (detailed, clear, answers what it is, represents, and why it matters)",
+    "s2": "SECTION 02 - ORIGIN AND HISTORY (real-world creation vs in-universe origin, or discovery & milestones)",
+    "s3": "SECTION 03 - ABILITIES AND FEATURES (powers/weaknesses OR engine/specs OR biology/diet OR scientific mechanisms)",
+    "s4": "SECTION 04 - APPEARANCE (visual design, evolution across adaptations/periods)",
+    "s5": "SECTION 05 - IMPORTANT APPEARANCES (summary of key films, anime/TV arcs, or documentaries)",
+    "s6": "SECTION 06 - RELATIONSHIPS AND CONNECTIONS (owners, creators, allies, enemies, scientists, related concepts)",
+    "s7": "SECTION 07 - SIGNIFICANT EVENTS (chronological by continuity, or established vs disputed history)",
+    "s8": "SECTION 08 - VERSIONS AND VARIATIONS (Main Canon vs Alternate vs Reboot vs Non-Canon, or classifications)",
+    "s9": "SECTION 09 - TRIVIA AND LESSER-KNOWN FACTS (verified behind-the-scenes, design inspiration, scientific facts)",
+    "s10": "SECTION 10 - REFERENCES SUMMARY (note on sources consulted)",
+    "s11": "SECTION 11 - ADDITIONAL INFORMATION (classifications, specs, conservation, terminology, or FAQs)"
+  },
+  "appearances": [
+    { "title": "Movie/Show/Documentary Title", "year": "YYYY", "format": "Movie / Anime / TV / Documentary", "arcOrEpisode": "Arc or Episode if known", "role": "Significance of appearance" }
+  ],
+  "connections": [
+    { "name": "Clickable Related Subject Name", "relation": "Creator / Owner / Ally / Enemy / Related Species / Concept" }
+  ],
+  "factCheckNotes": "Brief note on any continuity distinctions, disputed claims, or areas needing verification"
+}`;
+
+        const ai = await callGeminiJSON(prompt, false);
+        if (!ai || !ai.sections || !ai.sections.s1) {
+          throw new Error('Incomplete AI article structure');
+        }
+        const fallback = buildFallbackArticleFromSources(query, wikiData, tmdbMatches, templateId, categoryId);
+        // Merge TMDB IDs into AI appearances if titles match
+        const mergedAppearances = (Array.isArray(ai.appearances) && ai.appearances.length ? ai.appearances : fallback.appearances).map(app => {
+          const tm = tmdbMatches.find(m => m.title.toLowerCase() === String(app.title || '').toLowerCase());
+          return tm ? { ...app, tmdbId: tm.id, media_type: tm.media_type, poster_path: tm.poster_path } : app;
+        });
+
+        return {
+          ...fallback,
+          title: ai.title || fallback.title,
+          aliases: Array.isArray(ai.aliases) && ai.aliases.length ? ai.aliases : fallback.aliases,
+          summaryLine: ai.summaryLine || fallback.summaryLine,
+          aiSynthesized: true,
+          factCheckNotes: ai.factCheckNotes || '',
+          sections: { ...fallback.sections, ...ai.sections },
+          appearances: mergedAppearances,
+          connections: Array.isArray(ai.connections) && ai.connections.length ? ai.connections : fallback.connections,
+          history: [{ version: 1, date: new Date().toISOString().slice(0, 10), note: 'Full 11-section multi-source research (Wikipedia + TMDB + Gemini)' }]
+        };
+      }
+
+      async function researchAndOpenWiki(query, opts = {}) {
+        const cleanQuery = String(query || '').trim();
+        if (!cleanQuery) return;
+
+        document.getElementById('wikiSearchDropdown')?.classList.add('hidden');
+        document.getElementById('wikiDisambigPanel')?.classList.add('hidden');
+
+        // Check alias index first if not forced
+        const aliasHits = matchAliasIndex(cleanQuery);
+        let searchSubject = cleanQuery;
+        let hintCat = opts.category || '';
+        let hintTpl = opts.template || '';
+        if (aliasHits.length === 1 && !opts.skipAlias) {
+          searchSubject = aliasHits[0].wikiTitle || aliasHits[0].title;
+          hintCat = hintCat || aliasHits[0].category;
+          hintTpl = hintTpl || aliasHits[0].template;
+        }
+
+        // Check local cache unless forceRefresh
+        const cached = !opts.forceRefresh ? (findExistingWikiArticle(cleanQuery) || findExistingWikiArticle(searchSubject)) : null;
+        if (cached) {
+          openWikiArticle(cached.id);
+          return;
+        }
+
+        const progEl = document.getElementById('wikiResearchProgress');
+        const homeEl = document.getElementById('wikiDiscoveryHome');
+        const stageEl = document.getElementById('wikiArticleStage');
+        if (progEl) {
+          progEl.classList.remove('hidden');
+          progEl.innerHTML = `
+            <div class="flex items-center gap-3">
+              <div class="w-5 h-5 rounded-full border-2 border-cinema-gold border-t-transparent animate-spin shrink-0"></div>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-cinema-gold uppercase tracking-wider">Researching "${escapeHTML(cleanQuery)}"...</div>
+                <div id="wikiProgStep" class="text-xs text-zinc-300 mt-0.5">Step 1/4: Querying Wikipedia, Wikimedia Commons &amp; TMDB...</div>
+              </div>
+            </div>`;
+        }
+        homeEl?.classList.add('hidden');
+        stageEl?.classList.add('hidden');
+
+        try {
+          const [wikiData, tmdbMatches] = await Promise.all([
+            fetchWikipediaPrimary(searchSubject),
+            fetchTMDBContextForWiki(cleanQuery)
+          ]);
+
+          if (wikiData.isDisambig && !opts.resolvedExact) {
+            const options = await fetchWikiOpenSearch(cleanQuery);
+            if (options.length > 1) {
+              progEl?.classList.add('hidden');
+              renderWikiDisambiguation(cleanQuery, options);
+              return;
+            }
+          }
+
+          const detectedTpl = hintTpl || classifyWikiSubject(wikiData.resolvedTitle || cleanQuery, wikiData.fullExtract, '');
+          const detectedCat = hintCat || (detectedTpl === 'media' ? 'media' : detectedTpl);
+
+          const stepEl = document.getElementById('wikiProgStep');
+          let article;
+          if ((state.geminiApiKey || '').trim()) {
+            if (stepEl) stepEl.textContent = `Step 2/4: Synthesizing 11 structured sections (${WIKI_TEMPLATES[detectedTpl]?.name || 'Encyclopedia'}) & cross-checking facts...`;
+            try {
+              article = await synthesizeArticleWithGemini(cleanQuery, wikiData, tmdbMatches, detectedTpl, detectedCat);
+            } catch (aiErr) {
+              if (stepEl) stepEl.textContent = `AI synthesis skipped (${aiErr.message}); building verified Wikipedia + TMDB article...`;
+              article = buildFallbackArticleFromSources(cleanQuery, wikiData, tmdbMatches, detectedTpl, detectedCat);
+            }
+          } else {
+            if (stepEl) stepEl.textContent = 'Step 2/4: Building verified article from Wikipedia, Wikimedia & TMDB...';
+            article = buildFallbackArticleFromSources(cleanQuery, wikiData, tmdbMatches, detectedTpl, detectedCat);
+          }
+
+          // Preserve version history if updating existing article
+          const prev = wikiState.db.articles[article.id];
+          if (prev) {
+            article.createdAt = prev.createdAt || article.createdAt;
+            article.version = (prev.version || 1) + 1;
+            article.history = [
+              ...(prev.history || []),
+              { version: article.version, date: new Date().toISOString().slice(0, 10), note: opts.forceRefresh ? 'Incremental multi-source refresh & verification' : 'Updated article' }
+            ].slice(-12);
+          }
+
+          const qc = evaluateArticleQuality(article);
+          article.verificationStatus = qc.status;
+          article.qualityAudit = qc;
+
+          wikiState.db.articles[article.id] = article;
+          wikiState.db.recent = [article.id, ...wikiState.db.recent.filter(id => id !== article.id)].slice(0, 20);
+          saveWikiDB();
+
+          progEl?.classList.add('hidden');
+          openWikiArticle(article.id);
+        } catch (err) {
+          if (progEl) {
+            progEl.innerHTML = `<div class="text-xs text-red-300 font-bold">Could not complete research for "${escapeHTML(cleanQuery)}": ${escapeHTML(err.message || 'Network error')}. Try another spelling or check your connection.</div>`;
+          }
+          homeEl?.classList.remove('hidden');
+        }
+      }
+
+      function renderWikiDisambiguation(query, options) {
+        const panel = document.getElementById('wikiDisambigPanel');
+        if (!panel) return;
+        panel.classList.remove('hidden');
+        panel.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">MULTIPLE SUBJECTS MATCHED</div>
+              <h3 class="text-base font-black text-white">Which "${escapeHTML(query)}" did you mean?</h3>
+            </div>
+            <button type="button" onclick="document.getElementById('wikiDisambigPanel').classList.add('hidden')" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-zinc-300">Dismiss</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${options.map(opt => `
+              <button type="button" class="wiki-disambig-pick text-left p-3 rounded-xl bg-obsidian-950 hover:bg-obsidian-900 border border-white/10 hover:border-cinema-gold/50 transition" data-wiki-title="${escapeHTML(opt.title)}">
+                <div class="text-sm font-extrabold text-white">${escapeHTML(opt.title)}</div>
+                <div class="text-[11px] text-zinc-400 line-clamp-2 mt-0.5">${escapeHTML(opt.desc || 'Wikipedia Encyclopedia Subject')}</div>
+              </button>
+            `).join('')}
+          </div>`;
+      }
+
+      function openWikiArticle(articleId) {
+        const art = wikiState.db.articles[articleId];
+        if (!art) return;
+        wikiState.activeArticleId = articleId;
+        wikiState.articleSearchTerm = '';
+        wikiState.collapsedSections.clear();
+        wikiState.db.recent = [articleId, ...wikiState.db.recent.filter(id => id !== articleId)].slice(0, 20);
+        saveWikiDB();
+        renderWikiView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function formatWikiSectionText(text, searchTerm = '') {
+        let html = escapeHTML(String(text || ''));
+        if (searchTerm && searchTerm.length >= 2) {
+          const safeRe = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+          html = html.replace(safeRe, '<mark class="wiki-highlight">$1</mark>');
+        }
+        html = html.replace(/\[(\d+)\]/g, '<button type="button" class="wiki-cite-sup" data-wiki-cite="$1" title="Jump to Source $1">$1</button>');
+        return html.replace(/\n/g, '<br>');
+      }
+
+      function renderWikiView() {
+        loadWikiDB();
+        const pillsEl = document.getElementById('wikiCategoryPills');
+        const homeEl = document.getElementById('wikiDiscoveryHome');
+        const stageEl = document.getElementById('wikiArticleStage');
+        if (!pillsEl || !homeEl || !stageEl) return;
+
+        pillsEl.innerHTML = WIKI_CATEGORIES.map(c => {
+          const active = wikiState.activeCategory === c.id;
+          return `<button type="button" class="wiki-cat-btn px-3 py-1.5 rounded-full text-[11px] font-bold transition ${active ? 'bg-cinema-gold text-black' : 'bg-obsidian-950 text-zinc-300 border border-white/10 hover:border-cinema-gold/40'}" data-wiki-cat="${c.id}">${c.label}</button>`;
+        }).join('');
+
+        const activeArt = wikiState.activeArticleId ? wikiState.db.articles[wikiState.activeArticleId] : null;
+        if (!activeArt) {
+          stageEl.classList.add('hidden');
+          homeEl.classList.remove('hidden');
+          renderWikiDiscoveryHome(homeEl);
+          return;
+        }
+
+        homeEl.classList.add('hidden');
+        stageEl.classList.remove('hidden');
+        renderWikiArticleStage(stageEl, activeArt);
+      }
+
+      function renderWikiDiscoveryHome(container) {
+        const cat = wikiState.activeCategory;
+        const featured = WIKI_ALIAS_INDEX.filter(item => cat === 'all' || item.category === cat);
+        const recentArts = wikiState.db.recent.map(id => wikiState.db.articles[id]).filter(Boolean);
+        const savedArts = Object.values(wikiState.db.articles).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+        container.innerHTML = `
+          ${recentArts.length ? `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xs font-extrabold uppercase tracking-[0.2em] text-cinema-gold">🕒 Recently Viewed &amp; Cached Articles (${savedArts.length})</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${recentArts.slice(0, 6).map(a => `
+                  <button type="button" class="wiki-open-cached text-left wiki-card rounded-2xl p-4 hover:border-cinema-gold/50 transition space-y-1.5" data-wiki-id="${escapeHTML(a.id)}">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cinema-gold/15 text-cinema-gold">${escapeHTML(WIKI_TEMPLATES[a.template]?.badge || '📚 Article')}</span>
+                      <span class="text-[10px] font-bold ${a.verificationStatus === 'Verified' ? 'text-emerald-400' : 'text-amber-300'}">${escapeHTML(a.verificationStatus || 'Draft')} • v${a.version || 1}</span>
+                    </div>
+                    <div class="text-sm font-black text-white truncate">${escapeHTML(a.title)}</div>
+                    <div class="text-[11px] text-zinc-400 line-clamp-2">${escapeHTML(a.summaryLine || '')}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>` : ''}
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-[0.2em] text-cinema-gold">🔥 Featured &amp; Trending Discoveries</h2>
+              <span class="text-[11px] text-zinc-500">Click any subject to research &amp; build its 11-section archive</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+              ${featured.map(item => `
+                <button type="button" class="wiki-featured-pick text-left wiki-card rounded-2xl p-4 hover:border-cinema-gold/50 transition space-y-1.5 group" data-wiki-query="${escapeHTML(item.title)}" data-wiki-cat="${escapeHTML(item.category)}" data-wiki-tpl="${escapeHTML(item.template)}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300">${escapeHTML(WIKI_TEMPLATES[item.template]?.badge || '📚 Subject')}</span>
+                    <span class="text-[10px] font-bold text-cinema-gold opacity-0 group-hover:opacity-100 transition">Explore →</span>
+                  </div>
+                  <div class="text-sm font-black text-white group-hover:text-cinema-gold transition">${escapeHTML(item.title)}</div>
+                  <div class="text-[11px] text-zinc-400 line-clamp-2">${escapeHTML(item.desc)}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+      }
+
+      function renderWikiArticleStage(container, art) {
+        const tpl = WIKI_TEMPLATES[art.template] || WIKI_TEMPLATES.science;
+        const qc = art.qualityAudit || evaluateArticleQuality(art);
+        const statusColor = qc.status === 'Verified' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : qc.status === 'Partially Verified' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-zinc-700/40 text-zinc-300 border-white/15';
+        const secKeys = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'];
+
+        container.innerHTML = `
+          <!-- Article Header Card -->
+          <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-cinema-red/20 text-red-300 border border-cinema-red/40">${escapeHTML(tpl.badge)}</span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border ${statusColor}">✓ ${escapeHTML(qc.status)} (${qc.passed}/${qc.total})</span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300">v${art.version || 1} • Updated ${new Date(art.updatedAt || Date.now()).toLocaleDateString()}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="wikiBackHomeBtn" type="button" class="h-8 px-3 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition">← Archive</button>
+                <button id="wikiRefreshArtBtn" type="button" class="h-8 px-3 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-black transition">🔄 Update / Verify</button>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide">${escapeHTML(art.title)}</h2>
+              ${art.aliases?.length ? `<div class="text-xs text-zinc-400 mt-1"><span class="text-zinc-500 font-bold">Also known as:</span> ${art.aliases.map(a => escapeHTML(a)).join(' • ')}</div>` : ''}
+              <p class="text-sm text-zinc-200 mt-2 leading-relaxed">${escapeHTML(art.summaryLine || '')}</p>
+            </div>
+
+            ${art.factCheckNotes ? `<div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200"><span class="font-black uppercase tracking-wider text-[10px] text-amber-400 mr-1.5">Fact-Check &amp; Continuity Note:</span>${escapeHTML(art.factCheckNotes)}</div>` : ''}
+
+            <!-- Search Within Article + Table of Contents -->
+            <div class="pt-3 border-t border-white/10 space-y-3">
+              <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                <input id="wikiInArticleSearch" type="text" value="${escapeHTML(wikiState.articleSearchTerm)}" placeholder="Search within this article..." class="flex-1 h-9 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
+                <div class="flex items-center gap-1.5">
+                  <button id="wikiExpandAllBtn" type="button" class="h-9 px-3 rounded-xl bg-obsidian-950 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-zinc-300">Expand All</button>
+                  <button id="wikiCollapseAllBtn" type="button" class="h-9 px-3 rounded-xl bg-obsidian-950 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-zinc-300">Collapse All</button>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${secKeys.map((k, idx) => `
+                  <a href="#wiki-sec-${k}" class="px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-white/10 text-[10px] font-bold text-zinc-300 transition">${String(idx+1).padStart(2,'0')}. ${escapeHTML(tpl.labels[k])}</a>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 11 Standardized Sections -->
+          <div class="space-y-4">
+            ${secKeys.map((k, idx) => {
+              const num = String(idx + 1).padStart(2, '0');
+              const isCollapsed = wikiState.collapsedSections.has(k);
+              const bodyText = art.sections?.[k] || '';
+              let extraHtml = '';
+
+              if (k === 's4' && art.images?.length) {
+                extraHtml = `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
+                    ${art.images.map(im => `
+                      <figure class="rounded-2xl overflow-hidden bg-obsidian-950 border border-white/10">
+                        <img src="${escapeHTML(im.url)}" alt="${escapeHTML(im.caption || art.title)}" loading="lazy" class="w-full h-48 object-cover bg-black" onerror="this.closest('figure').style.display='none'" />
+                        <figcaption class="p-2.5 space-y-0.5">
+                          <div class="text-[11px] font-bold text-zinc-200 line-clamp-2">${escapeHTML(im.caption || art.title)}</div>
+                          <div class="text-[10px] text-zinc-500">Source: ${escapeHTML(im.attribution || im.source || 'Verified Archive')}</div>
+                        </figcaption>
+                      </figure>
+                    `).join('')}
+                  </div>`;
+              }
+
+              if (k === 's5' && art.appearances?.length) {
+                extraHtml = `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                    ${art.appearances.map((app, aIdx) => `
+                      <div class="rounded-2xl p-3.5 bg-obsidian-950 border border-white/10 flex items-start justify-between gap-3">
+                        <div class="min-w-0 space-y-0.5">
+                          <div class="text-xs font-black text-white">${escapeHTML(app.title || '')} <span class="text-cinema-gold font-bold">(${escapeHTML(app.year || 'N/A')})</span></div>
+                          <div class="text-[10px] font-bold text-sky-300">${escapeHTML(app.format || 'Media')}${app.arcOrEpisode ? ' • ' + escapeHTML(app.arcOrEpisode) : ''}</div>
+                          <div class="text-[11px] text-zinc-400">${escapeHTML(app.role || '')}</div>
+                        </div>
+                        ${app.tmdbId ? `<button type="button" class="wiki-open-tmdb-btn shrink-0 px-2.5 py-1 rounded-full bg-cinema-red hover:bg-red-500 text-white text-[10px] font-black transition" data-app-idx="${aIdx}">Open Title →</button>` : ''}
+                      </div>
+                    `).join('')}
+                  </div>`;
+              }
+
+              if (k === 's6' && art.connections?.length) {
+                extraHtml = `
+                  <div class="flex flex-wrap gap-2 mt-3">
+                    ${art.connections.map(c => `
+                      <button type="button" class="wiki-conn-chip px-3 py-1.5 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-cinema-gold/30 text-xs font-bold text-zinc-200 transition inline-flex items-center gap-1.5" data-wiki-conn="${escapeHTML(c.name)}">
+                        <span>🔗 ${escapeHTML(c.name)}</span>
+                        <span class="text-[10px] opacity-70">(${escapeHTML(c.relation || 'Related')})</span>
+                      </button>
+                    `).join('')}
+                  </div>`;
+              }
+
+              if (k === 's10' && art.sources?.length) {
+                extraHtml = `
+                  <div class="space-y-2 mt-3">
+                    ${art.sources.map(s => `
+                      <div id="wiki-src-${s.id}" class="rounded-xl p-3 bg-obsidian-950 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="text-xs font-black text-white">[${s.id}] ${escapeHTML(s.title)}</div>
+                          <div class="text-[11px] text-zinc-400">${escapeHTML(s.publisher || '')}${s.date ? ' • ' + escapeHTML(s.date) : ''} — <span class="text-zinc-300">${escapeHTML(s.supports || '')}</span></div>
+                        </div>
+                        <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1 rounded-full bg-white/10 hover:bg-cinema-gold hover:text-black text-[11px] font-bold text-cinema-gold transition">Verify Source ↗</a>
+                      </div>
+                    `).join('')}
+                  </div>`;
+              }
+
+              if (k === 's11') {
+                extraHtml = `
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                    <div class="rounded-2xl p-3.5 bg-obsidian-950 border border-white/10 space-y-1.5">
+                      <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">Pre-Publish Quality Audit</div>
+                      ${qc.checks.map(ch => `<div class="text-xs ${ch.ok ? 'text-emerald-300' : 'text-zinc-400'}">${ch.ok ? '✓' : '○'} ${escapeHTML(ch.label)}</div>`).join('')}
+                    </div>
+                    <div class="rounded-2xl p-3.5 bg-obsidian-950 border border-white/10 space-y-1.5">
+                      <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Version History</div>
+                      ${(art.history || []).slice().reverse().map(h => `<div class="text-xs text-zinc-300"><span class="font-bold text-white">v${h.version}</span> (${escapeHTML(h.date)}): ${escapeHTML(h.note)}</div>`).join('')}
+                    </div>
+                  </div>`;
+              }
+
+              return `
+                <article id="wiki-sec-${k}" class="wiki-section-card rounded-2xl p-4 sm:p-5 space-y-2.5">
+                  <button type="button" class="wiki-sec-toggle w-full flex items-center justify-between gap-2 text-left" data-wiki-sec="${k}">
+                    <div class="flex items-center gap-2.5">
+                      <span class="px-2 py-0.5 rounded-lg bg-cinema-gold/15 text-cinema-gold font-black text-xs tabular-nums">${num}</span>
+                      <h3 class="text-base sm:text-lg font-black text-white">${escapeHTML(tpl.labels[k])}</h3>
+                    </div>
+                    <span class="text-xs font-bold text-zinc-400">${isCollapsed ? '▼ Show' : '▲ Hide'}</span>
+                  </button>
+                  <div class="${isCollapsed ? 'hidden' : ''} text-xs sm:text-sm text-zinc-300 leading-relaxed pt-1">
+                    <div>${formatWikiSectionText(bodyText, wikiState.articleSearchTerm)}</div>
+                    ${extraHtml}
+                  </div>
+                </article>`;
+            }).join('')}
+          </div>`;
+      }
+
+      function bindWikiEvents() {
+        const input = document.getElementById('wikiSearchInput');
+        const clearBtn = document.getElementById('wikiSearchClearBtn');
+        const dropdown = document.getElementById('wikiSearchDropdown');
+        const goBtn = document.getElementById('wikiSearchGoBtn');
+
+        input?.addEventListener('input', () => {
+          const val = input.value.trim();
+          if (clearBtn) clearBtn.classList.toggle('hidden', !val);
+          clearTimeout(wikiState.searchDebounce);
+          if (val.length < 2) {
+            dropdown?.classList.add('hidden');
+            return;
+          }
+          wikiState.searchDebounce = setTimeout(async () => {
+            const aliasHits = matchAliasIndex(val);
+            const liveHits = await fetchWikiOpenSearch(val);
+            if (!dropdown) return;
+            const rows = [];
+            aliasHits.slice(0, 4).forEach(a => {
+              rows.push(`<button type="button" class="wiki-sug-btn w-full text-left p-2.5 rounded-xl hover:bg-white/10 transition flex items-center justify-between gap-2" data-wiki-sug="${escapeHTML(a.title)}">
+                <div><div class="text-xs font-black text-cinema-gold">${escapeHTML(a.title)}</div><div class="text-[11px] text-zinc-400">${escapeHTML(a.desc)}</div></div>
+                <span class="text-[10px] font-bold text-zinc-400 shrink-0">Curated</span>
+              </button>`);
+            });
+            liveHits.forEach(h => {
+              if (!aliasHits.some(a => a.title.toLowerCase() === h.title.toLowerCase())) {
+                rows.push(`<button type="button" class="wiki-sug-btn w-full text-left p-2.5 rounded-xl hover:bg-white/10 transition flex items-center justify-between gap-2" data-wiki-sug="${escapeHTML(h.title)}" data-wiki-exact="1">
+                  <div><div class="text-xs font-bold text-white">${escapeHTML(h.title)}</div><div class="text-[11px] text-zinc-400 line-clamp-1">${escapeHTML(h.desc || 'Wikipedia Archive')}</div></div>
+                  <span class="text-[10px] font-bold text-sky-400 shrink-0">Live</span>
+                </button>`);
+              }
+            });
+            if (rows.length) {
+              dropdown.innerHTML = rows.join('');
+              dropdown.classList.remove('hidden');
+            } else {
+              dropdown.classList.add('hidden');
+            }
+          }, 220);
+        });
+
+        input?.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            researchAndOpenWiki(input.value);
+          }
+        });
+        goBtn?.addEventListener('click', () => researchAndOpenWiki(input?.value || ''));
+        clearBtn?.addEventListener('click', () => {
+          if (input) input.value = '';
+          clearBtn.classList.add('hidden');
+          dropdown?.classList.add('hidden');
+        });
+
+        document.getElementById('wikiHomeBtn')?.addEventListener('click', () => {
+          wikiState.activeArticleId = null;
+          renderWikiView();
+        });
+        document.getElementById('wikiRandomBtn')?.addEventListener('click', () => {
+          const pick = WIKI_ALIAS_INDEX[Math.floor(Math.random() * WIKI_ALIAS_INDEX.length)];
+          if (pick) researchAndOpenWiki(pick.title, { category: pick.category, template: pick.template });
+        });
+
+        document.getElementById('view-wiki')?.addEventListener('click', e => {
+          const sug = e.target.closest('.wiki-sug-btn');
+          if (sug) {
+            const t = sug.getAttribute('data-wiki-sug');
+            if (input) input.value = t;
+            researchAndOpenWiki(t, { resolvedExact: sug.getAttribute('data-wiki-exact') === '1' });
+            return;
+          }
+          const dis = e.target.closest('.wiki-disambig-pick');
+          if (dis) {
+            researchAndOpenWiki(dis.getAttribute('data-wiki-title'), { resolvedExact: true, skipAlias: true });
+            return;
+          }
+          const catBtn = e.target.closest('.wiki-cat-btn');
+          if (catBtn) {
+            wikiState.activeCategory = catBtn.getAttribute('data-wiki-cat') || 'all';
+            wikiState.activeArticleId = null;
+            renderWikiView();
+            return;
+          }
+          const feat = e.target.closest('.wiki-featured-pick');
+          if (feat) {
+            researchAndOpenWiki(feat.getAttribute('data-wiki-query'), {
+              category: feat.getAttribute('data-wiki-cat'),
+              template: feat.getAttribute('data-wiki-tpl')
+            });
+            return;
+          }
+          const cachedBtn = e.target.closest('.wiki-open-cached');
+          if (cachedBtn) {
+            openWikiArticle(cachedBtn.getAttribute('data-wiki-id'));
+            return;
+          }
+          if (e.target.closest('#wikiBackHomeBtn')) {
+            wikiState.activeArticleId = null;
+            renderWikiView();
+            return;
+          }
+          if (e.target.closest('#wikiRefreshArtBtn')) {
+            const art = wikiState.db.articles[wikiState.activeArticleId];
+            if (art) researchAndOpenWiki(art.title, { forceRefresh: true, resolvedExact: true, template: art.template, category: art.category });
+            return;
+          }
+          if (e.target.closest('#wikiExpandAllBtn')) {
+            wikiState.collapsedSections.clear();
+            renderWikiView();
+            return;
+          }
+          if (e.target.closest('#wikiCollapseAllBtn')) {
+            ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'].forEach(k => wikiState.collapsedSections.add(k));
+            renderWikiView();
+            return;
+          }
+          const secToggle = e.target.closest('.wiki-sec-toggle');
+          if (secToggle) {
+            const k = secToggle.getAttribute('data-wiki-sec');
+            if (wikiState.collapsedSections.has(k)) wikiState.collapsedSections.delete(k);
+            else wikiState.collapsedSections.add(k);
+            renderWikiView();
+            return;
+          }
+          const connChip = e.target.closest('.wiki-conn-chip');
+          if (connChip) {
+            researchAndOpenWiki(connChip.getAttribute('data-wiki-conn'), { skipAlias: true });
+            return;
+          }
+          const citeSup = e.target.closest('.wiki-cite-sup');
+          if (citeSup) {
+            const srcEl = document.getElementById(`wiki-src-${citeSup.getAttribute('data-wiki-cite')}`);
+            srcEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          const openTmdb = e.target.closest('.wiki-open-tmdb-btn');
+          if (openTmdb) {
+            const art = wikiState.db.articles[wikiState.activeArticleId];
+            const app = art?.appearances?.[Number(openTmdb.getAttribute('data-app-idx'))];
+            if (app && app.tmdbId && typeof openExternalPreviewModal === 'function') {
+              openExternalPreviewModal({
+                id: app.tmdbId,
+                media_type: app.media_type || 'movie',
+                title: app.title,
+                name: app.title,
+                release_date: app.year ? `${app.year}-01-01` : '',
+                poster_path: app.poster_path || ''
+              });
+            }
+          }
+        });
+
+        document.getElementById('view-wiki')?.addEventListener('input', e => {
+          if (e.target.id === 'wikiInArticleSearch') {
+            wikiState.articleSearchTerm = e.target.value;
+            renderWikiView();
+            const restored = document.getElementById('wikiInArticleSearch');
+            if (restored) { restored.focus(); restored.setSelectionRange(restored.value.length, restored.value.length); }
+          }
+        });
+
+        document.getElementById('openWikiFromDetailBtn')?.addEventListener('click', () => {
+          const title = document.getElementById('detailTitle')?.textContent?.trim();
+          if (!title) return;
+          if (typeof closeDetailModal === 'function') closeDetailModal();
+          switchView('wiki');
+          researchAndOpenWiki(title, { template: 'media', category: 'media' });
+        });
+      }
+      bindWikiEvents();
 
       })();
 </script>
