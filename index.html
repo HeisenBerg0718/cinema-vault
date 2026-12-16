@@ -542,11 +542,11 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v113</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v114</div>
         </div>
       </button>
 
-      <!-- Main Grouped Navigation (v113) -->
+      <!-- Main Grouped Navigation (v114) -->
       <nav id="desktopGroupedNav" class="hidden lg:flex items-center gap-1 bg-obsidian-900/90 border border-white/10 rounded-full p-1 relative shrink-0">
         <!-- DISCOVER -->
         <div class="relative nav-group-wrap">
@@ -640,7 +640,7 @@
       </div>
     </div>
 
-    <!-- Mobile Grouped Navigation Strip (v113) -->
+    <!-- Mobile Grouped Navigation Strip (v114) -->
     <div id="mobileGroupedNav" class="lg:hidden border-t border-white/5 px-2.5 py-2 space-y-1.5">
       <div class="flex items-center justify-center gap-1 overflow-x-auto no-scrollbar">
         <button type="button" data-mob-group="discover" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">🔍 Discover</button>
@@ -1983,7 +1983,7 @@
     </div>
 
 
-    <!-- ==================== UNIVERSAL SEARCH VIEW (v113) ==================== -->
+    <!-- ==================== UNIVERSAL SEARCH VIEW (v114) ==================== -->
     <div id="view-search" class="app-view hidden overflow-visible">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
@@ -2052,7 +2052,7 @@
     </div>
 
 
-    <!-- ==================== AI DISCOVERY VIEW (v113) ==================== -->
+    <!-- ==================== AI DISCOVERY VIEW (v114) ==================== -->
     <div id="view-ai-discover" class="app-view hidden overflow-visible">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
@@ -2093,7 +2093,7 @@
     </div>
 
 
-    <!-- ==================== CHARACTER RELATIONSHIP EXPLORER (v113) ==================== -->
+    <!-- ==================== CHARACTER RELATIONSHIP EXPLORER (v114) ==================== -->
     <div id="view-relations" class="app-view hidden overflow-visible">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
@@ -43831,7 +43831,7 @@ JSON SCHEMA:
       bindWikiEvents();
 
 
-      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v113) ====================
+      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v114) ====================
       const VIEW_TO_NAV_GROUP = {
         search: 'discover', 'ai-discover': 'discover', galaxy: 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
@@ -43921,7 +43921,7 @@ JSON SCHEMA:
       bindGroupedNavEvents();
 
 
-      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v113) ====================
+      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v114) ====================
       const UNI_SEARCH_HISTORY_KEY = 'abs_cinema_search_history_v109';
       const UNI_SEARCH_CATS = [
         { id: 'all', label: '🌐 All Results' },
@@ -44502,7 +44502,7 @@ JSON SCHEMA:
       bindUniversalSearchEvents();
 
 
-      // ==================== PHASE 4: SEPARATE AI DISCOVERY ENGINE (v113) ====================
+      // ==================== PHASE 4: SEPARATE AI DISCOVERY ENGINE (v114) ====================
       const AI_DISC_EXAMPLES = [
         'Find a mind-bending science-fiction movie released after 2015',
         'Recommend anime with intelligent protagonists',
@@ -44803,7 +44803,7 @@ RULES:
       bindAiDiscoveryEvents();
 
 
-      // ==================== PHASE 5 & 6: CONNECTED ENTITY HUB + RELATIONSHIP EXPLORER (v113) ====================
+      // ==================== PHASE 5 & 6: CONNECTED ENTITY HUB + RELATIONSHIP EXPLORER (v114) ====================
       const REL_TYPE_META = {
         all: { label: 'All Links', color: '#F5C518' },
         family: { label: 'Family', color: '#10b981' },
@@ -44999,12 +44999,12 @@ RULES:
       function initNetworkNodePositions(net) {
         if (!relState.positions[net.id]) relState.positions[net.id] = {};
         const pos = relState.positions[net.id];
-        const cx = 380, cy = 250, rad = 175;
+        const cx = 410, cy = 270, rad = 205;
         net.nodes.forEach((n, idx) => {
           if (!pos[n.id]) {
             if (idx === 0) pos[n.id] = { x: cx, y: cy };
             else {
-              const ang = ((idx - 1) / Math.max(1, net.nodes.length - 1)) * Math.PI * 2;
+              const ang = ((idx - 1) / Math.max(1, net.nodes.length - 1)) * Math.PI * 2 - Math.PI / 2;
               pos[n.id] = { x: Math.round(cx + Math.cos(ang) * rad), y: Math.round(cy + Math.sin(ang) * rad) };
             }
           }
@@ -45049,31 +45049,57 @@ RULES:
         const q = relState.searchChar.trim().toLowerCase();
         const edges = net.edges.filter(e => relState.activeType === 'all' || e.type === relState.activeType);
 
-        const edgeHtml = edges.map(e => {
+        // Draw non-highlighted edges first, then highlighted edges on top with clean curved paths
+        const sortedEdges = [...edges].sort((a, b) => {
+          const aHl = a.from === relState.selectedNodeId || a.to === relState.selectedNodeId ? 1 : 0;
+          const bHl = b.from === relState.selectedNodeId || b.to === relState.selectedNodeId ? 1 : 0;
+          return aHl - bHl;
+        });
+
+        const edgeHtml = sortedEdges.map((e, eIdx) => {
           const p1 = pos[e.from], p2 = pos[e.to];
           if (!p1 || !p2) return '';
           const meta = REL_TYPE_META[e.type] || REL_TYPE_META.alliance;
           const isHl = e.from === relState.selectedNodeId || e.to === relState.selectedNodeId;
           const dash = e.type === 'rivalry' ? 'stroke-dasharray="6,4"' : e.type === 'alliance' ? 'stroke-dasharray="3,4"' : '';
-          return `<g>
-            <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${meta.color}" stroke-width="${isHl ? 3 : 1.7}" stroke-opacity="${isHl ? 0.95 : 0.45}" ${dash} />
-            <text x="${(p1.x + p2.x) / 2}" y="${(p1.y + p2.y) / 2 - 4}" fill="${meta.color}" font-size="9" font-weight="700" text-anchor="middle" opacity="${isHl ? 1 : 0.65}">${escHtml(meta.label)}</text>
+
+          // Subtle curve offset to avoid overlapping straight lines
+          const dx = p2.x - p1.x, dy = p2.y - p1.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const curveSign = (eIdx % 2 === 0 ? 1 : -1);
+          const nx = -dy / len, ny = dx / len;
+          const cx = (p1.x + p2.x) / 2 + nx * 24 * curveSign;
+          const cy = (p1.y + p2.y) / 2 + ny * 24 * curveSign;
+          const mx = 0.25 * p1.x + 0.5 * cx + 0.25 * p2.x;
+          const my = 0.25 * p1.y + 0.5 * cy + 0.25 * p2.y;
+
+          const labelPill = isHl ? `
+            <rect x="${mx - 36}" y="${my - 9}" width="72" height="17" rx="8.5" fill="#0b0b12" stroke="${meta.color}" stroke-width="1" opacity="0.95" />
+            <text x="${mx}" y="${my + 3}" fill="${meta.color}" font-size="8.5" font-weight="800" text-anchor="middle">${escHtml(meta.label.split(' /')[0])}</text>` : '';
+
+          return `<g pointer-events="none">
+            <path d="M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}" fill="none" stroke="${meta.color}" stroke-width="${isHl ? 2.8 : 1.3}" stroke-opacity="${isHl ? 0.92 : 0.25}" ${dash} />
+            ${labelPill}
           </g>`;
         }).join('');
 
         const nodeHtml = net.nodes.map(n => {
           const p = pos[n.id];
           const isSel = n.id === relState.selectedNodeId;
+          const isConnected = edges.some(e => (e.from === relState.selectedNodeId && e.to === n.id) || (e.to === relState.selectedNodeId && e.from === n.id));
           const match = !q || n.name.toLowerCase().includes(q) || (n.alias || '').toLowerCase().includes(q);
+          const nodeOp = !match ? 0.2 : (isSel || isConnected || !relState.selectedNodeId ? 1 : 0.65);
           const initials = n.name.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
-          return `<g class="rel-node-g cursor-pointer" data-rel-node="${escHtml(n.id)}" opacity="${match ? 1 : 0.25}">
-            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 30 : 24}" fill="${isSel ? '#E50914' : '#141420'}" stroke="${isSel ? '#F5C518' : '#ffffff44'}" stroke-width="${isSel ? 3 : 1.5}" />
-            <text x="${p.x}" y="${p.y + 4}" fill="#ffffff" font-size="12" font-weight="900" text-anchor="middle" pointer-events="none">${escHtml(initials)}</text>
-            <text x="${p.x}" y="${p.y + 43}" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle" pointer-events="none">${escHtml(n.name)}</text>
+          return `<g class="rel-node-g cursor-pointer" data-rel-node="${escHtml(n.id)}" opacity="${nodeOp}">
+            ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="36" fill="none" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.45" />` : ''}
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 29 : 23}" fill="${isSel ? '#E50914' : (isConnected ? '#1b1b2e' : '#12121c')}" stroke="${isSel ? '#F5C518' : (isConnected ? '#38bdf8' : '#ffffff38')}" stroke-width="${isSel ? 3 : 1.6}" />
+            <text x="${p.x}" y="${p.y + 4}" fill="#ffffff" font-size="${isSel ? 13 : 11}" font-weight="900" text-anchor="middle" pointer-events="none">${escHtml(initials)}</text>
+            <rect x="${p.x - 52}" y="${p.y + 31}" width="104" height="18" rx="9" fill="#09090f" fill-opacity="0.88" stroke="${isSel ? '#F5C518' : '#ffffff1a'}" stroke-width="0.8" pointer-events="none" />
+            <text x="${p.x}" y="${p.y + 43}" fill="${isSel ? '#F5C518' : '#f4f4f5'}" font-size="10.5" font-weight="800" text-anchor="middle" pointer-events="none">${escHtml(n.name)}</text>
           </g>`;
         }).join('');
 
-        svg.setAttribute('viewBox', '0 0 760 500');
+        svg.setAttribute('viewBox', '0 0 820 540');
         svg.innerHTML = `<g id="relGraphTransform" transform="translate(${relState.panX},${relState.panY}) scale(${relState.zoom})">${edgeHtml}${nodeHtml}</g>`;
       }
 
@@ -45209,25 +45235,57 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         document.getElementById('relZoomOutBtn')?.addEventListener('click', () => { relState.zoom = Math.max(0.5, relState.zoom - 0.2); renderRelationsView(); });
         document.getElementById('relZoomResetBtn')?.addEventListener('click', () => { relState.zoom = 1; relState.panX = 0; relState.panY = 0; renderRelationsView(); });
 
-        // Drag nodes with pointer events (desktop + mobile touch)
+        // Click + Drag nodes & pan background cleanly (desktop + mobile touch)
         const svg = document.getElementById('relGraphSvg');
         let dragNodeId = null;
+        let isPanning = false;
+        let startX = 0, startY = 0, startPanX = 0, startPanY = 0, hasMoved = false;
+
         svg?.addEventListener('pointerdown', e => {
+          startX = e.clientX;
+          startY = e.clientY;
+          hasMoved = false;
           const g = e.target.closest('.rel-node-g');
-          if (g) { dragNodeId = g.getAttribute('data-rel-node'); svg.setPointerCapture?.(e.pointerId); }
+          if (g) {
+            dragNodeId = g.getAttribute('data-rel-node');
+            isPanning = false;
+          } else {
+            dragNodeId = null;
+            isPanning = true;
+            startPanX = relState.panX;
+            startPanY = relState.panY;
+          }
         });
         svg?.addEventListener('pointermove', e => {
-          if (!dragNodeId) return;
-          const rect = svg.getBoundingClientRect();
-          const x = ((e.clientX - rect.left) / rect.width) * 760;
-          const y = ((e.clientY - rect.top) / rect.height) * 500;
+          if (!dragNodeId && !isPanning) return;
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 5) hasMoved = true;
+          if (!hasMoved) return;
           const net = getAllRelNetworks().find(n => n.id === relState.activeNetId);
-          if (net && relState.positions[net.id]?.[dragNodeId]) {
-            relState.positions[net.id][dragNodeId] = { x: Math.max(40, Math.min(720, Math.round(x))), y: Math.max(40, Math.min(460, Math.round(y))) };
+          if (dragNodeId && net) {
+            const rect = svg.getBoundingClientRect();
+            const x = (((e.clientX - rect.left) / rect.width) * 820 - relState.panX) / relState.zoom;
+            const y = (((e.clientY - rect.top) / rect.height) * 540 - relState.panY) / relState.zoom;
+            if (relState.positions[net.id]?.[dragNodeId]) {
+              relState.positions[net.id][dragNodeId] = { x: Math.max(55, Math.min(765, Math.round(x))), y: Math.max(45, Math.min(485, Math.round(y))) };
+              renderRelGraphSvg(net);
+            }
+          } else if (isPanning && net) {
+            relState.panX = startPanX + (e.clientX - startX);
+            relState.panY = startPanY + (e.clientY - startY);
             renderRelGraphSvg(net);
           }
         });
-        svg?.addEventListener('pointerup', () => { dragNodeId = null; });
+        const endDrag = () => {
+          if (dragNodeId && !hasMoved) {
+            relState.selectedNodeId = dragNodeId;
+            renderRelationsView();
+          }
+          dragNodeId = null;
+          isPanning = false;
+          hasMoved = false;
+        };
+        svg?.addEventListener('pointerup', endDrag);
+        svg?.addEventListener('pointercancel', endDrag);
       }
       bindRelationsAndConnectedEvents();
 
