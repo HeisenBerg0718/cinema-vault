@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v121</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v123</div>
         </div>
       </button>
 
@@ -45441,7 +45441,21 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         AR: { name: 'Argentina', flag: '🇦🇷', industry: 'Argentine Cinema', lat: -38.4161, lng: -63.6167 },
         PL: { name: 'Poland', flag: '🇵🇱', industry: 'Polish Cinema', lat: 51.9194, lng: 19.1451 },
         NL: { name: 'Netherlands', flag: '🇳🇱', industry: 'Dutch Cinema', lat: 52.1326, lng: 5.2913 },
-        BE: { name: 'Belgium', flag: '🇧🇪', industry: 'Belgian Cinema', lat: 50.5039, lng: 4.4699 }
+        BE: { name: 'Belgium', flag: '🇧🇪', industry: 'Belgian Cinema', lat: 50.5039, lng: 4.4699 },
+        AT: { name: 'Austria', flag: '🇦🇹', industry: 'Austrian Cinema', lat: 47.5162, lng: 14.5501 },
+        CH: { name: 'Switzerland', flag: '🇨🇭', industry: 'Swiss Cinema', lat: 46.8182, lng: 8.2275 },
+        CZ: { name: 'Czechia', flag: '🇨🇿', industry: 'Czech Cinema', lat: 49.8175, lng: 15.4730 },
+        HU: { name: 'Hungary', flag: '🇭🇺', industry: 'Hungarian Cinema', lat: 47.1625, lng: 19.5033 },
+        FI: { name: 'Finland', flag: '🇫🇮', industry: 'Finnish Cinema', lat: 61.9241, lng: 25.7482 },
+        IS: { name: 'Iceland', flag: '🇮🇸', industry: 'Icelandic Cinema', lat: 64.9631, lng: -19.0208 },
+        PT: { name: 'Portugal', flag: '🇵🇹', industry: 'Portuguese Cinema', lat: 39.3999, lng: -8.2245 },
+        GR: { name: 'Greece', flag: '🇬🇷', industry: 'Greek Cinema', lat: 39.0742, lng: 21.8243 },
+        AE: { name: 'UAE', flag: '🇦🇪', industry: 'Middle East Cinema', lat: 23.4241, lng: 53.8478 },
+        ZA: { name: 'South Africa', flag: '🇿🇦', industry: 'South African Cinema', lat: -30.5595, lng: 22.9375 },
+        CO: { name: 'Colombia', flag: '🇨🇴', industry: 'Colombian Cinema', lat: 4.5709, lng: -74.2973 },
+        CL: { name: 'Chile', flag: '🇨🇱', industry: 'Chilean Cinema', lat: -35.6751, lng: -71.5430 },
+        PH: { name: 'Philippines', flag: '🇵🇭', industry: 'Philippine Cinema', lat: 12.8797, lng: 121.7740 },
+        SG: { name: 'Singapore', flag: '🇸🇬', industry: 'Singaporean Cinema', lat: 1.3521, lng: 103.8198 }
       };
 
       const PASSPORT_LANG_TO_CC = {
@@ -45465,7 +45479,12 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
       function loadPassportCache() {
         try {
           const raw = localStorage.getItem(PASSPORT_CACHE_KEY);
-          passportState.countryCache = raw ? JSON.parse(raw) : {};
+          const parsed = raw ? JSON.parse(raw) : {};
+          const clean = {};
+          Object.keys(parsed || {}).forEach(k => {
+            if (Array.isArray(parsed[k]) && parsed[k].length > 0) clean[k] = parsed[k];
+          });
+          passportState.countryCache = clean;
         } catch (e) { passportState.countryCache = {}; }
       }
 
@@ -45475,9 +45494,15 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         } catch (e) {}
       }
 
+      function getPassportCacheKey(item) {
+        if (!item) return '';
+        if (item.tmdbId) return `${item.type === 'series' || item.type === 'anime' ? 'tv' : 'movie'}_${item.tmdbId}`;
+        return `${item.type || 'movie'}_${String(item.title || '').toLowerCase().trim()}_${item.year || ''}`;
+      }
+
       function inferItemCountryCodes(item) {
         if (!item) return [];
-        const ck = item.tmdbId ? `${item.type === 'series' || item.type === 'anime' ? 'tv' : 'movie'}_${item.tmdbId}` : '';
+        const ck = getPassportCacheKey(item);
         if (ck && Array.isArray(passportState.countryCache[ck]) && passportState.countryCache[ck].length) {
           return passportState.countryCache[ck].filter(c => PASSPORT_COUNTRIES[c]);
         }
@@ -45525,6 +45550,46 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         return { pool, countries, byCode, stampedTitles };
       }
 
+      async function fetchPassportItemCountries(item) {
+        let mediaType = (item.type === 'series' || item.type === 'anime') ? 'tv' : 'movie';
+        let tid = item.tmdbId || null;
+        if (!tid && item.title) {
+          const yrParam = item.year ? (mediaType === 'tv' ? `&first_air_date_year=${encodeURIComponent(item.year)}` : `&year=${encodeURIComponent(item.year)}`) : '';
+          let sRes = await fetch(`https://api.themoviedb.org/3/search/${mediaType}?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}${yrParam}`);
+          if (sRes.ok) {
+            let sData = await sRes.json();
+            if (!(sData.results && sData.results.length)) {
+              const mRes = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+              if (mRes.ok) {
+                const mData = await mRes.json();
+                const hit = (mData.results || []).find(r => r.media_type === 'movie' || r.media_type === 'tv');
+                if (hit) {
+                  mediaType = hit.media_type;
+                  tid = hit.id;
+                  if (Array.isArray(hit.origin_country) && hit.origin_country.length) return hit.origin_country;
+                }
+              }
+            } else {
+              tid = sData.results[0].id;
+              if (Array.isArray(sData.results[0].origin_country) && sData.results[0].origin_country.length) {
+                return sData.results[0].origin_country;
+              }
+            }
+          }
+        }
+        if (!tid) return [];
+        const dRes = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tid}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+        if (!dRes.ok) return [];
+        const data = await dRes.json();
+        if (Array.isArray(data.production_countries) && data.production_countries.length) {
+          return data.production_countries.map(c => c.iso_3166_1).filter(Boolean);
+        }
+        if (Array.isArray(data.origin_country) && data.origin_country.length) {
+          return data.origin_country.filter(Boolean);
+        }
+        return [];
+      }
+
       async function syncPassportTmdbCountries(silent = false) {
         if (!state.tmdbKey) {
           if (!silent && typeof showToast === 'function') showToast('Add your TMDB key in Settings to sync country metadata.');
@@ -45533,42 +45598,41 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         if (passportState.syncing) return;
         passportState.syncing = true;
         const btn = document.getElementById('passportSyncBtn');
-        const orig = btn ? btn.textContent : '';
-        if (btn && !silent) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+        const orig = btn ? btn.textContent : '🔄 Sync TMDB Countries';
 
         try {
           const candidates = state.vault.filter(v => {
-            if (!v.tmdbId) return false;
-            const ck = `${v.type === 'series' || v.type === 'anime' ? 'tv' : 'movie'}_${v.tmdbId}`;
-            return !Array.isArray(passportState.countryCache[ck]);
-          }).slice(0, 20);
+            const ck = getPassportCacheKey(v);
+            return ck && !Array.isArray(passportState.countryCache[ck]);
+          });
+
+          if (!candidates.length) {
+            if (!silent && typeof showToast === 'function') showToast('All Vault titles are already mapped!');
+            return;
+          }
 
           let updated = 0;
-          for (const item of candidates) {
-            const mediaType = (item.type === 'series' || item.type === 'anime') ? 'tv' : 'movie';
-            const ck = `${mediaType}_${item.tmdbId}`;
-            try {
-              const res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${item.tmdbId}?api_key=${encodeURIComponent(state.tmdbKey)}`);
-              if (res.ok) {
-                const data = await res.json();
-                let codes = [];
-                if (Array.isArray(data.origin_country) && data.origin_country.length) codes = data.origin_country;
-                else if (Array.isArray(data.production_countries) && data.production_countries.length) codes = data.production_countries.map(c => c.iso_3166_1);
+          const batchSize = 4;
+          for (let i = 0; i < candidates.length; i += batchSize) {
+            const chunk = candidates.slice(i, i + batchSize);
+            if (btn) { btn.disabled = true; btn.textContent = `⏳ Mapping ${Math.min(i + batchSize, candidates.length)}/${candidates.length}...`; }
+            await Promise.all(chunk.map(async (item) => {
+              const ck = getPassportCacheKey(item);
+              try {
+                const codes = await fetchPassportItemCountries(item);
                 if (codes.length) {
                   passportState.countryCache[ck] = codes;
                   updated++;
-                } else {
-                  passportState.countryCache[ck] = [];
                 }
-              }
-            } catch (_) {}
-          }
-          if (updated > 0) {
+              } catch (_) {}
+            }));
             savePassportCache();
-            renderPassportView();
+            if (state.activeView === 'passport') renderPassportView(true);
+            if (i + batchSize < candidates.length) await new Promise(r => setTimeout(r, 220));
           }
+
           if (!silent && typeof showToast === 'function') {
-            showToast(updated > 0 ? `Synced ${updated} title(s) from TMDB!` : 'All recent Vault titles are already synced.');
+            showToast(`Mapped ${updated} title(s) across the globe!`);
           }
         } finally {
           passportState.syncing = false;
@@ -45796,8 +45860,15 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         }
       }
 
-      function renderPassportView() {
+      function renderPassportView(skipAutoSync = false) {
         loadPassportCache();
+        if (!skipAutoSync && state.tmdbKey && !passportState.syncing) {
+          const hasUnmapped = state.vault.some(v => {
+            const ck = getPassportCacheKey(v);
+            return ck && !Array.isArray(passportState.countryCache[ck]);
+          });
+          if (hasUnmapped) setTimeout(() => syncPassportTmdbCountries(true), 120);
+        }
         const wBtn = document.getElementById('passportScopeWatchedBtn');
         const aBtn = document.getElementById('passportScopeAllBtn');
         const isWatched = passportState.scope === 'watched';
