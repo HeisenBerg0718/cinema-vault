@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v124</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v129</div>
         </div>
       </button>
 
@@ -2319,8 +2319,10 @@
             <p id="seasonPageOverview" class="text-xs sm:text-sm text-zinc-300 leading-relaxed"></p>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <button id="seasonPageToggleWatchedBtn" type="button" class="h-8 px-4 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold transition">✓ Mark Season Watched</button>
+              <button id="seasonPageTrailerBtn" type="button" class="h-8 px-4 rounded-full bg-cinema-red hover:brightness-110 text-white text-xs font-black transition inline-flex items-center gap-1.5">▶ Season Trailer (HD)</button>
               <button id="seasonPageMarkAllEpsBtn" type="button" class="h-8 px-3.5 rounded-full bg-obsidian-950 hover:bg-white/10 border border-white/15 text-zinc-200 text-xs font-bold transition">Mark All Episodes Watched</button>
             </div>
+            <div id="seasonTrailerPlayerWrap" class="hidden mt-3 rounded-xl overflow-hidden bg-black border border-white/10 aspect-video"></div>
           </div>
         </div>
 
@@ -2417,6 +2419,7 @@
             <div class="inline-flex items-center gap-1.5">
               <input id="seasonEpMarkUpToInput" type="number" min="1" placeholder="Ep #" class="w-20 h-8 px-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400" />
               <button id="seasonEpMarkUpToBtn" type="button" class="h-8 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold transition whitespace-nowrap">Mark ≤ Ep ✓</button>
+              <button id="seasonEpUnmarkAllBtn" type="button" class="h-8 px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-red-300 text-[11px] font-extrabold transition whitespace-nowrap">Unmark All ✕</button>
             </div>
           </div>
           <div id="seasonPageEpisodesList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
@@ -2586,6 +2589,18 @@
           <span class="px-3.5 py-1.5 rounded-full bg-sky-400 text-black text-xs font-black shrink-0 group-hover:bg-cinema-gold transition">Open Article →</span>
         </button>
 
+
+        <!-- Official 1080p Trailer Player (v128) -->
+        <div id="detailTrailerSection" class="rounded-2xl p-3.5 bg-obsidian-900/90 border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-red">🎬 Official Trailer (HD / 1080p)</div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="detailWatchTrailerBtn" class="px-3.5 py-1.5 rounded-full bg-cinema-red hover:brightness-110 text-white text-xs font-black transition inline-flex items-center gap-1.5">▶ Watch Trailer</button>
+              <a id="detailTrailerYtLink" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-bold text-zinc-300 hover:text-white transition">YouTube ↗</a>
+            </div>
+          </div>
+          <div id="detailTrailerPlayerWrap" class="hidden rounded-xl overflow-hidden bg-black border border-white/10 aspect-video"></div>
+        </div>
 
         <!-- Connected Ecosystem Links (v113 Phase 5) -->
         <div id="detailConnectedEcosystem" class="rounded-2xl p-3.5 bg-obsidian-900/80 border border-white/10 space-y-2">
@@ -3527,7 +3542,10 @@
       }
 
       async function fetchKeylessPoster(item, skipTmdb = false) {
-        const cleanTitle = (item.title || '').replace(/\s*\(S\d+\)/i, '').trim();
+        const rawTitle = item.title || '';
+        const seasonMatch = rawTitle.match(/\((?:S|Season)\s*(\d+)\)/i);
+        const seasonNum = seasonMatch ? Number(seasonMatch[1]) : 0;
+        const cleanTitle = rawTitle.replace(/\s*\((?:S|Season|Part|Book|Vol\.?)\s*\d+\)/gi, '').trim();
         if (!cleanTitle) return null;
 
         // 1. Optional TMDB (supports BOTH v3 API keys and v4 Bearer tokens, with fast circuit-breaker if ISP blocks TMDB)
@@ -3535,7 +3553,7 @@
           try {
             const ep = item.type === 'movie' ? 'movie' : 'tv';
             const yr = Number(item.year || 0);
-            const yrParam = yr >= 1950 ? (ep === 'movie' ? `&year=${yr}` : `&first_air_date_year=${yr}`) : '';
+            const yrParam = (yr >= 1950 && !seasonNum) ? (ep === 'movie' ? `&year=${yr}` : `&first_air_date_year=${yr}`) : '';
             const isV4 = state.tmdbKey.length > 50 || state.tmdbKey.startsWith('eyJ');
             const tUrl = isV4
               ? `https://api.themoviedb.org/3/search/${ep}?query=${encodeURIComponent(cleanTitle)}${yrParam}`
@@ -3551,10 +3569,43 @@
                 || (yr >= 1950 && list.find(r => (r.title || r.name || '').toLowerCase() === tLow && (r.release_date || r.first_air_date || '').startsWith(String(yr))))
                 || list.find(r => (r.title || r.name || '').toLowerCase() === tLow)
                 || list[0];
+              if (hit?.id && seasonNum > 0 && ep === 'tv') {
+                try {
+                  const sUrl = isV4
+                    ? `https://api.themoviedb.org/3/tv/${hit.id}/season/${seasonNum}`
+                    : `https://api.themoviedb.org/3/tv/${hit.id}/season/${seasonNum}?api_key=${encodeURIComponent(state.tmdbKey)}`;
+                  const sRes = await fetchWithTimeout(sUrl, tOpts, 2500);
+                  if (sRes.ok) {
+                    const sJson = await sRes.json();
+                    if (sJson?.poster_path) {
+                      return {
+                        poster: `https://image.tmdb.org/t/p/w500${sJson.poster_path}`,
+                        backdrop: hit.backdrop_path ? `https://image.tmdb.org/t/p/w1280${hit.backdrop_path}` : ''
+                      };
+                    }
+                  }
+                } catch (_) {}
+              }
               if (hit?.poster_path) {
                 return {
                   poster: `https://image.tmdb.org/t/p/w500${hit.poster_path}`,
                   backdrop: hit.backdrop_path ? `https://image.tmdb.org/t/p/w1280${hit.backdrop_path}` : ''
+                };
+              }
+            }
+            // Fallback to /search/multi (handles anime movies logged as type='anime' like Doraemon films)
+            const mUrl = isV4
+              ? `https://api.themoviedb.org/3/search/multi?query=${encodeURIComponent(cleanTitle)}`
+              : `https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(cleanTitle)}`;
+            const mRes = await fetchWithTimeout(mUrl, tOpts, 3000);
+            if (mRes.ok) {
+              const mJson = await mRes.json();
+              const mList = (mJson?.results || []).filter(r => r.poster_path && (r.media_type === 'movie' || r.media_type === 'tv'));
+              const mHit = (yr >= 1950 && mList.find(r => (r.release_date || r.first_air_date || '').startsWith(String(yr)))) || mList[0];
+              if (mHit?.poster_path) {
+                return {
+                  poster: `https://image.tmdb.org/t/p/w500${mHit.poster_path}`,
+                  backdrop: mHit.backdrop_path ? `https://image.tmdb.org/t/p/w1280${mHit.backdrop_path}` : ''
                 };
               }
             }
@@ -32968,6 +33019,7 @@
       }
 
       function closeSeasonPage() {
+        const _sw = document.getElementById('seasonTrailerPlayerWrap'); if (_sw) { _sw.innerHTML = ''; _sw.classList.add('hidden'); } const _sb = document.getElementById('seasonPageTrailerBtn'); if (_sb) { _sb.disabled = false; _sb.textContent = '▶ Season Trailer (HD)'; }
         activeSeasonPageNum = null;
         document.getElementById('detailSeasonPane')?.classList.add('hidden');
         document.getElementById('detailOverviewPane')?.classList.remove('hidden');
@@ -34066,6 +34118,7 @@
         };
         activeDetailId = activePreviewItem.id;
         populateDetailModalFields(activePreviewItem);
+        if (typeof resetDetailTrailerUI === 'function') resetDetailTrailerUI(activePreviewItem);
         document.getElementById('detailStatusSelect').value = 'watchlist';
         window.__detailRatingCleared = true;
         document.getElementById('detailRatingSlider').value = 8;
@@ -34092,6 +34145,7 @@
       function openDetailModal(id) {
         const item = state.vault.find(v => v.id === id);
         if (!item) return;
+        if (typeof resetDetailTrailerUI === 'function') resetDetailTrailerUI(item);
         window.__detailReturnAction = window.__pendingDetailReturnAction || null;
         window.__pendingDetailReturnAction = null;
         const _backBtnDet = document.getElementById('detailBackStepBtn');
@@ -34185,6 +34239,7 @@
 
       function closeDetailModal() {
         const modal = document.getElementById('detailModal');
+        if (typeof clearDetailTrailerPlayer === 'function') clearDetailTrailerPlayer();
         modal?.classList.add('hidden');
         modal?.classList.remove('flex');
         closeSeasonPage();
@@ -39253,6 +39308,21 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (!item || !activeSeasonPageNum) return;
           const cacheKey = `${item.title.toLowerCase()}__s${activeSeasonPageNum}`;
           renderSeasonPageEpisodes(item, activeSeasonPageNum, seasonEpisodesCache[cacheKey] || []);
+        });
+        document.getElementById('seasonEpUnmarkAllBtn')?.addEventListener('click', () => {
+          const item = getActiveDetailItem();
+          if (!item || !activeSeasonPageNum) return;
+          const meta = ensureSeasonMeta(item, activeSeasonPageNum);
+          meta.watchedEps = [];
+          const cacheKey = `${item.title.toLowerCase()}__s${activeSeasonPageNum}`;
+          const eps = seasonEpisodesCache[cacheKey] || [];
+          if (eps.length >= 50 && eps[0]?.name === 'Episode 1' && !eps[0]?.air_date) {
+            delete seasonEpisodesCache[cacheKey];
+          }
+          saveState();
+          renderSeasonPageEpisodes(item, activeSeasonPageNum, seasonEpisodesCache[cacheKey] || []);
+          renderDetailSeasonsSection(item);
+          showToast('Unmarked all episodes in this season');
         });
         document.getElementById('seasonEpMarkUpToBtn')?.addEventListener('click', () => {
           const item = getActiveDetailItem();
@@ -45940,6 +46010,179 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         });
       }
       bindPassportEvents();
+
+
+      // ==================== OFFICIAL 1080p TRAILER ENGINE (v128) ====================
+      const detailTrailerCache = {};
+
+      function clearDetailTrailerPlayer() {
+        const wrap = document.getElementById('detailTrailerPlayerWrap');
+        const btn = document.getElementById('detailWatchTrailerBtn');
+        if (wrap) { wrap.innerHTML = ''; wrap.classList.add('hidden'); }
+        if (btn) { btn.disabled = false; btn.textContent = '▶ Watch Trailer'; }
+      }
+
+      function resetDetailTrailerUI(item) {
+        clearDetailTrailerPlayer();
+        const ytLink = document.getElementById('detailTrailerYtLink');
+        if (ytLink && item) {
+          const q = `${item.title || ''} ${item.year || ''} official trailer`.trim();
+          ytLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+        }
+      }
+
+      async function resolveBestTrailerKey(item) {
+        const ck = `${item.type || 'movie'}_${(item.title || '').toLowerCase()}_${item.year || ''}`;
+        if (detailTrailerCache[ck]) return detailTrailerCache[ck];
+
+        // 1. TMDB official trailer lookup (prefers 1080p Official Trailer)
+        if (state.tmdbKey) {
+          try {
+            let mediaType = (item.type === 'series' || item.type === 'anime') ? 'tv' : 'movie';
+            let tid = item.tmdbId || null;
+            if (!tid && item.title) {
+              const sRes = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+              if (sRes.ok) {
+                const sData = await sRes.json();
+                const hits = (sData.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv');
+                const yrStr = item.year ? String(item.year) : '';
+                const hit = (yrStr && hits.find(r => (r.release_date || r.first_air_date || '').startsWith(yrStr))) || hits[0];
+                if (hit) { tid = hit.id; mediaType = hit.media_type; }
+              }
+            }
+            if (tid) {
+              const vRes = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tid}/videos?api_key=${encodeURIComponent(state.tmdbKey)}`);
+              if (vRes.ok) {
+                const vData = await vRes.json();
+                const ytVids = (vData.results || []).filter(v => v.site === 'YouTube' && v.key);
+                ytVids.sort((a, b) => {
+                  const score = v => (v.official ? 100 : 0) + (v.type === 'Trailer' ? 50 : v.type === 'Teaser' ? 20 : 0) + (Number(v.size) || 0) / 100;
+                  return score(b) - score(a);
+                });
+                if (ytVids[0]?.key) {
+                  detailTrailerCache[ck] = ytVids[0].key;
+                  return ytVids[0].key;
+                }
+              }
+            }
+          } catch (_) {}
+        }
+
+        // 2. YouTube Data API v3 HD fallback
+        if (state.ytApiKey) {
+          try {
+            const q = `${item.title || ''} ${item.year || ''} official trailer`.trim();
+            const yRes = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDefinition=high&maxResults=1&q=${encodeURIComponent(q)}&key=${encodeURIComponent(state.ytApiKey)}`);
+            if (yRes.ok) {
+              const yData = await yRes.json();
+              const vid = yData.items?.[0]?.id?.videoId;
+              if (vid) {
+                detailTrailerCache[ck] = vid;
+                return vid;
+              }
+            }
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      document.getElementById('detailWatchTrailerBtn')?.addEventListener('click', async () => {
+        const item = typeof getActiveDetailItem === 'function' ? getActiveDetailItem() : state.vault.find(v => v.id === activeDetailId);
+        if (!item) return;
+        const wrap = document.getElementById('detailTrailerPlayerWrap');
+        const btn = document.getElementById('detailWatchTrailerBtn');
+        if (!wrap || !btn) return;
+
+        if (!wrap.classList.contains('hidden')) {
+          clearDetailTrailerPlayer();
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = '⏳ Loading HD...';
+        const videoKey = await resolveBestTrailerKey(item);
+        btn.disabled = false;
+
+        if (!videoKey) {
+          btn.textContent = '▶ Watch Trailer';
+          if (typeof showToast === 'function') showToast('No embeddable trailer found — opening YouTube search.');
+          const ytLink = document.getElementById('detailTrailerYtLink');
+          if (ytLink?.href) window.open(ytLink.href, '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        const originParam = (location.origin && location.origin.startsWith('http')) ? `&origin=${encodeURIComponent(location.origin)}` : '';
+        wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoKey)}?autoplay=1&rel=0&modestbranding=1&vq=hd1080${originParam}" title="${escHtml(item.title || 'Trailer')}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="w-full h-full border-0"></iframe>`;
+        wrap.classList.remove('hidden');
+        btn.textContent = '✕ Close Trailer';
+      });
+
+
+      async function resolveSeasonTrailerKey(item, sNum) {
+        const ck = `season_${(item.title || '').toLowerCase()}_s${sNum}`;
+        if (detailTrailerCache[ck]) return detailTrailerCache[ck];
+
+        if (state.tmdbKey) {
+          try {
+            let tid = item.tmdbId || null;
+            if (!tid && item.title) {
+              const sRes = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+              if (sRes.ok) {
+                const sData = await sRes.json();
+                tid = sData.results?.[0]?.id || null;
+              }
+            }
+            if (tid) {
+              const vRes = await fetch(`https://api.themoviedb.org/3/tv/${tid}/season/${sNum}/videos?api_key=${encodeURIComponent(state.tmdbKey)}`);
+              if (vRes.ok) {
+                const vData = await vRes.json();
+                const ytVids = (vData.results || []).filter(v => v.site === 'YouTube' && v.key);
+                ytVids.sort((a, b) => {
+                  const score = v => (v.official ? 100 : 0) + (v.type === 'Trailer' ? 50 : v.type === 'Teaser' ? 20 : 0) + (Number(v.size) || 0) / 100;
+                  return score(b) - score(a);
+                });
+                if (ytVids[0]?.key) {
+                  detailTrailerCache[ck] = ytVids[0].key;
+                  return ytVids[0].key;
+                }
+              }
+            }
+          } catch (_) {}
+        }
+        return resolveBestTrailerKey(item);
+      }
+
+      document.getElementById('seasonPageTrailerBtn')?.addEventListener('click', async () => {
+        const item = typeof getActiveDetailItem === 'function' ? getActiveDetailItem() : state.vault.find(v => v.id === activeDetailId);
+        if (!item || !activeSeasonPageNum) return;
+        const wrap = document.getElementById('seasonTrailerPlayerWrap');
+        const btn = document.getElementById('seasonPageTrailerBtn');
+        if (!wrap || !btn) return;
+
+        if (!wrap.classList.contains('hidden')) {
+          wrap.innerHTML = '';
+          wrap.classList.add('hidden');
+          btn.textContent = '▶ Season Trailer (HD)';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = '⏳ Loading HD...';
+        const videoKey = await resolveSeasonTrailerKey(item, activeSeasonPageNum);
+        btn.disabled = false;
+
+        if (!videoKey) {
+          btn.textContent = '▶ Season Trailer (HD)';
+          const q = `${item.title || ''} Season ${activeSeasonPageNum} official trailer`.trim();
+          window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        const originParam = (location.origin && location.origin.startsWith('http')) ? `&origin=${encodeURIComponent(location.origin)}` : '';
+        wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoKey)}?autoplay=1&rel=0&modestbranding=1&vq=hd1080${originParam}" title="${escHtml((item.title || '') + ' Season ' + activeSeasonPageNum)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="w-full h-full border-0"></iframe>`;
+        wrap.classList.remove('hidden');
+        btn.textContent = '✕ Close Season Trailer';
+      });
 
 document.addEventListener('DOMContentLoaded', () => {
         loadState();
