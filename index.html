@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v123</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v124</div>
         </div>
       </button>
 
@@ -45643,12 +45643,18 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
       async function loadPassportCountryRecs(code) {
         if (!state.tmdbKey || passportState.recsCache[code]) return;
         try {
-          const url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(state.tmdbKey)}&with_origin_country=${encodeURIComponent(code)}&sort_by=vote_average.desc&vote_count.gte=150&page=1`;
-          const res = await fetch(url);
+          const todayIso = new Date().toISOString().slice(0, 10);
+          let url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(state.tmdbKey)}&with_origin_country=${encodeURIComponent(code)}&include_adult=false&primary_release_date.lte=${todayIso}&sort_by=vote_average.desc&vote_count.gte=1200&page=1`;
+          let res = await fetch(url);
           if (!res.ok) return;
-          const data = await res.json();
+          let data = await res.json();
+          if (!(data.results && data.results.length >= 4)) {
+            url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(state.tmdbKey)}&with_origin_country=${encodeURIComponent(code)}&include_adult=false&primary_release_date.lte=${todayIso}&sort_by=vote_average.desc&vote_count.gte=250&page=1`;
+            res = await fetch(url);
+            if (res.ok) data = await res.json();
+          }
           const vaultTitles = new Set(state.vault.map(v => String(v.title || '').toLowerCase()));
-          const recs = (data.results || []).filter(m => m.title && !vaultTitles.has(m.title.toLowerCase())).slice(0, 4);
+          const recs = (data.results || []).filter(m => m.title && !m.adult && !vaultTitles.has(m.title.toLowerCase())).slice(0, 4);
           passportState.recsCache[code] = recs;
           if (passportState.selectedCode === code && state.activeView === 'passport') {
             renderPassportInspector();
@@ -45740,8 +45746,9 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
           ? Object.entries(entry.genres).sort((a, b) => b[1] - a[1])[0][0]
           : 'Mixed';
 
+        const sortedItems = entry ? [...entry.items].sort((a, b) => Number(b.userRating || b.rating || 0) - Number(a.userRating || a.rating || 0)) : [];
         const watchedListHtml = entry
-          ? entry.items.slice(0, 8).map(it => `
+          ? sortedItems.map(it => `
               <button type="button" data-pass-item="${escHtml(it.id)}" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-cinema-gold/15 border border-white/10 flex items-center justify-between gap-2 transition">
                 <span class="text-xs font-bold text-white truncate">${escHtml(it.title)}</span>
                 <span class="text-[11px] font-bold text-cinema-gold shrink-0">${it.userRating || it.rating ? '★ ' + (it.userRating || it.rating) : escHtml(it.type || '')}</span>
@@ -45775,8 +45782,8 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
             </div>
           </div>
           <div class="space-y-1.5">
-            <div class="text-[10px] font-black uppercase tracking-wider text-zinc-400">Your Titles From ${escHtml(meta.name)}</div>
-            <div class="space-y-1.5 max-h-44 overflow-y-auto pr-1">${watchedListHtml}</div>
+            <div class="text-[10px] font-black uppercase tracking-wider text-zinc-400">Your Titles From ${escHtml(meta.name)} (${entry ? entry.items.length : 0})</div>
+            <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1">${watchedListHtml}</div>
           </div>
           <div class="space-y-1.5 pt-2 border-t border-white/10">
             <div class="text-[10px] font-black uppercase tracking-wider text-purple-300">✨ Top Unwatched From ${escHtml(meta.name)}</div>
