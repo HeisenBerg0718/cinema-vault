@@ -542,24 +542,64 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v107</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v108</div>
         </div>
       </button>
 
-      <!-- Main View Tabs -->
-      <nav class="hidden lg:flex items-center gap-0.5 bg-obsidian-900/90 border border-white/10 rounded-full p-1 min-w-0 overflow-x-auto no-scrollbar">
-        <button type="button" data-nav-view="vault" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Vault</button>
-        <button type="button" data-nav-view="dna" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Taste DNA</button>
-        <button type="button" data-nav-view="actors" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Actors</button>
-        <button type="button" data-nav-view="wrapped" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Wrapped</button>
-        <button type="button" data-nav-view="arena" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Arena</button>
-        <button type="button" data-nav-view="universes" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Universes</button>
-        <button type="button" data-nav-view="timelines" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">⏳ Timelines</button>
-        <button type="button" data-nav-view="wiki" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">📚 Encyclopedia</button>
-        <button type="button" data-nav-view="characters" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Characters</button>
-        <button type="button" data-nav-view="music" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">Music</button>
-        <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">🌌 Galaxy</button>
-        <button type="button" data-nav-view="quotes" class="nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold transition">💬 Quotes</button>
+      <!-- Main Grouped Navigation (v108) -->
+      <nav id="desktopGroupedNav" class="hidden lg:flex items-center gap-1 bg-obsidian-900/90 border border-white/10 rounded-full p-1 relative shrink-0">
+        <!-- DISCOVER -->
+        <div class="relative nav-group-wrap">
+          <button type="button" data-nav-group="discover" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
+            <span>🔍 Discover</span><span class="text-[9px] opacity-70">▾</span>
+          </button>
+          <div data-nav-menu="discover" class="nav-group-menu hidden absolute left-0 top-10 w-52 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
+            <button type="button" data-nav-view="galaxy" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🌌 Cinema Galaxy</button>
+          </div>
+        </div>
+
+        <!-- MY ENTERTAINMENT -->
+        <div class="relative nav-group-wrap">
+          <button type="button" data-nav-group="entertainment" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
+            <span>🎬 My Entertainment</span><span class="text-[9px] opacity-70">▾</span>
+          </button>
+          <div data-nav-menu="entertainment" class="nav-group-menu hidden absolute left-0 top-10 w-56 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
+            <button type="button" data-nav-view="vault" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🎬 Vault</button>
+            <button type="button" data-nav-view="dna" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🧬 Taste DNA</button>
+            <button type="button" data-nav-view="wrapped" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">📊 Wrapped</button>
+            <button type="button" data-nav-view="arena" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">⚔️ Arena</button>
+            <div class="border-t border-white/10 my-1"></div>
+            <button type="button" data-nav-quick="collections" class="w-full text-left px-3 py-1.5 rounded-xl text-[11px] font-bold text-zinc-400 hover:text-cinema-gold hover:bg-white/5 transition">📁 Collections Shelf</button>
+            <button type="button" data-nav-quick="episodes" class="w-full text-left px-3 py-1.5 rounded-xl text-[11px] font-bold text-zinc-400 hover:text-cinema-gold hover:bg-white/5 transition">📺 Episode Tracking</button>
+          </div>
+        </div>
+
+        <!-- EXPLORE WORLDS -->
+        <div class="relative nav-group-wrap">
+          <button type="button" data-nav-group="worlds" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
+            <span>🌍 Explore Worlds</span><span class="text-[9px] opacity-70">▾</span>
+          </button>
+          <div data-nav-menu="worlds" class="nav-group-menu hidden absolute left-0 top-10 w-52 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
+            <button type="button" data-nav-view="universes" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🌌 Universes</button>
+            <button type="button" data-nav-view="timelines" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">⏳ Timelines</button>
+            <button type="button" data-nav-view="characters" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🦸 Characters</button>
+            <button type="button" data-nav-view="actors" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🎭 Actors</button>
+          </div>
+        </div>
+
+        <!-- KNOWLEDGE -->
+        <button type="button" data-nav-group="knowledge" data-nav-view="wiki" class="nav-tab-btn nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold transition whitespace-nowrap">📚 Encyclopedia</button>
+
+        <!-- EXPERIENCE -->
+        <div class="relative nav-group-wrap">
+          <button type="button" data-nav-group="experience" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
+            <span>🎵 Experience</span><span class="text-[9px] opacity-70">▾</span>
+          </button>
+          <div data-nav-menu="experience" class="nav-group-menu hidden absolute right-0 top-10 w-48 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
+            <button type="button" data-nav-view="music" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🎵 Music</button>
+            <button type="button" data-nav-view="quotes" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">💬 Quotes</button>
+          </div>
+        </div>
       </nav>
 
       <!-- Search (Row 2 full-width on mobile, inline on sm+) -->
@@ -597,20 +637,39 @@
       </div>
     </div>
 
-    <!-- Mobile Compact Navigation Strip -->
-    <div class="lg:hidden border-t border-white/5 px-2.5 py-2 flex flex-wrap items-center justify-center gap-1.5">
-      <button type="button" data-nav-view="vault" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Vault</button>
-      <button type="button" data-nav-view="dna" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Taste DNA</button>
-      <button type="button" data-nav-view="actors" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Actors</button>
-      <button type="button" data-nav-view="wrapped" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Wrapped</button>
-      <button type="button" data-nav-view="arena" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Arena</button>
-      <button type="button" data-nav-view="universes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Universes</button>
-      <button type="button" data-nav-view="timelines" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">⏳ Timelines</button>
-      <button type="button" data-nav-view="wiki" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">📚 Encyclopedia</button>
-      <button type="button" data-nav-view="characters" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Characters</button>
-      <button type="button" data-nav-view="music" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Music</button>
-      <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Galaxy</button>
-      <button type="button" data-nav-view="quotes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">💬 Quotes</button>
+    <!-- Mobile Grouped Navigation Strip (v108) -->
+    <div id="mobileGroupedNav" class="lg:hidden border-t border-white/5 px-2.5 py-2 space-y-1.5">
+      <div class="flex items-center justify-center gap-1 overflow-x-auto no-scrollbar">
+        <button type="button" data-mob-group="discover" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">🔍 Discover</button>
+        <button type="button" data-mob-group="entertainment" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-cinema-gold text-black">🎬 My Hub</button>
+        <button type="button" data-mob-group="worlds" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">🌍 Worlds</button>
+        <button type="button" data-nav-view="wiki" data-mob-group="knowledge" class="nav-tab-btn mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">📚 Wiki</button>
+        <button type="button" data-mob-group="experience" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">🎵 Experience</button>
+      </div>
+      <div id="mobileSubNav" class="flex flex-wrap items-center justify-center gap-1.5">
+        <div data-mob-panel="discover" class="hidden flex-wrap items-center justify-center gap-1.5">
+          <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Cinema Galaxy</button>
+        </div>
+        <div data-mob-panel="entertainment" class="flex flex-wrap items-center justify-center gap-1.5">
+          <button type="button" data-nav-view="vault" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Vault</button>
+          <button type="button" data-nav-view="dna" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Taste DNA</button>
+          <button type="button" data-nav-view="wrapped" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Wrapped</button>
+          <button type="button" data-nav-view="arena" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Arena</button>
+        </div>
+        <div data-mob-panel="worlds" class="hidden flex-wrap items-center justify-center gap-1.5">
+          <button type="button" data-nav-view="universes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Universes</button>
+          <button type="button" data-nav-view="timelines" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">⏳ Timelines</button>
+          <button type="button" data-nav-view="characters" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Characters</button>
+          <button type="button" data-nav-view="actors" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Actors</button>
+        </div>
+        <div data-mob-panel="knowledge" class="hidden flex-wrap items-center justify-center gap-1.5">
+          <button type="button" data-nav-view="wiki" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">📚 Encyclopedia</button>
+        </div>
+        <div data-mob-panel="experience" class="hidden flex-wrap items-center justify-center gap-1.5">
+          <button type="button" data-nav-view="music" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Music</button>
+          <button type="button" data-nav-view="quotes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">💬 Quotes</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -33842,6 +33901,7 @@
             ? 'nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-extrabold bg-cinema-red text-white shadow-md shadow-red-600/30 transition whitespace-nowrap'
             : 'nav-tab-btn px-2 py-1.5 rounded-full text-[11px] font-bold text-zinc-400 hover:text-white transition whitespace-nowrap';
         });
+        if (typeof syncGroupedNavActive === 'function') syncGroupedNavActive(viewName);
         renderActiveView();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -43549,6 +43609,96 @@ JSON SCHEMA:
         });
       }
       bindWikiEvents();
+
+
+      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v108) ====================
+      const VIEW_TO_NAV_GROUP = {
+        galaxy: 'discover',
+        vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
+        universes: 'worlds', timelines: 'worlds', characters: 'worlds', actors: 'worlds',
+        wiki: 'knowledge',
+        music: 'experience', quotes: 'experience'
+      };
+
+      function closeAllNavGroupMenus() {
+        document.querySelectorAll('.nav-group-menu').forEach(m => m.classList.add('hidden'));
+      }
+
+      function setMobileNavGroup(groupId) {
+        document.querySelectorAll('.mob-group-btn').forEach(btn => {
+          const active = btn.getAttribute('data-mob-group') === groupId;
+          btn.className = active
+            ? 'mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap transition bg-cinema-gold text-black'
+            : 'mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10';
+        });
+        document.querySelectorAll('[data-mob-panel]').forEach(p => {
+          const match = p.getAttribute('data-mob-panel') === groupId;
+          p.classList.toggle('hidden', !match);
+          p.classList.toggle('flex', match);
+        });
+      }
+
+      function syncGroupedNavActive(viewName) {
+        const grp = VIEW_TO_NAV_GROUP[viewName] || 'entertainment';
+        document.querySelectorAll('#desktopGroupedNav .nav-group-btn').forEach(btn => {
+          const isDirect = btn.hasAttribute('data-nav-view');
+          const active = btn.getAttribute('data-nav-group') === grp;
+          if (isDirect) {
+            btn.className = active
+              ? 'nav-tab-btn nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-extrabold bg-cinema-red text-white shadow-md shadow-red-600/30 transition whitespace-nowrap'
+              : 'nav-tab-btn nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition whitespace-nowrap';
+          } else {
+            btn.className = active
+              ? 'nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-extrabold bg-cinema-red text-white shadow-md shadow-red-600/30 transition inline-flex items-center gap-1 whitespace-nowrap'
+              : 'nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap';
+          }
+        });
+        setMobileNavGroup(grp);
+        closeAllNavGroupMenus();
+      }
+
+      function bindGroupedNavEvents() {
+        document.getElementById('desktopGroupedNav')?.addEventListener('click', e => {
+          const quick = e.target.closest('[data-nav-quick]');
+          if (quick) {
+            const act = quick.getAttribute('data-nav-quick');
+            closeAllNavGroupMenus();
+            if (act === 'collections') {
+              switchView('vault');
+              setTimeout(() => document.getElementById('collectionsGrid')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+            } else if (act === 'episodes') {
+              state.statusFilter = 'watching';
+              switchView('vault');
+              setTimeout(() => document.getElementById('vaultGrid')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+            }
+            return;
+          }
+          const grpBtn = e.target.closest('.nav-group-btn');
+          if (grpBtn && !grpBtn.hasAttribute('data-nav-view')) {
+            e.stopPropagation();
+            const grp = grpBtn.getAttribute('data-nav-group');
+            const menu = document.querySelector(`[data-nav-menu="${grp}"]`);
+            const wasHidden = menu?.classList.contains('hidden');
+            closeAllNavGroupMenus();
+            if (wasHidden) menu?.classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('mobileGroupedNav')?.addEventListener('click', e => {
+          const mobBtn = e.target.closest('.mob-group-btn');
+          if (mobBtn && !mobBtn.hasAttribute('data-nav-view')) {
+            setMobileNavGroup(mobBtn.getAttribute('data-mob-group'));
+          }
+        });
+
+        document.addEventListener('click', e => {
+          if (!e.target.closest('#desktopGroupedNav')) closeAllNavGroupMenus();
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') closeAllNavGroupMenus();
+        });
+      }
+      bindGroupedNavEvents();
 
       document.addEventListener('DOMContentLoaded', () => {
         loadState();
