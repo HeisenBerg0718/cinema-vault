@@ -585,7 +585,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v117</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v118</div>
         </div>
       </button>
 
@@ -45971,8 +45971,25 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         if (!host) return;
 
         if (atlasState.mode === 'real') {
-          const all = getAllRealAtlasLocations();
-          const loc = all.find(l => l.id === atlasState.selectedRealId) || all[0];
+          const filtered = getFilteredRealAtlasLocations();
+          if (!filtered.length) {
+            host.innerHTML = `
+              <div class="space-y-3">
+                <div class="text-xs font-black uppercase tracking-wider text-amber-300">No Curated Match for "${escHtml(atlasState.query)}"</div>
+                <p class="text-xs text-zinc-300 leading-relaxed">This title isn't in the 18 pre-loaded landmarks yet. Click below to research &amp; pin its real-world filming locations on the map.</p>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="atlasInspAiBtn" class="px-3.5 py-2 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition">✨ AI Pin "${escHtml(atlasState.query)}"</button>
+                  <button type="button" id="atlasInspResetBtn" class="px-3.5 py-2 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/15 transition">🌐 Show All</button>
+                </div>
+              </div>
+            `;
+            host.querySelector('#atlasInspAiBtn')?.addEventListener('click', handleAtlasAiPin);
+            host.querySelector('#atlasInspResetBtn')?.addEventListener('click', () => {
+              document.getElementById('atlasResetWorldBtn')?.click();
+            });
+            return;
+          }
+          const loc = filtered.find(l => l.id === atlasState.selectedRealId) || filtered[0];
           if (!loc) {
             host.innerHTML = '<div class="text-xs text-zinc-400">No location selected.</div>';
             return;
@@ -46119,7 +46136,7 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
       async function handleAtlasAiPin() {
         const input = document.getElementById('atlasSearchInput');
         const btn = document.getElementById('atlasAiPinBtn');
-        const q = (input?.value || '').trim();
+        const q = (input?.value || atlasState.query || '').trim();
         if (!q) {
           if (typeof showToast === 'function') showToast('Enter a movie, filming spot, or city first.');
           return;
@@ -46129,40 +46146,46 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
           return;
         }
         const origText = btn ? btn.textContent : '';
-        if (btn) { btn.disabled = true; btn.textContent = '⏳ Researching...'; }
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Pinning...'; }
         try {
-          const prompt = `Identify a real-world filming, historical, or scientific location matching "${q}". Return ONLY valid JSON with:
+          const prompt = `Identify up to 3 real-world filming, historical, or scientific locations matching "${q}". Return ONLY valid JSON with a "locations" array:
 {
-  "name": "Exact Place Name",
-  "country": "City/Region, Country",
-  "lat": 0.0,
-  "lng": 0.0,
-  "category": "filming" | "historical" | "scientific",
-  "movies": ["Movie or Series 1", "Movie or Series 2"],
-  "summary": "2 concise factual sentences explaining its real-world significance and film/science connection.",
-  "wikiSubject": "Exact Wikipedia article title"
+  "locations": [
+    {
+      "name": "Exact Place Name",
+      "country": "City/Region, Country",
+      "lat": 0.0,
+      "lng": 0.0,
+      "category": "filming",
+      "movies": ["Movie or Series 1"],
+      "summary": "2 concise factual sentences explaining its real-world significance and film/science connection.",
+      "wikiSubject": "Exact Wikipedia article title"
+    }
+  ]
 }`;
           const res = await callGeminiJSON(prompt);
-          if (res && typeof res.lat === 'number' && typeof res.lng === 'number' && res.name) {
-            const newLoc = {
-              id: 'ai-' + Date.now(),
-              name: String(res.name),
-              country: String(res.country || 'Earth'),
-              lat: Number(res.lat),
-              lng: Number(res.lng),
-              category: ['filming', 'historical', 'scientific'].includes(res.category) ? res.category : 'filming',
+          const rawList = Array.isArray(res?.locations) ? res.locations : (res && typeof res.lat === 'number' ? [res] : []);
+          const valid = rawList.filter(r => r && typeof r.lat === 'number' && typeof r.lng === 'number' && r.name).slice(0, 3);
+          if (valid.length) {
+            const added = valid.map((r, idx) => ({
+              id: 'ai-' + Date.now() + '-' + idx,
+              name: String(r.name),
+              country: String(r.country || 'Earth'),
+              lat: Number(r.lat),
+              lng: Number(r.lng),
+              category: ['filming', 'historical', 'scientific'].includes(r.category) ? r.category : 'filming',
               verified: false,
-              movies: Array.isArray(res.movies) ? res.movies.slice(0, 4) : [q],
-              summary: String(res.summary || ''),
-              wikiSubject: String(res.wikiSubject || res.name)
-            };
-            atlasState.customLocations = [newLoc, ...atlasState.customLocations.filter(x => x.name.toLowerCase() !== newLoc.name.toLowerCase())].slice(0, 30);
+              movies: Array.isArray(r.movies) && r.movies.length ? r.movies.slice(0, 4) : [q],
+              summary: String(r.summary || ''),
+              wikiSubject: String(r.wikiSubject || r.name)
+            }));
+            const existingNames = new Set(added.map(a => a.name.toLowerCase()));
+            atlasState.customLocations = [...added, ...atlasState.customLocations.filter(x => !existingNames.has(x.name.toLowerCase()))].slice(0, 30);
             saveAtlasCustomLocations();
-            atlasState.query = '';
-            if (input) input.value = '';
+            atlasState.query = q;
             atlasState.category = 'all';
             renderAtlasView();
-            focusRealLocationOnMap(newLoc);
+            focusRealLocationOnMap(added[0]);
           } else {
             if (typeof showToast === 'function') showToast('Could not resolve coordinates for that query.');
           }
@@ -46219,15 +46242,19 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
           atlasState.mode = 'fictional';
           renderAtlasView();
         });
-        document.getElementById('atlasSearchBtn')?.addEventListener('click', () => {
-          atlasState.query = document.getElementById('atlasSearchInput')?.value || '';
+        const runAtlasSearchOrAi = () => {
+          atlasState.query = (document.getElementById('atlasSearchInput')?.value || '').trim();
+          const matches = getFilteredRealAtlasLocations();
           renderAtlasView();
-        });
-        document.getElementById('atlasSearchInput')?.addEventListener('keydown', e => {
-          if (e.key === 'Enter') {
-            atlasState.query = e.target.value || '';
-            renderAtlasView();
+          if (atlasState.query && !matches.length && state.geminiApiKey) {
+            handleAtlasAiPin();
+          } else if (matches.length) {
+            focusRealLocationOnMap(matches[0]);
           }
+        };
+        document.getElementById('atlasSearchBtn')?.addEventListener('click', runAtlasSearchOrAi);
+        document.getElementById('atlasSearchInput')?.addEventListener('keydown', e => {
+          if (e.key === 'Enter') runAtlasSearchOrAi();
         });
         document.getElementById('atlasAiPinBtn')?.addEventListener('click', handleAtlasAiPin);
         document.querySelectorAll('[data-atlas-style]').forEach(btn => {
