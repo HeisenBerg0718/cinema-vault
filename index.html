@@ -449,7 +449,7 @@
     border: 1px solid rgba(255,255,255,0.1);
     z-index: 1;
   }
-  #atlasLeafletMap .leaflet-tile-pane {
+  #atlasLeafletMap.atlas-dark-tiles .leaflet-tile-pane {
     filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
   }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip {
@@ -585,7 +585,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v116</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v117</div>
         </div>
       </button>
 
@@ -2227,7 +2227,14 @@
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div id="atlasCategoryPills" class="flex flex-wrap gap-1.5"></div>
-              <button type="button" id="atlasResetWorldBtn" class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-zinc-300 hover:text-white transition">🌐 Reset World View</button>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="inline-flex p-0.5 rounded-full bg-black/50 border border-white/10" id="atlasTileStyleGroup">
+                  <button type="button" data-atlas-style="dark" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-cinema-gold text-black">🌙 Dark</button>
+                  <button type="button" data-atlas-style="street" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition text-zinc-300 hover:text-white">🗺️ Street</button>
+                  <button type="button" data-atlas-style="satellite" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition text-zinc-300 hover:text-white">🛰️ Satellite</button>
+                </div>
+                <button type="button" id="atlasResetWorldBtn" class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-zinc-300 hover:text-white transition">🌐 Reset</button>
+              </div>
             </div>
           </div>
 
@@ -45726,12 +45733,14 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
       const atlasState = {
         mode: 'real',
         category: 'all',
+        tileStyle: 'dark',
         query: '',
         selectedRealId: 'skellig-michael',
         ficWorldId: 'gotham',
         selectedFicId: 'wayne-tower',
         customLocations: [],
         map: null,
+        tileLayer: null,
         markersLayer: null
       };
 
@@ -45798,6 +45807,33 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         });
       }
 
+
+      function applyAtlasTileStyle(mapEl) {
+        if (!atlasState.map || typeof window.L === 'undefined') return;
+        const el = mapEl || document.getElementById('atlasLeafletMap');
+        if (el) el.classList.toggle('atlas-dark-tiles', atlasState.tileStyle === 'dark');
+        if (atlasState.tileLayer) {
+          try { atlasState.map.removeLayer(atlasState.tileLayer); } catch (e) {}
+        }
+        if (atlasState.tileStyle === 'satellite') {
+          atlasState.tileLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 18
+          }).addTo(atlasState.map);
+        } else {
+          atlasState.tileLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors',
+            maxZoom: 19
+          }).addTo(atlasState.map);
+        }
+        document.querySelectorAll('[data-atlas-style]').forEach(btn => {
+          const active = btn.getAttribute('data-atlas-style') === atlasState.tileStyle;
+          btn.className = active
+            ? 'px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-cinema-gold text-black'
+            : 'px-2.5 py-1 rounded-full text-[11px] font-bold transition text-zinc-300 hover:text-white';
+        });
+      }
+
       function initOrUpdateLeafletMap(items) {
         const mapEl = document.getElementById('atlasLeafletMap');
         const fbEl = document.getElementById('atlasLeafletFallback');
@@ -45814,12 +45850,9 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
 
         if (!atlasState.map) {
           atlasState.map = window.L.map(mapEl, { zoomControl: true, minZoom: 2, worldCopyJump: true }).setView([22, 10], 2);
-          window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap contributors',
-            maxZoom: 19
-          }).addTo(atlasState.map);
           atlasState.markersLayer = window.L.layerGroup().addTo(atlasState.map);
         }
+        applyAtlasTileStyle(mapEl);
 
         atlasState.markersLayer.clearLayers();
         items.forEach(loc => {
@@ -46197,6 +46230,12 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
           }
         });
         document.getElementById('atlasAiPinBtn')?.addEventListener('click', handleAtlasAiPin);
+        document.querySelectorAll('[data-atlas-style]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            atlasState.tileStyle = btn.getAttribute('data-atlas-style') || 'dark';
+            applyAtlasTileStyle();
+          });
+        });
         document.getElementById('atlasResetWorldBtn')?.addEventListener('click', () => {
           atlasState.query = '';
           const inp = document.getElementById('atlasSearchInput');
