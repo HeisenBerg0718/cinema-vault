@@ -397,7 +397,7 @@
       box-shadow: 0 0 18px rgba(245, 197, 24, 0.85);
     }
   
-  /* ==================== ABSOLUTE CINEMA ENCYCLOPEDIA (v105) ==================== */
+  /* ==================== ABSOLUTE CINEMA ENCYCLOPEDIA (v106) ==================== */
   .wiki-card {
     background: rgba(15, 15, 24, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.10);
@@ -542,7 +542,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v105</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v106</div>
         </div>
       </button>
 
@@ -1864,7 +1864,7 @@
     </div>
 
 
-    <!-- ==================== ENCYCLOPEDIA VIEW (v105) ==================== -->
+    <!-- ==================== ENCYCLOPEDIA VIEW (v106) ==================== -->
     <div id="view-wiki" class="app-view hidden">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <!-- Hero & Universal Search Bar -->
@@ -2219,7 +2219,7 @@
         </button>
 
 
-        <!-- Dedicated Encyclopedia Deep-Dive Trigger Card (v105) -->
+        <!-- Dedicated Encyclopedia Deep-Dive Trigger Card (v106) -->
         <button id="openWikiFromDetailBtn" type="button" class="w-full text-left rounded-2xl p-4 bg-gradient-to-r from-sky-500/10 via-obsidian-900 to-amber-500/10 hover:from-sky-500/20 hover:to-amber-500/20 border border-sky-400/35 hover:border-cinema-gold transition flex items-center justify-between gap-4 group">
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="w-12 h-12 rounded-xl bg-obsidian-950 border border-sky-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">📚</div>
@@ -42411,58 +42411,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         showToast('💬 Quote pinned to the stream!');
       });
 
-      document.addEventListener('DOMContentLoaded', () => {
-        loadState();
-        try {
-          const _hPool = state.vault.filter(v => v.status === 'watched');
-          const _pool = _hPool.length ? _hPool : state.vault;
-          if (_pool.length > 1) {
-            const _prev = Number(state.heroIdx) || 0;
-            let _next = Math.floor(Math.random() * _pool.length);
-            if (_next === (_prev % _pool.length)) _next = (_next + 1) % _pool.length;
-            state.heroIdx = _next;
-          }
-        } catch (_) {}
-        if (!localStorage.getItem('ac_poster_fix_v29')) { try { delete state.posterCache['welcome']; delete state.posterCache['dhamaal']; saveState(); localStorage.setItem('ac_poster_fix_v29', '1'); } catch (e) {} }
-        applyCinemaTheme();
-        bindEvents();
-        initFirebaseCloudSync();
-        switchView('vault');
-        updateDoomsdayCountdown();
-        setInterval(updateDoomsdayCountdown, 1000);
-        hydrateLivePosters();
-      });
-    })();
-  
-      // --- Scroll Isolation: Lock background app scroll when any modal is open & isolate dropdown wheel scroll ---
-      (function initScrollIsolation() {
-        const syncBodyScrollLock = () => {
-          const anyModalOpen = Array.from(document.querySelectorAll('div.fixed.inset-0')).some(el => {
-            if (el.classList.contains('hidden')) return false;
-            const cs = window.getComputedStyle(el);
-            return cs.display !== 'none' && cs.visibility !== 'hidden';
-          });
-          document.body.classList.toggle('ac-modal-open', anyModalOpen);
-        };
-        const obs = new MutationObserver(syncBodyScrollLock);
-        document.querySelectorAll('div.fixed.inset-0').forEach(el => {
-          obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
-        });
-        syncBodyScrollLock();
-
-        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages'].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.addEventListener('wheel', ev => {
-            const atTop = el.scrollTop <= 0 && ev.deltaY < 0;
-            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && ev.deltaY > 0;
-            if (atTop || atBottom) ev.preventDefault();
-            ev.stopPropagation();
-          }, { passive: false });
-        });
-
-
-      // ==================== ABSOLUTE CINEMA ENCYCLOPEDIA ENGINE (v105) ====================
+      // ==================== ABSOLUTE CINEMA ENCYCLOPEDIA ENGINE (v106) ====================
       const WIKI_STORAGE_KEY = 'abs_cinema_wiki_db_v104';
 
       const WIKI_CATEGORIES = [
@@ -43589,6 +43538,59 @@ JSON SCHEMA:
         });
       }
       bindWikiEvents();
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        try {
+          const _hPool = state.vault.filter(v => v.status === 'watched');
+          const _pool = _hPool.length ? _hPool : state.vault;
+          if (_pool.length > 1) {
+            const _prev = Number(state.heroIdx) || 0;
+            let _next = Math.floor(Math.random() * _pool.length);
+            if (_next === (_prev % _pool.length)) _next = (_next + 1) % _pool.length;
+            state.heroIdx = _next;
+          }
+        } catch (_) {}
+        if (!localStorage.getItem('ac_poster_fix_v29')) { try { delete state.posterCache['welcome']; delete state.posterCache['dhamaal']; saveState(); localStorage.setItem('ac_poster_fix_v29', '1'); } catch (e) {} }
+        applyCinemaTheme();
+        bindEvents();
+        initFirebaseCloudSync();
+        switchView('vault');
+        updateDoomsdayCountdown();
+        setInterval(updateDoomsdayCountdown, 1000);
+        hydrateLivePosters();
+      });
+    })();
+  
+      // --- Scroll Isolation: Lock background app scroll when any modal is open & isolate dropdown wheel scroll ---
+      (function initScrollIsolation() {
+        const syncBodyScrollLock = () => {
+          const anyModalOpen = Array.from(document.querySelectorAll('div.fixed.inset-0')).some(el => {
+            if (el.classList.contains('hidden')) return false;
+            const cs = window.getComputedStyle(el);
+            return cs.display !== 'none' && cs.visibility !== 'hidden';
+          });
+          document.body.classList.toggle('ac-modal-open', anyModalOpen);
+        };
+        const obs = new MutationObserver(syncBodyScrollLock);
+        document.querySelectorAll('div.fixed.inset-0').forEach(el => {
+          obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+        syncBodyScrollLock();
+
+        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('wheel', ev => {
+            const atTop = el.scrollTop <= 0 && ev.deltaY < 0;
+            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && ev.deltaY > 0;
+            if (atTop || atBottom) ev.preventDefault();
+            ev.stopPropagation();
+          }, { passive: false });
+        });
+
+
+
 
       })();
 </script>
