@@ -542,11 +542,11 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v111</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v112</div>
         </div>
       </button>
 
-      <!-- Main Grouped Navigation (v111) -->
+      <!-- Main Grouped Navigation (v112) -->
       <nav id="desktopGroupedNav" class="hidden lg:flex items-center gap-1 bg-obsidian-900/90 border border-white/10 rounded-full p-1 relative shrink-0">
         <!-- DISCOVER -->
         <div class="relative nav-group-wrap">
@@ -555,6 +555,7 @@
           </button>
           <div data-nav-menu="discover" class="nav-group-menu hidden absolute left-0 top-10 w-52 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
             <button type="button" data-nav-view="search" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🔎 Universal Search</button>
+            <button type="button" data-nav-view="ai-discover" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">✨ AI Discovery</button>
             <button type="button" data-nav-view="galaxy" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🌌 Cinema Galaxy</button>
           </div>
         </div>
@@ -638,7 +639,7 @@
       </div>
     </div>
 
-    <!-- Mobile Grouped Navigation Strip (v111) -->
+    <!-- Mobile Grouped Navigation Strip (v112) -->
     <div id="mobileGroupedNav" class="lg:hidden border-t border-white/5 px-2.5 py-2 space-y-1.5">
       <div class="flex items-center justify-center gap-1 overflow-x-auto no-scrollbar">
         <button type="button" data-mob-group="discover" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">🔍 Discover</button>
@@ -650,6 +651,7 @@
       <div id="mobileSubNav" class="flex flex-wrap items-center justify-center gap-1.5">
         <div data-mob-panel="discover" class="hidden flex-wrap items-center justify-center gap-1.5">
           <button type="button" data-nav-view="search" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🔎 Universal Search</button>
+          <button type="button" data-nav-view="ai-discover" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">✨ AI Discovery</button>
           <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Cinema Galaxy</button>
         </div>
         <div data-mob-panel="entertainment" class="flex flex-wrap items-center justify-center gap-1.5">
@@ -1979,7 +1981,7 @@
     </div>
 
 
-    <!-- ==================== UNIVERSAL SEARCH VIEW (v111) ==================== -->
+    <!-- ==================== UNIVERSAL SEARCH VIEW (v112) ==================== -->
     <div id="view-search" class="app-view hidden overflow-visible">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
@@ -2044,6 +2046,47 @@
         <section id="uniSearchStatus" class="hidden glass-panel rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-2"></section>
         <section id="uniSearchResults" class="space-y-6"></section>
         <div id="uniSearchPagination" class="flex justify-center"></div>
+      </main>
+    </div>
+
+
+    <!-- ==================== AI DISCOVERY VIEW (v112) ==================== -->
+    <div id="view-ai-discover" class="app-view hidden overflow-visible">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
+        <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">SEPARATE NATURAL-LANGUAGE ENGINE • GEMINI INTENT + LIVE TMDB &amp; VAULT VERIFICATION</div>
+              <h1 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide mt-1">AI DISCOVERY</h1>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Describe what you're in the mood for in plain English. AI extracts filters &amp; recommends titles, then verifies every match against your Vault &amp; TMDB.</p>
+            </div>
+            <button id="aiDiscToSearchBtn" type="button" class="h-9 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition shrink-0">
+              🔎 Switch to Universal Search
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="aiDiscInput" type="text" placeholder="e.g. Find a mind-bending sci-fi movie released after 2015, or documentaries about deep-sea creatures..." class="flex-1 h-11 px-4 rounded-2xl bg-obsidian-950 border border-cinema-gold/40 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold transition" />
+            <button id="aiDiscGoBtn" type="button" class="h-11 px-6 rounded-2xl bg-gradient-to-r from-cinema-red to-amber-500 hover:brightness-110 text-white text-xs sm:text-sm font-black shrink-0 transition shadow-lg shadow-red-600/25">
+              ✨ Discover
+            </button>
+          </div>
+
+          <!-- Example Natural-Language Prompts -->
+          <div class="space-y-1.5 pt-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500">Try an example request:</div>
+            <div id="aiDiscExamples" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- Extracted Intent & Filters Banner -->
+        <section id="aiDiscStatus" class="hidden glass-panel rounded-2xl p-4 sm:p-5 border border-cinema-gold/35 space-y-2"></section>
+
+        <!-- Verified Matches (TMDB / Vault) -->
+        <section id="aiDiscVerifiedStage" class="space-y-3"></section>
+
+        <!-- Unverified AI Suggestions (clearly separated) -->
+        <section id="aiDiscSuggestionsStage" class="space-y-3"></section>
       </main>
     </div>
 
@@ -37417,6 +37460,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'timelines') renderTimelinesView();
         else if (state.activeView === 'wiki') renderWikiView();
         else if (state.activeView === 'search') renderUniversalSearchView();
+        else if (state.activeView === 'ai-discover') renderAiDiscoveryView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -43714,9 +43758,9 @@ JSON SCHEMA:
       bindWikiEvents();
 
 
-      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v111) ====================
+      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v112) ====================
       const VIEW_TO_NAV_GROUP = {
-        search: 'discover', galaxy: 'discover',
+        search: 'discover', 'ai-discover': 'discover', galaxy: 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
         universes: 'worlds', timelines: 'worlds', characters: 'worlds', actors: 'worlds',
         wiki: 'knowledge',
@@ -43804,7 +43848,7 @@ JSON SCHEMA:
       bindGroupedNavEvents();
 
 
-      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v111) ====================
+      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v112) ====================
       const UNI_SEARCH_HISTORY_KEY = 'abs_cinema_search_history_v109';
       const UNI_SEARCH_CATS = [
         { id: 'all', label: '🌐 All Results' },
@@ -44383,6 +44427,307 @@ JSON SCHEMA:
         });
       }
       bindUniversalSearchEvents();
+
+
+      // ==================== PHASE 4: SEPARATE AI DISCOVERY ENGINE (v112) ====================
+      const AI_DISC_EXAMPLES = [
+        'Find a mind-bending science-fiction movie released after 2015',
+        'Recommend anime with intelligent protagonists',
+        'Find documentaries about deep-sea creatures',
+        'Find movies featuring Robert Downey Jr. and Chris Evans together',
+        'Recommend shows similar to Dark',
+        'Find classic animated series',
+        'Show educational programmes about dinosaurs'
+      ];
+
+      let aiDiscState = {
+        query: '',
+        loading: false,
+        intentSummary: '',
+        filters: [],
+        verified: [],
+        suggestions: [],
+        error: ''
+      };
+
+      function parseLocalNlFilters(prompt) {
+        const p = String(prompt || '').toLowerCase();
+        const filters = [];
+        let minYear = 0, maxYear = 0, mediaType = 'all', genre = '';
+        const afterM = p.match(/(?:after|since|from)\s+(\d{4})/);
+        if (afterM) { minYear = Number(afterM[1]); filters.push(`Year ≥ ${minYear}`); }
+        const beforeM = p.match(/(?:before|prior to)\s+(\d{4})/);
+        if (beforeM) { maxYear = Number(beforeM[1]); filters.push(`Year ≤ ${maxYear}`); }
+        if (/anime/.test(p)) { mediaType = 'anime'; filters.push('Anime'); }
+        else if (/documentar|educational/.test(p)) { mediaType = 'documentary'; filters.push('Documentary'); }
+        else if (/animated|cartoon/.test(p)) { mediaType = 'cartoon'; filters.push('Animation'); }
+        else if (/show|series|tv/.test(p)) { mediaType = 'tv'; filters.push('TV Series'); }
+        else if (/movie|film/.test(p)) { mediaType = 'movie'; filters.push('Movie'); }
+        if (/sci-fi|science-fiction|space|mind-bending/.test(p)) { genre = 'Sci-Fi'; filters.push('Sci-Fi'); }
+        if (/dinosaur|deep-sea|nature|ocean|shark/.test(p)) { filters.push('Science & Nature'); }
+        return { minYear, maxYear, mediaType, genre, filters };
+      }
+
+      async function verifyCandidateWithTmdbAndVault(cand) {
+        const title = String(cand.title || '').trim();
+        if (!title) return null;
+
+        // 1. Check local Vault first
+        const vHit = (state.vault || []).find(v => v.title.toLowerCase() === title.toLowerCase());
+        if (vHit) {
+          return {
+            verified: true,
+            source: 'In Your Vault',
+            title: vHit.title,
+            year: vHit.year || cand.year || '',
+            rating: vHit.rating || 0,
+            media_type: vHit.type === 'series' || vHit.type === 'anime' ? 'tv' : 'movie',
+            poster: (state.posterCache || {})[vHit.title.toLowerCase()] || '',
+            reason: cand.reason || 'Matches your request and is already in your Vault.',
+            actionType: 'vault',
+            payload: vHit.id
+          };
+        }
+
+        // 2. Check live TMDB
+        const key = (state.tmdbKey || '').trim();
+        if (key) {
+          try {
+            const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(title)}&include_adult=false`);
+            if (res.ok) {
+              const data = await res.json();
+              const hit = (data.results || []).find(r => r.media_type === 'movie' || r.media_type === 'tv');
+              if (hit) {
+                const yr = (hit.release_date || hit.first_air_date || '').slice(0, 4);
+                return {
+                  verified: true,
+                  source: 'TMDB Verified',
+                  title: hit.title || hit.name,
+                  year: yr,
+                  rating: hit.vote_average || 0,
+                  media_type: hit.media_type,
+                  poster: hit.poster_path ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : '',
+                  reason: cand.reason || hit.overview || 'Verified via TMDB.',
+                  actionType: 'tmdb',
+                  payload: {
+                    id: hit.id,
+                    media_type: hit.media_type,
+                    title: hit.title || hit.name,
+                    name: hit.name || hit.title,
+                    release_date: hit.release_date || hit.first_air_date || '',
+                    poster_path: hit.poster_path || '',
+                    backdrop_path: hit.backdrop_path || '',
+                    overview: hit.overview || '',
+                    vote_average: hit.vote_average || 0
+                  }
+                };
+              }
+            }
+          } catch (_) {}
+        }
+
+        return {
+          verified: false,
+          source: 'AI Suggestion (Unverified)',
+          title,
+          year: cand.year || '',
+          rating: 0,
+          media_type: cand.type || 'title',
+          poster: '',
+          reason: cand.reason || 'Suggested based on your prompt; verify in Universal Search or TMDB.',
+          actionType: 'search',
+          payload: title
+        };
+      }
+
+      async function runAiDiscovery(rawPrompt) {
+        const q = String(rawPrompt || '').trim();
+        if (!q) return;
+        aiDiscState.query = q;
+        aiDiscState.loading = true;
+        aiDiscState.error = '';
+        aiDiscState.verified = [];
+        aiDiscState.suggestions = [];
+        const localParsed = parseLocalNlFilters(q);
+        aiDiscState.filters = localParsed.filters;
+        renderAiDiscoveryView();
+
+        try {
+          let candidates = [];
+          let intentSummary = `Interpreted request: "${q}"`;
+
+          if ((state.geminiApiKey || '').trim()) {
+            const vaultTitles = (state.vault || []).slice(0, 40).map(v => `${v.title} (${v.type}, ${v.year || ''})`).join('; ');
+            const aiPrompt = `You are the Absolute Cinema AI Discovery engine.
+User request: "${q}"
+User's Vault sample: ${vaultTitles || 'Empty'}
+
+Return ONLY a valid JSON object (no markdown):
+{
+  "intentSummary": "1 sentence explaining how you interpreted the user's preferences & constraints",
+  "extractedFilters": ["Filter 1", "Filter 2", "Filter 3"],
+  "recommendations": [
+    { "title": "Exact Real Title", "year": 2019, "type": "movie|tv|anime|documentary", "reason": "1-2 sentences explaining why this specifically matches the request" }
+  ]
+}
+RULES:
+- Recommend 6 to 8 real, well-known, verified titles that strictly match the constraints (release years, actors together, genre, format).
+- NEVER invent fake titles, fake release years, or fake actor collaborations.`;
+
+            const ai = await callGeminiJSON(aiPrompt, false);
+            if (ai && Array.isArray(ai.recommendations)) {
+              intentSummary = ai.intentSummary || intentSummary;
+              if (Array.isArray(ai.extractedFilters) && ai.extractedFilters.length) aiDiscState.filters = ai.extractedFilters;
+              candidates = ai.recommendations;
+            }
+          } else {
+            // Local + TMDB fallback when Gemini key is not set
+            intentSummary = `Local + TMDB Discovery for "${q}" (Add your Gemini API key in Settings for full natural-language AI reasoning).`;
+            const key = (state.tmdbKey || '').trim();
+            if (key) {
+              const ep = localParsed.mediaType === 'tv' || localParsed.mediaType === 'anime' || localParsed.mediaType === 'cartoon' ? 'tv' : 'movie';
+              const params = new URLSearchParams({ api_key: key, sort_by: 'popularity.desc', include_adult: 'false' });
+              if (localParsed.minYear) params.set(ep === 'tv' ? 'first_air_date.gte' : 'primary_release_date.gte', `${localParsed.minYear}-01-01`);
+              if (localParsed.maxYear) params.set(ep === 'tv' ? 'first_air_date.lte' : 'primary_release_date.lte', `${localParsed.maxYear}-12-31`);
+              if (localParsed.mediaType === 'documentary') params.set('with_genres', '99');
+              else if (localParsed.mediaType === 'anime') { params.set('with_genres', '16'); params.set('with_original_language', 'ja'); }
+              else if (localParsed.mediaType === 'cartoon') params.set('with_genres', '16');
+              else if (localParsed.genre === 'Sci-Fi') params.set('with_genres', '878');
+
+              const res = await fetch(`https://api.themoviedb.org/3/discover/${ep}?${params.toString()}`);
+              if (res.ok) {
+                const data = await res.json();
+                candidates = (data.results || []).slice(0, 8).map(r => ({
+                  title: r.title || r.name,
+                  year: (r.release_date || r.first_air_date || '').slice(0, 4),
+                  type: ep,
+                  reason: r.overview || 'Matched extracted TMDB discovery filters.'
+                }));
+              }
+            }
+            // Also check local Vault matches
+            (state.vault || []).forEach(v => {
+              const blob = `${v.title} ${(v.genres || []).join(' ')} ${(v.vibeTags || []).join(' ')}`.toLowerCase();
+              const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+              if (words.some(w => blob.includes(w))) {
+                candidates.unshift({ title: v.title, year: v.year, type: v.type, reason: `Matched in your Vault (${(v.genres || []).join(', ')})` });
+              }
+            });
+          }
+
+          aiDiscState.intentSummary = intentSummary;
+          const resolved = await Promise.all(candidates.slice(0, 10).map(verifyCandidateWithTmdbAndVault));
+          const seenTitles = new Set();
+          resolved.filter(Boolean).forEach(item => {
+            const k = item.title.toLowerCase();
+            if (seenTitles.has(k)) return;
+            seenTitles.add(k);
+            if (item.verified) aiDiscState.verified.push(item);
+            else aiDiscState.suggestions.push(item);
+          });
+        } catch (err) {
+          aiDiscState.error = err.message || 'Could not complete AI Discovery';
+        }
+
+        aiDiscState.loading = false;
+        renderAiDiscoveryView();
+      }
+
+      function renderAiDiscoveryView() {
+        const exEl = document.getElementById('aiDiscExamples');
+        if (exEl) {
+          exEl.innerHTML = AI_DISC_EXAMPLES.map(ex => `
+            <button type="button" class="ai-disc-ex-btn px-3 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-white/10 text-[11px] font-bold text-zinc-300 transition" data-ai-ex="${escHtml(ex)}">${escHtml(ex)}</button>
+          `).join('');
+        }
+
+        const statusEl = document.getElementById('aiDiscStatus');
+        const verEl = document.getElementById('aiDiscVerifiedStage');
+        const sugEl = document.getElementById('aiDiscSuggestionsStage');
+        if (!statusEl || !verEl || !sugEl) return;
+
+        if (aiDiscState.loading) {
+          statusEl.classList.remove('hidden');
+          statusEl.innerHTML = `<div class="flex items-center gap-2.5 text-xs font-bold text-cinema-gold"><div class="w-4 h-4 rounded-full border-2 border-cinema-gold border-t-transparent animate-spin"></div> Extracting filters &amp; verifying recommendations against Vault &amp; TMDB...</div>`;
+          verEl.innerHTML = '';
+          sugEl.innerHTML = '';
+          return;
+        }
+
+        if (!aiDiscState.query) {
+          statusEl.classList.add('hidden');
+          verEl.innerHTML = '';
+          sugEl.innerHTML = '';
+          return;
+        }
+
+        statusEl.classList.remove('hidden');
+        statusEl.innerHTML = `
+          <div class="text-xs font-bold text-white">${escHtml(aiDiscState.intentSummary)}</div>
+          ${aiDiscState.filters.length ? `<div class="flex flex-wrap gap-1.5">${aiDiscState.filters.map(f => `<span class="px-2.5 py-0.5 rounded-full bg-cinema-gold/15 border border-cinema-gold/35 text-[10px] font-extrabold text-cinema-gold">${escHtml(f)}</span>`).join('')}</div>` : ''}
+          ${aiDiscState.error ? `<div class="text-xs text-red-300 font-bold">Note: ${escHtml(aiDiscState.error)}</div>` : ''}`;
+
+        const renderCards = (list, isVer) => `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold uppercase tracking-[0.2em] ${isVer ? 'text-emerald-400' : 'text-amber-300'}">${isVer ? `✓ Verified Results (${list.length})` : `💡 AI Suggestions — Click to Search & Verify (${list.length})`}</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${list.map((item, idx) => `
+                <button type="button" class="ai-disc-card text-left glass-panel rounded-2xl p-4 border ${isVer ? 'border-emerald-500/30 hover:border-emerald-400' : 'border-amber-400/25 hover:border-cinema-gold'} transition flex gap-3.5 items-start group" data-ai-ver="${isVer ? '1' : '0'}" data-ai-idx="${idx}">
+                  <div class="w-16 h-24 rounded-xl overflow-hidden bg-obsidian-950 border border-white/10 shrink-0 flex items-center justify-center text-sm font-black text-cinema-gold">
+                    ${item.poster ? `<img src="${escHtml(item.poster)}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.remove()" />` : escHtml(item.title.slice(0, 2).toUpperCase())}
+                  </div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${isVer ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escHtml(item.source)}</span>
+                      ${item.year ? `<span class="text-[10px] font-bold text-cinema-gold">${escHtml(item.year)}</span>` : ''}
+                      ${item.rating ? `<span class="text-[10px] font-bold text-amber-300">★ ${Number(item.rating).toFixed(1)}</span>` : ''}
+                    </div>
+                    <div class="text-sm font-black text-white group-hover:text-cinema-gold truncate transition">${escHtml(item.title)}</div>
+                    <div class="text-[11px] text-zinc-300 leading-relaxed line-clamp-3">${escHtml(item.reason)}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>`;
+
+        verEl.innerHTML = aiDiscState.verified.length ? renderCards(aiDiscState.verified, true) : '';
+        sugEl.innerHTML = aiDiscState.suggestions.length ? renderCards(aiDiscState.suggestions, false) : '';
+        if (!aiDiscState.verified.length && !aiDiscState.suggestions.length && !aiDiscState.error) {
+          verEl.innerHTML = `<div class="glass-panel rounded-2xl p-6 border border-white/10 text-center text-xs text-zinc-400">No matches found. Connect a Gemini API key or TMDB key in Settings for live natural-language discovery.</div>`;
+        }
+      }
+
+      function bindAiDiscoveryEvents() {
+        const inp = document.getElementById('aiDiscInput');
+        document.getElementById('aiDiscGoBtn')?.addEventListener('click', () => runAiDiscovery(inp?.value || ''));
+        inp?.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); runAiDiscovery(inp.value); }
+        });
+        document.getElementById('aiDiscToSearchBtn')?.addEventListener('click', () => openUniversalSearchWithQuery(inp?.value || ''));
+
+        document.getElementById('view-ai-discover')?.addEventListener('click', e => {
+          const ex = e.target.closest('.ai-disc-ex-btn');
+          if (ex) {
+            const p = ex.getAttribute('data-ai-ex');
+            if (inp) inp.value = p;
+            runAiDiscovery(p);
+            return;
+          }
+          const card = e.target.closest('.ai-disc-card');
+          if (card) {
+            const isVer = card.getAttribute('data-ai-ver') === '1';
+            const idx = Number(card.getAttribute('data-ai-idx'));
+            const item = isVer ? aiDiscState.verified[idx] : aiDiscState.suggestions[idx];
+            if (!item) return;
+            if (item.actionType === 'vault' && typeof openDetailModal === 'function') openDetailModal(item.payload);
+            else if (item.actionType === 'tmdb' && typeof openExternalPreviewModal === 'function') openExternalPreviewModal(item.payload);
+            else openUniversalSearchWithQuery(item.title);
+          }
+        });
+      }
+      bindAiDiscoveryEvents();
 
       document.addEventListener('DOMContentLoaded', () => {
         loadState();
