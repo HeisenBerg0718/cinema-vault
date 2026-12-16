@@ -439,17 +439,17 @@
   }
 
 
-  /* Phase 7: Cinema Atlas (v115) */
-  #atlasLeafletMap {
+  /* Phase 7: Cinema Passport (v121) */
+  #passportLeafletMap {
     width: 100%;
-    height: 470px;
-    min-height: 360px;
+    height: 460px;
+    min-height: 350px;
     border-radius: 1.25rem;
     background: #0b0d14;
     border: 1px solid rgba(255,255,255,0.1);
     z-index: 1;
   }
-  #atlasLeafletMap.atlas-dark-tiles .leaflet-tile-pane {
+  #passportLeafletMap.passport-dark-tiles .leaflet-tile-pane {
     filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(85%);
   }
   .leaflet-popup-content-wrapper, .leaflet-popup-tip {
@@ -459,25 +459,34 @@
     border-radius: 14px !important;
     box-shadow: 0 12px 30px rgba(0,0,0,0.65) !important;
   }
-  .leaflet-popup-close-button {
-    color: #a1a1aa !important;
-  }
-  .atlas-custom-pin {
-    display: flex;
+  .leaflet-popup-close-button { color: #a1a1aa !important; }
+  .passport-stamp-pin {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
+    gap: 4px;
+    padding: 4px 8px;
     border-radius: 9999px;
-    border: 2px solid #fff;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-    font-size: 13px;
+    background: rgba(12, 12, 20, 0.92);
+    border: 2px solid #F5C518;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.65);
+    white-space: nowrap;
     cursor: pointer;
     transition: transform 0.15s ease;
   }
-  .atlas-custom-pin:hover { transform: scale(1.16); }
-  .atlas-fic-node { cursor: pointer; transition: transform 0.16s ease; }
-  .atlas-fic-node:hover { filter: brightness(1.18); }
+  .passport-stamp-pin:hover { transform: scale(1.12); }
+  .passport-stamp-pin.is-selected {
+    background: #e50914;
+    border-color: #fff;
+  }
+  .passport-stamp-card {
+    position: relative;
+    border-style: dashed;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .passport-stamp-card:hover { transform: translateY(-2px); }
 
 </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -585,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v119</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v121</div>
         </div>
       </button>
 
@@ -600,7 +609,7 @@
             <button type="button" data-nav-view="search" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🔎 Universal Search</button>
             <button type="button" data-nav-view="ai-discover" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">✨ AI Discovery</button>
             <button type="button" data-nav-view="galaxy" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🌌 Cinema Galaxy</button>
-            <button type="button" data-nav-view="atlas" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🗺️ Cinema Atlas</button>
+            <button type="button" data-nav-view="passport" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🛂 Cinema Passport</button>
           </div>
         </div>
 
@@ -698,7 +707,7 @@
           <button type="button" data-nav-view="search" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🔎 Universal Search</button>
           <button type="button" data-nav-view="ai-discover" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">✨ AI Discovery</button>
           <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Cinema Galaxy</button>
-          <button type="button" data-nav-view="atlas" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🗺️ Cinema Atlas</button>
+          <button type="button" data-nav-view="passport" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🛂 Passport</button>
         </div>
         <div data-mob-panel="entertainment" class="flex flex-wrap items-center justify-center gap-1.5">
           <button type="button" data-nav-view="vault" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Vault</button>
@@ -2199,93 +2208,66 @@
     </div>
 
   
-    <!-- ==================== PHASE 7: CINEMA ATLAS (v115) ==================== -->
-    <div id="view-atlas" class="app-view hidden overflow-visible">
+    <!-- ==================== PHASE 7: CINEMA PASSPORT (v121) ==================== -->
+    <div id="view-passport" class="app-view hidden overflow-visible">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
+        <!-- Header + World Coverage Stats -->
         <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/25 space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <div class="text-[11px] font-black uppercase tracking-[0.2em] text-cinema-gold">Phase 7 • Global &amp; Canon Geography</div>
-              <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">🗺️ Cinema Atlas</h1>
-              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Explore verified real-world filming, historical &amp; scientific locations on OpenStreetMap, or switch to Fictional Worlds for canon universe maps.</p>
+              <div class="text-[11px] font-black uppercase tracking-[0.2em] text-cinema-gold">My Cinema World Travel Log</div>
+              <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">🛂 Cinema Passport</h1>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Automatically maps your watched Vault across the globe, unlocks country stamps, and recommends top unwatched films from each region.</p>
             </div>
-            <!-- Clear Mode Separation Toggle -->
-            <div class="inline-flex p-1 rounded-2xl bg-black/50 border border-white/10 self-start">
-              <button type="button" id="atlasModeRealBtn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-cinema-red text-white shadow">🌍 Real-World Atlas</button>
-              <button type="button" id="atlasModeFicBtn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-zinc-300 hover:text-white">✨ Fictional Worlds</button>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex p-1 rounded-2xl bg-black/50 border border-white/10">
+                <button type="button" id="passportScopeWatchedBtn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition bg-cinema-red text-white">✓ Watched Only</button>
+                <button type="button" id="passportScopeAllBtn" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition text-zinc-300 hover:text-white">📚 Full Vault</button>
+              </div>
+              <button type="button" id="passportSyncBtn" class="px-3.5 py-2 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition whitespace-nowrap">🔄 Sync TMDB Countries</button>
             </div>
           </div>
 
-          <!-- Real-World Controls -->
-          <div id="atlasRealControls" class="space-y-3">
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <input type="text" id="atlasSearchInput" placeholder="Search filming spot, movie, city, or scientific site (e.g. Interstellar, Wadi Rum, CERN)..." class="flex-1 bg-black/45 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
-              <div class="flex gap-2">
-                <button type="button" id="atlasSearchBtn" class="px-4 py-2.5 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition whitespace-nowrap">🔎 Filter / Find</button>
-                <button type="button" id="atlasAiPinBtn" class="px-4 py-2.5 rounded-xl bg-white/10 border border-cinema-gold/35 text-cinema-gold text-xs font-black hover:bg-cinema-gold/15 transition whitespace-nowrap">✨ AI Pin Location</button>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div id="atlasCategoryPills" class="flex flex-wrap gap-1.5"></div>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <div class="inline-flex p-0.5 rounded-full bg-black/50 border border-white/10" id="atlasTileStyleGroup">
-                  <button type="button" data-atlas-style="dark" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-cinema-gold text-black">🌙 Dark</button>
-                  <button type="button" data-atlas-style="street" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition text-zinc-300 hover:text-white">🗺️ Street</button>
-                  <button type="button" data-atlas-style="satellite" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition text-zinc-300 hover:text-white">🛰️ Satellite</button>
-                </div>
-                <button type="button" id="atlasResetWorldBtn" class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-zinc-300 hover:text-white transition">🌐 Reset</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Fictional Worlds Controls -->
-          <div id="atlasFicControls" class="hidden space-y-3">
-            <div class="rounded-2xl px-4 py-2.5 bg-purple-500/10 border border-purple-400/30 text-xs text-purple-200 flex items-center justify-between gap-2 flex-wrap">
-              <span><strong>Fictional Worlds Mode:</strong> Canon universe geography — completely separate from real-world Earth coordinates.</span>
-              <span class="text-[11px] font-bold text-purple-300">Select a universe below</span>
-            </div>
-            <div id="atlasFicWorldPills" class="flex flex-wrap gap-2"></div>
-          </div>
+          <!-- Stats Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="passportStatsRow"></div>
         </section>
 
-        <!-- Map + Inspector Split -->
+        <!-- Map + Country Inspector Split -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <!-- Left: Real Leaflet Map OR Fictional SVG Map -->
           <section class="lg:col-span-7 glass-panel rounded-3xl p-4 border border-white/10 space-y-3">
-            <div id="atlasRealMapWrap">
-              <div id="atlasLeafletMap"></div>
-              <div id="atlasLeafletFallback" class="hidden mt-3 rounded-2xl p-4 bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200"></div>
-              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
-                <div class="flex flex-wrap gap-3">
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cinema-red inline-block"></span> Filming</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Historical</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> Scientific / Space</span>
-                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span> AI Pinned</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-zinc-300">🌍 Visited Cinema Countries</span>
+              <div class="flex items-center gap-1.5">
+                <div class="inline-flex p-0.5 rounded-full bg-black/50 border border-white/10">
+                  <button type="button" data-passport-style="dark" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-cinema-gold text-black">🌙 Dark</button>
+                  <button type="button" data-passport-style="street" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition text-zinc-300 hover:text-white">🗺️ Street</button>
                 </div>
-                <span id="atlasRealCountLabel" class="font-bold text-zinc-300"></span>
+                <button type="button" id="passportResetMapBtn" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-zinc-300 hover:text-white transition">🌐 World</button>
               </div>
             </div>
-
-            <div id="atlasFicMapWrap" class="hidden space-y-3">
-              <div class="relative rounded-2xl bg-[#07070d] border border-white/10 overflow-hidden">
-                <svg id="atlasFictionalSvg" viewBox="0 0 800 470" class="w-full h-[420px] sm:h-[470px] block select-none"></svg>
-              </div>
-              <div class="text-[11px] text-zinc-400 flex items-center justify-between">
-                <span>Click any glowing landmark pin on the canon map to inspect lore &amp; film appearances.</span>
-                <span id="atlasFicCountLabel" class="font-bold text-purple-300"></span>
-              </div>
-            </div>
+            <div id="passportLeafletMap" class="passport-dark-tiles"></div>
+            <div id="passportMapFallback" class="hidden rounded-2xl p-3 bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200"></div>
           </section>
 
-          <!-- Right: Location / Landmark Inspector + Quick List -->
-          <aside class="lg:col-span-5 space-y-4">
-            <div id="atlasInspector" class="glass-panel rounded-3xl p-5 border border-cinema-gold/25 space-y-4"></div>
-            <div class="glass-panel rounded-3xl p-4 border border-white/10 space-y-2.5">
-              <div class="text-[11px] font-black uppercase tracking-wider text-zinc-400" id="atlasListHeading">Locations in View</div>
-              <div id="atlasQuickList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
-            </div>
-          </aside>
+          <aside id="passportInspector" class="lg:col-span-5 glass-panel rounded-3xl p-5 border border-cinema-gold/25 space-y-4"></aside>
         </div>
+
+        <!-- Collectible Stamp Book -->
+        <section class="glass-panel rounded-3xl p-5 sm:p-6 border border-white/10 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h2 class="text-lg font-black text-white">🏷️ Passport Stamp Book</h2>
+              <p class="text-xs text-zinc-400">Click any stamp to inspect your watched titles and discover unwatched gems from that country.</p>
+            </div>
+            <span id="passportStampCountLabel" class="text-xs font-bold text-cinema-gold"></span>
+          </div>
+          <div id="passportStampsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+          <div class="pt-4 border-t border-white/10 space-y-2.5">
+            <div class="text-xs font-black uppercase tracking-wider text-zinc-400">🧭 Unvisited Regions to Explore Next</div>
+            <div id="passportUnvisitedRow" class="flex flex-wrap gap-2"></div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -37670,7 +37652,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'search') renderUniversalSearchView();
         else if (state.activeView === 'ai-discover') renderAiDiscoveryView();
         else if (state.activeView === 'relations') renderRelationsView();
-        else if (state.activeView === 'atlas') renderAtlasView();
+        else if (state.activeView === 'passport') renderPassportView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -43970,7 +43952,7 @@ JSON SCHEMA:
 
       // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v114) ====================
       const VIEW_TO_NAV_GROUP = {
-        search: 'discover', 'ai-discover': 'discover', galaxy: 'discover', atlas: 'discover',
+        search: 'discover', 'ai-discover': 'discover', galaxy: 'discover', passport: 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
         universes: 'worlds', timelines: 'worlds', characters: 'worlds', relations: 'worlds', actors: 'worlds',
         wiki: 'knowledge',
@@ -45427,881 +45409,459 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
       bindRelationsAndConnectedEvents();
 
       
-      // ==================== PHASE 7: CINEMA ATLAS ENGINE (v115) ====================
-      const ATLAS_CUSTOM_KEY = 'abs_cinema_atlas_custom_v115';
-      const ATLAS_REAL_LOCATIONS = [
-        {
-          id: 'skellig-michael',
-          name: 'Skellig Michael',
-          country: 'County Kerry, Ireland',
-          lat: 51.7711,
-          lng: -10.5406,
-          category: 'filming',
-          verified: true,
-          movies: ['Star Wars: The Force Awakens', 'Star Wars: The Last Jedi'],
-          summary: 'UNESCO World Heritage island monastery used as Ahch-To, Luke Skywalker\'s secluded Jedi sanctuary.',
-          wikiSubject: 'Skellig Michael'
-        },
-        {
-          id: 'hobbiton-matamata',
-          name: 'Hobbiton Movie Set (Matamata)',
-          country: 'Waikato, New Zealand',
-          lat: -37.8721,
-          lng: 175.6829,
-          category: 'filming',
-          verified: true,
-          movies: ['The Lord of the Rings', 'The Hobbit'],
-          summary: 'Permanent 12-acre Shire filming set with 44 Hobbit holes preserved on the Alexander family farm.',
-          wikiSubject: 'Hobbiton Movie Set'
-        },
-        {
-          id: 'wadi-rum',
-          name: 'Wadi Rum (Valley of the Moon)',
-          country: 'Aqaba Governorate, Jordan',
-          lat: 29.5765,
-          lng: 35.4194,
-          category: 'filming',
-          verified: true,
-          movies: ['Dune (2021)', 'Dune: Part Two', 'The Martian', 'Lawrence of Arabia', 'Rogue One'],
-          summary: 'Red sandstone desert valley doubling for Arrakis, Mars, and Jedha across landmark sci-fi epics.',
-          wikiSubject: 'Wadi Rum'
-        },
-        {
-          id: 'dubrovnik-old-town',
-          name: 'Dubrovnik Old Town',
-          country: 'Croatia',
-          lat: 42.6412,
-          lng: 18.1083,
-          category: 'filming',
-          verified: true,
-          movies: ['Game of Thrones', 'Star Wars: The Last Jedi'],
-          summary: 'Walled Adriatic city serving as the primary filming location for King\'s Landing and Canto Bight.',
-          wikiSubject: 'Dubrovnik'
-        },
-        {
-          id: 'ait-benhaddou',
-          name: 'Aït Benhaddou',
-          country: 'Ouarzazate, Morocco',
-          lat: 31.0470,
-          lng: -7.1297,
-          category: 'filming',
-          verified: true,
-          movies: ['Gladiator', 'Lawrence of Arabia', 'Game of Thrones', 'The Mummy'],
-          summary: 'Historic earthen ksar along the former caravan route featured in dozens of historical and fantasy epics.',
-          wikiSubject: 'Aït Benhaddou'
-        },
-        {
-          id: 'reynisfjara-iceland',
-          name: 'Reynisfjara & Svínafellsjökull',
-          country: 'Vík í Mýrdal, Iceland',
-          lat: 63.4057,
-          lng: -19.0716,
-          category: 'filming',
-          verified: true,
-          movies: ['Interstellar', 'Rogue One', 'Game of Thrones'],
-          summary: 'Basalt sea stacks and nearby glacial terrain used for Miller\'s and Mann\'s planets in Interstellar.',
-          wikiSubject: 'Reynisfjara'
-        },
-        {
-          id: 'griffith-observatory',
-          name: 'Griffith Observatory',
-          country: 'Los Angeles, USA',
-          lat: 34.1184,
-          lng: -118.3004,
-          category: 'filming',
-          verified: true,
-          movies: ['La La Land', 'Rebel Without a Cause', 'The Terminator'],
-          summary: 'Iconic Art Deco hilltop observatory overlooking Los Angeles and the Hollywood Sign.',
-          wikiSubject: 'Griffith Observatory'
-        },
-        {
-          id: 'christ-church-oxford',
-          name: 'Christ Church College, Oxford',
-          country: 'Oxford, United Kingdom',
-          lat: 51.7501,
-          lng: -1.2559,
-          category: 'filming',
-          verified: true,
-          movies: ['Harry Potter and the Philosopher\'s Stone', 'Harry Potter and the Chamber of Secrets'],
-          summary: 'Bodley Staircase and Tudor dining hall that directly inspired Hogwarts\' Great Hall.',
-          wikiSubject: 'Christ Church, Oxford'
-        },
-        {
-          id: 'villa-balbianello',
-          name: 'Villa del Balbianello',
-          country: 'Lake Como, Italy',
-          lat: 45.9652,
-          lng: 9.2026,
-          category: 'filming',
-          verified: true,
-          movies: ['Casino Royale', 'Star Wars: Episode II – Attack of the Clones'],
-          summary: 'Lakeside villa featured as Naboo\'s lake retreat and the recovery clinic in Casino Royale.',
-          wikiSubject: 'Villa del Balbianello'
-        },
-        {
-          id: 'shibuya-crossing',
-          name: 'Shibuya Scramble Crossing',
-          country: 'Tokyo, Japan',
-          lat: 35.6595,
-          lng: 139.7004,
-          category: 'filming',
-          verified: true,
-          movies: ['Lost in Translation', 'The Fast and the Furious: Tokyo Drift', 'Resident Evil: Afterlife'],
-          summary: 'World\'s busiest pedestrian scramble, a defining visual anchor of modern Tokyo cinema.',
-          wikiSubject: 'Shibuya Crossing'
-        },
-        {
-          id: 'ramoji-film-city',
-          name: 'Ramoji Film City',
-          country: 'Hyderabad, India',
-          lat: 17.2543,
-          lng: 78.6808,
-          category: 'filming',
-          verified: true,
-          movies: ['Baahubali', 'RRR', 'Pushpa'],
-          summary: 'World\'s largest integrated film studio complex (1,666+ acres), centerpiece of Indian blockbuster production.',
-          wikiSubject: 'Ramoji Film City'
-        },
-        {
-          id: 'mumbai-film-city',
-          name: 'Dadasaheb Phalke Chitranagari (Film City)',
-          country: 'Mumbai, India',
-          lat: 19.1626,
-          lng: 72.8884,
-          category: 'filming',
-          verified: true,
-          movies: ['Hindi Cinema Classics', 'Sacred Games', 'Gully Boy'],
-          summary: 'Historic Goregaon studio complex nestled beside Sanjay Gandhi National Park in Mumbai.',
-          wikiSubject: 'Film City, Mumbai'
-        },
-        {
-          id: 'colosseum-rome',
-          name: 'The Colosseum',
-          country: 'Rome, Italy',
-          lat: 41.8902,
-          lng: 12.4922,
-          category: 'historical',
-          verified: true,
-          movies: ['Gladiator', 'Roman Holiday', 'The Way of the Dragon'],
-          summary: 'Flavian Amphitheatre completed in 80 AD; iconic emblem of Imperial Rome and historical cinema.',
-          wikiSubject: 'Colosseum'
-        },
-        {
-          id: 'petra-jordan',
-          name: 'Al-Khazneh (Petra)',
-          country: 'Ma\'an, Jordan',
-          lat: 30.3285,
-          lng: 35.4444,
-          category: 'historical',
-          verified: true,
-          movies: ['Indiana Jones and the Last Crusade', 'Transformers: Revenge of the Fallen'],
-          summary: 'Nabataean rock-cut city carved into rose-red sandstone cliffs around the 1st century BC.',
-          wikiSubject: 'Petra'
-        },
-        {
-          id: 'angkor-wat',
-          name: 'Angkor Wat',
-          country: 'Siem Reap, Cambodia',
-          lat: 13.4125,
-          lng: 103.8670,
-          category: 'historical',
-          verified: true,
-          movies: ['Lara Croft: Tomb Raider', 'In the Mood for Love'],
-          summary: '12th-century Khmer temple complex and largest religious monument in the world.',
-          wikiSubject: 'Angkor Wat'
-        },
-        {
-          id: 'kennedy-space-center',
-          name: 'Kennedy Space Center',
-          country: 'Merritt Island, Florida, USA',
-          lat: 28.5729,
-          lng: -80.6490,
-          category: 'scientific',
-          verified: true,
-          movies: ['Apollo 13', 'First Man', 'Armageddon', 'Interstellar'],
-          summary: 'NASA\'s primary human spaceflight launch center since Apollo, featured in landmark space dramas.',
-          wikiSubject: 'Kennedy Space Center'
-        },
-        {
-          id: 'cern-geneva',
-          name: 'CERN (Large Hadron Collider)',
-          country: 'Meyrin, Geneva, Switzerland',
-          lat: 46.2330,
-          lng: 6.0557,
-          category: 'scientific',
-          verified: true,
-          movies: ['Angels & Demons', 'Particle Fever'],
-          summary: 'European Organization for Nuclear Research, home to the 27-km Large Hadron Collider.',
-          wikiSubject: 'CERN'
-        },
-        {
-          id: 'ligo-hanford',
-          name: 'LIGO Hanford Observatory',
-          country: 'Richland, Washington, USA',
-          lat: 46.4551,
-          lng: -119.4075,
-          category: 'scientific',
-          verified: true,
-          movies: ['Einstein\'s Shadow', 'Black Hole Apocalypse'],
-          summary: 'Laser interferometer that co-detected the first gravitational waves from colliding black holes in 2015.',
-          wikiSubject: 'LIGO'
-        }
-      ];
-
-      const ATLAS_FICTIONAL_WORLDS = {
-        gotham: {
-          id: 'gotham',
-          label: '🦇 Gotham City',
-          universe: 'DC Universe (Film & Comics Canon)',
-          bgGradient: ['#090b14', '#161224'],
-          waterPath: 'M 0 360 Q 220 320 430 375 T 800 340 L 800 470 L 0 470 Z',
-          roads: ['M 120 80 L 400 220 L 680 120', 'M 200 310 L 400 220 L 580 310', 'M 400 70 L 400 350'],
-          landmarks: [
-            { id: 'wayne-tower', name: 'Wayne Tower', x: 400, y: 205, type: 'HQ / Landmark', color: '#F5C518', movies: ['Batman Begins', 'The Dark Knight', 'The Batman'], desc: 'Monolithic financial and Wayne Enterprises headquarters dominating central Downtown Gotham.' },
-            { id: 'arkham-asylum', name: 'Arkham Asylum', x: 165, y: 115, type: 'Containment', color: '#ef4444', movies: ['Batman Begins', 'Joker', 'The Batman'], desc: 'Elizabethan-style psychiatric hospital on Gotham\'s outskirts housing Gotham\'s most dangerous minds.' },
-            { id: 'gotham-narrows', name: 'The Narrows', x: 255, y: 285, type: 'District', color: '#38bdf8', movies: ['Batman Begins'], desc: 'Dense island slum on the Gotham River, site of Ra\'s al Ghul\'s microwave emitter climax.' },
-            { id: 'gcpd-hq', name: 'GCPD Headquarters', x: 525, y: 185, type: 'Civic / Rooftop', color: '#60a5fa', movies: ['The Dark Knight', 'The Batman'], desc: 'Police headquarters whose rooftop houses the Bat-Signal.' },
-            { id: 'iceberg-lounge', name: 'Iceberg Lounge', x: 590, y: 295, type: 'Underworld', color: '#a855f7', movies: ['The Batman'], desc: 'Oswald Cobblepot\'s neon-lit club and underworld hub.' },
-            { id: 'blackgate', name: 'Blackgate Penitentiary', x: 675, y: 395, type: 'Island Prison', color: '#f97316', movies: ['The Dark Knight Rises'], desc: 'Maximum-security island prison in Gotham Harbor.' },
-            { id: 'ace-chemicals', name: 'Ace Chemicals', x: 120, y: 335, type: 'Industrial', color: '#22c55e', movies: ['Batman (1989)', 'Suicide Squad'], desc: 'Industrial chemical plant tied to the Joker\'s origin.' }
-          ]
-        },
-        wakanda: {
-          id: 'wakanda',
-          label: '🐆 Wakanda',
-          universe: 'Marvel Cinematic Universe (Earth-199999)',
-          bgGradient: ['#081018', '#14182a'],
-          waterPath: 'M 470 0 Q 430 180 510 310 T 620 470 L 800 470 L 800 0 Z',
-          roads: ['M 200 130 Q 340 210 420 225', 'M 420 225 L 610 175', 'M 420 225 L 330 365'],
-          landmarks: [
-            { id: 'birnin-zana', name: 'Birnin Zana (Golden City)', x: 420, y: 225, type: 'Capital', color: '#F5C518', movies: ['Black Panther', 'Avengers: Infinity War', 'Wakanda Forever'], desc: 'Futuristic maglev-linked capital shielded beneath holographic camouflage.' },
-            { id: 'mount-bashenga', name: 'Mount Bashenga', x: 245, y: 135, type: 'Vibranium Mound', color: '#a855f7', movies: ['Black Panther'], desc: 'Sacred meteorite impact site containing Wakanda\'s vast Vibranium reserves.' },
-            { id: 'shuri-lab', name: 'Shuri\'s Lab', x: 465, y: 170, type: 'Science & Tech', color: '#38bdf8', movies: ['Black Panther', 'Infinity War'], desc: 'Wakandan Design Group headquarters where Vibranium tech and Vision\'s surgery took place.' },
-            { id: 'warrior-falls', name: 'Warrior Falls', x: 575, y: 265, type: 'Ceremonial', color: '#ef4444', movies: ['Black Panther'], desc: 'Tiered cliffside waterfall arena for royal challenge rituals.' },
-            { id: 'jabari-land', name: 'Jabari Land', x: 145, y: 255, type: 'Highland', color: '#22c55e', movies: ['Black Panther', 'Wakanda Forever'], desc: 'Snow-capped mountain territory of M\'Baku and the Jabari Tribe.' },
-            { id: 'border-plains', name: 'Border Tribe Plains', x: 325, y: 365, type: 'Frontier', color: '#f97316', movies: ['Avengers: Infinity War'], desc: 'Open grassland defensive perimeter where the Battle of Wakanda unfolded.' }
-          ]
-        },
-        middleearth: {
-          id: 'middleearth',
-          label: '💍 Middle-earth',
-          universe: 'Tolkien Legendarium (LOTR / Hobbit)',
-          bgGradient: ['#0c120d', '#19140e'],
-          waterPath: 'M 0 385 Q 190 420 350 380 T 520 470 L 0 470 Z',
-          roads: ['M 125 140 L 290 135 L 370 215 L 470 315 L 645 335'],
-          landmarks: [
-            { id: 'the-shire', name: 'The Shire (Hobbiton)', x: 125, y: 140, type: 'Homeland', color: '#22c55e', movies: ['The Fellowship of the Ring', 'The Hobbit'], desc: 'Peaceful pastoral region of Eriador, home to Frodo, Bilbo, and Samwise.' },
-            { id: 'rivendell', name: 'Rivendell (Imladris)', x: 290, y: 135, type: 'Elven Refuge', color: '#38bdf8', movies: ['The Fellowship of the Ring', 'The Hobbit'], desc: 'Elrond\'s hidden valley where the Fellowship of the Ring was formed.' },
-            { id: 'moria', name: 'Mines of Moria', x: 370, y: 215, type: 'Dwarven Realm', color: '#a855f7', movies: ['The Fellowship of the Ring'], desc: 'Ancient underground kingdom beneath the Misty Mountains where Gandalf faced the Balrog.' },
-            { id: 'helms-deep', name: 'Helm\'s Deep', x: 345, y: 325, type: 'Fortress', color: '#60a5fa', movies: ['The Two Towers'], desc: 'Hornburg stronghold in the White Mountains where Rohan withstood Saruman\'s army.' },
-            { id: 'minas-tirith', name: 'Minas Tirith', x: 505, y: 320, type: 'Capital of Gondor', color: '#F5C518', movies: ['The Return of the King'], desc: 'Seven-tiered White City guarding Gondor\'s eastern frontier.' },
-            { id: 'mount-doom', name: 'Mount Doom (Mordor)', x: 655, y: 335, type: 'Volcano', color: '#ef4444', movies: ['The Return of the King'], desc: 'Orodruin, the volcanic forge where the One Ring was made and unmade.' }
-          ]
-        },
-        hogwarts: {
-          id: 'hogwarts',
-          label: '⚡ Wizarding Britain',
-          universe: 'Wizarding World (Harry Potter)',
-          bgGradient: ['#090c17', '#171124'],
-          waterPath: 'M 190 190 Q 290 225 360 195 Q 340 270 225 265 Z',
-          roads: ['M 245 160 L 385 155', 'M 245 160 L 145 250', 'M 470 345 L 620 345'],
-          landmarks: [
-            { id: 'hogwarts-castle', name: 'Hogwarts Castle', x: 245, y: 155, type: 'School of Magic', color: '#F5C518', movies: ['Harry Potter Series'], desc: 'Scottish Highlands castle overlooking the Black Lake, center of the Wizarding World.' },
-            { id: 'hogsmeade', name: 'Hogsmeade Village', x: 385, y: 155, type: 'All-Wizarding Village', color: '#38bdf8', movies: ['Prisoner of Azkaban', 'Half-Blood Prince'], desc: 'Home to Three Broomsticks, Honeydukes, and the Shrieking Shack.' },
-            { id: 'forbidden-forest', name: 'Forbidden Forest', x: 145, y: 245, type: 'Magical Woods', color: '#22c55e', movies: ['Philosopher\'s Stone', 'Deathly Hallows Pt. 2'], desc: 'Ancient forest bordering Hogwarts, inhabited by centaurs and magical creatures.' },
-            { id: 'diagon-alley', name: 'Diagon Alley (London)', x: 500, y: 345, type: 'Hidden Market', color: '#a855f7', movies: ['Philosopher\'s Stone', 'Half-Blood Prince'], desc: 'Cobblestone wizarding street behind the Leaky Cauldron, home to Ollivanders and Gringotts.' },
-            { id: 'ministry-magic', name: 'Ministry of Magic', x: 635, y: 345, type: 'Government', color: '#ef4444', movies: ['Order of the Phoenix', 'Deathly Hallows Pt. 1'], desc: 'Subterranean Whitehall headquarters of British magical governance.' }
-          ]
-        },
-        arrakis: {
-          id: 'arrakis',
-          label: '🏜️ Arrakis',
-          universe: 'Dune Universe (Denis Villeneuve)',
-          bgGradient: ['#140d07', '#26170b'],
-          waterPath: '',
-          roads: ['M 410 115 L 315 205 L 195 280', 'M 410 115 L 555 215'],
-          landmarks: [
-            { id: 'arrakeen', name: 'Arrakeen', x: 410, y: 115, type: 'Imperial Capital', color: '#F5C518', movies: ['Dune (2021)', 'Dune: Part Two'], desc: 'Fortified residency city of House Atreides beneath the Shield Wall.' },
-            { id: 'shield-wall', name: 'The Shield Wall', x: 315, y: 205, type: 'Mountain Barrier', color: '#f97316', movies: ['Dune: Part Two'], desc: 'Natural mountain ring protecting the northern basin from Coriolis storms.' },
-            { id: 'sietch-tabr', name: 'Sietch Tabr', x: 195, y: 280, type: 'Fremen Stronghold', color: '#38bdf8', movies: ['Dune: Part Two'], desc: 'Hidden desert cavern community led by Stilgar and Paul Muad\'Dib.' },
-            { id: 'deep-desert', name: 'Deep Desert (Erg)', x: 495, y: 345, type: 'Spice Territory', color: '#ef4444', movies: ['Dune (2021)', 'Dune: Part Two'], desc: 'Open sandworm domain rich in melange spice.' },
-            { id: 'carthag', name: 'Carthag', x: 555, y: 215, type: 'Harkonnen Hub', color: '#a855f7', movies: ['Dune (2021)'], desc: 'Former Harkonnen administrative city.' }
-          ]
-        }
+      // ==================== PHASE 7: CINEMA PASSPORT ENGINE (v121) ====================
+      const PASSPORT_CACHE_KEY = 'abs_cinema_passport_cache_v121';
+      const PASSPORT_COUNTRIES = {
+        US: { name: 'United States', flag: '🇺🇸', industry: 'Hollywood & US Indie', lat: 37.0902, lng: -95.7129 },
+        IN: { name: 'India', flag: '🇮🇳', industry: 'Indian Cinema (Bollywood / South)', lat: 20.5937, lng: 78.9629 },
+        JP: { name: 'Japan', flag: '🇯🇵', industry: 'Anime & Japanese Cinema', lat: 36.2048, lng: 138.2529 },
+        GB: { name: 'United Kingdom', flag: '🇬🇧', industry: 'British Cinema & TV', lat: 55.3781, lng: -3.4360 },
+        KR: { name: 'South Korea', flag: '🇰🇷', industry: 'K-Cinema & K-Drama', lat: 35.9078, lng: 127.7669 },
+        FR: { name: 'France', flag: '🇫🇷', industry: 'French Cinema', lat: 46.2276, lng: 2.2137 },
+        DE: { name: 'Germany', flag: '🇩🇪', industry: 'German Cinema', lat: 51.1657, lng: 10.4515 },
+        IT: { name: 'Italy', flag: '🇮🇹', industry: 'Italian Cinema', lat: 41.8719, lng: 12.5674 },
+        ES: { name: 'Spain', flag: '🇪🇸', industry: 'Spanish Cinema', lat: 40.4637, lng: -3.7492 },
+        CA: { name: 'Canada', flag: '🇨🇦', industry: 'Canadian Cinema', lat: 56.1304, lng: -106.3468 },
+        AU: { name: 'Australia', flag: '🇦🇺', industry: 'Australian Cinema', lat: -25.2744, lng: 133.7751 },
+        CN: { name: 'China', flag: '🇨🇳', industry: 'Chinese Cinema', lat: 35.8617, lng: 104.1954 },
+        HK: { name: 'Hong Kong', flag: '🇭🇰', industry: 'Hong Kong Action', lat: 22.3193, lng: 114.1694 },
+        TW: { name: 'Taiwan', flag: '🇹🇼', industry: 'Taiwanese Cinema', lat: 23.6978, lng: 120.9605 },
+        MX: { name: 'Mexico', flag: '🇲🇽', industry: 'Mexican Cinema', lat: 23.6345, lng: -102.5528 },
+        BR: { name: 'Brazil', flag: '🇧🇷', industry: 'Brazilian Cinema', lat: -14.2350, lng: -51.9253 },
+        SE: { name: 'Sweden', flag: '🇸🇪', industry: 'Nordic Cinema', lat: 60.1282, lng: 18.6435 },
+        DK: { name: 'Denmark', flag: '🇩🇰', industry: 'Danish Cinema', lat: 56.2639, lng: 9.5018 },
+        NO: { name: 'Norway', flag: '🇳🇴', industry: 'Norwegian Cinema', lat: 60.4720, lng: 8.4689 },
+        IR: { name: 'Iran', flag: '🇮🇷', industry: 'Iranian Cinema', lat: 32.4279, lng: 53.6880 },
+        NZ: { name: 'New Zealand', flag: '🇳🇿', industry: 'New Zealand Cinema', lat: -40.9006, lng: 174.8860 },
+        IE: { name: 'Ireland', flag: '🇮🇪', industry: 'Irish Cinema', lat: 53.1424, lng: -7.6921 },
+        RU: { name: 'Russia', flag: '🇷🇺', industry: 'Russian Cinema', lat: 61.5240, lng: 105.3188 },
+        TH: { name: 'Thailand', flag: '🇹🇭', industry: 'Thai Cinema', lat: 15.8700, lng: 100.9925 },
+        ID: { name: 'Indonesia', flag: '🇮🇩', industry: 'Indonesian Action', lat: -0.7893, lng: 113.9213 },
+        TR: { name: 'Turkey', flag: '🇹🇷', industry: 'Turkish Cinema', lat: 38.9637, lng: 35.2433 },
+        AR: { name: 'Argentina', flag: '🇦🇷', industry: 'Argentine Cinema', lat: -38.4161, lng: -63.6167 },
+        PL: { name: 'Poland', flag: '🇵🇱', industry: 'Polish Cinema', lat: 51.9194, lng: 19.1451 },
+        NL: { name: 'Netherlands', flag: '🇳🇱', industry: 'Dutch Cinema', lat: 52.1326, lng: 5.2913 },
+        BE: { name: 'Belgium', flag: '🇧🇪', industry: 'Belgian Cinema', lat: 50.5039, lng: 4.4699 }
       };
 
-      const atlasState = {
-        mode: 'real',
-        category: 'all',
+      const PASSPORT_LANG_TO_CC = {
+        hi: 'IN', ta: 'IN', te: 'IN', ml: 'IN', kn: 'IN', mr: 'IN', bn: 'IN', pa: 'IN',
+        ja: 'JP', ko: 'KR', fr: 'FR', de: 'DE', it: 'IT', es: 'ES', zh: 'CN', cn: 'HK',
+        sv: 'SE', da: 'DK', no: 'NO', fa: 'IR', ru: 'RU', th: 'TH', id: 'ID', tr: 'TR', pt: 'BR', pl: 'PL', nl: 'NL'
+      };
+
+      const passportState = {
+        scope: 'watched', // 'watched' | 'all'
         tileStyle: 'dark',
-        query: '',
-        selectedRealId: 'skellig-michael',
-        ficWorldId: 'gotham',
-        selectedFicId: 'wayne-tower',
-        customLocations: [],
+        selectedCode: 'US',
+        countryCache: {}, // { [tmdbKey]: ['US', ...] }
+        recsCache: {},    // { [code]: [tmdbMovie...] }
         map: null,
         tileLayer: null,
-        markersLayer: null
+        markersLayer: null,
+        syncing: false
       };
 
-      function loadAtlasCustomLocations() {
+      function loadPassportCache() {
         try {
-          const raw = localStorage.getItem(ATLAS_CUSTOM_KEY);
-          const arr = raw ? JSON.parse(raw) : [];
-          atlasState.customLocations = Array.isArray(arr) ? arr : [];
-        } catch (e) { atlasState.customLocations = []; }
+          const raw = localStorage.getItem(PASSPORT_CACHE_KEY);
+          passportState.countryCache = raw ? JSON.parse(raw) : {};
+        } catch (e) { passportState.countryCache = {}; }
       }
 
-      function saveAtlasCustomLocations() {
+      function savePassportCache() {
         try {
-          localStorage.setItem(ATLAS_CUSTOM_KEY, JSON.stringify(atlasState.customLocations.slice(0, 30)));
+          localStorage.setItem(PASSPORT_CACHE_KEY, JSON.stringify(passportState.countryCache));
         } catch (e) {}
       }
 
-      function getAllRealAtlasLocations() {
-        return [...ATLAS_REAL_LOCATIONS, ...atlasState.customLocations];
-      }
-
-      function getFilteredRealAtlasLocations() {
-        const q = (atlasState.query || '').trim().toLowerCase();
-        return getAllRealAtlasLocations().filter(loc => {
-          if (atlasState.category !== 'all' && loc.category !== atlasState.category) return false;
-          if (!q) return true;
-          const hay = `${loc.name} ${loc.country} ${(loc.movies || []).join(' ')} ${loc.summary}`.toLowerCase();
-          return hay.includes(q);
-        });
-      }
-
-      function atlasCategoryColor(cat, isAi) {
-        if (isAi) return '#a855f7';
-        if (cat === 'historical') return '#F5C518';
-        if (cat === 'scientific') return '#22d3ee';
-        return '#e50914';
-      }
-
-      function atlasCategoryEmoji(cat, isAi) {
-        if (isAi) return '✨';
-        if (cat === 'historical') return '🏛️';
-        if (cat === 'scientific') return '🔭';
-        return '🎬';
-      }
-
-      function renderAtlasCategoryPills() {
-        const host = document.getElementById('atlasCategoryPills');
-        if (!host) return;
-        const cats = [
-          { id: 'all', label: '🌐 All Real Locations' },
-          { id: 'filming', label: '🎬 Filming' },
-          { id: 'historical', label: '🏛️ Historical' },
-          { id: 'scientific', label: '🔭 Scientific & Space' }
-        ];
-        host.innerHTML = cats.map(c => {
-          const active = atlasState.category === c.id;
-          return `<button type="button" data-atlas-cat="${c.id}" class="px-3 py-1.5 rounded-full text-[11px] font-bold transition ${active ? 'bg-cinema-red text-white' : 'bg-white/5 border border-white/10 text-zinc-300 hover:text-white'}">${c.label}</button>`;
-        }).join('');
-        host.querySelectorAll('[data-atlas-cat]').forEach(btn => {
-          btn.onclick = () => {
-            atlasState.category = btn.getAttribute('data-atlas-cat');
-            renderAtlasView();
-          };
-        });
-      }
-
-
-      function applyAtlasTileStyle(mapEl) {
-        if (!atlasState.map || typeof window.L === 'undefined') return;
-        const el = mapEl || document.getElementById('atlasLeafletMap');
-        if (el) el.classList.toggle('atlas-dark-tiles', atlasState.tileStyle === 'dark');
-        if (atlasState.tileLayer) {
-          try { atlasState.map.removeLayer(atlasState.tileLayer); } catch (e) {}
+      function inferItemCountryCodes(item) {
+        if (!item) return [];
+        const ck = item.tmdbId ? `${item.type === 'series' || item.type === 'anime' ? 'tv' : 'movie'}_${item.tmdbId}` : '';
+        if (ck && Array.isArray(passportState.countryCache[ck]) && passportState.countryCache[ck].length) {
+          return passportState.countryCache[ck].filter(c => PASSPORT_COUNTRIES[c]);
         }
-        if (atlasState.tileStyle === 'satellite') {
-          atlasState.tileLayer = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            attribution: 'Tiles &copy; Esri',
-            maxZoom: 18
-          }).addTo(atlasState.map);
-        } else {
-          atlasState.tileLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        if (Array.isArray(item.origin_country) && item.origin_country.length) {
+          const valid = item.origin_country.filter(c => PASSPORT_COUNTRIES[c]);
+          if (valid.length) return valid;
+        }
+        if (Array.isArray(item.production_countries) && item.production_countries.length) {
+          const valid = item.production_countries.map(p => p.iso_3166_1 || p).filter(c => PASSPORT_COUNTRIES[c]);
+          if (valid.length) return valid;
+        }
+        if (item.type === 'anime') return ['JP'];
+        const lang = String(item.original_language || item.language || '').toLowerCase().slice(0, 2);
+        if (PASSPORT_LANG_TO_CC[lang]) return [PASSPORT_LANG_TO_CC[lang]];
+        if (lang === 'en') return ['US'];
+        return [];
+      }
+
+      function buildPassportStats() {
+        const pool = passportState.scope === 'watched'
+          ? state.vault.filter(v => v.status === 'watched')
+          : state.vault;
+
+        const byCode = {};
+        let stampedTitles = 0;
+
+        pool.forEach(item => {
+          const codes = inferItemCountryCodes(item);
+          if (codes.length) stampedTitles++;
+          codes.forEach(code => {
+            if (!PASSPORT_COUNTRIES[code]) return;
+            if (!byCode[code]) byCode[code] = { code, meta: PASSPORT_COUNTRIES[code], items: [], ratingSum: 0, ratingCount: 0, genres: {} };
+            byCode[code].items.push(item);
+            const r = Number(item.userRating || item.rating || 0);
+            if (r > 0) { byCode[code].ratingSum += r; byCode[code].ratingCount++; }
+            const gList = Array.isArray(item.genres) ? item.genres : (item.genre ? [item.genre] : []);
+            gList.forEach(g => {
+              const gn = typeof g === 'string' ? g : (g?.name || '');
+              if (gn) byCode[code].genres[gn] = (byCode[code].genres[gn] || 0) + 1;
+            });
+          });
+        });
+
+        const countries = Object.values(byCode).sort((a, b) => b.items.length - a.items.length);
+        return { pool, countries, byCode, stampedTitles };
+      }
+
+      async function syncPassportTmdbCountries(silent = false) {
+        if (!state.tmdbKey) {
+          if (!silent && typeof showToast === 'function') showToast('Add your TMDB key in Settings to sync country metadata.');
+          return;
+        }
+        if (passportState.syncing) return;
+        passportState.syncing = true;
+        const btn = document.getElementById('passportSyncBtn');
+        const orig = btn ? btn.textContent : '';
+        if (btn && !silent) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+
+        try {
+          const candidates = state.vault.filter(v => {
+            if (!v.tmdbId) return false;
+            const ck = `${v.type === 'series' || v.type === 'anime' ? 'tv' : 'movie'}_${v.tmdbId}`;
+            return !Array.isArray(passportState.countryCache[ck]);
+          }).slice(0, 20);
+
+          let updated = 0;
+          for (const item of candidates) {
+            const mediaType = (item.type === 'series' || item.type === 'anime') ? 'tv' : 'movie';
+            const ck = `${mediaType}_${item.tmdbId}`;
+            try {
+              const res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${item.tmdbId}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+              if (res.ok) {
+                const data = await res.json();
+                let codes = [];
+                if (Array.isArray(data.origin_country) && data.origin_country.length) codes = data.origin_country;
+                else if (Array.isArray(data.production_countries) && data.production_countries.length) codes = data.production_countries.map(c => c.iso_3166_1);
+                if (codes.length) {
+                  passportState.countryCache[ck] = codes;
+                  updated++;
+                } else {
+                  passportState.countryCache[ck] = [];
+                }
+              }
+            } catch (_) {}
+          }
+          if (updated > 0) {
+            savePassportCache();
+            renderPassportView();
+          }
+          if (!silent && typeof showToast === 'function') {
+            showToast(updated > 0 ? `Synced ${updated} title(s) from TMDB!` : 'All recent Vault titles are already synced.');
+          }
+        } finally {
+          passportState.syncing = false;
+          if (btn) { btn.disabled = false; btn.textContent = orig; }
+        }
+      }
+
+      async function loadPassportCountryRecs(code) {
+        if (!state.tmdbKey || passportState.recsCache[code]) return;
+        try {
+          const url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(state.tmdbKey)}&with_origin_country=${encodeURIComponent(code)}&sort_by=vote_average.desc&vote_count.gte=150&page=1`;
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const data = await res.json();
+          const vaultTitles = new Set(state.vault.map(v => String(v.title || '').toLowerCase()));
+          const recs = (data.results || []).filter(m => m.title && !vaultTitles.has(m.title.toLowerCase())).slice(0, 4);
+          passportState.recsCache[code] = recs;
+          if (passportState.selectedCode === code && state.activeView === 'passport') {
+            renderPassportInspector();
+          }
+        } catch (_) {}
+      }
+
+      function applyPassportTileStyle() {
+        if (!passportState.map || typeof window.L === 'undefined') return;
+        const el = document.getElementById('passportLeafletMap');
+        if (el) el.classList.toggle('passport-dark-tiles', passportState.tileStyle === 'dark');
+        if (!passportState.tileLayer) {
+          passportState.tileLayer = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors',
-            maxZoom: 19
-          }).addTo(atlasState.map);
+            maxZoom: 18
+          }).addTo(passportState.map);
         }
-        document.querySelectorAll('[data-atlas-style]').forEach(btn => {
-          const active = btn.getAttribute('data-atlas-style') === atlasState.tileStyle;
+        document.querySelectorAll('[data-passport-style]').forEach(btn => {
+          const active = btn.getAttribute('data-passport-style') === passportState.tileStyle;
           btn.className = active
             ? 'px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-cinema-gold text-black'
             : 'px-2.5 py-1 rounded-full text-[11px] font-bold transition text-zinc-300 hover:text-white';
         });
       }
 
-      function initOrUpdateLeafletMap(items) {
-        const mapEl = document.getElementById('atlasLeafletMap');
-        const fbEl = document.getElementById('atlasLeafletFallback');
+      function renderPassportMap(countries) {
+        const mapEl = document.getElementById('passportLeafletMap');
+        const fbEl = document.getElementById('passportMapFallback');
         if (!mapEl) return;
 
         if (typeof window.L === 'undefined') {
           if (fbEl) {
             fbEl.classList.remove('hidden');
-            fbEl.innerHTML = 'OpenStreetMap tiles require an active internet connection (Leaflet library unavailable offline). You can still browse and inspect every location from the list on the right.';
+            fbEl.textContent = 'Interactive map tiles require an internet connection. Your Passport Stamp Book below still works offline.';
           }
           return;
         }
         if (fbEl) fbEl.classList.add('hidden');
 
-        if (!atlasState.map) {
-          atlasState.map = window.L.map(mapEl, { zoomControl: true, minZoom: 2, worldCopyJump: true }).setView([22, 10], 2);
-          atlasState.markersLayer = window.L.layerGroup().addTo(atlasState.map);
+        if (!passportState.map) {
+          passportState.map = window.L.map(mapEl, { zoomControl: true, minZoom: 2, worldCopyJump: true }).setView([22, 10], 2);
+          passportState.markersLayer = window.L.layerGroup().addTo(passportState.map);
         }
-        applyAtlasTileStyle(mapEl);
+        applyPassportTileStyle();
+        passportState.markersLayer.clearLayers();
 
-        atlasState.markersLayer.clearLayers();
-        items.forEach(loc => {
-          const isAi = !loc.verified;
-          const color = atlasCategoryColor(loc.category, isAi);
-          const emoji = atlasCategoryEmoji(loc.category, isAi);
+        countries.forEach(c => {
+          const isSel = c.code === passportState.selectedCode;
           const icon = window.L.divIcon({
             className: '',
-            html: `<div class="atlas-custom-pin" style="background:${color};">${emoji}</div>`,
-            iconSize: [28, 28],
-            iconAnchor: [14, 14]
+            html: `<div class="passport-stamp-pin ${isSel ? 'is-selected' : ''}">${c.meta.flag} <span>${c.items.length}</span></div>`,
+            iconSize: [52, 26],
+            iconAnchor: [26, 13]
           });
-          const marker = window.L.marker([loc.lat, loc.lng], { icon });
-          marker.bindPopup(`
-            <div style="min-width:190px;font-family:inherit;">
-              <div style="font-size:10px;font-weight:800;color:${color};text-transform:uppercase;">${isAi ? '✨ AI Researched' : '✓ Verified Location'}</div>
-              <div style="font-size:13px;font-weight:800;color:#fff;margin-top:2px;">${escHtml(loc.name)}</div>
-              <div style="font-size:11px;color:#a1a1aa;">${escHtml(loc.country)}</div>
-              <div style="font-size:11px;color:#f5c518;margin-top:4px;">${escHtml((loc.movies || []).slice(0, 2).join(', '))}</div>
-            </div>
-          `);
+          const marker = window.L.marker([c.meta.lat, c.meta.lng], { icon });
           marker.on('click', () => {
-            atlasState.selectedRealId = loc.id;
-            renderAtlasInspector();
-            renderAtlasQuickList(items);
+            passportState.selectedCode = c.code;
+            renderPassportMap(countries);
+            renderPassportInspector();
+            renderPassportStamps(countries);
           });
-          marker.addTo(atlasState.markersLayer);
+          marker.addTo(passportState.markersLayer);
         });
 
         setTimeout(() => {
-          try { atlasState.map.invalidateSize(true); } catch (e) {}
-        }, 180);
+          try { passportState.map.invalidateSize(true); } catch (_) {}
+        }, 160);
       }
 
-      function focusRealLocationOnMap(loc) {
-        atlasState.selectedRealId = loc.id;
-        if (atlasState.map && typeof loc.lat === 'number' && typeof loc.lng === 'number') {
-          atlasState.map.flyTo([loc.lat, loc.lng], 8, { duration: 0.9 });
+      function renderPassportInspector() {
+        const host = document.getElementById('passportInspector');
+        if (!host) return;
+        const { byCode } = buildPassportStats();
+        const code = passportState.selectedCode;
+        const meta = PASSPORT_COUNTRIES[code];
+        const entry = byCode[code];
+
+        if (!meta) {
+          host.innerHTML = '<div class="text-xs text-zinc-400">Select a country stamp to inspect.</div>';
+          return;
         }
-        renderAtlasInspector();
-        renderAtlasQuickList(getFilteredRealAtlasLocations());
-      }
 
-      function renderAtlasFictionalMap() {
-        const pillsHost = document.getElementById('atlasFicWorldPills');
-        const svg = document.getElementById('atlasFictionalSvg');
-        const countEl = document.getElementById('atlasFicCountLabel');
-        if (!pillsHost || !svg) return;
-
-        const worlds = Object.values(ATLAS_FICTIONAL_WORLDS);
-        pillsHost.innerHTML = worlds.map(w => {
-          const active = w.id === atlasState.ficWorldId;
-          return `<button type="button" data-fic-world="${w.id}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${active ? 'bg-purple-600 text-white shadow' : 'bg-white/5 border border-white/10 text-zinc-300 hover:text-white'}">${w.label}</button>`;
-        }).join('');
-        pillsHost.querySelectorAll('[data-fic-world]').forEach(btn => {
-          btn.onclick = () => {
-            atlasState.ficWorldId = btn.getAttribute('data-fic-world');
-            const w = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId];
-            atlasState.selectedFicId = w.landmarks[0].id;
-            renderAtlasView();
-          };
-        });
-
-        const world = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId] || ATLAS_FICTIONAL_WORLDS.gotham;
-        if (!world.landmarks.some(l => l.id === atlasState.selectedFicId)) {
-          atlasState.selectedFicId = world.landmarks[0].id;
+        if (state.tmdbKey && !passportState.recsCache[code]) {
+          loadPassportCountryRecs(code);
         }
-        if (countEl) countEl.textContent = `${world.landmarks.length} Canon Landmarks`;
 
-        let gridLines = '';
-        for (let x = 80; x < 800; x += 80) gridLines += `<line x1="${x}" y1="0" x2="${x}" y2="470" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>`;
-        for (let y = 70; y < 470; y += 70) gridLines += `<line x1="0" y1="${y}" x2="800" y2="${y}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>`;
+        const avg = entry && entry.ratingCount ? (entry.ratingSum / entry.ratingCount).toFixed(1) : '—';
+        const topGenre = entry && Object.keys(entry.genres).length
+          ? Object.entries(entry.genres).sort((a, b) => b[1] - a[1])[0][0]
+          : 'Mixed';
 
-        const water = world.waterPath ? `<path d="${world.waterPath}" fill="rgba(56,189,248,0.10)" stroke="rgba(56,189,248,0.25)" stroke-width="1.5"/>` : '';
-        const roads = (world.roads || []).map(d => `<path d="${d}" fill="none" stroke="rgba(245,197,24,0.22)" stroke-width="2" stroke-dasharray="5 5"/>`).join('');
+        const watchedListHtml = entry
+          ? entry.items.slice(0, 8).map(it => `
+              <button type="button" data-pass-item="${escHtml(it.id)}" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-cinema-gold/15 border border-white/10 flex items-center justify-between gap-2 transition">
+                <span class="text-xs font-bold text-white truncate">${escHtml(it.title)}</span>
+                <span class="text-[11px] font-bold text-cinema-gold shrink-0">${it.userRating || it.rating ? '★ ' + (it.userRating || it.rating) : escHtml(it.type || '')}</span>
+              </button>
+            `).join('')
+          : `<div class="text-xs text-zinc-400 p-2.5 rounded-xl bg-white/[0.03] border border-white/10">You haven't stamped <strong>${escHtml(meta.name)}</strong> yet — check the top picks below to start!</div>`;
 
-        const nodes = world.landmarks.map(lm => {
-          const sel = lm.id === atlasState.selectedFicId;
-          return `
-            <g class="atlas-fic-node" data-fic-lm="${lm.id}">
-              ${sel ? `<circle cx="${lm.x}" cy="${lm.y}" r="24" fill="${lm.color}22" stroke="${lm.color}" stroke-width="2"/>` : ''}
-              <circle cx="${lm.x}" cy="${lm.y}" r="${sel ? 13 : 10}" fill="${lm.color}" stroke="#fff" stroke-width="${sel ? 2.5 : 1.5}"/>
-              <rect x="${lm.x - 64}" y="${lm.y + 16}" width="128" height="20" rx="10" fill="rgba(9,9,15,0.88)" stroke="${sel ? lm.color : 'rgba(255,255,255,0.15)'}" stroke-width="1"/>
-              <text x="${lm.x}" y="${lm.y + 29}" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">${escHtml(lm.name)}</text>
-            </g>
-          `;
-        }).join('');
+        const recs = passportState.recsCache[code] || [];
+        const recsHtml = recs.length
+          ? recs.map(r => `
+              <button type="button" data-pass-search="${escHtml(r.title)}" class="w-full text-left px-3 py-2 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/25 flex items-center justify-between gap-2 transition">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${escHtml(r.title)}</div>
+                  <div class="text-[10px] text-zinc-400">${(r.release_date || '').slice(0, 4)} • ★ ${Number(r.vote_average || 0).toFixed(1)}</div>
+                </div>
+                <span class="text-[10px] font-black text-purple-300 shrink-0">Explore →</span>
+              </button>
+            `).join('')
+          : `<div class="text-[11px] text-zinc-500">${state.tmdbKey ? 'Loading top TMDB picks...' : 'Connect TMDB in Settings to see unwatched recommendations.'}</div>`;
 
-        svg.innerHTML = `
-          <defs>
-            <linearGradient id="atlasFicBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${world.bgGradient[0]}"/>
-              <stop offset="100%" stop-color="${world.bgGradient[1]}"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="470" fill="url(#atlasFicBg)"/>
-          ${gridLines}
-          ${water}
-          ${roads}
-          <text x="20" y="30" fill="rgba(255,255,255,0.75)" font-size="13" font-weight="800">${escHtml(world.label)} — ${escHtml(world.universe)}</text>
-          ${nodes}
+        host.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-black ${entry ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-zinc-500/20 text-zinc-300 border border-white/15'}">${entry ? '✓ STAMPED IN PASSPORT' : '🧭 UNVISITED REGION'}</span>
+            <span class="text-xs font-bold text-zinc-400">${escHtml(meta.industry)}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-4xl">${meta.flag}</div>
+            <div>
+              <h2 class="text-xl font-black text-white">${escHtml(meta.name)}</h2>
+              <div class="text-xs text-cinema-gold font-bold">${entry ? `${entry.items.length} title(s) • Avg ★ ${avg} • Top: ${escHtml(topGenre)}` : '0 titles watched so far'}</div>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-black uppercase tracking-wider text-zinc-400">Your Titles From ${escHtml(meta.name)}</div>
+            <div class="space-y-1.5 max-h-44 overflow-y-auto pr-1">${watchedListHtml}</div>
+          </div>
+          <div class="space-y-1.5 pt-2 border-t border-white/10">
+            <div class="text-[10px] font-black uppercase tracking-wider text-purple-300">✨ Top Unwatched From ${escHtml(meta.name)}</div>
+            <div class="space-y-1.5">${recsHtml}</div>
+          </div>
         `;
 
-        svg.querySelectorAll('[data-fic-lm]').forEach(g => {
-          g.onclick = () => {
-            atlasState.selectedFicId = g.getAttribute('data-fic-lm');
-            renderAtlasFictionalMap();
-            renderAtlasInspector();
-            renderAtlasQuickList(world.landmarks);
+        host.querySelectorAll('[data-pass-item]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-pass-item');
+            if (typeof openDetailModal === 'function') openDetailModal(id);
+          };
+        });
+        host.querySelectorAll('[data-pass-search]').forEach(btn => {
+          btn.onclick = () => {
+            const q = btn.getAttribute('data-pass-search');
+            if (typeof openUniversalSearchWithQuery === 'function') openUniversalSearchWithQuery(q);
           };
         });
       }
 
-      function renderAtlasInspector() {
-        const host = document.getElementById('atlasInspector');
-        if (!host) return;
+      function renderPassportStamps(countries) {
+        const grid = document.getElementById('passportStampsGrid');
+        const cntEl = document.getElementById('passportStampCountLabel');
+        const unvEl = document.getElementById('passportUnvisitedRow');
+        if (!grid) return;
 
-        if (atlasState.mode === 'real') {
-          const filtered = getFilteredRealAtlasLocations();
-          if (!filtered.length) {
-            host.innerHTML = `
-              <div class="space-y-3">
-                <div class="text-xs font-black uppercase tracking-wider text-amber-300">No Curated Match for "${escHtml(atlasState.query)}"</div>
-                <p class="text-xs text-zinc-300 leading-relaxed">This title isn't in the 18 pre-loaded landmarks yet. Click below to research &amp; pin its real-world filming locations on the map.</p>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" id="atlasInspAiBtn" class="px-3.5 py-2 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition">✨ AI Pin "${escHtml(atlasState.query)}"</button>
-                  <button type="button" id="atlasInspResetBtn" class="px-3.5 py-2 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/15 transition">🌐 Show All</button>
-                </div>
-              </div>
-            `;
-            host.querySelector('#atlasInspAiBtn')?.addEventListener('click', handleAtlasAiPin);
-            host.querySelector('#atlasInspResetBtn')?.addEventListener('click', () => {
-              document.getElementById('atlasResetWorldBtn')?.click();
-            });
-            return;
-          }
-          const loc = filtered.find(l => l.id === atlasState.selectedRealId) || filtered[0];
-          if (!loc) {
-            host.innerHTML = '<div class="text-xs text-zinc-400">No location selected.</div>';
-            return;
-          }
-          const isAi = !loc.verified;
-          const badge = isAi
-            ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-purple-500/20 text-purple-300 border border-purple-400/30">✨ AI Researched (Verify)</span>'
-            : '<span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">✓ Verified Real-World Location</span>';
+        if (cntEl) cntEl.textContent = `${countries.length} Country Stamp${countries.length === 1 ? '' : 's'} Unlocked`;
 
-          const moviesHtml = (loc.movies || []).map(m => `<button type="button" data-atlas-search-q="${escHtml(m)}" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-cinema-gold/20 border border-white/10 text-[11px] font-bold text-zinc-200 transition">${escHtml(m)}</button>`).join('');
-
-          host.innerHTML = `
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              ${badge}
-              <span class="text-[11px] font-mono text-zinc-400">${Number(loc.lat).toFixed(4)}, ${Number(loc.lng).toFixed(4)}</span>
-            </div>
-            <div>
-              <h2 class="text-xl font-black text-white">${escHtml(loc.name)}</h2>
-              <div class="text-xs text-cinema-gold font-bold mt-0.5">${escHtml(loc.country)}</div>
-            </div>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escHtml(loc.summary)}</p>
-            <div>
-              <div class="text-[10px] font-black uppercase tracking-wider text-zinc-500 mb-1.5">Featured Films &amp; Series</div>
-              <div class="flex flex-wrap gap-1.5">${moviesHtml || '<span class="text-xs text-zinc-500">N/A</span>'}</div>
-            </div>
-            <div class="pt-2 border-t border-white/10 flex flex-wrap gap-2">
-              <button type="button" id="atlasOpenWikiBtn" class="px-3 py-2 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition">📚 Encyclopedia</button>
-              <button type="button" id="atlasOpenSearchBtn" class="px-3 py-2 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/15 transition">🔎 Universal Search</button>
-              <a href="https://www.google.com/maps?q=${encodeURIComponent(loc.lat + ',' + loc.lng)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-zinc-200 text-xs font-bold hover:text-white transition">🌍 Google Maps ↗</a>
-            </div>
-          `;
-
-          host.querySelector('#atlasOpenWikiBtn')?.addEventListener('click', () => {
-            if (typeof openWikiSubject === 'function') openWikiSubject(loc.wikiSubject || loc.name);
-          });
-          host.querySelector('#atlasOpenSearchBtn')?.addEventListener('click', () => {
-            if (typeof openSearchWithQuery === 'function') openSearchWithQuery(loc.name);
-          });
-          host.querySelectorAll('[data-atlas-search-q]').forEach(b => {
-            b.addEventListener('click', () => {
-              if (typeof openSearchWithQuery === 'function') openSearchWithQuery(b.getAttribute('data-atlas-search-q'));
-            });
-          });
+        if (!countries.length) {
+          grid.innerHTML = '<div class="col-span-full text-xs text-zinc-400 p-3">Add or mark movies as watched in your Vault to unlock country stamps!</div>';
         } else {
-          const world = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId] || ATLAS_FICTIONAL_WORLDS.gotham;
-          const lm = world.landmarks.find(l => l.id === atlasState.selectedFicId) || world.landmarks[0];
-          const moviesHtml = (lm.movies || []).map(m => `<button type="button" data-atlas-search-q="${escHtml(m)}" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-purple-500/20 border border-white/10 text-[11px] font-bold text-zinc-200 transition">${escHtml(m)}</button>`).join('');
-
-          host.innerHTML = `
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-purple-500/20 text-purple-300 border border-purple-400/30">✨ Fictional Canon Landmark</span>
-              <span class="text-[11px] font-bold text-zinc-400">${escHtml(lm.type)}</span>
-            </div>
-            <div>
-              <h2 class="text-xl font-black text-white">${escHtml(lm.name)}</h2>
-              <div class="text-xs text-purple-300 font-bold mt-0.5">${escHtml(world.universe)}</div>
-            </div>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escHtml(lm.desc)}</p>
-            <div>
-              <div class="text-[10px] font-black uppercase tracking-wider text-zinc-500 mb-1.5">Key Appearances</div>
-              <div class="flex flex-wrap gap-1.5">${moviesHtml}</div>
-            </div>
-            <div class="pt-2 border-t border-white/10 flex flex-wrap gap-2">
-              <button type="button" id="atlasOpenWikiBtn" class="px-3 py-2 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition">📚 Encyclopedia</button>
-              <button type="button" id="atlasOpenSearchBtn" class="px-3 py-2 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/15 transition">🔎 Universal Search</button>
-              <button type="button" id="atlasOpenRelBtn" class="px-3 py-2 rounded-xl bg-purple-600/30 border border-purple-400/40 text-purple-200 text-xs font-bold hover:bg-purple-600/45 transition">🕸️ Relationships</button>
-            </div>
-          `;
-
-          host.querySelector('#atlasOpenWikiBtn')?.addEventListener('click', () => {
-            if (typeof openWikiSubject === 'function') openWikiSubject(lm.name);
-          });
-          host.querySelector('#atlasOpenSearchBtn')?.addEventListener('click', () => {
-            if (typeof openSearchWithQuery === 'function') openSearchWithQuery(lm.name);
-          });
-          host.querySelector('#atlasOpenRelBtn')?.addEventListener('click', () => {
-            if (typeof switchView === 'function') switchView('relations');
-          });
-          host.querySelectorAll('[data-atlas-search-q]').forEach(b => {
-            b.addEventListener('click', () => {
-              if (typeof openSearchWithQuery === 'function') openSearchWithQuery(b.getAttribute('data-atlas-search-q'));
-            });
-          });
-        }
-      }
-
-      function renderAtlasQuickList(items) {
-        const listEl = document.getElementById('atlasQuickList');
-        const headEl = document.getElementById('atlasListHeading');
-        if (!listEl) return;
-
-        if (atlasState.mode === 'real') {
-          if (headEl) headEl.textContent = `Real-World Locations (${items.length})`;
-          if (!items.length) {
-            listEl.innerHTML = '<div class="text-xs text-zinc-400 p-2">No curated match. Click <strong>✨ AI Pin Location</strong> to research &amp; pin this spot on the map.</div>';
-            return;
-          }
-          listEl.innerHTML = items.map(loc => {
-            const active = loc.id === atlasState.selectedRealId;
-            const emoji = atlasCategoryEmoji(loc.category, !loc.verified);
+          grid.innerHTML = countries.map(c => {
+            const sel = c.code === passportState.selectedCode;
+            const avg = c.ratingCount ? (c.ratingSum / c.ratingCount).toFixed(1) : '—';
             return `
-              <button type="button" data-atlas-pick="${escHtml(loc.id)}" class="w-full text-left p-2.5 rounded-2xl border transition flex items-center justify-between gap-2 ${active ? 'bg-cinema-gold/15 border-cinema-gold/50' : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.07]'}">
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-white truncate">${emoji} ${escHtml(loc.name)}</div>
-                  <div class="text-[11px] text-zinc-400 truncate">${escHtml(loc.country)} • ${escHtml((loc.movies || [])[0] || '')}</div>
+              <button type="button" data-stamp-code="${c.code}" class="passport-stamp-card text-left p-4 rounded-2xl border-2 transition ${sel ? 'bg-cinema-gold/15 border-cinema-gold' : 'bg-white/[0.03] border-white/15 hover:border-cinema-gold/50'}">
+                <div class="flex items-center justify-between">
+                  <span class="text-2xl">${c.meta.flag}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${c.items.length} watched</span>
                 </div>
-                <span class="text-[10px] font-bold text-cinema-gold shrink-0">Fly →</span>
+                <div class="text-sm font-black text-white mt-2">${escHtml(c.meta.name)}</div>
+                <div class="text-[11px] text-zinc-400 truncate">${escHtml(c.meta.industry)}</div>
+                <div class="text-[11px] font-bold text-cinema-gold mt-1.5">Avg ★ ${avg}</div>
               </button>
             `;
           }).join('');
-          listEl.querySelectorAll('[data-atlas-pick]').forEach(btn => {
+
+          grid.querySelectorAll('[data-stamp-code]').forEach(btn => {
             btn.onclick = () => {
-              const id = btn.getAttribute('data-atlas-pick');
-              const loc = items.find(l => l.id === id);
-              if (loc) focusRealLocationOnMap(loc);
+              const code = btn.getAttribute('data-stamp-code');
+              passportState.selectedCode = code;
+              const m = PASSPORT_COUNTRIES[code];
+              if (passportState.map && m) passportState.map.flyTo([m.lat, m.lng], 4, { duration: 0.7 });
+              renderPassportMap(countries);
+              renderPassportInspector();
+              renderPassportStamps(countries);
             };
           });
-        } else {
-          const world = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId] || ATLAS_FICTIONAL_WORLDS.gotham;
-          if (headEl) headEl.textContent = `${world.label} Landmarks (${world.landmarks.length})`;
-          listEl.innerHTML = world.landmarks.map(lm => {
-            const active = lm.id === atlasState.selectedFicId;
-            return `
-              <button type="button" data-fic-pick="${escHtml(lm.id)}" class="w-full text-left p-2.5 rounded-2xl border transition flex items-center justify-between gap-2 ${active ? 'bg-purple-500/20 border-purple-400/50' : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.07]'}">
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-white truncate">📍 ${escHtml(lm.name)}</div>
-                  <div class="text-[11px] text-zinc-400 truncate">${escHtml(lm.type)} • ${escHtml((lm.movies || [])[0] || '')}</div>
-                </div>
-                <span class="text-[10px] font-bold text-purple-300 shrink-0">Inspect</span>
-              </button>
-            `;
-          }).join('');
-          listEl.querySelectorAll('[data-fic-pick]').forEach(btn => {
+        }
+
+        if (unvEl) {
+          const visitedSet = new Set(countries.map(c => c.code));
+          const suggestions = ['KR', 'JP', 'IN', 'FR', 'GB', 'IT', 'DE', 'ES', 'MX', 'BR', 'IR', 'SE'].filter(c => !visitedSet.has(c)).slice(0, 8);
+          unvEl.innerHTML = suggestions.length
+            ? suggestions.map(code => {
+                const m = PASSPORT_COUNTRIES[code];
+                return `<button type="button" data-unv-code="${code}" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-purple-500/20 border border-white/10 text-xs font-bold text-zinc-200 transition">${m.flag} ${escHtml(m.name)}</button>`;
+              }).join('')
+            : '<span class="text-xs text-emerald-300 font-bold">🎉 You have explored all featured cinema regions!</span>';
+
+          unvEl.querySelectorAll('[data-unv-code]').forEach(btn => {
             btn.onclick = () => {
-              atlasState.selectedFicId = btn.getAttribute('data-fic-pick');
-              renderAtlasFictionalMap();
-              renderAtlasInspector();
-              renderAtlasQuickList(world.landmarks);
+              const code = btn.getAttribute('data-unv-code');
+              passportState.selectedCode = code;
+              const m = PASSPORT_COUNTRIES[code];
+              if (passportState.map && m) passportState.map.flyTo([m.lat, m.lng], 4, { duration: 0.7 });
+              renderPassportInspector();
             };
           });
         }
       }
 
-      async function handleAtlasAiPin() {
-        const input = document.getElementById('atlasSearchInput');
-        const btn = document.getElementById('atlasAiPinBtn');
-        const q = (input?.value || atlasState.query || '').trim();
-        if (!q) {
-          if (typeof showToast === 'function') showToast('Enter a movie, filming spot, or city first.');
-          return;
-        }
-        if (typeof callGeminiJSON !== 'function') {
-          if (typeof showToast === 'function') showToast('Gemini AI helper not configured.');
-          return;
-        }
-        const origText = btn ? btn.textContent : '';
-        if (btn) { btn.disabled = true; btn.textContent = '⏳ Pinning...'; }
-        try {
-          const prompt = `Identify up to 3 real-world filming, historical, or scientific locations matching "${q}". Return ONLY valid JSON with a "locations" array:
-{
-  "locations": [
-    {
-      "name": "Exact Place Name",
-      "country": "City/Region, Country",
-      "lat": 0.0,
-      "lng": 0.0,
-      "category": "filming",
-      "movies": ["Movie or Series 1"],
-      "summary": "2 concise factual sentences explaining its real-world significance and film/science connection.",
-      "wikiSubject": "Exact Wikipedia article title"
-    }
-  ]
-}`;
-          let rawList = [];
-          if (state.geminiApiKey) {
-            const res = await callGeminiJSON(prompt, true);
-            rawList = Array.isArray(res)
-              ? res
-              : (Array.isArray(res?.locations) ? res.locations : (res && res.lat != null ? [res] : []));
-          }
-          let valid = rawList.map(r => ({
-            ...r,
-            lat: Number(r?.lat),
-            lng: Number(r?.lng)
-          })).filter(r => r && Number.isFinite(r.lat) && Number.isFinite(r.lng) && r.name).slice(0, 3);
+      function renderPassportView() {
+        loadPassportCache();
+        const wBtn = document.getElementById('passportScopeWatchedBtn');
+        const aBtn = document.getElementById('passportScopeAllBtn');
+        const isWatched = passportState.scope === 'watched';
+        if (wBtn) wBtn.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${isWatched ? 'bg-cinema-red text-white' : 'text-zinc-300 hover:text-white'}`;
+        if (aBtn) aBtn.className = `px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${!isWatched ? 'bg-cinema-red text-white' : 'text-zinc-300 hover:text-white'}`;
 
-          // Keyless OpenStreetMap Nominatim fallback for cities/landmarks
-          if (!valid.length) {
-            try {
-              const nomRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=3&q=${encodeURIComponent(q)}`);
-              if (nomRes.ok) {
-                const nomArr = await nomRes.json();
-                valid = (Array.isArray(nomArr) ? nomArr : []).map(n => ({
-                  name: String(n.display_name || q).split(',')[0].trim(),
-                  country: String(n.display_name || '').split(',').slice(1, 3).join(',').trim() || 'Earth',
-                  lat: Number(n.lat),
-                  lng: Number(n.lon),
-                  category: 'filming',
-                  movies: [q],
-                  summary: `OpenStreetMap location match for "${q}" (${n.display_name}).`,
-                  wikiSubject: String(n.display_name || q).split(',')[0].trim()
-                })).filter(r => Number.isFinite(r.lat) && Number.isFinite(r.lng));
-              }
-            } catch (_) {}
-          }
-          if (valid.length) {
-            const added = valid.map((r, idx) => ({
-              id: 'ai-' + Date.now() + '-' + idx,
-              name: String(r.name),
-              country: String(r.country || 'Earth'),
-              lat: Number(r.lat),
-              lng: Number(r.lng),
-              category: ['filming', 'historical', 'scientific'].includes(r.category) ? r.category : 'filming',
-              verified: false,
-              movies: Array.isArray(r.movies) && r.movies.length ? r.movies.slice(0, 4) : [q],
-              summary: String(r.summary || ''),
-              wikiSubject: String(r.wikiSubject || r.name)
-            }));
-            const existingNames = new Set(added.map(a => a.name.toLowerCase()));
-            atlasState.customLocations = [...added, ...atlasState.customLocations.filter(x => !existingNames.has(x.name.toLowerCase()))].slice(0, 30);
-            saveAtlasCustomLocations();
-            atlasState.query = q;
-            atlasState.category = 'all';
-            renderAtlasView();
-            focusRealLocationOnMap(added[0]);
-          } else {
-            if (typeof showToast === 'function') showToast('Could not resolve coordinates for that query.');
-          }
-        } catch (err) {
-          if (typeof showToast === 'function') showToast('AI Pin failed: ' + (err?.message || 'Try again'));
-        } finally {
-          if (btn) { btn.disabled = false; btn.textContent = origText; }
+        const { pool, countries, stampedTitles } = buildPassportStats();
+        if (countries.length && !countries.some(c => c.code === passportState.selectedCode) && PASSPORT_COUNTRIES[passportState.selectedCode] === undefined) {
+          passportState.selectedCode = countries[0].code;
+        } else if (countries.length && !countries.some(c => c.code === passportState.selectedCode) && passportState.selectedCode === 'US') {
+          passportState.selectedCode = countries[0].code;
         }
+
+        const pct = Math.min(100, Math.round((countries.length / 195) * 100));
+        const topCountry = countries[0];
+        const statsHost = document.getElementById('passportStatsRow');
+        if (statsHost) {
+          statsHost.innerHTML = `
+            <div class="rounded-2xl p-3.5 bg-white/[0.03] border border-white/10">
+              <div class="text-[10px] font-black uppercase tracking-wider text-zinc-400">Countries Visited</div>
+              <div class="text-xl font-black text-white mt-0.5">${countries.length} <span class="text-xs font-bold text-zinc-400">/ 195</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/10 mt-2 overflow-hidden"><div class="h-full bg-cinema-gold" style="width:${pct}%"></div></div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white/[0.03] border border-white/10">
+              <div class="text-[10px] font-black uppercase tracking-wider text-zinc-400">Titles Stamped</div>
+              <div class="text-xl font-black text-white mt-0.5">${stampedTitles} <span class="text-xs font-bold text-zinc-400">/ ${pool.length}</span></div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white/[0.03] border border-white/10">
+              <div class="text-[10px] font-black uppercase tracking-wider text-zinc-400">Top Cinema Hub</div>
+              <div class="text-base font-black text-cinema-gold mt-1 truncate">${topCountry ? `${topCountry.meta.flag} ${escHtml(topCountry.meta.name)}` : '—'}</div>
+            </div>
+            <div class="rounded-2xl p-3.5 bg-white/[0.03] border border-white/10">
+              <div class="text-[10px] font-black uppercase tracking-wider text-zinc-400">World Coverage</div>
+              <div class="text-xl font-black text-emerald-400 mt-0.5">${pct}%</div>
+            </div>
+          `;
+        }
+
+        renderPassportMap(countries);
+        renderPassportInspector();
+        renderPassportStamps(countries);
       }
 
-      function renderAtlasView() {
-        loadAtlasCustomLocations();
-        const realBtn = document.getElementById('atlasModeRealBtn');
-        const ficBtn = document.getElementById('atlasModeFicBtn');
-        const realCtrls = document.getElementById('atlasRealControls');
-        const ficCtrls = document.getElementById('atlasFicControls');
-        const realWrap = document.getElementById('atlasRealMapWrap');
-        const ficWrap = document.getElementById('atlasFicMapWrap');
-
-        const isReal = atlasState.mode === 'real';
-        if (realBtn) realBtn.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${isReal ? 'bg-cinema-red text-white shadow' : 'text-zinc-300 hover:text-white'}`;
-        if (ficBtn) ficBtn.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${!isReal ? 'bg-purple-600 text-white shadow' : 'text-zinc-300 hover:text-white'}`;
-
-        realCtrls?.classList.toggle('hidden', !isReal);
-        ficCtrls?.classList.toggle('hidden', isReal);
-        realWrap?.classList.toggle('hidden', !isReal);
-        ficWrap?.classList.toggle('hidden', isReal);
-
-        if (isReal) {
-          renderAtlasCategoryPills();
-          const items = getFilteredRealAtlasLocations();
-          const cnt = document.getElementById('atlasRealCountLabel');
-          if (cnt) cnt.textContent = `${items.length} Location${items.length === 1 ? '' : 's'} Shown`;
-          if (items.length && !items.some(i => i.id === atlasState.selectedRealId)) {
-            atlasState.selectedRealId = items[0].id;
-          }
-          initOrUpdateLeafletMap(items);
-          renderAtlasInspector();
-          renderAtlasQuickList(items);
-        } else {
-          renderAtlasFictionalMap();
-          renderAtlasInspector();
-          const world = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId] || ATLAS_FICTIONAL_WORLDS.gotham;
-          renderAtlasQuickList(world.landmarks);
-        }
-      }
-
-      function bindAtlasEvents() {
-        document.getElementById('atlasModeRealBtn')?.addEventListener('click', () => {
-          atlasState.mode = 'real';
-          renderAtlasView();
+      function bindPassportEvents() {
+        document.getElementById('passportScopeWatchedBtn')?.addEventListener('click', () => {
+          passportState.scope = 'watched';
+          renderPassportView();
         });
-        document.getElementById('atlasModeFicBtn')?.addEventListener('click', () => {
-          atlasState.mode = 'fictional';
-          renderAtlasView();
+        document.getElementById('passportScopeAllBtn')?.addEventListener('click', () => {
+          passportState.scope = 'all';
+          renderPassportView();
         });
-        const runAtlasSearchOrAi = () => {
-          atlasState.query = (document.getElementById('atlasSearchInput')?.value || '').trim();
-          const matches = getFilteredRealAtlasLocations();
-          renderAtlasView();
-          if (atlasState.query && !matches.length) {
-            handleAtlasAiPin();
-          } else if (matches.length) {
-            focusRealLocationOnMap(matches[0]);
-          }
-        };
-        document.getElementById('atlasSearchBtn')?.addEventListener('click', runAtlasSearchOrAi);
-        document.getElementById('atlasSearchInput')?.addEventListener('keydown', e => {
-          if (e.key === 'Enter') runAtlasSearchOrAi();
+        document.getElementById('passportSyncBtn')?.addEventListener('click', () => syncPassportTmdbCountries(false));
+        document.getElementById('passportResetMapBtn')?.addEventListener('click', () => {
+          if (passportState.map) passportState.map.flyTo([22, 10], 2, { duration: 0.7 });
         });
-        document.getElementById('atlasAiPinBtn')?.addEventListener('click', handleAtlasAiPin);
-        document.querySelectorAll('[data-atlas-style]').forEach(btn => {
+        document.querySelectorAll('[data-passport-style]').forEach(btn => {
           btn.addEventListener('click', () => {
-            atlasState.tileStyle = btn.getAttribute('data-atlas-style') || 'dark';
-            applyAtlasTileStyle();
+            passportState.tileStyle = btn.getAttribute('data-passport-style') || 'dark';
+            applyPassportTileStyle();
           });
         });
-        document.getElementById('atlasResetWorldBtn')?.addEventListener('click', () => {
-          atlasState.query = '';
-          const inp = document.getElementById('atlasSearchInput');
-          if (inp) inp.value = '';
-          atlasState.category = 'all';
-          if (atlasState.map) atlasState.map.flyTo([25, 12], 2, { duration: 0.7 });
-          renderAtlasView();
-        });
       }
-      bindAtlasEvents();
+      bindPassportEvents();
 
 document.addEventListener('DOMContentLoaded', () => {
         loadState();
