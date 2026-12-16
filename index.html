@@ -542,11 +542,11 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v112</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v113</div>
         </div>
       </button>
 
-      <!-- Main Grouped Navigation (v112) -->
+      <!-- Main Grouped Navigation (v113) -->
       <nav id="desktopGroupedNav" class="hidden lg:flex items-center gap-1 bg-obsidian-900/90 border border-white/10 rounded-full p-1 relative shrink-0">
         <!-- DISCOVER -->
         <div class="relative nav-group-wrap">
@@ -585,6 +585,7 @@
             <button type="button" data-nav-view="universes" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🌌 Universes</button>
             <button type="button" data-nav-view="timelines" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">⏳ Timelines</button>
             <button type="button" data-nav-view="characters" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🦸 Characters</button>
+            <button type="button" data-nav-view="relations" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🕸️ Relationship Explorer</button>
             <button type="button" data-nav-view="actors" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🎭 Actors</button>
           </div>
         </div>
@@ -639,7 +640,7 @@
       </div>
     </div>
 
-    <!-- Mobile Grouped Navigation Strip (v112) -->
+    <!-- Mobile Grouped Navigation Strip (v113) -->
     <div id="mobileGroupedNav" class="lg:hidden border-t border-white/5 px-2.5 py-2 space-y-1.5">
       <div class="flex items-center justify-center gap-1 overflow-x-auto no-scrollbar">
         <button type="button" data-mob-group="discover" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">🔍 Discover</button>
@@ -664,6 +665,7 @@
           <button type="button" data-nav-view="universes" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Universes</button>
           <button type="button" data-nav-view="timelines" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">⏳ Timelines</button>
           <button type="button" data-nav-view="characters" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Characters</button>
+          <button type="button" data-nav-view="relations" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🕸️ Relationships</button>
           <button type="button" data-nav-view="actors" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Actors</button>
         </div>
         <div data-mob-panel="knowledge" class="hidden flex-wrap items-center justify-center gap-1.5">
@@ -1981,7 +1983,7 @@
     </div>
 
 
-    <!-- ==================== UNIVERSAL SEARCH VIEW (v112) ==================== -->
+    <!-- ==================== UNIVERSAL SEARCH VIEW (v113) ==================== -->
     <div id="view-search" class="app-view hidden overflow-visible">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
@@ -2050,7 +2052,7 @@
     </div>
 
 
-    <!-- ==================== AI DISCOVERY VIEW (v112) ==================== -->
+    <!-- ==================== AI DISCOVERY VIEW (v113) ==================== -->
     <div id="view-ai-discover" class="app-view hidden overflow-visible">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
@@ -2087,6 +2089,67 @@
 
         <!-- Unverified AI Suggestions (clearly separated) -->
         <section id="aiDiscSuggestionsStage" class="space-y-3"></section>
+      </main>
+    </div>
+
+
+    <!-- ==================== CHARACTER RELATIONSHIP EXPLORER (v113) ==================== -->
+    <div id="view-relations" class="app-view hidden overflow-visible">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
+        <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">CONNECTED CHARACTER NETWORKS • CONTINUITY-AWARE • VERIFIED SOURCES</div>
+              <h1 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide mt-1">CHARACTER RELATIONSHIP EXPLORER</h1>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Drag nodes, zoom, filter by relationship type, and inspect continuity-accurate connections across franchises.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <input id="relCustomInput" type="text" placeholder="Any franchise or character (e.g. One Piece, Star Wars)..." class="h-9 px-3.5 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 w-56 sm:w-64 focus:outline-none focus:border-cinema-gold" />
+              <button id="relBuildCustomBtn" type="button" class="h-9 px-4 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-black transition">✨ Build Network</button>
+            </div>
+          </div>
+
+          <!-- Network Switcher Pills -->
+          <div id="relNetworkPills" class="flex flex-wrap gap-1.5"></div>
+
+          <!-- Search + Relationship Type Filters -->
+          <div class="flex flex-col md:flex-row gap-2.5 pt-2 border-t border-white/10 items-stretch md:items-center justify-between">
+            <input id="relCharSearchInput" type="text" placeholder="Filter character in graph..." class="h-9 px-3.5 rounded-full bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 md:w-64 focus:outline-none focus:border-cinema-gold" />
+            <div id="relTypeFilters" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </section>
+
+        <!-- Main Graph + Inspector Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Interactive Graph Canvas -->
+          <section class="lg:col-span-8 glass-panel rounded-3xl p-4 border border-white/10 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="relContinuityBadge" class="text-[11px] font-extrabold text-cinema-gold"></div>
+              <div class="flex items-center gap-1.5">
+                <button id="relZoomOutBtn" type="button" class="w-8 h-8 rounded-full bg-obsidian-950 hover:bg-white/10 border border-white/15 text-xs font-black text-white">−</button>
+                <button id="relZoomResetBtn" type="button" class="h-8 px-3 rounded-full bg-obsidian-950 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-zinc-300">Reset</button>
+                <button id="relZoomInBtn" type="button" class="w-8 h-8 rounded-full bg-obsidian-950 hover:bg-white/10 border border-white/15 text-xs font-black text-white">+</button>
+              </div>
+            </div>
+
+            <div id="relGraphViewport" class="relative w-full h-[460px] sm:h-[540px] rounded-2xl bg-[#07070c] border border-white/10 overflow-hidden touch-none select-none">
+              <svg id="relGraphSvg" class="w-full h-full cursor-grab active:cursor-grabbing"></svg>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap gap-3 text-[10px] font-bold text-zinc-400 pt-1">
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> Family</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-sky-400 inline-block"></span> Friendship</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-red-400 border-b border-dashed border-red-400 inline-block"></span> Rivalry / Enemy</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> Alliance</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-purple-400 inline-block"></span> Mentorship</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-0.5 bg-yellow-400 inline-block"></span> Team / Org</span>
+            </div>
+          </section>
+
+          <!-- Individual Character Profile & Relationship Inspector -->
+          <aside id="relCharacterInspector" class="lg:col-span-4 glass-panel rounded-3xl p-5 border border-cinema-gold/25 space-y-4"></aside>
+        </div>
       </main>
     </div>
 
@@ -2404,6 +2467,13 @@
           </div>
           <span class="px-3.5 py-1.5 rounded-full bg-sky-400 text-black text-xs font-black shrink-0 group-hover:bg-cinema-gold transition">Open Article →</span>
         </button>
+
+
+        <!-- Connected Ecosystem Links (v113 Phase 5) -->
+        <div id="detailConnectedEcosystem" class="rounded-2xl p-3.5 bg-obsidian-900/80 border border-white/10 space-y-2">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">🔗 Connected Across Absolute Cinema</div>
+          <div id="detailConnectedChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
 
         <!-- Iconic Quote (with Spoiler Shield for Watchlist) -->
         <div id="detailQuoteBox" class="rounded-2xl p-4 bg-obsidian-900/90 border border-cinema-gold/25"></div>
@@ -32427,6 +32497,7 @@
         document.getElementById('detailSynopsis').textContent = item.synopsis || 'Added to your personal Absolute Cinema vault.';
 
         renderDetailCrewUi(item);
+        if (typeof renderDetailConnectedEcosystem === "function") renderDetailConnectedEcosystem(item.title || "");
         renderDetailCastUi(item, false);
         const ottEl = document.getElementById('detailOttList');
         if (ottEl) {
@@ -33895,6 +33966,7 @@
         modal?.classList.remove('hidden');
         modal?.classList.add('flex');
         renderDetailCrewUi(activePreviewItem);
+        if (typeof renderDetailConnectedEcosystem === "function") renderDetailConnectedEcosystem(activePreviewItem.title || activePreviewItem.name || "");
         if (typeof lucide !== 'undefined') lucide.createIcons();
         enrichTitleFromTmdb(activePreviewItem);
       }
@@ -37461,6 +37533,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'wiki') renderWikiView();
         else if (state.activeView === 'search') renderUniversalSearchView();
         else if (state.activeView === 'ai-discover') renderAiDiscoveryView();
+        else if (state.activeView === 'relations') renderRelationsView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -43758,11 +43831,11 @@ JSON SCHEMA:
       bindWikiEvents();
 
 
-      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v112) ====================
+      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v113) ====================
       const VIEW_TO_NAV_GROUP = {
         search: 'discover', 'ai-discover': 'discover', galaxy: 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
-        universes: 'worlds', timelines: 'worlds', characters: 'worlds', actors: 'worlds',
+        universes: 'worlds', timelines: 'worlds', characters: 'worlds', relations: 'worlds', actors: 'worlds',
         wiki: 'knowledge',
         music: 'experience', quotes: 'experience'
       };
@@ -43848,7 +43921,7 @@ JSON SCHEMA:
       bindGroupedNavEvents();
 
 
-      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v112) ====================
+      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v113) ====================
       const UNI_SEARCH_HISTORY_KEY = 'abs_cinema_search_history_v109';
       const UNI_SEARCH_CATS = [
         { id: 'all', label: '🌐 All Results' },
@@ -44429,7 +44502,7 @@ JSON SCHEMA:
       bindUniversalSearchEvents();
 
 
-      // ==================== PHASE 4: SEPARATE AI DISCOVERY ENGINE (v112) ====================
+      // ==================== PHASE 4: SEPARATE AI DISCOVERY ENGINE (v113) ====================
       const AI_DISC_EXAMPLES = [
         'Find a mind-bending science-fiction movie released after 2015',
         'Recommend anime with intelligent protagonists',
@@ -44728,6 +44801,435 @@ RULES:
         });
       }
       bindAiDiscoveryEvents();
+
+
+      // ==================== PHASE 5 & 6: CONNECTED ENTITY HUB + RELATIONSHIP EXPLORER (v113) ====================
+      const REL_TYPE_META = {
+        all: { label: 'All Links', color: '#F5C518' },
+        family: { label: 'Family', color: '#10b981' },
+        friendship: { label: 'Friendship', color: '#38bdf8' },
+        rivalry: { label: 'Rivalry / Enemy', color: '#ef4444' },
+        alliance: { label: 'Alliance', color: '#f59e0b' },
+        mentorship: { label: 'Mentorship', color: '#a855f7' },
+        team: { label: 'Team / Org', color: '#F5C518' }
+      };
+
+      const RELATIONSHIP_NETWORKS = [
+        {
+          id: 'net_avengers_mcu',
+          name: 'Avengers (MCU)',
+          universe: 'Marvel Cinematic Universe',
+          continuity: 'MCU Earth-199999 (Film Canon — Separate from Marvel Comics Earth-616)',
+          category: 'Movies',
+          sourceTitle: 'Marvel Cinematic Universe — Avengers Films',
+          sourceUrl: 'https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe',
+          teams: ['Avengers', 'S.H.I.E.L.D.', 'Guardians of the Galaxy'],
+          nodes: [
+            { id: 'tony', name: 'Tony Stark', alias: 'Iron Man', role: 'Founding Avenger • Genius Inventor', team: 'Avengers', wiki: 'Iron Man' },
+            { id: 'steve', name: 'Steve Rogers', alias: 'Captain America', role: 'Co-Leader • Super Soldier', team: 'Avengers', wiki: 'Captain America' },
+            { id: 'thor', name: 'Thor Odinson', alias: 'God of Thunder', role: 'Asgardian Avenger', team: 'Avengers', wiki: 'Thor (Marvel Cinematic Universe)' },
+            { id: 'natasha', name: 'Natasha Romanoff', alias: 'Black Widow', role: 'Master Spy • Founding Avenger', team: 'Avengers', wiki: 'Black Widow (Natasha Romanova)' },
+            { id: 'bruce', name: 'Bruce Banner', alias: 'Hulk', role: 'Gamma Scientist • Founding Avenger', team: 'Avengers', wiki: 'Bruce Banner (Marvel Cinematic Universe)' },
+            { id: 'peter', name: 'Peter Parker', alias: 'Spider-Man', role: 'Queens Hero • Protégé', team: 'Avengers', wiki: 'Spider-Man' },
+            { id: 'fury', name: 'Nick Fury', alias: 'Director', role: 'Founder of Avengers Initiative', team: 'S.H.I.E.L.D.', wiki: 'Nick Fury' },
+            { id: 'thanos', name: 'Thanos', alias: 'Mad Titan', role: 'Cosmic Warlord', team: 'Black Order', wiki: 'Thanos' }
+          ],
+          edges: [
+            { from: 'tony', to: 'steve', type: 'friendship', desc: 'Co-leaders of the Avengers; close allies despite Civil War ideological rift.', continuity: 'MCU Earth-199999', status: 'Verified', source: 'Captain America: Civil War / Avengers: Endgame' },
+            { from: 'tony', to: 'peter', type: 'mentorship', desc: 'Tony recruits Peter in Civil War, builds his suits, and acts as his father-figure mentor.', continuity: 'MCU Earth-199999', status: 'Verified', source: 'Spider-Man: Homecoming' },
+            { from: 'tony', to: 'bruce', type: 'friendship', desc: 'Science Bros; co-created Ultron and collaborated on time-travel in Endgame.', continuity: 'MCU Earth-199999', status: 'Verified', source: 'Avengers: Age of Ultron' },
+            { from: 'steve', to: 'natasha', type: 'friendship', desc: 'Deeply loyal partners on the run post-Winter Soldier and co-leaders post-Snap.', continuity: 'MCU Earth-199999', status: 'Verified', source: 'Captain America: The Winter Soldier' },
+            { from: 'fury', to: 'tony', type: 'alliance', desc: 'Fury recruits Tony as a consultant for the Avengers Initiative.', continuity: 'MCU Earth-199999', status: 'Verified', source: 'Iron Man 2 / The Avengers' },
+            { from: 'tony', to: 'thanos', type: 'rivalry', desc: 'Existential nemesis; Tony sacrifices himself using the Nano Gauntlet to defeat Thanos.', continuity: 'MCU Earth-199999', status: 'Verified', source: 'Avengers: Endgame' },
+            { from: 'thor', to: 'thanos', type: 'rivalry', desc: 'Thanos kills Loki and Heimdall; Thor strikes Thanos in Infinity War and Endgame.', continuity: 'MCU Earth-199999', status: 'Verified', source: 'Avengers: Infinity War' },
+            { from: 'steve', to: 'thor', type: 'team', desc: 'Core Avengers comrades; Steve wields Mjolnir alongside Thor in Endgame.', continuity: 'MCU Earth-199999', status: 'Verified', source: 'Avengers: Endgame' }
+          ]
+        },
+        {
+          id: 'net_justice_league',
+          name: 'Justice League (DC)',
+          universe: 'DC Universe',
+          continuity: 'Justice League Film / Animated Canon (Separate from Nolan Dark Knight Trilogy)',
+          category: 'Movies & Animation',
+          sourceTitle: 'Justice League — DC Archive',
+          sourceUrl: 'https://en.wikipedia.org/wiki/Justice_League',
+          teams: ['Justice League', 'Bat-Family'],
+          nodes: [
+            { id: 'bruce_w', name: 'Bruce Wayne', alias: 'Batman', role: 'Tactician & Gotham Vigilante', team: 'Justice League', wiki: 'Batman' },
+            { id: 'clark', name: 'Clark Kent', alias: 'Superman', role: 'Man of Steel • Kryptonian', team: 'Justice League', wiki: 'Superman' },
+            { id: 'diana', name: 'Diana Prince', alias: 'Wonder Woman', role: 'Amazonian Warrior', team: 'Justice League', wiki: 'Wonder Woman' },
+            { id: 'barry', name: 'Barry Allen', alias: 'The Flash', role: 'Speed Force Hero', team: 'Justice League', wiki: 'Flash (Barry Allen)' },
+            { id: 'arthur', name: 'Arthur Curry', alias: 'Aquaman', role: 'King of Atlantis', team: 'Justice League', wiki: 'Aquaman' },
+            { id: 'joker', name: 'The Joker', alias: 'Clown Prince of Crime', role: 'Batman Arch-Nemesis', team: 'Villains', wiki: 'Joker (character)' },
+            { id: 'lex', name: 'Lex Luthor', alias: 'LexCorp CEO', role: 'Superman Arch-Nemesis', team: 'Villains', wiki: 'Lex Luthor' }
+          ],
+          edges: [
+            { from: 'bruce_w', to: 'clark', type: 'friendship', desc: 'World’s Finest; co-founders and pillars of the Justice League.', continuity: 'DC Canon', status: 'Verified', source: 'Justice League' },
+            { from: 'bruce_w', to: 'diana', type: 'alliance', desc: 'Co-recruited metahumans to form the Justice League.', continuity: 'DCEU / DC Canon', status: 'Verified', source: 'Batman v Superman / Justice League' },
+            { from: 'bruce_w', to: 'barry', type: 'mentorship', desc: 'Bruce personally recruits Barry and guides him in his first major battle.', continuity: 'DCEU', status: 'Verified', source: 'Justice League' },
+            { from: 'bruce_w', to: 'joker', type: 'rivalry', desc: 'Iconic psychological and moral opposites in Gotham City.', continuity: 'DC Canon', status: 'Verified', source: 'The Dark Knight / DC Comics' },
+            { from: 'clark', to: 'lex', type: 'rivalry', desc: 'Lex Luthor’s intellect and xenophobia pit him endlessly against Superman.', continuity: 'DC Canon', status: 'Verified', source: 'DC Comics / Films' },
+            { from: 'diana', to: 'arthur', type: 'team', desc: 'Ancient-lineage Justice League teammates defending Earth.', continuity: 'DC Canon', status: 'Verified', source: 'Justice League' }
+          ]
+        },
+        {
+          id: 'net_naruto',
+          name: 'Naruto',
+          universe: 'Naruto & Shippuden',
+          continuity: 'Masashi Kishimoto Manga & Anime Canon',
+          category: 'Anime',
+          sourceTitle: 'Naruto — Official Series Lore',
+          sourceUrl: 'https://en.wikipedia.org/wiki/Naruto',
+          teams: ['Team 7', 'Konohagakure', 'Akatsuki'],
+          nodes: [
+            { id: 'naruto', name: 'Naruto Uzumaki', alias: 'Seventh Hokage', role: 'Nine-Tails Jinchuriki', team: 'Team 7', wiki: 'Naruto Uzumaki' },
+            { id: 'sasuke', name: 'Sasuke Uchiha', alias: 'Shadow Hokage', role: 'Uchiha Survivor', team: 'Team 7', wiki: 'Sasuke Uchiha' },
+            { id: 'sakura', name: 'Sakura Haruno', alias: 'Medical Ninja', role: 'Team 7 Kunoichi', team: 'Team 7', wiki: 'Sakura Haruno' },
+            { id: 'kakashi', name: 'Kakashi Hatake', alias: 'Copy Ninja', role: 'Team 7 Sensei & 6th Hokage', team: 'Team 7', wiki: 'Kakashi Hatake' },
+            { id: 'jiraiya', name: 'Jiraiya', alias: 'Toad Sage', role: 'Legendary Sannin', team: 'Konohagakure', wiki: 'Jiraiya (Naruto)' },
+            { id: 'itachi', name: 'Itachi Uchiha', alias: 'Anbu / Akatsuki', role: 'Sasuke’s Older Brother', team: 'Akatsuki', wiki: 'Itachi Uchiha' },
+            { id: 'minato', name: 'Minato Namikaze', alias: 'Fourth Hokage', role: 'Naruto’s Father', team: 'Konohagakure', wiki: 'Minato Namikaze' }
+          ],
+          edges: [
+            { from: 'naruto', to: 'sasuke', type: 'rivalry', desc: 'Lifelong rivals and surrogate brothers whose bond drives the entire series.', continuity: 'Manga/Anime Canon', status: 'Verified', source: 'Naruto / Shippuden' },
+            { from: 'kakashi', to: 'naruto', type: 'mentorship', desc: 'Team 7 leader who teaches Naruto teamwork and Rasenshuriken mastery.', continuity: 'Manga/Anime Canon', status: 'Verified', source: 'Naruto' },
+            { from: 'jiraiya', to: 'naruto', type: 'mentorship', desc: 'Godfather and master who trains Naruto for 3 years and teaches Sage Mode.', continuity: 'Manga/Anime Canon', status: 'Verified', source: 'Naruto Shippuden' },
+            { from: 'minato', to: 'naruto', type: 'family', desc: 'Father and son; Minato seals half of Kurama into Naruto at birth.', continuity: 'Manga/Anime Canon', status: 'Verified', source: 'Naruto Shippuden' },
+            { from: 'itachi', to: 'sasuke', type: 'family', desc: 'Older brother who secretly protected Sasuke and Konoha from the shadows.', continuity: 'Manga/Anime Canon', status: 'Verified', source: 'Naruto Shippuden' },
+            { from: 'naruto', to: 'sakura', type: 'friendship', desc: 'Core Team 7 teammates and lifelong trusted friends.', continuity: 'Manga/Anime Canon', status: 'Verified', source: 'Naruto' }
+          ]
+        },
+        {
+          id: 'net_aot',
+          name: 'Attack on Titan',
+          universe: 'Attack on Titan (Shingeki no Kyojin)',
+          continuity: 'Hajime Isayama Manga & Anime Canon',
+          category: 'Anime',
+          sourceTitle: 'Attack on Titan — Wikipedia',
+          sourceUrl: 'https://en.wikipedia.org/wiki/Attack_on_Titan',
+          teams: ['Survey Corps', 'Marley Warriors'],
+          nodes: [
+            { id: 'eren', name: 'Eren Yeager', alias: 'Attack / Founding Titan', role: 'Protagonist', team: 'Survey Corps', wiki: 'Eren Yeager' },
+            { id: 'mikasa', name: 'Mikasa Ackerman', alias: 'Ackerman', role: 'Elite Survey Corps Soldier', team: 'Survey Corps', wiki: 'Mikasa Ackerman' },
+            { id: 'armin', name: 'Armin Arlert', alias: 'Colossal Titan', role: 'Strategist & 15th Commander', team: 'Survey Corps', wiki: 'Armin Arlert' },
+            { id: 'levi', name: 'Levi Ackerman', alias: 'Captain Levi', role: "Humanity's Strongest Soldier", team: 'Survey Corps', wiki: 'Levi Ackerman' },
+            { id: 'zeke', name: 'Zeke Yeager', alias: 'Beast Titan', role: 'Eren’s Half-Brother', team: 'Marley Warriors', wiki: 'Attack on Titan' },
+            { id: 'reiner', name: 'Reiner Braun', alias: 'Armored Titan', role: 'Marleyan Warrior', team: 'Marley Warriors', wiki: 'Attack on Titan' }
+          ],
+          edges: [
+            { from: 'eren', to: 'mikasa', type: 'family', desc: 'Adoptive siblings and fiercely protective lifelong companions.', continuity: 'Main Canon', status: 'Verified', source: 'Attack on Titan' },
+            { from: 'eren', to: 'armin', type: 'friendship', desc: 'Childhood best friends dreaming of the sea; later ideologically divided.', continuity: 'Main Canon', status: 'Verified', source: 'Attack on Titan' },
+            { from: 'levi', to: 'eren', type: 'mentorship', desc: 'Captain Levi guards and commands Eren inside the Special Operations Squad.', continuity: 'Main Canon', status: 'Verified', source: 'Attack on Titan' },
+            { from: 'eren', to: 'zeke', type: 'family', desc: 'Half-brothers sharing Grisha Yeager; temporary alliance to trigger the Euthanization/Rumbling.', continuity: 'Main Canon', status: 'Verified', source: 'Attack on Titan Season 4' },
+            { from: 'eren', to: 'reiner', type: 'rivalry', desc: 'Former comrades turned bitter enemies after the Armored/Colossal reveal.', continuity: 'Main Canon', status: 'Verified', source: 'Attack on Titan Season 2–4' }
+          ]
+        },
+        {
+          id: 'net_breaking_bad',
+          name: 'Breaking Bad',
+          universe: 'Breaking Bad / Better Call Saul',
+          continuity: 'AMC Television Canon (Vince Gilligan / Peter Gould)',
+          category: 'TV Shows',
+          sourceTitle: 'Breaking Bad — Wikipedia',
+          sourceUrl: 'https://en.wikipedia.org/wiki/Breaking_Bad',
+          teams: ['Vamonos / Lab', 'Los Pollos Hermanos', 'DEA'],
+          nodes: [
+            { id: 'walt', name: 'Walter White', alias: 'Heisenberg', role: 'Chemistry Teacher turned Kingpin', team: 'Vamonos / Lab', wiki: 'Walter White (Breaking Bad)' },
+            { id: 'jesse', name: 'Jesse Pinkman', alias: 'Cap’n Cook', role: 'Partner & Former Student', team: 'Vamonos / Lab', wiki: 'Jesse Pinkman' },
+            { id: 'skyler', name: 'Skyler White', alias: 'Spouse', role: 'Walter’s Wife & Bookkeeper', team: 'Family', wiki: 'Skyler White' },
+            { id: 'hank', name: 'Hank Schrader', alias: 'ASAC Schrader', role: 'DEA Agent & Brother-in-Law', team: 'DEA', wiki: 'Hank Schrader' },
+            { id: 'saul', name: 'Saul Goodman', alias: 'Jimmy McGill', role: 'Criminal Lawyer', team: 'Vamonos / Lab', wiki: 'Saul Goodman' },
+            { id: 'gus', name: 'Gus Fring', alias: 'Chicken Man', role: 'Los Pollos Hermanos Kingpin', team: 'Los Pollos Hermanos', wiki: 'Gus Fring' },
+            { id: 'mike', name: 'Mike Ehrmantraut', alias: 'Fixer', role: 'Head of Security & Enforcer', team: 'Los Pollos Hermanos', wiki: 'Mike Ehrmantraut' }
+          ],
+          edges: [
+            { from: 'walt', to: 'jesse', type: 'mentorship', desc: 'Former chemistry teacher and student turned co-dependent cooking partners.', continuity: 'AMC Canon', status: 'Verified', source: 'Breaking Bad S1–S5' },
+            { from: 'walt', to: 'skyler', type: 'family', desc: 'Husband and wife; marriage fractures as Heisenberg’s empire grows.', continuity: 'AMC Canon', status: 'Verified', source: 'Breaking Bad S1–S5' },
+            { from: 'walt', to: 'hank', type: 'rivalry', desc: 'Brothers-in-law; Hank hunts Heisenberg without knowing it is Walt until S5.', continuity: 'AMC Canon', status: 'Verified', source: 'Breaking Bad S5' },
+            { from: 'walt', to: 'gus', type: 'rivalry', desc: 'Employer-turned-deadly-rival; Walt orchestrates Gus’s assassination in Face Off.', continuity: 'AMC Canon', status: 'Verified', source: 'Breaking Bad S4' },
+            { from: 'walt', to: 'saul', type: 'alliance', desc: 'Saul launders Walt’s money and connects him to Gus Fring.', continuity: 'AMC Canon', status: 'Verified', source: 'Breaking Bad S2–S5' },
+            { from: 'gus', to: 'mike', type: 'team', desc: 'Mike serves as Gus Fring’s most trusted fixer and enforcer.', continuity: 'AMC Canon', status: 'Verified', source: 'Breaking Bad / Better Call Saul' }
+          ]
+        }
+      ];
+
+      let relState = {
+        activeNetId: 'net_avengers_mcu',
+        activeType: 'all',
+        searchChar: '',
+        selectedNodeId: 'tony',
+        zoom: 1,
+        panX: 0,
+        panY: 0,
+        positions: {},
+        customNetworks: {}
+      };
+
+      function resolveCinemaConnections(titleQuery) {
+        const q = String(titleQuery || '').trim().toLowerCase();
+        if (!q) return [];
+        const links = [];
+        if (typeof CURATED_UNIVERSES !== 'undefined') {
+          const u = CURATED_UNIVERSES.find(x => x.name.toLowerCase().includes(q) || (x.titles || []).some(t => t.toLowerCase() === q));
+          if (u) links.push({ label: `🌌 ${u.name}`, action: 'universe', payload: u.id });
+        }
+        if (typeof getAllTimelines === 'function') {
+          const tl = getAllTimelines().find(t => t.name.toLowerCase().includes(q) || (t.aliases || []).some(a => q.includes(a.toLowerCase())));
+          if (tl) links.push({ label: `⏳ ${tl.name}`, action: 'timeline', payload: tl.id });
+        }
+        const net = RELATIONSHIP_NETWORKS.find(n => n.name.toLowerCase().includes(q) || n.universe.toLowerCase().includes(q) || n.nodes.some(nd => nd.name.toLowerCase().includes(q)));
+        if (net) links.push({ label: `🕸️ ${net.name} Graph`, action: 'relations', payload: net.id });
+        links.push({ label: `📚 Encyclopedia: ${titleQuery}`, action: 'wiki', payload: titleQuery });
+        return links;
+      }
+
+      function renderDetailConnectedEcosystem(title) {
+        const box = document.getElementById('detailConnectedChips');
+        if (!box) return;
+        const links = resolveCinemaConnections(title);
+        box.innerHTML = links.map((l, i) => `
+          <button type="button" class="detail-eco-chip px-3 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-cinema-gold/30 text-[11px] font-bold text-zinc-200 transition" data-eco-action="${escHtml(l.action)}" data-eco-payload="${escHtml(l.payload)}">${escHtml(l.label)}</button>
+        `).join('');
+      }
+
+      function getAllRelNetworks() {
+        return [...RELATIONSHIP_NETWORKS, ...Object.values(relState.customNetworks)];
+      }
+
+      function initNetworkNodePositions(net) {
+        if (!relState.positions[net.id]) relState.positions[net.id] = {};
+        const pos = relState.positions[net.id];
+        const cx = 380, cy = 250, rad = 175;
+        net.nodes.forEach((n, idx) => {
+          if (!pos[n.id]) {
+            if (idx === 0) pos[n.id] = { x: cx, y: cy };
+            else {
+              const ang = ((idx - 1) / Math.max(1, net.nodes.length - 1)) * Math.PI * 2;
+              pos[n.id] = { x: Math.round(cx + Math.cos(ang) * rad), y: Math.round(cy + Math.sin(ang) * rad) };
+            }
+          }
+        });
+        return pos;
+      }
+
+      function renderRelationsView() {
+        const nets = getAllRelNetworks();
+        const net = nets.find(n => n.id === relState.activeNetId) || nets[0];
+        if (!net) return;
+        relState.activeNetId = net.id;
+        if (!net.nodes.some(n => n.id === relState.selectedNodeId)) relState.selectedNodeId = net.nodes[0]?.id || '';
+
+        const pillsEl = document.getElementById('relNetworkPills');
+        if (pillsEl) {
+          pillsEl.innerHTML = nets.map(n => {
+            const active = n.id === net.id;
+            return `<button type="button" class="rel-net-pill px-3 py-1.5 rounded-full text-xs font-bold transition ${active ? 'bg-cinema-gold text-black' : 'bg-obsidian-950 text-zinc-300 border border-white/10 hover:border-cinema-gold/40'}" data-rel-net="${escHtml(n.id)}">${escHtml(n.name)}</button>`;
+          }).join('');
+        }
+
+        const filtersEl = document.getElementById('relTypeFilters');
+        if (filtersEl) {
+          filtersEl.innerHTML = Object.entries(REL_TYPE_META).map(([k, m]) => {
+            const active = relState.activeType === k;
+            return `<button type="button" class="rel-type-pill px-2.5 py-1 rounded-full text-[11px] font-bold transition ${active ? 'bg-cinema-red text-white' : 'bg-obsidian-950 text-zinc-300 border border-white/10'}" data-rel-type="${k}">${m.label}</button>`;
+          }).join('');
+        }
+
+        const contEl = document.getElementById('relContinuityBadge');
+        if (contEl) contEl.textContent = `Continuity: ${net.continuity}`;
+
+        renderRelGraphSvg(net);
+        renderRelInspector(net);
+      }
+
+      function renderRelGraphSvg(net) {
+        const svg = document.getElementById('relGraphSvg');
+        if (!svg) return;
+        const pos = initNetworkNodePositions(net);
+        const q = relState.searchChar.trim().toLowerCase();
+        const edges = net.edges.filter(e => relState.activeType === 'all' || e.type === relState.activeType);
+
+        const edgeHtml = edges.map(e => {
+          const p1 = pos[e.from], p2 = pos[e.to];
+          if (!p1 || !p2) return '';
+          const meta = REL_TYPE_META[e.type] || REL_TYPE_META.alliance;
+          const isHl = e.from === relState.selectedNodeId || e.to === relState.selectedNodeId;
+          const dash = e.type === 'rivalry' ? 'stroke-dasharray="6,4"' : e.type === 'alliance' ? 'stroke-dasharray="3,4"' : '';
+          return `<g>
+            <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${meta.color}" stroke-width="${isHl ? 3 : 1.7}" stroke-opacity="${isHl ? 0.95 : 0.45}" ${dash} />
+            <text x="${(p1.x + p2.x) / 2}" y="${(p1.y + p2.y) / 2 - 4}" fill="${meta.color}" font-size="9" font-weight="700" text-anchor="middle" opacity="${isHl ? 1 : 0.65}">${escHtml(meta.label)}</text>
+          </g>`;
+        }).join('');
+
+        const nodeHtml = net.nodes.map(n => {
+          const p = pos[n.id];
+          const isSel = n.id === relState.selectedNodeId;
+          const match = !q || n.name.toLowerCase().includes(q) || (n.alias || '').toLowerCase().includes(q);
+          const initials = n.name.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+          return `<g class="rel-node-g cursor-pointer" data-rel-node="${escHtml(n.id)}" opacity="${match ? 1 : 0.25}">
+            <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 30 : 24}" fill="${isSel ? '#E50914' : '#141420'}" stroke="${isSel ? '#F5C518' : '#ffffff44'}" stroke-width="${isSel ? 3 : 1.5}" />
+            <text x="${p.x}" y="${p.y + 4}" fill="#ffffff" font-size="12" font-weight="900" text-anchor="middle" pointer-events="none">${escHtml(initials)}</text>
+            <text x="${p.x}" y="${p.y + 43}" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle" pointer-events="none">${escHtml(n.name)}</text>
+          </g>`;
+        }).join('');
+
+        svg.setAttribute('viewBox', '0 0 760 500');
+        svg.innerHTML = `<g id="relGraphTransform" transform="translate(${relState.panX},${relState.panY}) scale(${relState.zoom})">${edgeHtml}${nodeHtml}</g>`;
+      }
+
+      function renderRelInspector(net) {
+        const box = document.getElementById('relCharacterInspector');
+        if (!box) return;
+        const node = net.nodes.find(n => n.id === relState.selectedNodeId) || net.nodes[0];
+        if (!node) return;
+        const conns = net.edges.filter(e => e.from === node.id || e.to === node.id);
+
+        box.innerHTML = `
+          <div class="space-y-1">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">${escHtml(net.universe)} • ${escHtml(node.team || 'Character')}</div>
+            <h2 class="font-cinema text-3xl text-white leading-none">${escHtml(node.name)}</h2>
+            ${node.alias ? `<div class="text-xs font-bold text-red-300">Alias: ${escHtml(node.alias)}</div>` : ''}
+            <div class="text-xs text-zinc-400">${escHtml(node.role || '')}</div>
+            <div class="text-[11px] text-amber-300 font-semibold pt-1">Continuity: ${escHtml(net.continuity)}</div>
+          </div>
+
+          <!-- Cross-Platform Navigation -->
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+            <button type="button" class="rel-jump-btn px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-white/15 text-[11px] font-bold text-zinc-200 transition" data-rel-jump="wiki" data-jump-val="${escHtml(node.wiki || node.name)}">📚 Encyclopedia</button>
+            <button type="button" class="rel-jump-btn px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-white/15 text-[11px] font-bold text-zinc-200 transition" data-rel-jump="characters" data-jump-val="${escHtml(node.name)}">🦸 Characters</button>
+            <button type="button" class="rel-jump-btn px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-white/15 text-[11px] font-bold text-zinc-200 transition" data-rel-jump="search" data-jump-val="${escHtml(net.name)}">🔎 Universe Search</button>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-white/10">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-400">Verified Relationships (${conns.length})</div>
+            <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+              ${conns.map(c => {
+                const otherId = c.from === node.id ? c.to : c.from;
+                const other = net.nodes.find(n => n.id === otherId);
+                const meta = REL_TYPE_META[c.type] || REL_TYPE_META.alliance;
+                return `
+                  <button type="button" class="rel-conn-pick w-full text-left p-2.5 rounded-xl bg-obsidian-950 hover:bg-white/5 border border-white/10 transition space-y-1" data-rel-node="${escHtml(otherId)}">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-black text-white">${escHtml(other?.name || otherId)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold" style="background:${meta.color}22;color:${meta.color}">${escHtml(meta.label)}</span>
+                    </div>
+                    <div class="text-[11px] text-zinc-300">${escHtml(c.desc)}</div>
+                    <div class="text-[9px] text-zinc-500">✓ ${escHtml(c.status || 'Verified')} • Source: ${escHtml(c.source || net.sourceTitle)}</div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      async function buildCustomRelationshipNetwork(topic) {
+        const q = String(topic || '').trim();
+        if (!q) return;
+        const btn = document.getElementById('relBuildCustomBtn');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Building...'; }
+        try {
+          if (!(state.geminiApiKey || '').trim()) {
+            if (typeof showToast === 'function') showToast('Add a Gemini API key in Settings to build custom AI relationship graphs.');
+            return;
+          }
+          const prompt = `Build a verified, continuity-accurate Character Relationship Network for "${q}".
+Return ONLY a valid JSON object (no markdown):
+{
+  "name": "${q}",
+  "universe": "Franchise Name",
+  "continuity": "Exact Continuity (e.g. Manga/Anime Canon, MCU, etc.)",
+  "nodes": [
+    { "id": "short_id", "name": "Character Name", "alias": "Alias", "role": "Role", "team": "Team/Org" }
+  ],
+  "edges": [
+    { "from": "short_id_1", "to": "short_id_2", "type": "family|friendship|rivalry|alliance|mentorship|team", "desc": "Accurate 1-sentence relationship description", "status": "Verified", "source": "Exact film/arc/episode" }
+  ]
+}
+Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed relationships.`;
+          const ai = await callGeminiJSON(prompt, false);
+          if (ai && Array.isArray(ai.nodes) && ai.nodes.length >= 2) {
+            const netId = 'net_custom_' + q.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+            relState.customNetworks[netId] = {
+              id: netId,
+              name: ai.name || q,
+              universe: ai.universe || q,
+              continuity: ai.continuity || 'Primary Canon',
+              sourceTitle: q,
+              nodes: ai.nodes,
+              edges: Array.isArray(ai.edges) ? ai.edges : []
+            };
+            relState.activeNetId = netId;
+            relState.selectedNodeId = ai.nodes[0].id;
+            renderRelationsView();
+          }
+        } catch (err) {
+          if (typeof showToast === 'function') showToast('Network build failed: ' + (err.message || 'error'));
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = '✨ Build Network'; }
+        }
+      }
+
+      function bindRelationsAndConnectedEvents() {
+        // Detail Modal Connected Ecosystem chips
+        document.getElementById('detailConnectedChips')?.addEventListener('click', e => {
+          const btn = e.target.closest('.detail-eco-chip');
+          if (!btn) return;
+          const act = btn.getAttribute('data-eco-action');
+          const pay = btn.getAttribute('data-eco-payload');
+          if (typeof closeDetailModal === 'function') closeDetailModal();
+          if (act === 'universe' && typeof openUniverseModal === 'function') { switchView('universes'); openUniverseModal(pay); }
+          else if (act === 'timeline') { activeTimelineId = pay; switchView('timelines'); }
+          else if (act === 'relations') { relState.activeNetId = pay; switchView('relations'); }
+          else if (act === 'wiki') { switchView('wiki'); researchAndOpenWiki(pay, { template: 'media', category: 'media' }); }
+        });
+
+        // Relations View Clicks
+        document.getElementById('view-relations')?.addEventListener('click', e => {
+          const np = e.target.closest('.rel-net-pill');
+          if (np) { relState.activeNetId = np.getAttribute('data-rel-net'); relState.zoom = 1; relState.panX = 0; relState.panY = 0; renderRelationsView(); return; }
+          const tp = e.target.closest('.rel-type-pill');
+          if (tp) { relState.activeType = tp.getAttribute('data-rel-type'); renderRelationsView(); return; }
+          const nd = e.target.closest('.rel-node-g, .rel-conn-pick');
+          if (nd) { relState.selectedNodeId = nd.getAttribute('data-rel-node'); renderRelationsView(); return; }
+          const jb = e.target.closest('.rel-jump-btn');
+          if (jb) {
+            const jType = jb.getAttribute('data-rel-jump');
+            const jVal = jb.getAttribute('data-jump-val');
+            if (jType === 'wiki') { switchView('wiki'); researchAndOpenWiki(jVal, { template: 'fictional_character' }); }
+            else if (jType === 'characters') { switchView('characters'); const ci = document.getElementById('charSearchInput'); if (ci) { ci.value = jVal; ci.dispatchEvent(new Event('input')); } }
+            else if (jType === 'search') { openUniversalSearchWithQuery(jVal); }
+          }
+        });
+
+        document.getElementById('relCharSearchInput')?.addEventListener('input', e => {
+          relState.searchChar = e.target.value;
+          renderRelationsView();
+        });
+        document.getElementById('relBuildCustomBtn')?.addEventListener('click', () => buildCustomRelationshipNetwork(document.getElementById('relCustomInput')?.value));
+        document.getElementById('relZoomInBtn')?.addEventListener('click', () => { relState.zoom = Math.min(2.2, relState.zoom + 0.2); renderRelationsView(); });
+        document.getElementById('relZoomOutBtn')?.addEventListener('click', () => { relState.zoom = Math.max(0.5, relState.zoom - 0.2); renderRelationsView(); });
+        document.getElementById('relZoomResetBtn')?.addEventListener('click', () => { relState.zoom = 1; relState.panX = 0; relState.panY = 0; renderRelationsView(); });
+
+        // Drag nodes with pointer events (desktop + mobile touch)
+        const svg = document.getElementById('relGraphSvg');
+        let dragNodeId = null;
+        svg?.addEventListener('pointerdown', e => {
+          const g = e.target.closest('.rel-node-g');
+          if (g) { dragNodeId = g.getAttribute('data-rel-node'); svg.setPointerCapture?.(e.pointerId); }
+        });
+        svg?.addEventListener('pointermove', e => {
+          if (!dragNodeId) return;
+          const rect = svg.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 760;
+          const y = ((e.clientY - rect.top) / rect.height) * 500;
+          const net = getAllRelNetworks().find(n => n.id === relState.activeNetId);
+          if (net && relState.positions[net.id]?.[dragNodeId]) {
+            relState.positions[net.id][dragNodeId] = { x: Math.max(40, Math.min(720, Math.round(x))), y: Math.max(40, Math.min(460, Math.round(y))) };
+            renderRelGraphSvg(net);
+          }
+        });
+        svg?.addEventListener('pointerup', () => { dragNodeId = null; });
+      }
+      bindRelationsAndConnectedEvents();
 
       document.addEventListener('DOMContentLoaded', () => {
         loadState();
