@@ -438,11 +438,51 @@
     border-radius: 3px;
   }
 
+
+  /* Phase 7: Cinema Atlas (v115) */
+  #atlasLeafletMap {
+    width: 100%;
+    height: 470px;
+    min-height: 360px;
+    border-radius: 1.25rem;
+    background: #07070c;
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 1;
+  }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background: #101019 !important;
+    color: #f4f4f5 !important;
+    border: 1px solid rgba(245, 197, 24, 0.35);
+    border-radius: 14px !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.65) !important;
+  }
+  .leaflet-popup-close-button {
+    color: #a1a1aa !important;
+  }
+  .atlas-custom-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .atlas-custom-pin:hover { transform: scale(1.16); }
+  .atlas-fic-node { cursor: pointer; transition: transform 0.16s ease; }
+  .atlas-fic-node:hover { filter: brightness(1.18); }
+
 </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Netflix-Style Opening Intro Splash -->
@@ -542,7 +582,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v114</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v115</div>
         </div>
       </button>
 
@@ -557,6 +597,7 @@
             <button type="button" data-nav-view="search" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🔎 Universal Search</button>
             <button type="button" data-nav-view="ai-discover" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">✨ AI Discovery</button>
             <button type="button" data-nav-view="galaxy" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🌌 Cinema Galaxy</button>
+            <button type="button" data-nav-view="atlas" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🗺️ Cinema Atlas</button>
           </div>
         </div>
 
@@ -654,6 +695,7 @@
           <button type="button" data-nav-view="search" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🔎 Universal Search</button>
           <button type="button" data-nav-view="ai-discover" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">✨ AI Discovery</button>
           <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Cinema Galaxy</button>
+          <button type="button" data-nav-view="atlas" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🗺️ Cinema Atlas</button>
         </div>
         <div data-mob-panel="entertainment" class="flex flex-wrap items-center justify-center gap-1.5">
           <button type="button" data-nav-view="vault" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Vault</button>
@@ -2153,7 +2195,91 @@
       </main>
     </div>
 
-  <!-- APPLE TV+ STYLE FULL DETAIL MODAL -->
+  
+    <!-- ==================== PHASE 7: CINEMA ATLAS (v115) ==================== -->
+    <div id="view-atlas" class="app-view hidden overflow-visible">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
+        <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/25 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-[0.2em] text-cinema-gold">Phase 7 • Global &amp; Canon Geography</div>
+              <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">🗺️ Cinema Atlas</h1>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Explore verified real-world filming, historical &amp; scientific locations on OpenStreetMap, or switch to Fictional Worlds for canon universe maps.</p>
+            </div>
+            <!-- Clear Mode Separation Toggle -->
+            <div class="inline-flex p-1 rounded-2xl bg-black/50 border border-white/10 self-start">
+              <button type="button" id="atlasModeRealBtn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-cinema-red text-white shadow">🌍 Real-World Atlas</button>
+              <button type="button" id="atlasModeFicBtn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-zinc-300 hover:text-white">✨ Fictional Worlds</button>
+            </div>
+          </div>
+
+          <!-- Real-World Controls -->
+          <div id="atlasRealControls" class="space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input type="text" id="atlasSearchInput" placeholder="Search filming spot, movie, city, or scientific site (e.g. Interstellar, Wadi Rum, CERN)..." class="flex-1 bg-black/45 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
+              <div class="flex gap-2">
+                <button type="button" id="atlasSearchBtn" class="px-4 py-2.5 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition whitespace-nowrap">🔎 Filter / Find</button>
+                <button type="button" id="atlasAiPinBtn" class="px-4 py-2.5 rounded-xl bg-white/10 border border-cinema-gold/35 text-cinema-gold text-xs font-black hover:bg-cinema-gold/15 transition whitespace-nowrap">✨ AI Pin Location</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="atlasCategoryPills" class="flex flex-wrap gap-1.5"></div>
+              <button type="button" id="atlasResetWorldBtn" class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-bold text-zinc-300 hover:text-white transition">🌐 Reset World View</button>
+            </div>
+          </div>
+
+          <!-- Fictional Worlds Controls -->
+          <div id="atlasFicControls" class="hidden space-y-3">
+            <div class="rounded-2xl px-4 py-2.5 bg-purple-500/10 border border-purple-400/30 text-xs text-purple-200 flex items-center justify-between gap-2 flex-wrap">
+              <span><strong>Fictional Worlds Mode:</strong> Canon universe geography — completely separate from real-world Earth coordinates.</span>
+              <span class="text-[11px] font-bold text-purple-300">Select a universe below</span>
+            </div>
+            <div id="atlasFicWorldPills" class="flex flex-wrap gap-2"></div>
+          </div>
+        </section>
+
+        <!-- Map + Inspector Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: Real Leaflet Map OR Fictional SVG Map -->
+          <section class="lg:col-span-7 glass-panel rounded-3xl p-4 border border-white/10 space-y-3">
+            <div id="atlasRealMapWrap">
+              <div id="atlasLeafletMap"></div>
+              <div id="atlasLeafletFallback" class="hidden mt-3 rounded-2xl p-4 bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200"></div>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
+                <div class="flex flex-wrap gap-3">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cinema-red inline-block"></span> Filming</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Historical</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> Scientific / Space</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span> AI Pinned</span>
+                </div>
+                <span id="atlasRealCountLabel" class="font-bold text-zinc-300"></span>
+              </div>
+            </div>
+
+            <div id="atlasFicMapWrap" class="hidden space-y-3">
+              <div class="relative rounded-2xl bg-[#07070d] border border-white/10 overflow-hidden">
+                <svg id="atlasFictionalSvg" viewBox="0 0 800 470" class="w-full h-[420px] sm:h-[470px] block select-none"></svg>
+              </div>
+              <div class="text-[11px] text-zinc-400 flex items-center justify-between">
+                <span>Click any glowing landmark pin on the canon map to inspect lore &amp; film appearances.</span>
+                <span id="atlasFicCountLabel" class="font-bold text-purple-300"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right: Location / Landmark Inspector + Quick List -->
+          <aside class="lg:col-span-5 space-y-4">
+            <div id="atlasInspector" class="glass-panel rounded-3xl p-5 border border-cinema-gold/25 space-y-4"></div>
+            <div class="glass-panel rounded-3xl p-4 border border-white/10 space-y-2.5">
+              <div class="text-[11px] font-black uppercase tracking-wider text-zinc-400" id="atlasListHeading">Locations in View</div>
+              <div id="atlasQuickList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+<!-- APPLE TV+ STYLE FULL DETAIL MODAL -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
     <div class="glass-panel rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto border border-white/15 shadow-2xl relative">
       <div class="sticky float-right top-4 right-4 z-40 mr-4 mt-4 -mb-12 flex items-center gap-2">
@@ -37534,6 +37660,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'search') renderUniversalSearchView();
         else if (state.activeView === 'ai-discover') renderAiDiscoveryView();
         else if (state.activeView === 'relations') renderRelationsView();
+        else if (state.activeView === 'atlas') renderAtlasView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -43833,7 +43960,7 @@ JSON SCHEMA:
 
       // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v114) ====================
       const VIEW_TO_NAV_GROUP = {
-        search: 'discover', 'ai-discover': 'discover', galaxy: 'discover',
+        search: 'discover', 'ai-discover': 'discover', galaxy: 'discover', atlas: 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
         universes: 'worlds', timelines: 'worlds', characters: 'worlds', relations: 'worlds', actors: 'worlds',
         wiki: 'knowledge',
@@ -45289,7 +45416,796 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
       }
       bindRelationsAndConnectedEvents();
 
-      document.addEventListener('DOMContentLoaded', () => {
+      
+      // ==================== PHASE 7: CINEMA ATLAS ENGINE (v115) ====================
+      const ATLAS_CUSTOM_KEY = 'abs_cinema_atlas_custom_v115';
+      const ATLAS_REAL_LOCATIONS = [
+        {
+          id: 'skellig-michael',
+          name: 'Skellig Michael',
+          country: 'County Kerry, Ireland',
+          lat: 51.7711,
+          lng: -10.5406,
+          category: 'filming',
+          verified: true,
+          movies: ['Star Wars: The Force Awakens', 'Star Wars: The Last Jedi'],
+          summary: 'UNESCO World Heritage island monastery used as Ahch-To, Luke Skywalker\'s secluded Jedi sanctuary.',
+          wikiSubject: 'Skellig Michael'
+        },
+        {
+          id: 'hobbiton-matamata',
+          name: 'Hobbiton Movie Set (Matamata)',
+          country: 'Waikato, New Zealand',
+          lat: -37.8721,
+          lng: 175.6829,
+          category: 'filming',
+          verified: true,
+          movies: ['The Lord of the Rings', 'The Hobbit'],
+          summary: 'Permanent 12-acre Shire filming set with 44 Hobbit holes preserved on the Alexander family farm.',
+          wikiSubject: 'Hobbiton Movie Set'
+        },
+        {
+          id: 'wadi-rum',
+          name: 'Wadi Rum (Valley of the Moon)',
+          country: 'Aqaba Governorate, Jordan',
+          lat: 29.5765,
+          lng: 35.4194,
+          category: 'filming',
+          verified: true,
+          movies: ['Dune (2021)', 'Dune: Part Two', 'The Martian', 'Lawrence of Arabia', 'Rogue One'],
+          summary: 'Red sandstone desert valley doubling for Arrakis, Mars, and Jedha across landmark sci-fi epics.',
+          wikiSubject: 'Wadi Rum'
+        },
+        {
+          id: 'dubrovnik-old-town',
+          name: 'Dubrovnik Old Town',
+          country: 'Croatia',
+          lat: 42.6412,
+          lng: 18.1083,
+          category: 'filming',
+          verified: true,
+          movies: ['Game of Thrones', 'Star Wars: The Last Jedi'],
+          summary: 'Walled Adriatic city serving as the primary filming location for King\'s Landing and Canto Bight.',
+          wikiSubject: 'Dubrovnik'
+        },
+        {
+          id: 'ait-benhaddou',
+          name: 'Aït Benhaddou',
+          country: 'Ouarzazate, Morocco',
+          lat: 31.0470,
+          lng: -7.1297,
+          category: 'filming',
+          verified: true,
+          movies: ['Gladiator', 'Lawrence of Arabia', 'Game of Thrones', 'The Mummy'],
+          summary: 'Historic earthen ksar along the former caravan route featured in dozens of historical and fantasy epics.',
+          wikiSubject: 'Aït Benhaddou'
+        },
+        {
+          id: 'reynisfjara-iceland',
+          name: 'Reynisfjara & Svínafellsjökull',
+          country: 'Vík í Mýrdal, Iceland',
+          lat: 63.4057,
+          lng: -19.0716,
+          category: 'filming',
+          verified: true,
+          movies: ['Interstellar', 'Rogue One', 'Game of Thrones'],
+          summary: 'Basalt sea stacks and nearby glacial terrain used for Miller\'s and Mann\'s planets in Interstellar.',
+          wikiSubject: 'Reynisfjara'
+        },
+        {
+          id: 'griffith-observatory',
+          name: 'Griffith Observatory',
+          country: 'Los Angeles, USA',
+          lat: 34.1184,
+          lng: -118.3004,
+          category: 'filming',
+          verified: true,
+          movies: ['La La Land', 'Rebel Without a Cause', 'The Terminator'],
+          summary: 'Iconic Art Deco hilltop observatory overlooking Los Angeles and the Hollywood Sign.',
+          wikiSubject: 'Griffith Observatory'
+        },
+        {
+          id: 'christ-church-oxford',
+          name: 'Christ Church College, Oxford',
+          country: 'Oxford, United Kingdom',
+          lat: 51.7501,
+          lng: -1.2559,
+          category: 'filming',
+          verified: true,
+          movies: ['Harry Potter and the Philosopher\'s Stone', 'Harry Potter and the Chamber of Secrets'],
+          summary: 'Bodley Staircase and Tudor dining hall that directly inspired Hogwarts\' Great Hall.',
+          wikiSubject: 'Christ Church, Oxford'
+        },
+        {
+          id: 'villa-balbianello',
+          name: 'Villa del Balbianello',
+          country: 'Lake Como, Italy',
+          lat: 45.9652,
+          lng: 9.2026,
+          category: 'filming',
+          verified: true,
+          movies: ['Casino Royale', 'Star Wars: Episode II – Attack of the Clones'],
+          summary: 'Lakeside villa featured as Naboo\'s lake retreat and the recovery clinic in Casino Royale.',
+          wikiSubject: 'Villa del Balbianello'
+        },
+        {
+          id: 'shibuya-crossing',
+          name: 'Shibuya Scramble Crossing',
+          country: 'Tokyo, Japan',
+          lat: 35.6595,
+          lng: 139.7004,
+          category: 'filming',
+          verified: true,
+          movies: ['Lost in Translation', 'The Fast and the Furious: Tokyo Drift', 'Resident Evil: Afterlife'],
+          summary: 'World\'s busiest pedestrian scramble, a defining visual anchor of modern Tokyo cinema.',
+          wikiSubject: 'Shibuya Crossing'
+        },
+        {
+          id: 'ramoji-film-city',
+          name: 'Ramoji Film City',
+          country: 'Hyderabad, India',
+          lat: 17.2543,
+          lng: 78.6808,
+          category: 'filming',
+          verified: true,
+          movies: ['Baahubali', 'RRR', 'Pushpa'],
+          summary: 'World\'s largest integrated film studio complex (1,666+ acres), centerpiece of Indian blockbuster production.',
+          wikiSubject: 'Ramoji Film City'
+        },
+        {
+          id: 'mumbai-film-city',
+          name: 'Dadasaheb Phalke Chitranagari (Film City)',
+          country: 'Mumbai, India',
+          lat: 19.1626,
+          lng: 72.8884,
+          category: 'filming',
+          verified: true,
+          movies: ['Hindi Cinema Classics', 'Sacred Games', 'Gully Boy'],
+          summary: 'Historic Goregaon studio complex nestled beside Sanjay Gandhi National Park in Mumbai.',
+          wikiSubject: 'Film City, Mumbai'
+        },
+        {
+          id: 'colosseum-rome',
+          name: 'The Colosseum',
+          country: 'Rome, Italy',
+          lat: 41.8902,
+          lng: 12.4922,
+          category: 'historical',
+          verified: true,
+          movies: ['Gladiator', 'Roman Holiday', 'The Way of the Dragon'],
+          summary: 'Flavian Amphitheatre completed in 80 AD; iconic emblem of Imperial Rome and historical cinema.',
+          wikiSubject: 'Colosseum'
+        },
+        {
+          id: 'petra-jordan',
+          name: 'Al-Khazneh (Petra)',
+          country: 'Ma\'an, Jordan',
+          lat: 30.3285,
+          lng: 35.4444,
+          category: 'historical',
+          verified: true,
+          movies: ['Indiana Jones and the Last Crusade', 'Transformers: Revenge of the Fallen'],
+          summary: 'Nabataean rock-cut city carved into rose-red sandstone cliffs around the 1st century BC.',
+          wikiSubject: 'Petra'
+        },
+        {
+          id: 'angkor-wat',
+          name: 'Angkor Wat',
+          country: 'Siem Reap, Cambodia',
+          lat: 13.4125,
+          lng: 103.8670,
+          category: 'historical',
+          verified: true,
+          movies: ['Lara Croft: Tomb Raider', 'In the Mood for Love'],
+          summary: '12th-century Khmer temple complex and largest religious monument in the world.',
+          wikiSubject: 'Angkor Wat'
+        },
+        {
+          id: 'kennedy-space-center',
+          name: 'Kennedy Space Center',
+          country: 'Merritt Island, Florida, USA',
+          lat: 28.5729,
+          lng: -80.6490,
+          category: 'scientific',
+          verified: true,
+          movies: ['Apollo 13', 'First Man', 'Armageddon', 'Interstellar'],
+          summary: 'NASA\'s primary human spaceflight launch center since Apollo, featured in landmark space dramas.',
+          wikiSubject: 'Kennedy Space Center'
+        },
+        {
+          id: 'cern-geneva',
+          name: 'CERN (Large Hadron Collider)',
+          country: 'Meyrin, Geneva, Switzerland',
+          lat: 46.2330,
+          lng: 6.0557,
+          category: 'scientific',
+          verified: true,
+          movies: ['Angels & Demons', 'Particle Fever'],
+          summary: 'European Organization for Nuclear Research, home to the 27-km Large Hadron Collider.',
+          wikiSubject: 'CERN'
+        },
+        {
+          id: 'ligo-hanford',
+          name: 'LIGO Hanford Observatory',
+          country: 'Richland, Washington, USA',
+          lat: 46.4551,
+          lng: -119.4075,
+          category: 'scientific',
+          verified: true,
+          movies: ['Einstein\'s Shadow', 'Black Hole Apocalypse'],
+          summary: 'Laser interferometer that co-detected the first gravitational waves from colliding black holes in 2015.',
+          wikiSubject: 'LIGO'
+        }
+      ];
+
+      const ATLAS_FICTIONAL_WORLDS = {
+        gotham: {
+          id: 'gotham',
+          label: '🦇 Gotham City',
+          universe: 'DC Universe (Film & Comics Canon)',
+          bgGradient: ['#090b14', '#161224'],
+          waterPath: 'M 0 360 Q 220 320 430 375 T 800 340 L 800 470 L 0 470 Z',
+          roads: ['M 120 80 L 400 220 L 680 120', 'M 200 310 L 400 220 L 580 310', 'M 400 70 L 400 350'],
+          landmarks: [
+            { id: 'wayne-tower', name: 'Wayne Tower', x: 400, y: 205, type: 'HQ / Landmark', color: '#F5C518', movies: ['Batman Begins', 'The Dark Knight', 'The Batman'], desc: 'Monolithic financial and Wayne Enterprises headquarters dominating central Downtown Gotham.' },
+            { id: 'arkham-asylum', name: 'Arkham Asylum', x: 165, y: 115, type: 'Containment', color: '#ef4444', movies: ['Batman Begins', 'Joker', 'The Batman'], desc: 'Elizabethan-style psychiatric hospital on Gotham\'s outskirts housing Gotham\'s most dangerous minds.' },
+            { id: 'gotham-narrows', name: 'The Narrows', x: 255, y: 285, type: 'District', color: '#38bdf8', movies: ['Batman Begins'], desc: 'Dense island slum on the Gotham River, site of Ra\'s al Ghul\'s microwave emitter climax.' },
+            { id: 'gcpd-hq', name: 'GCPD Headquarters', x: 525, y: 185, type: 'Civic / Rooftop', color: '#60a5fa', movies: ['The Dark Knight', 'The Batman'], desc: 'Police headquarters whose rooftop houses the Bat-Signal.' },
+            { id: 'iceberg-lounge', name: 'Iceberg Lounge', x: 590, y: 295, type: 'Underworld', color: '#a855f7', movies: ['The Batman'], desc: 'Oswald Cobblepot\'s neon-lit club and underworld hub.' },
+            { id: 'blackgate', name: 'Blackgate Penitentiary', x: 675, y: 395, type: 'Island Prison', color: '#f97316', movies: ['The Dark Knight Rises'], desc: 'Maximum-security island prison in Gotham Harbor.' },
+            { id: 'ace-chemicals', name: 'Ace Chemicals', x: 120, y: 335, type: 'Industrial', color: '#22c55e', movies: ['Batman (1989)', 'Suicide Squad'], desc: 'Industrial chemical plant tied to the Joker\'s origin.' }
+          ]
+        },
+        wakanda: {
+          id: 'wakanda',
+          label: '🐆 Wakanda',
+          universe: 'Marvel Cinematic Universe (Earth-199999)',
+          bgGradient: ['#081018', '#14182a'],
+          waterPath: 'M 470 0 Q 430 180 510 310 T 620 470 L 800 470 L 800 0 Z',
+          roads: ['M 200 130 Q 340 210 420 225', 'M 420 225 L 610 175', 'M 420 225 L 330 365'],
+          landmarks: [
+            { id: 'birnin-zana', name: 'Birnin Zana (Golden City)', x: 420, y: 225, type: 'Capital', color: '#F5C518', movies: ['Black Panther', 'Avengers: Infinity War', 'Wakanda Forever'], desc: 'Futuristic maglev-linked capital shielded beneath holographic camouflage.' },
+            { id: 'mount-bashenga', name: 'Mount Bashenga', x: 245, y: 135, type: 'Vibranium Mound', color: '#a855f7', movies: ['Black Panther'], desc: 'Sacred meteorite impact site containing Wakanda\'s vast Vibranium reserves.' },
+            { id: 'shuri-lab', name: 'Shuri\'s Lab', x: 465, y: 170, type: 'Science & Tech', color: '#38bdf8', movies: ['Black Panther', 'Infinity War'], desc: 'Wakandan Design Group headquarters where Vibranium tech and Vision\'s surgery took place.' },
+            { id: 'warrior-falls', name: 'Warrior Falls', x: 575, y: 265, type: 'Ceremonial', color: '#ef4444', movies: ['Black Panther'], desc: 'Tiered cliffside waterfall arena for royal challenge rituals.' },
+            { id: 'jabari-land', name: 'Jabari Land', x: 145, y: 255, type: 'Highland', color: '#22c55e', movies: ['Black Panther', 'Wakanda Forever'], desc: 'Snow-capped mountain territory of M\'Baku and the Jabari Tribe.' },
+            { id: 'border-plains', name: 'Border Tribe Plains', x: 325, y: 365, type: 'Frontier', color: '#f97316', movies: ['Avengers: Infinity War'], desc: 'Open grassland defensive perimeter where the Battle of Wakanda unfolded.' }
+          ]
+        },
+        middleearth: {
+          id: 'middleearth',
+          label: '💍 Middle-earth',
+          universe: 'Tolkien Legendarium (LOTR / Hobbit)',
+          bgGradient: ['#0c120d', '#19140e'],
+          waterPath: 'M 0 385 Q 190 420 350 380 T 520 470 L 0 470 Z',
+          roads: ['M 125 140 L 290 135 L 370 215 L 470 315 L 645 335'],
+          landmarks: [
+            { id: 'the-shire', name: 'The Shire (Hobbiton)', x: 125, y: 140, type: 'Homeland', color: '#22c55e', movies: ['The Fellowship of the Ring', 'The Hobbit'], desc: 'Peaceful pastoral region of Eriador, home to Frodo, Bilbo, and Samwise.' },
+            { id: 'rivendell', name: 'Rivendell (Imladris)', x: 290, y: 135, type: 'Elven Refuge', color: '#38bdf8', movies: ['The Fellowship of the Ring', 'The Hobbit'], desc: 'Elrond\'s hidden valley where the Fellowship of the Ring was formed.' },
+            { id: 'moria', name: 'Mines of Moria', x: 370, y: 215, type: 'Dwarven Realm', color: '#a855f7', movies: ['The Fellowship of the Ring'], desc: 'Ancient underground kingdom beneath the Misty Mountains where Gandalf faced the Balrog.' },
+            { id: 'helms-deep', name: 'Helm\'s Deep', x: 345, y: 325, type: 'Fortress', color: '#60a5fa', movies: ['The Two Towers'], desc: 'Hornburg stronghold in the White Mountains where Rohan withstood Saruman\'s army.' },
+            { id: 'minas-tirith', name: 'Minas Tirith', x: 505, y: 320, type: 'Capital of Gondor', color: '#F5C518', movies: ['The Return of the King'], desc: 'Seven-tiered White City guarding Gondor\'s eastern frontier.' },
+            { id: 'mount-doom', name: 'Mount Doom (Mordor)', x: 655, y: 335, type: 'Volcano', color: '#ef4444', movies: ['The Return of the King'], desc: 'Orodruin, the volcanic forge where the One Ring was made and unmade.' }
+          ]
+        },
+        hogwarts: {
+          id: 'hogwarts',
+          label: '⚡ Wizarding Britain',
+          universe: 'Wizarding World (Harry Potter)',
+          bgGradient: ['#090c17', '#171124'],
+          waterPath: 'M 190 190 Q 290 225 360 195 Q 340 270 225 265 Z',
+          roads: ['M 245 160 L 385 155', 'M 245 160 L 145 250', 'M 470 345 L 620 345'],
+          landmarks: [
+            { id: 'hogwarts-castle', name: 'Hogwarts Castle', x: 245, y: 155, type: 'School of Magic', color: '#F5C518', movies: ['Harry Potter Series'], desc: 'Scottish Highlands castle overlooking the Black Lake, center of the Wizarding World.' },
+            { id: 'hogsmeade', name: 'Hogsmeade Village', x: 385, y: 155, type: 'All-Wizarding Village', color: '#38bdf8', movies: ['Prisoner of Azkaban', 'Half-Blood Prince'], desc: 'Home to Three Broomsticks, Honeydukes, and the Shrieking Shack.' },
+            { id: 'forbidden-forest', name: 'Forbidden Forest', x: 145, y: 245, type: 'Magical Woods', color: '#22c55e', movies: ['Philosopher\'s Stone', 'Deathly Hallows Pt. 2'], desc: 'Ancient forest bordering Hogwarts, inhabited by centaurs and magical creatures.' },
+            { id: 'diagon-alley', name: 'Diagon Alley (London)', x: 500, y: 345, type: 'Hidden Market', color: '#a855f7', movies: ['Philosopher\'s Stone', 'Half-Blood Prince'], desc: 'Cobblestone wizarding street behind the Leaky Cauldron, home to Ollivanders and Gringotts.' },
+            { id: 'ministry-magic', name: 'Ministry of Magic', x: 635, y: 345, type: 'Government', color: '#ef4444', movies: ['Order of the Phoenix', 'Deathly Hallows Pt. 1'], desc: 'Subterranean Whitehall headquarters of British magical governance.' }
+          ]
+        },
+        arrakis: {
+          id: 'arrakis',
+          label: '🏜️ Arrakis',
+          universe: 'Dune Universe (Denis Villeneuve)',
+          bgGradient: ['#140d07', '#26170b'],
+          waterPath: '',
+          roads: ['M 410 115 L 315 205 L 195 280', 'M 410 115 L 555 215'],
+          landmarks: [
+            { id: 'arrakeen', name: 'Arrakeen', x: 410, y: 115, type: 'Imperial Capital', color: '#F5C518', movies: ['Dune (2021)', 'Dune: Part Two'], desc: 'Fortified residency city of House Atreides beneath the Shield Wall.' },
+            { id: 'shield-wall', name: 'The Shield Wall', x: 315, y: 205, type: 'Mountain Barrier', color: '#f97316', movies: ['Dune: Part Two'], desc: 'Natural mountain ring protecting the northern basin from Coriolis storms.' },
+            { id: 'sietch-tabr', name: 'Sietch Tabr', x: 195, y: 280, type: 'Fremen Stronghold', color: '#38bdf8', movies: ['Dune: Part Two'], desc: 'Hidden desert cavern community led by Stilgar and Paul Muad\'Dib.' },
+            { id: 'deep-desert', name: 'Deep Desert (Erg)', x: 495, y: 345, type: 'Spice Territory', color: '#ef4444', movies: ['Dune (2021)', 'Dune: Part Two'], desc: 'Open sandworm domain rich in melange spice.' },
+            { id: 'carthag', name: 'Carthag', x: 555, y: 215, type: 'Harkonnen Hub', color: '#a855f7', movies: ['Dune (2021)'], desc: 'Former Harkonnen administrative city.' }
+          ]
+        }
+      };
+
+      const atlasState = {
+        mode: 'real',
+        category: 'all',
+        query: '',
+        selectedRealId: 'skellig-michael',
+        ficWorldId: 'gotham',
+        selectedFicId: 'wayne-tower',
+        customLocations: [],
+        map: null,
+        markersLayer: null
+      };
+
+      function loadAtlasCustomLocations() {
+        try {
+          const raw = localStorage.getItem(ATLAS_CUSTOM_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          atlasState.customLocations = Array.isArray(arr) ? arr : [];
+        } catch (e) { atlasState.customLocations = []; }
+      }
+
+      function saveAtlasCustomLocations() {
+        try {
+          localStorage.setItem(ATLAS_CUSTOM_KEY, JSON.stringify(atlasState.customLocations.slice(0, 30)));
+        } catch (e) {}
+      }
+
+      function getAllRealAtlasLocations() {
+        return [...ATLAS_REAL_LOCATIONS, ...atlasState.customLocations];
+      }
+
+      function getFilteredRealAtlasLocations() {
+        const q = (atlasState.query || '').trim().toLowerCase();
+        return getAllRealAtlasLocations().filter(loc => {
+          if (atlasState.category !== 'all' && loc.category !== atlasState.category) return false;
+          if (!q) return true;
+          const hay = `${loc.name} ${loc.country} ${(loc.movies || []).join(' ')} ${loc.summary}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function atlasCategoryColor(cat, isAi) {
+        if (isAi) return '#a855f7';
+        if (cat === 'historical') return '#F5C518';
+        if (cat === 'scientific') return '#22d3ee';
+        return '#e50914';
+      }
+
+      function atlasCategoryEmoji(cat, isAi) {
+        if (isAi) return '✨';
+        if (cat === 'historical') return '🏛️';
+        if (cat === 'scientific') return '🔭';
+        return '🎬';
+      }
+
+      function renderAtlasCategoryPills() {
+        const host = document.getElementById('atlasCategoryPills');
+        if (!host) return;
+        const cats = [
+          { id: 'all', label: '🌐 All Real Locations' },
+          { id: 'filming', label: '🎬 Filming' },
+          { id: 'historical', label: '🏛️ Historical' },
+          { id: 'scientific', label: '🔭 Scientific & Space' }
+        ];
+        host.innerHTML = cats.map(c => {
+          const active = atlasState.category === c.id;
+          return `<button type="button" data-atlas-cat="${c.id}" class="px-3 py-1.5 rounded-full text-[11px] font-bold transition ${active ? 'bg-cinema-red text-white' : 'bg-white/5 border border-white/10 text-zinc-300 hover:text-white'}">${c.label}</button>`;
+        }).join('');
+        host.querySelectorAll('[data-atlas-cat]').forEach(btn => {
+          btn.onclick = () => {
+            atlasState.category = btn.getAttribute('data-atlas-cat');
+            renderAtlasView();
+          };
+        });
+      }
+
+      function initOrUpdateLeafletMap(items) {
+        const mapEl = document.getElementById('atlasLeafletMap');
+        const fbEl = document.getElementById('atlasLeafletFallback');
+        if (!mapEl) return;
+
+        if (typeof window.L === 'undefined') {
+          if (fbEl) {
+            fbEl.classList.remove('hidden');
+            fbEl.innerHTML = 'OpenStreetMap tiles require an active internet connection (Leaflet library unavailable offline). You can still browse and inspect every location from the list on the right.';
+          }
+          return;
+        }
+        if (fbEl) fbEl.classList.add('hidden');
+
+        if (!atlasState.map) {
+          atlasState.map = window.L.map(mapEl, { zoomControl: true, worldCopyJump: true }).setView([25, 12], 2);
+          window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            maxZoom: 18
+          }).addTo(atlasState.map);
+          atlasState.markersLayer = window.L.layerGroup().addTo(atlasState.map);
+        }
+
+        atlasState.markersLayer.clearLayers();
+        items.forEach(loc => {
+          const isAi = !loc.verified;
+          const color = atlasCategoryColor(loc.category, isAi);
+          const emoji = atlasCategoryEmoji(loc.category, isAi);
+          const icon = window.L.divIcon({
+            className: '',
+            html: `<div class="atlas-custom-pin" style="background:${color};">${emoji}</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+          });
+          const marker = window.L.marker([loc.lat, loc.lng], { icon });
+          marker.bindPopup(`
+            <div style="min-width:190px;font-family:inherit;">
+              <div style="font-size:10px;font-weight:800;color:${color};text-transform:uppercase;">${isAi ? '✨ AI Researched' : '✓ Verified Location'}</div>
+              <div style="font-size:13px;font-weight:800;color:#fff;margin-top:2px;">${escHtml(loc.name)}</div>
+              <div style="font-size:11px;color:#a1a1aa;">${escHtml(loc.country)}</div>
+              <div style="font-size:11px;color:#f5c518;margin-top:4px;">${escHtml((loc.movies || []).slice(0, 2).join(', '))}</div>
+            </div>
+          `);
+          marker.on('click', () => {
+            atlasState.selectedRealId = loc.id;
+            renderAtlasInspector();
+            renderAtlasQuickList(items);
+          });
+          marker.addTo(atlasState.markersLayer);
+        });
+
+        setTimeout(() => {
+          try { atlasState.map.invalidateSize(); } catch (e) {}
+        }, 80);
+      }
+
+      function focusRealLocationOnMap(loc) {
+        atlasState.selectedRealId = loc.id;
+        if (atlasState.map && typeof loc.lat === 'number' && typeof loc.lng === 'number') {
+          atlasState.map.flyTo([loc.lat, loc.lng], 8, { duration: 0.9 });
+        }
+        renderAtlasInspector();
+        renderAtlasQuickList(getFilteredRealAtlasLocations());
+      }
+
+      function renderAtlasFictionalMap() {
+        const pillsHost = document.getElementById('atlasFicWorldPills');
+        const svg = document.getElementById('atlasFictionalSvg');
+        const countEl = document.getElementById('atlasFicCountLabel');
+        if (!pillsHost || !svg) return;
+
+        const worlds = Object.values(ATLAS_FICTIONAL_WORLDS);
+        pillsHost.innerHTML = worlds.map(w => {
+          const active = w.id === atlasState.ficWorldId;
+          return `<button type="button" data-fic-world="${w.id}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${active ? 'bg-purple-600 text-white shadow' : 'bg-white/5 border border-white/10 text-zinc-300 hover:text-white'}">${w.label}</button>`;
+        }).join('');
+        pillsHost.querySelectorAll('[data-fic-world]').forEach(btn => {
+          btn.onclick = () => {
+            atlasState.ficWorldId = btn.getAttribute('data-fic-world');
+            const w = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId];
+            atlasState.selectedFicId = w.landmarks[0].id;
+            renderAtlasView();
+          };
+        });
+
+        const world = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId] || ATLAS_FICTIONAL_WORLDS.gotham;
+        if (!world.landmarks.some(l => l.id === atlasState.selectedFicId)) {
+          atlasState.selectedFicId = world.landmarks[0].id;
+        }
+        if (countEl) countEl.textContent = `${world.landmarks.length} Canon Landmarks`;
+
+        let gridLines = '';
+        for (let x = 80; x < 800; x += 80) gridLines += `<line x1="${x}" y1="0" x2="${x}" y2="470" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>`;
+        for (let y = 70; y < 470; y += 70) gridLines += `<line x1="0" y1="${y}" x2="800" y2="${y}" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>`;
+
+        const water = world.waterPath ? `<path d="${world.waterPath}" fill="rgba(56,189,248,0.10)" stroke="rgba(56,189,248,0.25)" stroke-width="1.5"/>` : '';
+        const roads = (world.roads || []).map(d => `<path d="${d}" fill="none" stroke="rgba(245,197,24,0.22)" stroke-width="2" stroke-dasharray="5 5"/>`).join('');
+
+        const nodes = world.landmarks.map(lm => {
+          const sel = lm.id === atlasState.selectedFicId;
+          return `
+            <g class="atlas-fic-node" data-fic-lm="${lm.id}">
+              ${sel ? `<circle cx="${lm.x}" cy="${lm.y}" r="24" fill="${lm.color}22" stroke="${lm.color}" stroke-width="2"/>` : ''}
+              <circle cx="${lm.x}" cy="${lm.y}" r="${sel ? 13 : 10}" fill="${lm.color}" stroke="#fff" stroke-width="${sel ? 2.5 : 1.5}"/>
+              <rect x="${lm.x - 64}" y="${lm.y + 16}" width="128" height="20" rx="10" fill="rgba(9,9,15,0.88)" stroke="${sel ? lm.color : 'rgba(255,255,255,0.15)'}" stroke-width="1"/>
+              <text x="${lm.x}" y="${lm.y + 29}" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">${escHtml(lm.name)}</text>
+            </g>
+          `;
+        }).join('');
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="atlasFicBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${world.bgGradient[0]}"/>
+              <stop offset="100%" stop-color="${world.bgGradient[1]}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="470" fill="url(#atlasFicBg)"/>
+          ${gridLines}
+          ${water}
+          ${roads}
+          <text x="20" y="30" fill="rgba(255,255,255,0.75)" font-size="13" font-weight="800">${escHtml(world.label)} — ${escHtml(world.universe)}</text>
+          ${nodes}
+        `;
+
+        svg.querySelectorAll('[data-fic-lm]').forEach(g => {
+          g.onclick = () => {
+            atlasState.selectedFicId = g.getAttribute('data-fic-lm');
+            renderAtlasFictionalMap();
+            renderAtlasInspector();
+            renderAtlasQuickList(world.landmarks);
+          };
+        });
+      }
+
+      function renderAtlasInspector() {
+        const host = document.getElementById('atlasInspector');
+        if (!host) return;
+
+        if (atlasState.mode === 'real') {
+          const all = getAllRealAtlasLocations();
+          const loc = all.find(l => l.id === atlasState.selectedRealId) || all[0];
+          if (!loc) {
+            host.innerHTML = '<div class="text-xs text-zinc-400">No location selected.</div>';
+            return;
+          }
+          const isAi = !loc.verified;
+          const badge = isAi
+            ? '<span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-purple-500/20 text-purple-300 border border-purple-400/30">✨ AI Researched (Verify)</span>'
+            : '<span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">✓ Verified Real-World Location</span>';
+
+          const moviesHtml = (loc.movies || []).map(m => `<button type="button" data-atlas-search-q="${escHtml(m)}" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-cinema-gold/20 border border-white/10 text-[11px] font-bold text-zinc-200 transition">${escHtml(m)}</button>`).join('');
+
+          host.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              ${badge}
+              <span class="text-[11px] font-mono text-zinc-400">${Number(loc.lat).toFixed(4)}, ${Number(loc.lng).toFixed(4)}</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-black text-white">${escHtml(loc.name)}</h2>
+              <div class="text-xs text-cinema-gold font-bold mt-0.5">${escHtml(loc.country)}</div>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escHtml(loc.summary)}</p>
+            <div>
+              <div class="text-[10px] font-black uppercase tracking-wider text-zinc-500 mb-1.5">Featured Films &amp; Series</div>
+              <div class="flex flex-wrap gap-1.5">${moviesHtml || '<span class="text-xs text-zinc-500">N/A</span>'}</div>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex flex-wrap gap-2">
+              <button type="button" id="atlasOpenWikiBtn" class="px-3 py-2 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition">📚 Encyclopedia</button>
+              <button type="button" id="atlasOpenSearchBtn" class="px-3 py-2 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/15 transition">🔎 Universal Search</button>
+              <a href="https://www.google.com/maps?q=${encodeURIComponent(loc.lat + ',' + loc.lng)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-zinc-200 text-xs font-bold hover:text-white transition">🌍 Google Maps ↗</a>
+            </div>
+          `;
+
+          host.querySelector('#atlasOpenWikiBtn')?.addEventListener('click', () => {
+            if (typeof openWikiSubject === 'function') openWikiSubject(loc.wikiSubject || loc.name);
+          });
+          host.querySelector('#atlasOpenSearchBtn')?.addEventListener('click', () => {
+            if (typeof openSearchWithQuery === 'function') openSearchWithQuery(loc.name);
+          });
+          host.querySelectorAll('[data-atlas-search-q]').forEach(b => {
+            b.addEventListener('click', () => {
+              if (typeof openSearchWithQuery === 'function') openSearchWithQuery(b.getAttribute('data-atlas-search-q'));
+            });
+          });
+        } else {
+          const world = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId] || ATLAS_FICTIONAL_WORLDS.gotham;
+          const lm = world.landmarks.find(l => l.id === atlasState.selectedFicId) || world.landmarks[0];
+          const moviesHtml = (lm.movies || []).map(m => `<button type="button" data-atlas-search-q="${escHtml(m)}" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-purple-500/20 border border-white/10 text-[11px] font-bold text-zinc-200 transition">${escHtml(m)}</button>`).join('');
+
+          host.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-purple-500/20 text-purple-300 border border-purple-400/30">✨ Fictional Canon Landmark</span>
+              <span class="text-[11px] font-bold text-zinc-400">${escHtml(lm.type)}</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-black text-white">${escHtml(lm.name)}</h2>
+              <div class="text-xs text-purple-300 font-bold mt-0.5">${escHtml(world.universe)}</div>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escHtml(lm.desc)}</p>
+            <div>
+              <div class="text-[10px] font-black uppercase tracking-wider text-zinc-500 mb-1.5">Key Appearances</div>
+              <div class="flex flex-wrap gap-1.5">${moviesHtml}</div>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex flex-wrap gap-2">
+              <button type="button" id="atlasOpenWikiBtn" class="px-3 py-2 rounded-xl bg-cinema-gold text-black text-xs font-black hover:brightness-110 transition">📚 Encyclopedia</button>
+              <button type="button" id="atlasOpenSearchBtn" class="px-3 py-2 rounded-xl bg-white/10 text-white text-xs font-bold hover:bg-white/15 transition">🔎 Universal Search</button>
+              <button type="button" id="atlasOpenRelBtn" class="px-3 py-2 rounded-xl bg-purple-600/30 border border-purple-400/40 text-purple-200 text-xs font-bold hover:bg-purple-600/45 transition">🕸️ Relationships</button>
+            </div>
+          `;
+
+          host.querySelector('#atlasOpenWikiBtn')?.addEventListener('click', () => {
+            if (typeof openWikiSubject === 'function') openWikiSubject(lm.name);
+          });
+          host.querySelector('#atlasOpenSearchBtn')?.addEventListener('click', () => {
+            if (typeof openSearchWithQuery === 'function') openSearchWithQuery(lm.name);
+          });
+          host.querySelector('#atlasOpenRelBtn')?.addEventListener('click', () => {
+            if (typeof switchView === 'function') switchView('relations');
+          });
+          host.querySelectorAll('[data-atlas-search-q]').forEach(b => {
+            b.addEventListener('click', () => {
+              if (typeof openSearchWithQuery === 'function') openSearchWithQuery(b.getAttribute('data-atlas-search-q'));
+            });
+          });
+        }
+      }
+
+      function renderAtlasQuickList(items) {
+        const listEl = document.getElementById('atlasQuickList');
+        const headEl = document.getElementById('atlasListHeading');
+        if (!listEl) return;
+
+        if (atlasState.mode === 'real') {
+          if (headEl) headEl.textContent = `Real-World Locations (${items.length})`;
+          if (!items.length) {
+            listEl.innerHTML = '<div class="text-xs text-zinc-400 p-2">No curated match. Click <strong>✨ AI Pin Location</strong> to research &amp; pin this spot on the map.</div>';
+            return;
+          }
+          listEl.innerHTML = items.map(loc => {
+            const active = loc.id === atlasState.selectedRealId;
+            const emoji = atlasCategoryEmoji(loc.category, !loc.verified);
+            return `
+              <button type="button" data-atlas-pick="${escHtml(loc.id)}" class="w-full text-left p-2.5 rounded-2xl border transition flex items-center justify-between gap-2 ${active ? 'bg-cinema-gold/15 border-cinema-gold/50' : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.07]'}">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${emoji} ${escHtml(loc.name)}</div>
+                  <div class="text-[11px] text-zinc-400 truncate">${escHtml(loc.country)} • ${escHtml((loc.movies || [])[0] || '')}</div>
+                </div>
+                <span class="text-[10px] font-bold text-cinema-gold shrink-0">Fly →</span>
+              </button>
+            `;
+          }).join('');
+          listEl.querySelectorAll('[data-atlas-pick]').forEach(btn => {
+            btn.onclick = () => {
+              const id = btn.getAttribute('data-atlas-pick');
+              const loc = items.find(l => l.id === id);
+              if (loc) focusRealLocationOnMap(loc);
+            };
+          });
+        } else {
+          const world = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId] || ATLAS_FICTIONAL_WORLDS.gotham;
+          if (headEl) headEl.textContent = `${world.label} Landmarks (${world.landmarks.length})`;
+          listEl.innerHTML = world.landmarks.map(lm => {
+            const active = lm.id === atlasState.selectedFicId;
+            return `
+              <button type="button" data-fic-pick="${escHtml(lm.id)}" class="w-full text-left p-2.5 rounded-2xl border transition flex items-center justify-between gap-2 ${active ? 'bg-purple-500/20 border-purple-400/50' : 'bg-white/[0.03] border-white/10 hover:bg-white/[0.07]'}">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">📍 ${escHtml(lm.name)}</div>
+                  <div class="text-[11px] text-zinc-400 truncate">${escHtml(lm.type)} • ${escHtml((lm.movies || [])[0] || '')}</div>
+                </div>
+                <span class="text-[10px] font-bold text-purple-300 shrink-0">Inspect</span>
+              </button>
+            `;
+          }).join('');
+          listEl.querySelectorAll('[data-fic-pick]').forEach(btn => {
+            btn.onclick = () => {
+              atlasState.selectedFicId = btn.getAttribute('data-fic-pick');
+              renderAtlasFictionalMap();
+              renderAtlasInspector();
+              renderAtlasQuickList(world.landmarks);
+            };
+          });
+        }
+      }
+
+      async function handleAtlasAiPin() {
+        const input = document.getElementById('atlasSearchInput');
+        const btn = document.getElementById('atlasAiPinBtn');
+        const q = (input?.value || '').trim();
+        if (!q) {
+          if (typeof showToast === 'function') showToast('Enter a movie, filming spot, or city first.');
+          return;
+        }
+        if (typeof callGeminiJSON !== 'function') {
+          if (typeof showToast === 'function') showToast('Gemini AI helper not configured.');
+          return;
+        }
+        const origText = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Researching...'; }
+        try {
+          const prompt = `Identify a real-world filming, historical, or scientific location matching "${q}". Return ONLY valid JSON with:
+{
+  "name": "Exact Place Name",
+  "country": "City/Region, Country",
+  "lat": 0.0,
+  "lng": 0.0,
+  "category": "filming" | "historical" | "scientific",
+  "movies": ["Movie or Series 1", "Movie or Series 2"],
+  "summary": "2 concise factual sentences explaining its real-world significance and film/science connection.",
+  "wikiSubject": "Exact Wikipedia article title"
+}`;
+          const res = await callGeminiJSON(prompt);
+          if (res && typeof res.lat === 'number' && typeof res.lng === 'number' && res.name) {
+            const newLoc = {
+              id: 'ai-' + Date.now(),
+              name: String(res.name),
+              country: String(res.country || 'Earth'),
+              lat: Number(res.lat),
+              lng: Number(res.lng),
+              category: ['filming', 'historical', 'scientific'].includes(res.category) ? res.category : 'filming',
+              verified: false,
+              movies: Array.isArray(res.movies) ? res.movies.slice(0, 4) : [q],
+              summary: String(res.summary || ''),
+              wikiSubject: String(res.wikiSubject || res.name)
+            };
+            atlasState.customLocations = [newLoc, ...atlasState.customLocations.filter(x => x.name.toLowerCase() !== newLoc.name.toLowerCase())].slice(0, 30);
+            saveAtlasCustomLocations();
+            atlasState.query = '';
+            if (input) input.value = '';
+            atlasState.category = 'all';
+            renderAtlasView();
+            focusRealLocationOnMap(newLoc);
+          } else {
+            if (typeof showToast === 'function') showToast('Could not resolve coordinates for that query.');
+          }
+        } catch (err) {
+          if (typeof showToast === 'function') showToast('AI Pin failed: ' + (err?.message || 'Try again'));
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = origText; }
+        }
+      }
+
+      function renderAtlasView() {
+        loadAtlasCustomLocations();
+        const realBtn = document.getElementById('atlasModeRealBtn');
+        const ficBtn = document.getElementById('atlasModeFicBtn');
+        const realCtrls = document.getElementById('atlasRealControls');
+        const ficCtrls = document.getElementById('atlasFicControls');
+        const realWrap = document.getElementById('atlasRealMapWrap');
+        const ficWrap = document.getElementById('atlasFicMapWrap');
+
+        const isReal = atlasState.mode === 'real';
+        if (realBtn) realBtn.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${isReal ? 'bg-cinema-red text-white shadow' : 'text-zinc-300 hover:text-white'}`;
+        if (ficBtn) ficBtn.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${!isReal ? 'bg-purple-600 text-white shadow' : 'text-zinc-300 hover:text-white'}`;
+
+        realCtrls?.classList.toggle('hidden', !isReal);
+        ficCtrls?.classList.toggle('hidden', isReal);
+        realWrap?.classList.toggle('hidden', !isReal);
+        ficWrap?.classList.toggle('hidden', isReal);
+
+        if (isReal) {
+          renderAtlasCategoryPills();
+          const items = getFilteredRealAtlasLocations();
+          const cnt = document.getElementById('atlasRealCountLabel');
+          if (cnt) cnt.textContent = `${items.length} Location${items.length === 1 ? '' : 's'} Shown`;
+          if (items.length && !items.some(i => i.id === atlasState.selectedRealId)) {
+            atlasState.selectedRealId = items[0].id;
+          }
+          initOrUpdateLeafletMap(items);
+          renderAtlasInspector();
+          renderAtlasQuickList(items);
+        } else {
+          renderAtlasFictionalMap();
+          renderAtlasInspector();
+          const world = ATLAS_FICTIONAL_WORLDS[atlasState.ficWorldId] || ATLAS_FICTIONAL_WORLDS.gotham;
+          renderAtlasQuickList(world.landmarks);
+        }
+      }
+
+      function bindAtlasEvents() {
+        document.getElementById('atlasModeRealBtn')?.addEventListener('click', () => {
+          atlasState.mode = 'real';
+          renderAtlasView();
+        });
+        document.getElementById('atlasModeFicBtn')?.addEventListener('click', () => {
+          atlasState.mode = 'fictional';
+          renderAtlasView();
+        });
+        document.getElementById('atlasSearchBtn')?.addEventListener('click', () => {
+          atlasState.query = document.getElementById('atlasSearchInput')?.value || '';
+          renderAtlasView();
+        });
+        document.getElementById('atlasSearchInput')?.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            atlasState.query = e.target.value || '';
+            renderAtlasView();
+          }
+        });
+        document.getElementById('atlasAiPinBtn')?.addEventListener('click', handleAtlasAiPin);
+        document.getElementById('atlasResetWorldBtn')?.addEventListener('click', () => {
+          atlasState.query = '';
+          const inp = document.getElementById('atlasSearchInput');
+          if (inp) inp.value = '';
+          atlasState.category = 'all';
+          if (atlasState.map) atlasState.map.flyTo([25, 12], 2, { duration: 0.7 });
+          renderAtlasView();
+        });
+      }
+      bindAtlasEvents();
+
+document.addEventListener('DOMContentLoaded', () => {
         loadState();
         try {
           const _hPool = state.vault.filter(v => v.status === 'watched');
