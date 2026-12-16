@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v129</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v130</div>
         </div>
       </button>
 
@@ -46012,8 +46012,10 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
       bindPassportEvents();
 
 
-      // ==================== OFFICIAL 1080p TRAILER ENGINE (v128) ====================
-      const detailTrailerCache = {};
+      // ==================== OFFICIAL 1080p TRAILER ENGINE (v130) ====================
+      const detailTrailerCache = {}; // ck -> string[] of YouTube video keys
+      let detailTrailerIdx = 0;
+      let seasonTrailerIdx = 0;
 
       function clearDetailTrailerPlayer() {
         const wrap = document.getElementById('detailTrailerPlayerWrap');
@@ -46023,6 +46025,7 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
       }
 
       function resetDetailTrailerUI(item) {
+        detailTrailerIdx = 0;
         clearDetailTrailerPlayer();
         const ytLink = document.getElementById('detailTrailerYtLink');
         if (ytLink && item) {
@@ -46031,14 +46034,38 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         }
       }
 
-      async function resolveBestTrailerKey(item) {
-        const ck = `${item.type || 'movie'}_${(item.title || '').toLowerCase()}_${item.year || ''}`;
-        if (detailTrailerCache[ck]) return detailTrailerCache[ck];
+      async function filterPlayableYtKeys(keys) {
+        const unique = [...new Set((keys || []).filter(Boolean))];
+        if (!unique.length || !state.ytApiKey) return unique;
+        try {
+          const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails,status&id=${encodeURIComponent(unique.slice(0, 10).join(','))}&key=${encodeURIComponent(state.ytApiKey)}`);
+          if (!res.ok) return unique;
+          const data = await res.json();
+          const okIds = new Set();
+          (data.items || []).forEach(v => {
+            if (v.status?.embeddable === false) return;
+            const rr = v.contentDetails?.regionRestriction;
+            if (rr?.blocked && rr.blocked.includes('IN')) return;
+            if (rr?.allowed && !rr.allowed.includes('IN')) return;
+            okIds.add(v.id);
+          });
+          const filtered = unique.filter(k => okIds.has(k));
+          return filtered.length ? filtered : [];
+        } catch (_) {
+          return unique;
+        }
+      }
 
-        // 1. TMDB official trailer lookup (prefers 1080p Official Trailer)
+      async function resolveTrailerCandidates(item, sNum = 0) {
+        const ck = sNum > 0
+          ? `season_${(item.title || '').toLowerCase()}_s${sNum}`
+          : `${item.type || 'movie'}_${(item.title || '').toLowerCase()}_${item.year || ''}`;
+        if (Array.isArray(detailTrailerCache[ck]) && detailTrailerCache[ck].length) return detailTrailerCache[ck];
+
+        const keys = [];
         if (state.tmdbKey) {
           try {
-            let mediaType = (item.type === 'series' || item.type === 'anime') ? 'tv' : 'movie';
+            let mediaType = (sNum > 0 || item.type === 'series' || item.type === 'anime') ? 'tv' : 'movie';
             let tid = item.tmdbId || null;
             if (!tid && item.title) {
               const sRes = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
@@ -46046,12 +46073,15 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
                 const sData = await sRes.json();
                 const hits = (sData.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv');
                 const yrStr = item.year ? String(item.year) : '';
-                const hit = (yrStr && hits.find(r => (r.release_date || r.first_air_date || '').startsWith(yrStr))) || hits[0];
-                if (hit) { tid = hit.id; mediaType = hit.media_type; }
+                const hit = (yrStr && !sNum && hits.find(r => (r.release_date || r.first_air_date || '').startsWith(yrStr))) || hits[0];
+                if (hit) { tid = hit.id; if (!sNum) mediaType = hit.media_type; }
               }
             }
             if (tid) {
-              const vRes = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tid}/videos?api_key=${encodeURIComponent(state.tmdbKey)}`);
+              const vidUrl = sNum > 0
+                ? `https://api.themoviedb.org/3/tv/${tid}/season/${sNum}/videos?api_key=${encodeURIComponent(state.tmdbKey)}`
+                : `https://api.themoviedb.org/3/${mediaType}/${tid}/videos?api_key=${encodeURIComponent(state.tmdbKey)}`;
+              const vRes = await fetch(vidUrl);
               if (vRes.ok) {
                 const vData = await vRes.json();
                 const ytVids = (vData.results || []).filter(v => v.site === 'YouTube' && v.key);
@@ -46059,31 +46089,57 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
                   const score = v => (v.official ? 100 : 0) + (v.type === 'Trailer' ? 50 : v.type === 'Teaser' ? 20 : 0) + (Number(v.size) || 0) / 100;
                   return score(b) - score(a);
                 });
-                if (ytVids[0]?.key) {
-                  detailTrailerCache[ck] = ytVids[0].key;
-                  return ytVids[0].key;
+                ytVids.forEach(v => keys.push(v.key));
+              }
+              if (sNum > 0 && !keys.length) {
+                const mRes = await fetch(`https://api.themoviedb.org/3/tv/${tid}/videos?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                if (mRes.ok) {
+                  const mData = await mRes.json();
+                  (mData.results || []).filter(v => v.site === 'YouTube' && v.key).forEach(v => keys.push(v.key));
                 }
               }
             }
           } catch (_) {}
         }
 
-        // 2. YouTube Data API v3 HD fallback
-        if (state.ytApiKey) {
+        let playable = await filterPlayableYtKeys(keys);
+
+        // YouTube Data API v3 region-aware HD search fallback (if TMDB had none or all were geo-blocked)
+        if (!playable.length && state.ytApiKey) {
           try {
-            const q = `${item.title || ''} ${item.year || ''} official trailer`.trim();
-            const yRes = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDefinition=high&maxResults=1&q=${encodeURIComponent(q)}&key=${encodeURIComponent(state.ytApiKey)}`);
+            const q = sNum > 0
+              ? `${item.title || ''} Season ${sNum} official trailer`.trim()
+              : `${item.title || ''} ${item.year || ''} official trailer`.trim();
+            const yRes = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoDefinition=high&videoEmbeddable=true&regionCode=IN&maxResults=3&q=${encodeURIComponent(q)}&key=${encodeURIComponent(state.ytApiKey)}`);
             if (yRes.ok) {
               const yData = await yRes.json();
-              const vid = yData.items?.[0]?.id?.videoId;
-              if (vid) {
-                detailTrailerCache[ck] = vid;
-                return vid;
-              }
+              playable = (yData.items || []).map(i => i.id?.videoId).filter(Boolean);
             }
           } catch (_) {}
         }
-        return null;
+
+        const finalKeys = playable.length ? playable : keys;
+        if (finalKeys.length) detailTrailerCache[ck] = finalKeys;
+        return finalKeys;
+      }
+
+      function mountTrailerIntoWrap(wrap, keys, idx, title, onNextMirror, ytSearchUrl) {
+        const key = keys[idx % keys.length];
+        const originParam = (location.origin && location.origin.startsWith('http')) ? `&origin=${encodeURIComponent(location.origin)}` : '';
+        wrap.innerHTML = `
+          <div class="w-full h-full flex flex-col">
+            <iframe src="https://www.youtube.com/embed/${encodeURIComponent(key)}?autoplay=1&rel=0&modestbranding=1&vq=hd1080${originParam}" title="${escHtml(title)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="w-full flex-1 border-0 min-h-[210px]"></iframe>
+            <div class="flex items-center justify-between gap-2 px-3 py-1.5 bg-obsidian-950 border-t border-white/10 text-[11px]">
+              <span class="text-zinc-400">Mirror ${(idx % keys.length) + 1} of ${keys.length} • 1080p HD</span>
+              <div class="flex items-center gap-2">
+                ${keys.length > 1 ? `<button type="button" class="trailer-next-mirror-btn px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-cinema-gold hover:text-black text-zinc-200 font-bold transition">🔄 Try Next Mirror</button>` : ''}
+                <a href="${escHtml(ytSearchUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-cinema-red/20 hover:bg-cinema-red/35 text-red-200 font-bold transition">Watch on YouTube ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+        wrap.querySelector('.trailer-next-mirror-btn')?.addEventListener('click', onNextMirror);
+        wrap.classList.remove('hidden');
       }
 
       document.getElementById('detailWatchTrailerBtn')?.addEventListener('click', async () => {
@@ -46100,57 +46156,25 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
 
         btn.disabled = true;
         btn.textContent = '⏳ Loading HD...';
-        const videoKey = await resolveBestTrailerKey(item);
+        const keys = await resolveTrailerCandidates(item, 0);
         btn.disabled = false;
 
-        if (!videoKey) {
+        const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent((item.title || '') + ' ' + (item.year || '') + ' official trailer')}`;
+        if (!keys.length) {
           btn.textContent = '▶ Watch Trailer';
-          if (typeof showToast === 'function') showToast('No embeddable trailer found — opening YouTube search.');
-          const ytLink = document.getElementById('detailTrailerYtLink');
-          if (ytLink?.href) window.open(ytLink.href, '_blank', 'noopener,noreferrer');
+          window.open(ytUrl, '_blank', 'noopener,noreferrer');
           return;
         }
 
-        const originParam = (location.origin && location.origin.startsWith('http')) ? `&origin=${encodeURIComponent(location.origin)}` : '';
-        wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoKey)}?autoplay=1&rel=0&modestbranding=1&vq=hd1080${originParam}" title="${escHtml(item.title || 'Trailer')}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="w-full h-full border-0"></iframe>`;
-        wrap.classList.remove('hidden');
+        const renderDetailMirror = () => {
+          mountTrailerIntoWrap(wrap, keys, detailTrailerIdx, item.title || 'Trailer', () => {
+            detailTrailerIdx = (detailTrailerIdx + 1) % keys.length;
+            renderDetailMirror();
+          }, ytUrl);
+        };
+        renderDetailMirror();
         btn.textContent = '✕ Close Trailer';
       });
-
-
-      async function resolveSeasonTrailerKey(item, sNum) {
-        const ck = `season_${(item.title || '').toLowerCase()}_s${sNum}`;
-        if (detailTrailerCache[ck]) return detailTrailerCache[ck];
-
-        if (state.tmdbKey) {
-          try {
-            let tid = item.tmdbId || null;
-            if (!tid && item.title) {
-              const sRes = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
-              if (sRes.ok) {
-                const sData = await sRes.json();
-                tid = sData.results?.[0]?.id || null;
-              }
-            }
-            if (tid) {
-              const vRes = await fetch(`https://api.themoviedb.org/3/tv/${tid}/season/${sNum}/videos?api_key=${encodeURIComponent(state.tmdbKey)}`);
-              if (vRes.ok) {
-                const vData = await vRes.json();
-                const ytVids = (vData.results || []).filter(v => v.site === 'YouTube' && v.key);
-                ytVids.sort((a, b) => {
-                  const score = v => (v.official ? 100 : 0) + (v.type === 'Trailer' ? 50 : v.type === 'Teaser' ? 20 : 0) + (Number(v.size) || 0) / 100;
-                  return score(b) - score(a);
-                });
-                if (ytVids[0]?.key) {
-                  detailTrailerCache[ck] = ytVids[0].key;
-                  return ytVids[0].key;
-                }
-              }
-            }
-          } catch (_) {}
-        }
-        return resolveBestTrailerKey(item);
-      }
 
       document.getElementById('seasonPageTrailerBtn')?.addEventListener('click', async () => {
         const item = typeof getActiveDetailItem === 'function' ? getActiveDetailItem() : state.vault.find(v => v.id === activeDetailId);
@@ -46168,19 +46192,24 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
 
         btn.disabled = true;
         btn.textContent = '⏳ Loading HD...';
-        const videoKey = await resolveSeasonTrailerKey(item, activeSeasonPageNum);
+        seasonTrailerIdx = 0;
+        const keys = await resolveTrailerCandidates(item, activeSeasonPageNum);
         btn.disabled = false;
 
-        if (!videoKey) {
+        const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent((item.title || '') + ' Season ' + activeSeasonPageNum + ' official trailer')}`;
+        if (!keys.length) {
           btn.textContent = '▶ Season Trailer (HD)';
-          const q = `${item.title || ''} Season ${activeSeasonPageNum} official trailer`.trim();
-          window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
+          window.open(ytUrl, '_blank', 'noopener,noreferrer');
           return;
         }
 
-        const originParam = (location.origin && location.origin.startsWith('http')) ? `&origin=${encodeURIComponent(location.origin)}` : '';
-        wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(videoKey)}?autoplay=1&rel=0&modestbranding=1&vq=hd1080${originParam}" title="${escHtml((item.title || '') + ' Season ' + activeSeasonPageNum)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="w-full h-full border-0"></iframe>`;
-        wrap.classList.remove('hidden');
+        const renderSeasonMirror = () => {
+          mountTrailerIntoWrap(wrap, keys, seasonTrailerIdx, `${item.title || ''} Season ${activeSeasonPageNum}`, () => {
+            seasonTrailerIdx = (seasonTrailerIdx + 1) % keys.length;
+            renderSeasonMirror();
+          }, ytUrl);
+        };
+        renderSeasonMirror();
         btn.textContent = '✕ Close Season Trailer';
       });
 
