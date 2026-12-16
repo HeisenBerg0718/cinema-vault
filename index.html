@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v131</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v132</div>
         </div>
       </button>
 
@@ -1088,6 +1088,7 @@
             <h2 class="font-cinema text-4xl sm:text-5xl text-white">Your Cinema Wrapped</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="wrapRecalcHoursBtn" type="button" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-emerald-500/20 border border-emerald-400/45 text-emerald-300 text-xs font-extrabold inline-flex items-center gap-1.5 transition"><span>🔄 Recalc Watch Time</span></button>
             <button id="openWrappedStoryBtn" type="button" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-cinema-gold/20 border border-cinema-gold/45 text-cinema-gold text-xs font-extrabold inline-flex items-center gap-1.5 transition">
               <span>📸 9:16 Wrapped Story</span>
             </button>
@@ -46212,6 +46213,106 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
         renderSeasonMirror();
         btn.textContent = '✕ Close Season Trailer';
       });
+
+
+      // ==================== STRICT WATCHED-SEASONS HOURS RECALC (v132) ====================
+      async function recalculateWatchedHoursStrict() {
+        const btn = document.getElementById('wrapRecalcHoursBtn');
+        const orig = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳ Calculating...</span>'; }
+
+        try {
+          const targets = state.vault.filter(v => v.status === 'watched' || v.status === 'watching');
+          for (const item of targets) {
+            const sm = item.seasonMeta && typeof item.seasonMeta === 'object' ? item.seasonMeta : null;
+            const watchedSeasonKeys = sm
+              ? Object.keys(sm).filter(k => Array.isArray(sm[k]?.watchedEps) && sm[k].watchedEps.length > 0)
+              : [];
+
+            // Case 1: User marked specific episodes in seasonMeta -> fetch exact TMDB runtimes for ONLY those seasons
+            if (watchedSeasonKeys.length && state.tmdbKey) {
+              let tid = item.tmdbId || null;
+              if (!tid && item.title) {
+                try {
+                  const sRes = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+                  if (sRes.ok) {
+                    const sData = await sRes.json();
+                    tid = sData.results?.[0]?.id || null;
+                  }
+                } catch (_) {}
+              }
+              if (tid) {
+                const defaultEpMin = /taarak mehta/i.test(item.title || '') ? 21 : ((item.type === 'anime' || item.type === 'cartoon') ? 22 : 42);
+                let totalMins = 0;
+                for (const sKey of watchedSeasonKeys) {
+                  const wEps = sm[sKey].watchedEps;
+                  const ck = `${(item.title || '').toLowerCase()}__s${sKey}`;
+                  let eps = seasonEpisodesCache[ck];
+                  if (!Array.isArray(eps) || !eps.length) {
+                    try {
+                      const epRes = await fetch(`https://api.themoviedb.org/3/tv/${tid}/season/${sKey}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                      if (epRes.ok) {
+                        const epData = await epRes.json();
+                        if (Array.isArray(epData.episodes) && epData.episodes.length) {
+                          eps = epData.episodes;
+                          seasonEpisodesCache[ck] = eps;
+                        }
+                      }
+                    } catch (_) {}
+                  }
+                  if (Array.isArray(eps) && eps.length) {
+                    const rtMap = new Map(eps.map(e => [e.episode_number, Number(e.runtime) || defaultEpMin]));
+                    wEps.forEach(num => { totalMins += (rtMap.get(num) || defaultEpMin); });
+                  } else {
+                    totalMins += wEps.length * defaultEpMin;
+                  }
+                }
+                if (totalMins > 0) {
+                  item.runtimeHrs = Math.max(Number(item.runtimeHrs) || 0, Number((totalMins / 60).toFixed(1)));
+                }
+              }
+            }
+            // Case 2: User marked watchedSeasons array (e.g. [1]) without individual episode ticks -> sum ONLY those watched seasons
+            else if (Array.isArray(item.watchedSeasons) && item.watchedSeasons.length && state.tmdbKey) {
+              let tid = item.tmdbId || null;
+              if (!tid && item.title) {
+                try {
+                  const sRes = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+                  if (sRes.ok) {
+                    const sData = await sRes.json();
+                    tid = sData.results?.[0]?.id || null;
+                  }
+                } catch (_) {}
+              }
+              if (tid) {
+                const defaultEpMin = (item.type === 'anime' || item.type === 'cartoon') ? 22 : 42;
+                let totalMins = 0;
+                for (const sNum of item.watchedSeasons) {
+                  try {
+                    const epRes = await fetch(`https://api.themoviedb.org/3/tv/${tid}/season/${sNum}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                    if (epRes.ok) {
+                      const epData = await epRes.json();
+                      (epData.episodes || []).forEach(e => { totalMins += (Number(e.runtime) || defaultEpMin); });
+                    }
+                  } catch (_) {}
+                }
+                if (totalMins > 0) {
+                  item.runtimeHrs = Number((totalMins / 60).toFixed(1));
+                }
+              }
+            }
+          }
+
+          saveState();
+          renderWrappedView();
+          const finalHrs = document.getElementById('wrapHoursCount')?.textContent || '';
+          if (typeof showToast === 'function') showToast(`Recalculated (watched seasons only): ${finalHrs}`);
+        } finally {
+          if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+        }
+      }
+
+      document.getElementById('wrapRecalcHoursBtn')?.addEventListener('click', recalculateWatchedHoursStrict);
 
 document.addEventListener('DOMContentLoaded', () => {
         loadState();
