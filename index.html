@@ -542,11 +542,11 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v108</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v109</div>
         </div>
       </button>
 
-      <!-- Main Grouped Navigation (v108) -->
+      <!-- Main Grouped Navigation (v109) -->
       <nav id="desktopGroupedNav" class="hidden lg:flex items-center gap-1 bg-obsidian-900/90 border border-white/10 rounded-full p-1 relative shrink-0">
         <!-- DISCOVER -->
         <div class="relative nav-group-wrap">
@@ -554,6 +554,7 @@
             <span>🔍 Discover</span><span class="text-[9px] opacity-70">▾</span>
           </button>
           <div data-nav-menu="discover" class="nav-group-menu hidden absolute left-0 top-10 w-52 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
+            <button type="button" data-nav-view="search" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🔎 Universal Search</button>
             <button type="button" data-nav-view="galaxy" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🌌 Cinema Galaxy</button>
           </div>
         </div>
@@ -637,7 +638,7 @@
       </div>
     </div>
 
-    <!-- Mobile Grouped Navigation Strip (v108) -->
+    <!-- Mobile Grouped Navigation Strip (v109) -->
     <div id="mobileGroupedNav" class="lg:hidden border-t border-white/5 px-2.5 py-2 space-y-1.5">
       <div class="flex items-center justify-center gap-1 overflow-x-auto no-scrollbar">
         <button type="button" data-mob-group="discover" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">🔍 Discover</button>
@@ -648,6 +649,7 @@
       </div>
       <div id="mobileSubNav" class="flex flex-wrap items-center justify-center gap-1.5">
         <div data-mob-panel="discover" class="hidden flex-wrap items-center justify-center gap-1.5">
+          <button type="button" data-nav-view="search" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🔎 Universal Search</button>
           <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Cinema Galaxy</button>
         </div>
         <div data-mob-panel="entertainment" class="flex flex-wrap items-center justify-center gap-1.5">
@@ -1973,6 +1975,75 @@
 
         <!-- Full 11-Section Article Reader -->
         <section id="wikiArticleStage" class="hidden space-y-5"></section>
+      </main>
+    </div>
+
+
+    <!-- ==================== UNIVERSAL SEARCH VIEW (v109) ==================== -->
+    <div id="view-search" class="app-view hidden overflow-visible">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
+        <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">ECOSYSTEM-WIDE SEARCH • VAULT + TMDB + UNIVERSES + TIMELINES + CHARACTERS + ENCYCLOPEDIA</div>
+              <h1 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide mt-1">UNIVERSAL SEARCH</h1>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Search movies, TV shows, anime, cartoons, documentaries, actors, characters, universes, timelines, and encyclopedia subjects in one place.</p>
+            </div>
+            <div class="text-[11px] font-bold text-zinc-400 shrink-0">Shortcut: press <kbd class="px-2 py-0.5 rounded bg-obsidian-950 border border-white/15 text-cinema-gold">/</kbd> anywhere</div>
+          </div>
+
+          <div class="relative">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <input id="uniSearchInput" type="text" autocomplete="off" placeholder="Search Batman, One Piece, Interstellar, Megalodon, Black Holes, Nolan..." class="w-full h-11 pl-4 pr-10 rounded-2xl bg-obsidian-950 border border-cinema-gold/40 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold transition" />
+                <button id="uniSearchClearBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 text-xs items-center justify-center">&times;</button>
+              </div>
+              <button id="uniSearchGoBtn" type="button" class="h-11 px-6 rounded-2xl bg-cinema-red hover:bg-red-500 text-white text-xs sm:text-sm font-black shrink-0 transition shadow-lg shadow-red-600/25">
+                🔎 Search All
+              </button>
+            </div>
+            <div id="uniSearchSugDropdown" style="overscroll-behavior:contain;" class="hidden absolute left-0 right-0 top-12 z-50 rounded-2xl bg-[#0b0b12] border border-cinema-gold/45 shadow-2xl max-h-[50vh] overflow-y-auto p-3 space-y-1.5"></div>
+          </div>
+
+          <!-- Search History Chips -->
+          <div id="uniSearchHistoryBar" class="hidden flex-wrap items-center gap-1.5 pt-1"></div>
+
+          <!-- Category Filter Pills -->
+          <div id="uniSearchCatPills" class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10"></div>
+
+          <!-- Sort, Year & Genre Filters -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <select id="uniSearchSort" class="h-9 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-xs font-bold text-white">
+              <option value="relevance">Sort: Best Match</option>
+              <option value="rating">Sort: Highest Rated</option>
+              <option value="year_desc">Sort: Newest First</option>
+              <option value="title_asc">Sort: Title (A–Z)</option>
+            </select>
+            <select id="uniSearchYear" class="h-9 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-xs font-bold text-white">
+              <option value="all">Year: All Eras</option>
+              <option value="2020s">2020 – Present</option>
+              <option value="2010s">2010 – 2019</option>
+              <option value="2000s">2000 – 2009</option>
+              <option value="classic">Classic (Before 2000)</option>
+            </select>
+            <select id="uniSearchGenre" class="h-9 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-xs font-bold text-white">
+              <option value="all">Genre / Tag: All</option>
+              <option value="action">Action &amp; Adventure</option>
+              <option value="sci-fi">Sci-Fi &amp; Space</option>
+              <option value="crime">Crime &amp; Thriller</option>
+              <option value="drama">Drama</option>
+              <option value="comedy">Comedy</option>
+              <option value="animation">Animation &amp; Anime</option>
+              <option value="documentary">Documentary &amp; Science</option>
+              <option value="fantasy">Fantasy &amp; Horror</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Results Summary & Stage -->
+        <section id="uniSearchStatus" class="hidden glass-panel rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-2"></section>
+        <section id="uniSearchResults" class="space-y-6"></section>
+        <div id="uniSearchPagination" class="flex justify-center"></div>
       </main>
     </div>
 
@@ -37345,6 +37416,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'quotes') renderQuotesPage();
         else if (state.activeView === 'timelines') renderTimelinesView();
         else if (state.activeView === 'wiki') renderWikiView();
+        else if (state.activeView === 'search') renderUniversalSearchView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -38045,7 +38117,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             </div>`;
           }
 
-          dd.innerHTML = html + bodyHtml;
+          dd.innerHTML = html + bodyHtml + `<div class="pt-2 mt-2 border-t border-white/10"><button id="quickToUniversalSearchBtn" type="button" class="w-full py-2 rounded-xl bg-cinema-gold/15 hover:bg-cinema-gold hover:text-black text-cinema-gold text-xs font-black transition">🔎 View All Results in Universal Search →</button></div>`;
         }
 
         function buildPhoneticCinemaQueries(rawQ) {
@@ -43611,9 +43683,9 @@ JSON SCHEMA:
       bindWikiEvents();
 
 
-      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v108) ====================
+      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v109) ====================
       const VIEW_TO_NAV_GROUP = {
-        galaxy: 'discover',
+        search: 'discover', galaxy: 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
         universes: 'worlds', timelines: 'worlds', characters: 'worlds', actors: 'worlds',
         wiki: 'knowledge',
@@ -43700,6 +43772,508 @@ JSON SCHEMA:
       }
       bindGroupedNavEvents();
 
+
+      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v109) ====================
+      const UNI_SEARCH_HISTORY_KEY = 'abs_cinema_search_history_v109';
+      const UNI_SEARCH_CATS = [
+        { id: 'all', label: '🌐 All Results' },
+        { id: 'movie', label: '🎬 Movies' },
+        { id: 'tv', label: '📺 TV Shows' },
+        { id: 'anime', label: '⚡ Anime' },
+        { id: 'cartoon', label: '🎨 Cartoons' },
+        { id: 'documentary', label: '🌍 Documentaries' },
+        { id: 'person', label: '🎭 Actors & Directors' },
+        { id: 'character', label: '🦸 Characters' },
+        { id: 'universe', label: '🌌 Universes' },
+        { id: 'timeline', label: '⏳ Timelines' },
+        { id: 'wiki', label: '📚 Encyclopedia' }
+      ];
+
+      let uniSearchState = {
+        query: '',
+        category: 'all',
+        sort: 'relevance',
+        year: 'all',
+        genre: 'all',
+        limit: 24,
+        results: [],
+        loading: false,
+        seq: 0,
+        debounce: null
+      };
+
+      const UNI_TMDB_GENRE_MAP = {
+        28: 'action', 12: 'action', 878: 'sci-fi', 80: 'crime', 53: 'crime',
+        18: 'drama', 35: 'comedy', 16: 'animation', 99: 'documentary', 14: 'fantasy', 27: 'fantasy'
+      };
+
+      function getUniSearchHistory() {
+        try {
+          const raw = localStorage.getItem(UNI_SEARCH_HISTORY_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) { return []; }
+      }
+
+      function saveUniSearchHistory(q) {
+        const clean = String(q || '').trim();
+        if (clean.length < 2) return;
+        const next = [clean, ...getUniSearchHistory().filter(x => x.toLowerCase() !== clean.toLowerCase())].slice(0, 10);
+        try { localStorage.setItem(UNI_SEARCH_HISTORY_KEY, JSON.stringify(next)); } catch (_) {}
+      }
+
+      function openUniversalSearchWithQuery(q) {
+        if (typeof hideGlobalSearchDropdown === 'function') hideGlobalSearchDropdown();
+        switchView('search');
+        const inp = document.getElementById('uniSearchInput');
+        if (inp && typeof q === 'string' && q.trim()) {
+          inp.value = q.trim();
+          uniSearchState.query = q.trim();
+          executeUniversalSearch(q.trim());
+        } else {
+          inp?.focus();
+        }
+      }
+
+      function renderUniversalSearchView() {
+        const pillsEl = document.getElementById('uniSearchCatPills');
+        if (pillsEl) {
+          pillsEl.innerHTML = UNI_SEARCH_CATS.map(c => {
+            const active = uniSearchState.category === c.id;
+            const cnt = c.id === 'all' ? uniSearchState.results.length : uniSearchState.results.filter(r => r.category === c.id).length;
+            return `<button type="button" class="uni-cat-pill px-3 py-1.5 rounded-full text-[11px] font-bold transition ${active ? 'bg-cinema-gold text-black' : 'bg-obsidian-950 text-zinc-300 border border-white/10 hover:border-cinema-gold/40'}" data-uni-cat="${c.id}">${c.label}${uniSearchState.results.length ? ` (${cnt})` : ''}</button>`;
+          }).join('');
+        }
+
+        const histBar = document.getElementById('uniSearchHistoryBar');
+        const hist = getUniSearchHistory();
+        if (histBar) {
+          if (hist.length) {
+            histBar.classList.remove('hidden');
+            histBar.classList.add('flex');
+            histBar.innerHTML = `<span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 mr-1">Recent:</span>` +
+              hist.map(h => `<button type="button" class="uni-hist-chip px-2.5 py-0.5 rounded-full bg-obsidian-950 hover:bg-white/10 border border-white/10 text-[11px] text-zinc-300 transition" data-uni-hist="${escHtml(h)}">${escHtml(h)}</button>`).join('') +
+              `<button type="button" id="uniClearHistBtn" class="px-2 py-0.5 text-[10px] font-bold text-zinc-500 hover:text-red-300">Clear</button>`;
+          } else {
+            histBar.classList.add('hidden');
+            histBar.classList.remove('flex');
+          }
+        }
+
+        renderUniversalSearchResults();
+      }
+
+      async function executeUniversalSearch(rawQuery) {
+        const q = String(rawQuery || '').trim();
+        uniSearchState.query = q;
+        uniSearchState.limit = 24;
+        document.getElementById('uniSearchSugDropdown')?.classList.add('hidden');
+        if (!q) {
+          uniSearchState.results = [];
+          renderUniversalSearchView();
+          return;
+        }
+        saveUniSearchHistory(q);
+        const seq = ++uniSearchState.seq;
+        uniSearchState.loading = true;
+        renderUniversalSearchView();
+
+        const ql = q.toLowerCase();
+        const items = [];
+        const seen = new Set();
+        const addItem = (it) => {
+          const key = `${it.category}::${String(it.title || '').toLowerCase()}`;
+          if (seen.has(key)) return;
+          seen.add(key);
+          items.push(it);
+        };
+
+        // 1. Vault Items
+        (state.vault || []).forEach(v => {
+          const blob = `${v.title} ${v.director || ''} ${(v.genres || []).join(' ')} ${(v.vibeTags || []).join(' ')}`.toLowerCase();
+          if (blob.includes(ql)) {
+            const isDoc = (v.genres || []).some(g => /documentary/i.test(g));
+            const cat = isDoc ? 'documentary' : v.type === 'anime' ? 'anime' : v.type === 'cartoon' ? 'cartoon' : v.type === 'series' ? 'tv' : 'movie';
+            addItem({
+              id: v.id,
+              source: 'Vault',
+              category: cat,
+              title: v.title,
+              year: Number(v.year) || 0,
+              rating: Number(v.rating) || 0,
+              genres: v.genres || [],
+              desc: v.note || `${v.type || 'Title'}${v.director ? ' • ' + v.director : ''}`,
+              poster: (state.posterCache || {})[v.title.toLowerCase()] || '',
+              score: v.title.toLowerCase().startsWith(ql) ? 100 : 85,
+              actionType: 'vault',
+              payload: v.id
+            });
+          }
+        });
+
+        // 2. Curated Universes (884+)
+        if (typeof CURATED_UNIVERSES !== 'undefined' && Array.isArray(CURATED_UNIVERSES)) {
+          CURATED_UNIVERSES.forEach(u => {
+            const blob = `${u.name} ${u.tagline || ''} ${(u.aliases || []).join(' ')} ${(u.titles || []).join(' ')}`.toLowerCase();
+            if (blob.includes(ql)) {
+              addItem({
+                id: u.id,
+                source: 'Universes',
+                category: 'universe',
+                title: u.name,
+                year: 0,
+                rating: 0,
+                genres: ['fantasy', 'action'],
+                desc: `${u.tagline || 'Curated Universe'} • ${(u.titles || []).length} titles`,
+                poster: '',
+                score: u.name.toLowerCase().includes(ql) ? 92 : 70,
+                actionType: 'universe',
+                payload: u.id
+              });
+            }
+          });
+        }
+
+        // 3. Timelines
+        if (typeof getAllTimelines === 'function') {
+          getAllTimelines().forEach(tl => {
+            const blob = `${tl.name} ${(tl.aliases || []).join(' ')} ${tl.desc || ''}`.toLowerCase();
+            if (blob.includes(ql)) {
+              addItem({
+                id: tl.id,
+                source: 'Timelines',
+                category: 'timeline',
+                title: tl.name,
+                year: 0,
+                rating: 0,
+                genres: ['sci-fi', 'fantasy'],
+                desc: `${(tl.events || []).length} chronological lore events`,
+                poster: '',
+                score: 88,
+                actionType: 'timeline',
+                payload: tl.id
+              });
+            }
+          });
+        }
+
+        // 4. Characters (Featured + Favorites)
+        const charPool = [
+          ...(typeof FEATURED_CHARACTERS !== 'undefined' && Array.isArray(FEATURED_CHARACTERS) ? FEATURED_CHARACTERS : []),
+          ...(Array.isArray(state.favoriteCharacters) ? state.favoriteCharacters : [])
+        ];
+        charPool.forEach(ch => {
+          const nm = ch.name || ch.title || '';
+          const blob = `${nm} ${ch.universe || ''} ${ch.role || ''} ${ch.bio || ''}`.toLowerCase();
+          if (nm && blob.includes(ql)) {
+            addItem({
+              id: ch.id || nm,
+              source: 'Characters',
+              category: 'character',
+              title: nm,
+              year: 0,
+              rating: 0,
+              genres: ['action', 'fantasy'],
+              desc: ch.universe ? `${ch.universe}${ch.role ? ' • ' + ch.role : ''}` : (ch.bio || 'Fictional Character'),
+              poster: ch.image || ch.img || '',
+              score: nm.toLowerCase().startsWith(ql) ? 95 : 80,
+              actionType: 'character',
+              payload: nm
+            });
+          }
+        });
+
+        // 5. Encyclopedia (Alias Index + Cached + Live Wikipedia)
+        if (typeof matchAliasIndex === 'function') {
+          matchAliasIndex(q).forEach(w => {
+            addItem({
+              id: 'wiki_' + w.title,
+              source: 'Encyclopedia',
+              category: 'wiki',
+              title: w.title,
+              year: 0,
+              rating: 0,
+              genres: [w.category === 'science' || w.category === 'animal' ? 'documentary' : 'sci-fi'],
+              desc: w.desc || 'Absolute Cinema Encyclopedia Article',
+              poster: '',
+              score: 94,
+              actionType: 'wiki',
+              payload: w.title
+            });
+          });
+        }
+
+        // Live parallel fetches: TMDB + Wikipedia OpenSearch
+        await Promise.all([
+          (async () => {
+            const key = (state.tmdbKey || '').trim();
+            if (!key) return;
+            try {
+              const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(q)}&include_adult=false`);
+              if (!res.ok) return;
+              const data = await res.json();
+              (data.results || []).forEach(r => {
+                if (r.media_type === 'person') {
+                  addItem({
+                    id: 'tmdb_p_' + r.id,
+                    source: 'TMDB Live',
+                    category: 'person',
+                    title: r.name || '',
+                    year: 0,
+                    rating: Number(r.popularity) || 0,
+                    genres: [],
+                    desc: `${r.known_for_department || 'Creator'}${r.known_for?.[0] ? ' • Known for ' + (r.known_for[0].title || r.known_for[0].name) : ''}`,
+                    poster: r.profile_path ? `https://image.tmdb.org/t/p/w300${r.profile_path}` : '',
+                    score: 86,
+                    actionType: 'person',
+                    payload: { id: r.id, name: r.name, profile_path: r.profile_path }
+                  });
+                } else {
+                  const gIds = r.genre_ids || [];
+                  const isDoc = gIds.includes(99);
+                  const isAnim = gIds.includes(16);
+                  const isAnime = isAnim && r.original_language === 'ja';
+                  const cat = isDoc ? 'documentary' : isAnime ? 'anime' : isAnim ? 'cartoon' : r.media_type === 'tv' ? 'tv' : 'movie';
+                  const yr = Number((r.release_date || r.first_air_date || '').slice(0, 4)) || 0;
+                  addItem({
+                    id: 'tmdb_' + r.id,
+                    source: 'TMDB Live',
+                    category: cat,
+                    title: r.title || r.name || '',
+                    year: yr,
+                    rating: Number(r.vote_average) || 0,
+                    genres: gIds.map(id => UNI_TMDB_GENRE_MAP[id]).filter(Boolean),
+                    desc: r.overview || `${cat.toUpperCase()} (${yr || 'N/A'})`,
+                    poster: r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : '',
+                    score: 84,
+                    actionType: 'tmdb',
+                    payload: {
+                      id: r.id,
+                      media_type: r.media_type || 'movie',
+                      title: r.title || r.name,
+                      name: r.name || r.title,
+                      release_date: r.release_date || r.first_air_date || '',
+                      poster_path: r.poster_path || '',
+                      backdrop_path: r.backdrop_path || '',
+                      overview: r.overview || '',
+                      vote_average: r.vote_average || 0
+                    }
+                  });
+                }
+              });
+            } catch (_) {}
+          })(),
+          (async () => {
+            if (typeof fetchWikiOpenSearch !== 'function') return;
+            const hits = await fetchWikiOpenSearch(q);
+            hits.forEach((h, idx) => {
+              addItem({
+                id: 'wiki_live_' + h.title,
+                source: 'Wikipedia Live',
+                category: 'wiki',
+                title: h.title,
+                year: 0,
+                rating: 0,
+                genres: ['documentary'],
+                desc: h.desc || 'Encyclopedia Knowledge Subject',
+                poster: '',
+                score: 78 - idx,
+                actionType: 'wiki',
+                payload: h.title
+              });
+            });
+          })()
+        ]);
+
+        if (seq !== uniSearchState.seq) return;
+        uniSearchState.loading = false;
+        uniSearchState.results = items;
+        renderUniversalSearchView();
+      }
+
+      function renderUniversalSearchResults() {
+        const statusEl = document.getElementById('uniSearchStatus');
+        const resEl = document.getElementById('uniSearchResults');
+        const pagEl = document.getElementById('uniSearchPagination');
+        if (!statusEl || !resEl || !pagEl) return;
+
+        if (uniSearchState.loading) {
+          statusEl.classList.remove('hidden');
+          statusEl.innerHTML = `<div class="flex items-center gap-2 text-xs font-bold text-cinema-gold"><div class="w-4 h-4 rounded-full border-2 border-cinema-gold border-t-transparent animate-spin"></div> Searching across Vault, Universes, Timelines, Characters, TMDB &amp; Encyclopedia...</div>`;
+          resEl.innerHTML = '';
+          pagEl.innerHTML = '';
+          return;
+        }
+
+        if (!uniSearchState.query) {
+          statusEl.classList.add('hidden');
+          resEl.innerHTML = `
+            <div class="glass-panel rounded-3xl p-6 border border-white/10 text-center space-y-3">
+              <div class="text-sm font-black text-white">Try searching across the entire Absolute Cinema ecosystem</div>
+              <div class="flex flex-wrap justify-center gap-2">
+                ${['Batman', 'One Piece', 'Interstellar', 'Megalodon', 'Black Holes', 'Breaking Bad', 'Avengers'].map(ex => `
+                  <button type="button" class="uni-hist-chip px-3.5 py-1.5 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-cinema-gold/30 text-xs font-bold text-cinema-gold transition" data-uni-hist="${ex}">${ex}</button>
+                `).join('')}
+              </div>
+              ${!(state.tmdbKey || '').trim() ? `<div class="text-[11px] text-zinc-500">Tip: Connect your free TMDB key in Settings to include live global movies, TV shows, anime, and actor portraits.</div>` : ''}
+            </div>`;
+          pagEl.innerHTML = '';
+          return;
+        }
+
+        let filtered = uniSearchState.results.filter(r => {
+          if (uniSearchState.category !== 'all' && r.category !== uniSearchState.category) return false;
+          if (uniSearchState.year !== 'all' && r.year) {
+            if (uniSearchState.year === '2020s' && r.year < 2020) return false;
+            if (uniSearchState.year === '2010s' && (r.year < 2010 || r.year > 2019)) return false;
+            if (uniSearchState.year === '2000s' && (r.year < 2000 || r.year > 2009)) return false;
+            if (uniSearchState.year === 'classic' && r.year >= 2000) return false;
+          } else if (uniSearchState.year !== 'all' && !r.year) {
+            return false;
+          }
+          if (uniSearchState.genre !== 'all') {
+            const gStr = (r.genres || []).join(' ').toLowerCase() + ' ' + (r.desc || '').toLowerCase();
+            if (!gStr.includes(uniSearchState.genre)) return false;
+          }
+          return true;
+        });
+
+        if (uniSearchState.sort === 'rating') filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+        else if (uniSearchState.sort === 'year_desc') filtered.sort((a, b) => (b.year || 0) - (a.year || 0));
+        else if (uniSearchState.sort === 'title_asc') filtered.sort((a, b) => String(a.title).localeCompare(String(b.title)));
+        else filtered.sort((a, b) => (b.score || 0) - (a.score || 0));
+
+        statusEl.classList.remove('hidden');
+        statusEl.innerHTML = `
+          <div class="text-xs font-bold text-zinc-300">Found <span class="text-cinema-gold font-black">${filtered.length}</span> verified result(s) for "<span class="text-white">${escHtml(uniSearchState.query)}</span>"</div>
+          <div class="text-[11px] text-zinc-500">Showing ${Math.min(filtered.length, uniSearchState.limit)} of ${filtered.length}</div>`;
+
+        if (!filtered.length) {
+          resEl.innerHTML = `<div class="glass-panel rounded-2xl p-6 border border-white/10 text-center text-xs text-zinc-400">No verified matches for these filters. Try clearing a Year/Genre filter or searching another term.</div>`;
+          pagEl.innerHTML = '';
+          return;
+        }
+
+        const shown = filtered.slice(0, uniSearchState.limit);
+        resEl.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${shown.map((item, idx) => `
+              <button type="button" class="uni-result-card text-left glass-panel rounded-2xl p-3.5 border border-white/10 hover:border-cinema-gold/50 transition flex gap-3 items-start group" data-uni-idx="${idx}">
+                <div class="w-14 h-20 rounded-xl overflow-hidden bg-obsidian-950 border border-white/10 shrink-0 flex items-center justify-center text-lg font-black text-cinema-gold">
+                  ${item.poster ? `<img src="${escHtml(item.poster)}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.remove()" />` : escHtml(item.title.slice(0, 2).toUpperCase())}
+                </div>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-cinema-red/20 text-red-300">${escHtml(item.category)}</span>
+                    <span class="text-[10px] font-bold text-zinc-500">${escHtml(item.source)}</span>
+                    ${item.year ? `<span class="text-[10px] font-bold text-cinema-gold">${item.year}</span>` : ''}
+                    ${item.rating ? `<span class="text-[10px] font-bold text-amber-300">★ ${Number(item.rating).toFixed(1)}</span>` : ''}
+                  </div>
+                  <div class="text-sm font-black text-white group-hover:text-cinema-gold truncate transition">${escHtml(item.title)}</div>
+                  <div class="text-[11px] text-zinc-400 line-clamp-2">${escHtml(item.desc || '')}</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>`;
+
+        window._uniShownCache = shown;
+        pagEl.innerHTML = filtered.length > uniSearchState.limit
+          ? `<button id="uniLoadMoreBtn" type="button" class="px-5 py-2 rounded-full bg-obsidian-900 hover:bg-cinema-gold hover:text-black border border-cinema-gold/40 text-xs font-black text-cinema-gold transition">Show More (+24)</button>`
+          : '';
+      }
+
+      function bindUniversalSearchEvents() {
+        const inp = document.getElementById('uniSearchInput');
+        const goBtn = document.getElementById('uniSearchGoBtn');
+        const clearBtn = document.getElementById('uniSearchClearBtn');
+        const sugBox = document.getElementById('uniSearchSugDropdown');
+
+        inp?.addEventListener('input', () => {
+          const val = inp.value.trim();
+          if (clearBtn) clearBtn.classList.toggle('hidden', !val);
+          clearTimeout(uniSearchState.debounce);
+          if (val.length < 2) { sugBox?.classList.add('hidden'); return; }
+          uniSearchState.debounce = setTimeout(() => {
+            const suggestions = [];
+            (state.vault || []).filter(v => v.title.toLowerCase().includes(val.toLowerCase())).slice(0, 4).forEach(v => suggestions.push({ label: v.title, tag: 'Vault' }));
+            if (typeof matchAliasIndex === 'function') matchAliasIndex(val).slice(0, 4).forEach(w => suggestions.push({ label: w.title, tag: 'Encyclopedia' }));
+            if (!sugBox) return;
+            if (suggestions.length) {
+              sugBox.innerHTML = suggestions.map(s => `<button type="button" class="uni-sug-pick w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 flex items-center justify-between text-xs" data-uni-sug="${escHtml(s.label)}"><span class="font-bold text-white">${escHtml(s.label)}</span><span class="text-[10px] text-cinema-gold font-bold">${s.tag}</span></button>`).join('');
+              sugBox.classList.remove('hidden');
+            } else sugBox.classList.add('hidden');
+          }, 180);
+        });
+
+        inp?.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); executeUniversalSearch(inp.value); }
+        });
+        goBtn?.addEventListener('click', () => executeUniversalSearch(inp?.value || ''));
+        clearBtn?.addEventListener('click', () => {
+          if (inp) inp.value = '';
+          clearBtn.classList.add('hidden');
+          sugBox?.classList.add('hidden');
+          executeUniversalSearch('');
+        });
+
+        ['uniSearchSort', 'uniSearchYear', 'uniSearchGenre'].forEach(id => {
+          document.getElementById(id)?.addEventListener('change', e => {
+            if (id === 'uniSearchSort') uniSearchState.sort = e.target.value;
+            if (id === 'uniSearchYear') uniSearchState.year = e.target.value;
+            if (id === 'uniSearchGenre') uniSearchState.genre = e.target.value;
+            renderUniversalSearchResults();
+          });
+        });
+
+        document.getElementById('view-search')?.addEventListener('click', e => {
+          const cat = e.target.closest('.uni-cat-pill');
+          if (cat) { uniSearchState.category = cat.getAttribute('data-uni-cat') || 'all'; renderUniversalSearchView(); return; }
+          const hist = e.target.closest('.uni-hist-chip');
+          if (hist) { const q = hist.getAttribute('data-uni-hist'); if (inp) inp.value = q; executeUniversalSearch(q); return; }
+          const sug = e.target.closest('.uni-sug-pick');
+          if (sug) { const q = sug.getAttribute('data-uni-sug'); if (inp) inp.value = q; executeUniversalSearch(q); return; }
+          if (e.target.closest('#uniClearHistBtn')) { localStorage.removeItem(UNI_SEARCH_HISTORY_KEY); renderUniversalSearchView(); return; }
+          if (e.target.closest('#uniLoadMoreBtn')) { uniSearchState.limit += 24; renderUniversalSearchResults(); return; }
+
+          const card = e.target.closest('.uni-result-card');
+          if (card) {
+            const item = (window._uniShownCache || [])[Number(card.getAttribute('data-uni-idx'))];
+            if (!item) return;
+            if (item.actionType === 'vault' && typeof openDetailModal === 'function') openDetailModal(item.payload);
+            else if (item.actionType === 'tmdb' && typeof openExternalPreviewModal === 'function') openExternalPreviewModal(item.payload);
+            else if (item.actionType === 'person' && typeof openActorProfileModal === 'function') openActorProfileModal(item.payload);
+            else if (item.actionType === 'universe' && typeof openUniverseModal === 'function') { switchView('universes'); openUniverseModal(item.payload); }
+            else if (item.actionType === 'timeline') { activeTimelineId = item.payload; switchView('timelines'); }
+            else if (item.actionType === 'character') {
+              switchView('characters');
+              const ci = document.getElementById('charSearchInput');
+              if (ci) { ci.value = item.payload; ci.dispatchEvent(new Event('input')); }
+            } else if (item.actionType === 'wiki') {
+              switchView('wiki');
+              researchAndOpenWiki(item.payload);
+            }
+          }
+        });
+
+        // Global '/' or Ctrl/Cmd+K shortcut to focus Quick Search
+        document.addEventListener('keydown', e => {
+          const tag = (document.activeElement?.tagName || '').toLowerCase();
+          if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+          if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+            e.preventDefault();
+            const gs = document.getElementById('globalSearchInput');
+            gs?.focus();
+            gs?.select?.();
+          }
+        });
+
+        document.getElementById('globalSearchDropdown')?.addEventListener('click', e => {
+          const btn = e.target.closest('#quickToUniversalSearchBtn');
+          if (btn) openUniversalSearchWithQuery(document.getElementById('globalSearchInput')?.value || '');
+        });
+      }
+      bindUniversalSearchEvents();
+
       document.addEventListener('DOMContentLoaded', () => {
         loadState();
         try {
@@ -43739,7 +44313,7 @@ JSON SCHEMA:
         });
         syncBodyScrollLock();
 
-        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages', 'wikiSearchDropdown'].forEach(id => {
+        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages', 'wikiSearchDropdown', 'uniSearchSugDropdown'].forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
           el.addEventListener('wheel', ev => {
