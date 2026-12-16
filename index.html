@@ -397,7 +397,7 @@
       box-shadow: 0 0 18px rgba(245, 197, 24, 0.85);
     }
   
-  /* ==================== ABSOLUTE CINEMA ENCYCLOPEDIA (v104) ==================== */
+  /* ==================== ABSOLUTE CINEMA ENCYCLOPEDIA (v105) ==================== */
   .wiki-card {
     background: rgba(15, 15, 24, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.10);
@@ -542,7 +542,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v104</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v105</div>
         </div>
       </button>
 
@@ -1864,7 +1864,7 @@
     </div>
 
 
-    <!-- ==================== ENCYCLOPEDIA VIEW (v104) ==================== -->
+    <!-- ==================== ENCYCLOPEDIA VIEW (v105) ==================== -->
     <div id="view-wiki" class="app-view hidden">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <!-- Hero & Universal Search Bar -->
@@ -2219,7 +2219,7 @@
         </button>
 
 
-        <!-- Dedicated Encyclopedia Deep-Dive Trigger Card (v104) -->
+        <!-- Dedicated Encyclopedia Deep-Dive Trigger Card (v105) -->
         <button id="openWikiFromDetailBtn" type="button" class="w-full text-left rounded-2xl p-4 bg-gradient-to-r from-sky-500/10 via-obsidian-900 to-amber-500/10 hover:from-sky-500/20 hover:to-amber-500/20 border border-sky-400/35 hover:border-cinema-gold transition flex items-center justify-between gap-4 group">
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="w-12 h-12 rounded-xl bg-obsidian-950 border border-sky-400/40 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">📚</div>
@@ -42462,7 +42462,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         });
 
 
-      // ==================== ABSOLUTE CINEMA ENCYCLOPEDIA ENGINE (v104) ====================
+      // ==================== ABSOLUTE CINEMA ENCYCLOPEDIA ENGINE (v105) ====================
       const WIKI_STORAGE_KEY = 'abs_cinema_wiki_db_v104';
 
       const WIKI_CATEGORIES = [
@@ -42698,14 +42698,41 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         return null;
       }
 
+      function wikiLevenshtein(a, b) {
+        const s = String(a || ''), t = String(b || '');
+        if (!s.length) return t.length;
+        if (!t.length) return s.length;
+        const dp = Array.from({ length: s.length + 1 }, (_, i) => [i]);
+        for (let j = 1; j <= t.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= s.length; i++) {
+          for (let j = 1; j <= t.length; j++) {
+            dp[i][j] = s[i - 1] === t[j - 1]
+              ? dp[i - 1][j - 1]
+              : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+        return dp[s.length][t.length];
+      }
+
       function matchAliasIndex(query) {
         const q = String(query || '').trim().toLowerCase();
         if (!q) return [];
-        return WIKI_ALIAS_INDEX.filter(item =>
-          item.title.toLowerCase().includes(q) ||
-          q.includes(item.title.toLowerCase()) ||
-          item.aliases.some(a => a.includes(q) || q.includes(a))
-        );
+        const scored = [];
+        for (const item of WIKI_ALIAS_INDEX) {
+          const candidates = [item.title.toLowerCase(), ...(item.aliases || []).map(a => a.toLowerCase())];
+          let bestScore = 999;
+          for (const c of candidates) {
+            if (c === q) { bestScore = 0; break; }
+            if (c.includes(q) || q.includes(c)) { bestScore = Math.min(bestScore, 0.5); continue; }
+            const maxLen = Math.max(c.length, q.length);
+            const dist = wikiLevenshtein(q, c);
+            const threshold = Math.max(2, Math.floor(maxLen * 0.34));
+            if (dist <= threshold) bestScore = Math.min(bestScore, dist);
+          }
+          if (bestScore < 999) scored.push({ item, score: bestScore });
+        }
+        scored.sort((a, b) => a.score - b.score);
+        return scored.map(s => s.item);
       }
 
       async function fetchWikiOpenSearch(query) {
@@ -42714,16 +42741,35 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         try {
           const url = `https://en.wikipedia.org/w/api.php?action=opensearch&search=${encodeURIComponent(q)}&limit=8&namespace=0&format=json&origin=*`;
           const res = await fetch(url);
-          if (!res.ok) return [];
-          const data = await res.json();
-          const titles = data[1] || [];
-          const descs = data[2] || [];
-          const urls = data[3] || [];
-          return titles.map((t, i) => ({
-            title: t,
-            desc: descs[i] || '',
-            url: urls[i] || `https://en.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_'))}`
-          }));
+          if (res.ok) {
+            const data = await res.json();
+            const titles = data[1] || [];
+            const descs = data[2] || [];
+            const urls = data[3] || [];
+            if (titles.length) {
+              return titles.map((t, i) => ({
+                title: t,
+                desc: descs[i] || '',
+                url: urls[i] || `https://en.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g, '_'))}`
+              }));
+            }
+          }
+          // Fallback to Wikipedia full-text search with spell-suggestion when opensearch returns empty
+          const srUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=6&srinfo=suggestion&format=json&origin=*`;
+          const srRes = await fetch(srUrl);
+          if (!srRes.ok) return [];
+          const srJson = await srRes.json();
+          const hits = srJson?.query?.search || [];
+          if (hits.length) {
+            return hits.map(h => ({
+              title: h.title,
+              desc: String(h.snippet || '').replace(/<[^>]+>/g, ''),
+              url: `https://en.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g, '_'))}`
+            }));
+          }
+          const sug = srJson?.query?.searchinfo?.suggestion;
+          if (sug) return await fetchWikiOpenSearch(sug);
+          return [];
         } catch (_) {
           return [];
         }
@@ -43043,7 +43089,7 @@ JSON SCHEMA:
             <div class="flex items-center gap-3">
               <div class="w-5 h-5 rounded-full border-2 border-cinema-gold border-t-transparent animate-spin shrink-0"></div>
               <div class="min-w-0">
-                <div class="text-xs font-black text-cinema-gold uppercase tracking-wider">Researching "${escapeHTML(cleanQuery)}"...</div>
+                <div class="text-xs font-black text-cinema-gold uppercase tracking-wider">Researching "${escHtml(cleanQuery)}"...</div>
                 <div id="wikiProgStep" class="text-xs text-zinc-300 mt-0.5">Step 1/4: Querying Wikipedia, Wikimedia Commons &amp; TMDB...</div>
               </div>
             </div>`;
@@ -43107,7 +43153,7 @@ JSON SCHEMA:
           openWikiArticle(article.id);
         } catch (err) {
           if (progEl) {
-            progEl.innerHTML = `<div class="text-xs text-red-300 font-bold">Could not complete research for "${escapeHTML(cleanQuery)}": ${escapeHTML(err.message || 'Network error')}. Try another spelling or check your connection.</div>`;
+            progEl.innerHTML = `<div class="text-xs text-red-300 font-bold">Could not complete research for "${escHtml(cleanQuery)}": ${escHtml(err.message || 'Network error')}. Try another spelling or check your connection.</div>`;
           }
           homeEl?.classList.remove('hidden');
         }
@@ -43121,15 +43167,15 @@ JSON SCHEMA:
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">MULTIPLE SUBJECTS MATCHED</div>
-              <h3 class="text-base font-black text-white">Which "${escapeHTML(query)}" did you mean?</h3>
+              <h3 class="text-base font-black text-white">Which "${escHtml(query)}" did you mean?</h3>
             </div>
             <button type="button" onclick="document.getElementById('wikiDisambigPanel').classList.add('hidden')" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-zinc-300">Dismiss</button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             ${options.map(opt => `
-              <button type="button" class="wiki-disambig-pick text-left p-3 rounded-xl bg-obsidian-950 hover:bg-obsidian-900 border border-white/10 hover:border-cinema-gold/50 transition" data-wiki-title="${escapeHTML(opt.title)}">
-                <div class="text-sm font-extrabold text-white">${escapeHTML(opt.title)}</div>
-                <div class="text-[11px] text-zinc-400 line-clamp-2 mt-0.5">${escapeHTML(opt.desc || 'Wikipedia Encyclopedia Subject')}</div>
+              <button type="button" class="wiki-disambig-pick text-left p-3 rounded-xl bg-obsidian-950 hover:bg-obsidian-900 border border-white/10 hover:border-cinema-gold/50 transition" data-wiki-title="${escHtml(opt.title)}">
+                <div class="text-sm font-extrabold text-white">${escHtml(opt.title)}</div>
+                <div class="text-[11px] text-zinc-400 line-clamp-2 mt-0.5">${escHtml(opt.desc || 'Wikipedia Encyclopedia Subject')}</div>
               </button>
             `).join('')}
           </div>`;
@@ -43148,7 +43194,7 @@ JSON SCHEMA:
       }
 
       function formatWikiSectionText(text, searchTerm = '') {
-        let html = escapeHTML(String(text || ''));
+        let html = escHtml(String(text || ''));
         if (searchTerm && searchTerm.length >= 2) {
           const safeRe = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
           html = html.replace(safeRe, '<mark class="wiki-highlight">$1</mark>');
@@ -43196,13 +43242,13 @@ JSON SCHEMA:
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 ${recentArts.slice(0, 6).map(a => `
-                  <button type="button" class="wiki-open-cached text-left wiki-card rounded-2xl p-4 hover:border-cinema-gold/50 transition space-y-1.5" data-wiki-id="${escapeHTML(a.id)}">
+                  <button type="button" class="wiki-open-cached text-left wiki-card rounded-2xl p-4 hover:border-cinema-gold/50 transition space-y-1.5" data-wiki-id="${escHtml(a.id)}">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cinema-gold/15 text-cinema-gold">${escapeHTML(WIKI_TEMPLATES[a.template]?.badge || '📚 Article')}</span>
-                      <span class="text-[10px] font-bold ${a.verificationStatus === 'Verified' ? 'text-emerald-400' : 'text-amber-300'}">${escapeHTML(a.verificationStatus || 'Draft')} • v${a.version || 1}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cinema-gold/15 text-cinema-gold">${escHtml(WIKI_TEMPLATES[a.template]?.badge || '📚 Article')}</span>
+                      <span class="text-[10px] font-bold ${a.verificationStatus === 'Verified' ? 'text-emerald-400' : 'text-amber-300'}">${escHtml(a.verificationStatus || 'Draft')} • v${a.version || 1}</span>
                     </div>
-                    <div class="text-sm font-black text-white truncate">${escapeHTML(a.title)}</div>
-                    <div class="text-[11px] text-zinc-400 line-clamp-2">${escapeHTML(a.summaryLine || '')}</div>
+                    <div class="text-sm font-black text-white truncate">${escHtml(a.title)}</div>
+                    <div class="text-[11px] text-zinc-400 line-clamp-2">${escHtml(a.summaryLine || '')}</div>
                   </button>
                 `).join('')}
               </div>
@@ -43215,13 +43261,13 @@ JSON SCHEMA:
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
               ${featured.map(item => `
-                <button type="button" class="wiki-featured-pick text-left wiki-card rounded-2xl p-4 hover:border-cinema-gold/50 transition space-y-1.5 group" data-wiki-query="${escapeHTML(item.title)}" data-wiki-cat="${escapeHTML(item.category)}" data-wiki-tpl="${escapeHTML(item.template)}">
+                <button type="button" class="wiki-featured-pick text-left wiki-card rounded-2xl p-4 hover:border-cinema-gold/50 transition space-y-1.5 group" data-wiki-query="${escHtml(item.title)}" data-wiki-cat="${escHtml(item.category)}" data-wiki-tpl="${escHtml(item.template)}">
                   <div class="flex items-center justify-between gap-2">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300">${escapeHTML(WIKI_TEMPLATES[item.template]?.badge || '📚 Subject')}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300">${escHtml(WIKI_TEMPLATES[item.template]?.badge || '📚 Subject')}</span>
                     <span class="text-[10px] font-bold text-cinema-gold opacity-0 group-hover:opacity-100 transition">Explore →</span>
                   </div>
-                  <div class="text-sm font-black text-white group-hover:text-cinema-gold transition">${escapeHTML(item.title)}</div>
-                  <div class="text-[11px] text-zinc-400 line-clamp-2">${escapeHTML(item.desc)}</div>
+                  <div class="text-sm font-black text-white group-hover:text-cinema-gold transition">${escHtml(item.title)}</div>
+                  <div class="text-[11px] text-zinc-400 line-clamp-2">${escHtml(item.desc)}</div>
                 </button>
               `).join('')}
             </div>
@@ -43239,8 +43285,8 @@ JSON SCHEMA:
           <div class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-cinema-red/20 text-red-300 border border-cinema-red/40">${escapeHTML(tpl.badge)}</span>
-                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border ${statusColor}">✓ ${escapeHTML(qc.status)} (${qc.passed}/${qc.total})</span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-cinema-red/20 text-red-300 border border-cinema-red/40">${escHtml(tpl.badge)}</span>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold border ${statusColor}">✓ ${escHtml(qc.status)} (${qc.passed}/${qc.total})</span>
                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300">v${art.version || 1} • Updated ${new Date(art.updatedAt || Date.now()).toLocaleDateString()}</span>
               </div>
               <div class="flex flex-wrap items-center gap-2">
@@ -43250,17 +43296,17 @@ JSON SCHEMA:
             </div>
 
             <div>
-              <h2 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide">${escapeHTML(art.title)}</h2>
-              ${art.aliases?.length ? `<div class="text-xs text-zinc-400 mt-1"><span class="text-zinc-500 font-bold">Also known as:</span> ${art.aliases.map(a => escapeHTML(a)).join(' • ')}</div>` : ''}
-              <p class="text-sm text-zinc-200 mt-2 leading-relaxed">${escapeHTML(art.summaryLine || '')}</p>
+              <h2 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide">${escHtml(art.title)}</h2>
+              ${art.aliases?.length ? `<div class="text-xs text-zinc-400 mt-1"><span class="text-zinc-500 font-bold">Also known as:</span> ${art.aliases.map(a => escHtml(a)).join(' • ')}</div>` : ''}
+              <p class="text-sm text-zinc-200 mt-2 leading-relaxed">${escHtml(art.summaryLine || '')}</p>
             </div>
 
-            ${art.factCheckNotes ? `<div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200"><span class="font-black uppercase tracking-wider text-[10px] text-amber-400 mr-1.5">Fact-Check &amp; Continuity Note:</span>${escapeHTML(art.factCheckNotes)}</div>` : ''}
+            ${art.factCheckNotes ? `<div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200"><span class="font-black uppercase tracking-wider text-[10px] text-amber-400 mr-1.5">Fact-Check &amp; Continuity Note:</span>${escHtml(art.factCheckNotes)}</div>` : ''}
 
             <!-- Search Within Article + Table of Contents -->
             <div class="pt-3 border-t border-white/10 space-y-3">
               <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
-                <input id="wikiInArticleSearch" type="text" value="${escapeHTML(wikiState.articleSearchTerm)}" placeholder="Search within this article..." class="flex-1 h-9 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
+                <input id="wikiInArticleSearch" type="text" value="${escHtml(wikiState.articleSearchTerm)}" placeholder="Search within this article..." class="flex-1 h-9 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold" />
                 <div class="flex items-center gap-1.5">
                   <button id="wikiExpandAllBtn" type="button" class="h-9 px-3 rounded-xl bg-obsidian-950 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-zinc-300">Expand All</button>
                   <button id="wikiCollapseAllBtn" type="button" class="h-9 px-3 rounded-xl bg-obsidian-950 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-zinc-300">Collapse All</button>
@@ -43268,7 +43314,7 @@ JSON SCHEMA:
               </div>
               <div class="flex flex-wrap gap-1.5">
                 ${secKeys.map((k, idx) => `
-                  <a href="#wiki-sec-${k}" class="px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-white/10 text-[10px] font-bold text-zinc-300 transition">${String(idx+1).padStart(2,'0')}. ${escapeHTML(tpl.labels[k])}</a>
+                  <a href="#wiki-sec-${k}" class="px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-white/10 text-[10px] font-bold text-zinc-300 transition">${String(idx+1).padStart(2,'0')}. ${escHtml(tpl.labels[k])}</a>
                 `).join('')}
               </div>
             </div>
@@ -43287,10 +43333,10 @@ JSON SCHEMA:
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3">
                     ${art.images.map(im => `
                       <figure class="rounded-2xl overflow-hidden bg-obsidian-950 border border-white/10">
-                        <img src="${escapeHTML(im.url)}" alt="${escapeHTML(im.caption || art.title)}" loading="lazy" class="w-full h-48 object-cover bg-black" onerror="this.closest('figure').style.display='none'" />
+                        <img src="${escHtml(im.url)}" alt="${escHtml(im.caption || art.title)}" loading="lazy" class="w-full h-48 object-cover bg-black" onerror="this.closest('figure').style.display='none'" />
                         <figcaption class="p-2.5 space-y-0.5">
-                          <div class="text-[11px] font-bold text-zinc-200 line-clamp-2">${escapeHTML(im.caption || art.title)}</div>
-                          <div class="text-[10px] text-zinc-500">Source: ${escapeHTML(im.attribution || im.source || 'Verified Archive')}</div>
+                          <div class="text-[11px] font-bold text-zinc-200 line-clamp-2">${escHtml(im.caption || art.title)}</div>
+                          <div class="text-[10px] text-zinc-500">Source: ${escHtml(im.attribution || im.source || 'Verified Archive')}</div>
                         </figcaption>
                       </figure>
                     `).join('')}
@@ -43303,9 +43349,9 @@ JSON SCHEMA:
                     ${art.appearances.map((app, aIdx) => `
                       <div class="rounded-2xl p-3.5 bg-obsidian-950 border border-white/10 flex items-start justify-between gap-3">
                         <div class="min-w-0 space-y-0.5">
-                          <div class="text-xs font-black text-white">${escapeHTML(app.title || '')} <span class="text-cinema-gold font-bold">(${escapeHTML(app.year || 'N/A')})</span></div>
-                          <div class="text-[10px] font-bold text-sky-300">${escapeHTML(app.format || 'Media')}${app.arcOrEpisode ? ' • ' + escapeHTML(app.arcOrEpisode) : ''}</div>
-                          <div class="text-[11px] text-zinc-400">${escapeHTML(app.role || '')}</div>
+                          <div class="text-xs font-black text-white">${escHtml(app.title || '')} <span class="text-cinema-gold font-bold">(${escHtml(app.year || 'N/A')})</span></div>
+                          <div class="text-[10px] font-bold text-sky-300">${escHtml(app.format || 'Media')}${app.arcOrEpisode ? ' • ' + escHtml(app.arcOrEpisode) : ''}</div>
+                          <div class="text-[11px] text-zinc-400">${escHtml(app.role || '')}</div>
                         </div>
                         ${app.tmdbId ? `<button type="button" class="wiki-open-tmdb-btn shrink-0 px-2.5 py-1 rounded-full bg-cinema-red hover:bg-red-500 text-white text-[10px] font-black transition" data-app-idx="${aIdx}">Open Title →</button>` : ''}
                       </div>
@@ -43317,9 +43363,9 @@ JSON SCHEMA:
                 extraHtml = `
                   <div class="flex flex-wrap gap-2 mt-3">
                     ${art.connections.map(c => `
-                      <button type="button" class="wiki-conn-chip px-3 py-1.5 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-cinema-gold/30 text-xs font-bold text-zinc-200 transition inline-flex items-center gap-1.5" data-wiki-conn="${escapeHTML(c.name)}">
-                        <span>🔗 ${escapeHTML(c.name)}</span>
-                        <span class="text-[10px] opacity-70">(${escapeHTML(c.relation || 'Related')})</span>
+                      <button type="button" class="wiki-conn-chip px-3 py-1.5 rounded-full bg-obsidian-950 hover:bg-cinema-gold hover:text-black border border-cinema-gold/30 text-xs font-bold text-zinc-200 transition inline-flex items-center gap-1.5" data-wiki-conn="${escHtml(c.name)}">
+                        <span>🔗 ${escHtml(c.name)}</span>
+                        <span class="text-[10px] opacity-70">(${escHtml(c.relation || 'Related')})</span>
                       </button>
                     `).join('')}
                   </div>`;
@@ -43331,10 +43377,10 @@ JSON SCHEMA:
                     ${art.sources.map(s => `
                       <div id="wiki-src-${s.id}" class="rounded-xl p-3 bg-obsidian-950 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="min-w-0">
-                          <div class="text-xs font-black text-white">[${s.id}] ${escapeHTML(s.title)}</div>
-                          <div class="text-[11px] text-zinc-400">${escapeHTML(s.publisher || '')}${s.date ? ' • ' + escapeHTML(s.date) : ''} — <span class="text-zinc-300">${escapeHTML(s.supports || '')}</span></div>
+                          <div class="text-xs font-black text-white">[${s.id}] ${escHtml(s.title)}</div>
+                          <div class="text-[11px] text-zinc-400">${escHtml(s.publisher || '')}${s.date ? ' • ' + escHtml(s.date) : ''} — <span class="text-zinc-300">${escHtml(s.supports || '')}</span></div>
                         </div>
-                        <a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1 rounded-full bg-white/10 hover:bg-cinema-gold hover:text-black text-[11px] font-bold text-cinema-gold transition">Verify Source ↗</a>
+                        <a href="${escHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1 rounded-full bg-white/10 hover:bg-cinema-gold hover:text-black text-[11px] font-bold text-cinema-gold transition">Verify Source ↗</a>
                       </div>
                     `).join('')}
                   </div>`;
@@ -43345,11 +43391,11 @@ JSON SCHEMA:
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
                     <div class="rounded-2xl p-3.5 bg-obsidian-950 border border-white/10 space-y-1.5">
                       <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">Pre-Publish Quality Audit</div>
-                      ${qc.checks.map(ch => `<div class="text-xs ${ch.ok ? 'text-emerald-300' : 'text-zinc-400'}">${ch.ok ? '✓' : '○'} ${escapeHTML(ch.label)}</div>`).join('')}
+                      ${qc.checks.map(ch => `<div class="text-xs ${ch.ok ? 'text-emerald-300' : 'text-zinc-400'}">${ch.ok ? '✓' : '○'} ${escHtml(ch.label)}</div>`).join('')}
                     </div>
                     <div class="rounded-2xl p-3.5 bg-obsidian-950 border border-white/10 space-y-1.5">
                       <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">Version History</div>
-                      ${(art.history || []).slice().reverse().map(h => `<div class="text-xs text-zinc-300"><span class="font-bold text-white">v${h.version}</span> (${escapeHTML(h.date)}): ${escapeHTML(h.note)}</div>`).join('')}
+                      ${(art.history || []).slice().reverse().map(h => `<div class="text-xs text-zinc-300"><span class="font-bold text-white">v${h.version}</span> (${escHtml(h.date)}): ${escHtml(h.note)}</div>`).join('')}
                     </div>
                   </div>`;
               }
@@ -43359,7 +43405,7 @@ JSON SCHEMA:
                   <button type="button" class="wiki-sec-toggle w-full flex items-center justify-between gap-2 text-left" data-wiki-sec="${k}">
                     <div class="flex items-center gap-2.5">
                       <span class="px-2 py-0.5 rounded-lg bg-cinema-gold/15 text-cinema-gold font-black text-xs tabular-nums">${num}</span>
-                      <h3 class="text-base sm:text-lg font-black text-white">${escapeHTML(tpl.labels[k])}</h3>
+                      <h3 class="text-base sm:text-lg font-black text-white">${escHtml(tpl.labels[k])}</h3>
                     </div>
                     <span class="text-xs font-bold text-zinc-400">${isCollapsed ? '▼ Show' : '▲ Hide'}</span>
                   </button>
@@ -43392,15 +43438,15 @@ JSON SCHEMA:
             if (!dropdown) return;
             const rows = [];
             aliasHits.slice(0, 4).forEach(a => {
-              rows.push(`<button type="button" class="wiki-sug-btn w-full text-left p-2.5 rounded-xl hover:bg-white/10 transition flex items-center justify-between gap-2" data-wiki-sug="${escapeHTML(a.title)}">
-                <div><div class="text-xs font-black text-cinema-gold">${escapeHTML(a.title)}</div><div class="text-[11px] text-zinc-400">${escapeHTML(a.desc)}</div></div>
+              rows.push(`<button type="button" class="wiki-sug-btn w-full text-left p-2.5 rounded-xl hover:bg-white/10 transition flex items-center justify-between gap-2" data-wiki-sug="${escHtml(a.title)}">
+                <div><div class="text-xs font-black text-cinema-gold">${escHtml(a.title)}</div><div class="text-[11px] text-zinc-400">${escHtml(a.desc)}</div></div>
                 <span class="text-[10px] font-bold text-zinc-400 shrink-0">Curated</span>
               </button>`);
             });
             liveHits.forEach(h => {
               if (!aliasHits.some(a => a.title.toLowerCase() === h.title.toLowerCase())) {
-                rows.push(`<button type="button" class="wiki-sug-btn w-full text-left p-2.5 rounded-xl hover:bg-white/10 transition flex items-center justify-between gap-2" data-wiki-sug="${escapeHTML(h.title)}" data-wiki-exact="1">
-                  <div><div class="text-xs font-bold text-white">${escapeHTML(h.title)}</div><div class="text-[11px] text-zinc-400 line-clamp-1">${escapeHTML(h.desc || 'Wikipedia Archive')}</div></div>
+                rows.push(`<button type="button" class="wiki-sug-btn w-full text-left p-2.5 rounded-xl hover:bg-white/10 transition flex items-center justify-between gap-2" data-wiki-sug="${escHtml(h.title)}" data-wiki-exact="1">
+                  <div><div class="text-xs font-bold text-white">${escHtml(h.title)}</div><div class="text-[11px] text-zinc-400 line-clamp-1">${escHtml(h.desc || 'Wikipedia Archive')}</div></div>
                   <span class="text-[10px] font-bold text-sky-400 shrink-0">Live</span>
                 </button>`);
               }
