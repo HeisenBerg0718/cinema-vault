@@ -542,11 +542,11 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v109</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v111</div>
         </div>
       </button>
 
-      <!-- Main Grouped Navigation (v109) -->
+      <!-- Main Grouped Navigation (v111) -->
       <nav id="desktopGroupedNav" class="hidden lg:flex items-center gap-1 bg-obsidian-900/90 border border-white/10 rounded-full p-1 relative shrink-0">
         <!-- DISCOVER -->
         <div class="relative nav-group-wrap">
@@ -638,7 +638,7 @@
       </div>
     </div>
 
-    <!-- Mobile Grouped Navigation Strip (v109) -->
+    <!-- Mobile Grouped Navigation Strip (v111) -->
     <div id="mobileGroupedNav" class="lg:hidden border-t border-white/5 px-2.5 py-2 space-y-1.5">
       <div class="flex items-center justify-center gap-1 overflow-x-auto no-scrollbar">
         <button type="button" data-mob-group="discover" class="mob-group-btn px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition bg-obsidian-900 text-zinc-300 border border-white/10">🔍 Discover</button>
@@ -1979,7 +1979,7 @@
     </div>
 
 
-    <!-- ==================== UNIVERSAL SEARCH VIEW (v109) ==================== -->
+    <!-- ==================== UNIVERSAL SEARCH VIEW (v111) ==================== -->
     <div id="view-search" class="app-view hidden overflow-visible">
       <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
         <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
@@ -42767,12 +42767,19 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         return 'science';
       }
 
+      function isWikiPlaceholderText(txt) {
+        const s = String(txt || '').trim();
+        return !s || /^SECTION\s+\d+\s*-/i.test(s) || s.includes('(chronological by continuity') || s.includes('(Main Canon vs Alternate');
+      }
+
       function findExistingWikiArticle(query) {
         const q = String(query || '').trim().toLowerCase();
         if (!q) return null;
         const id = normalizeWikiId(q);
-        if (wikiState.db.articles[id]) return wikiState.db.articles[id];
+        const isStalePlaceholder = (art) => art && art.sections && Object.values(art.sections).some(v => /^SECTION\s+\d+\s*-/i.test(String(v || '').trim()));
+        if (wikiState.db.articles[id] && !isStalePlaceholder(wikiState.db.articles[id])) return wikiState.db.articles[id];
         for (const art of Object.values(wikiState.db.articles)) {
+          if (isStalePlaceholder(art)) continue;
           if (art.title.toLowerCase() === q) return art;
           if (Array.isArray(art.aliases) && art.aliases.some(a => a.toLowerCase() === q)) return art;
         }
@@ -42982,7 +42989,22 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
       function buildFallbackArticleFromSources(query, wikiData, tmdbMatches, templateId, categoryId) {
         const title = wikiData.resolvedTitle || query;
         const extract = wikiData.fullExtract || wikiData.summaryExtract || `${title} is a notable subject in ${categoryId.replace('_', ' ')}.`;
-        const paras = extract.split(/\n+/).map(p => p.trim()).filter(p => p.length > 30);
+        // Parse Wikipedia == Heading == blocks for rich section mapping
+        const wikiChunks = extract.split(/\n==+\s*([^=\n]+?)\s*==+\n/);
+        const introParas = (wikiChunks[0] || '').split(/\n+/).map(p => p.trim()).filter(p => p.length > 25);
+        const namedSections = {};
+        for (let i = 1; i < wikiChunks.length; i += 2) {
+          const h = String(wikiChunks[i] || '').toLowerCase();
+          const body = String(wikiChunks[i + 1] || '').replace(/===+\s*([^=\n]+?)\s*===+/g, '$1: ').trim();
+          if (body.length > 25) namedSections[h] = body.slice(0, 1200);
+        }
+        const pickNamed = (reList, fallbackIdx) => {
+          for (const [k, v] of Object.entries(namedSections)) {
+            if (reList.some(re => re.test(k))) return v;
+          }
+          return introParas[fallbackIdx] || '';
+        };
+        const paras = extract.replace(/==+[^\n]+==+/g, '').split(/\n+/).map(p => p.trim()).filter(p => p.length > 30);
 
         const sources = [];
         if (wikiData.pageUrl) {
@@ -43039,17 +43061,17 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           summaryLine: wikiData.description || paras[0]?.slice(0, 180) || title,
           aiSynthesized: false,
           sections: {
-            s1: (paras[0] || wikiData.summaryExtract || `${title} — retrieved from live public archives.`) + ' [1]',
-            s2: (paras[1] || paras[0] || 'Background retrieved from Wikipedia records. Connect a Gemini API key in Settings for deep multi-source historical synthesis.') + ' [1]',
-            s3: paras[2] || 'Core characteristics and properties are summarized from primary archive extracts. Use "Update / Refresh" with a Gemini key for structured specifications.',
+            s1: (introParas.slice(0, 2).join('\n\n') || paras[0] || wikiData.summaryExtract || `${title} — retrieved from live public archives.`) + ' [1]',
+            s2: (pickNamed([/history|origin|background|etymology|creation|development|early/], 1) || paras[1] || paras[0] || 'Background retrieved from Wikipedia records.') + ' [1]',
+            s3: (pickNamed([/ability|power|feature|design|specification|characteristic|mechanism|anatomy|biology|engine|performance|technology/], 2) || paras[2] || 'Core characteristics and features extracted from primary archive records.') + ' [1]',
             s4: images.length ? `${images.length} verified visual reference(s) retrieved from Wikimedia Commons and TMDB.` : 'No verified open-license images were returned for this query.',
-            s5: appearances.length ? `Found ${appearances.length} matching screen/media record(s) in TMDB.` : 'No direct TMDB film/TV records matched this query automatically.',
+            s5: appearances.length ? `Found ${appearances.length} matching screen/media record(s) in TMDB.` : (pickNamed([/media|film|television|adapt|appear|culture/], 3) || 'No direct TMDB film/TV records matched this query automatically.'),
             s6: connections.length ? `Connected to ${connections.length} related knowledge topics.` : 'Explore related topics via Universal Search.',
-            s7: paras[3] || 'Key chronological events and milestones will be expanded into continuity-separated timelines when Gemini AI synthesis is active.',
-            s8: paras[4] || 'Variations, adaptations, and classifications are preserved without merging separate continuities.',
-            s9: 'Verified trivia and production/scientific notes appear here once full multi-source synthesis runs.',
+            s7: (pickNamed([/event|milestone|timeline|reception|impact|legacy|extinction|career/], 3) || paras[3] || paras[1] || 'Major chronological milestones from archived records.') + ' [1]',
+            s8: (pickNamed([/model|version|variation|type|classif|species|subspecies|edition|generation/], 4) || paras[4] || 'Distinct models, adaptations, and classifications from primary records.') + ' [1]',
+            s9: (pickNamed([/trivia|note|culture|reception|legacy|behind|discovery/], 5) || paras[5] || 'Additional notable facts from archived records.') + ' [1]',
             s10: `Backed by ${sources.length} verified source(s) listed below.`,
-            s11: `Template: ${WIKI_TEMPLATES[templateId]?.name || templateId}. Add a free Gemini API key in Settings to unlock full 11-section AI cross-checking.`
+            s11: (pickNamed([/see also|reference|terminology|conservation|status|spec/], 6) || `Template: ${WIKI_TEMPLATES[templateId]?.name || templateId}.`)
           },
           images: images.slice(0, 6),
           appearances,
@@ -43084,23 +43106,25 @@ STRICT RULES:
 4. Never combine separate continuities (Main Canon vs. Alternate/Adaptation/Reboot/Non-Canon) into one mixed claim.
 5. Attach inline reference markers like [1] or [2] inside the text of sections s1..s9 and s11 where supported by Source 1 (Wikipedia) or Source 2 (TMDB).
 
+CRITICAL: Write rich, real multi-sentence encyclopedia prose inside EVERY section s1..s11. NEVER copy or echo field labels, instructions, or "SECTION 01" headings as values!
+
 JSON SCHEMA:
 {
   "title": "Canonical Subject Title",
   "aliases": ["Alternative name 1", "Abbreviation or nickname"],
   "summaryLine": "1-2 sentence crisp definition answering the user query immediately",
   "sections": {
-    "s1": "SECTION 01 - OVERVIEW (detailed, clear, answers what it is, represents, and why it matters)",
-    "s2": "SECTION 02 - ORIGIN AND HISTORY (real-world creation vs in-universe origin, or discovery & milestones)",
-    "s3": "SECTION 03 - ABILITIES AND FEATURES (powers/weaknesses OR engine/specs OR biology/diet OR scientific mechanisms)",
-    "s4": "SECTION 04 - APPEARANCE (visual design, evolution across adaptations/periods)",
-    "s5": "SECTION 05 - IMPORTANT APPEARANCES (summary of key films, anime/TV arcs, or documentaries)",
-    "s6": "SECTION 06 - RELATIONSHIPS AND CONNECTIONS (owners, creators, allies, enemies, scientists, related concepts)",
-    "s7": "SECTION 07 - SIGNIFICANT EVENTS (chronological by continuity, or established vs disputed history)",
-    "s8": "SECTION 08 - VERSIONS AND VARIATIONS (Main Canon vs Alternate vs Reboot vs Non-Canon, or classifications)",
-    "s9": "SECTION 09 - TRIVIA AND LESSER-KNOWN FACTS (verified behind-the-scenes, design inspiration, scientific facts)",
-    "s10": "SECTION 10 - REFERENCES SUMMARY (note on sources consulted)",
-    "s11": "SECTION 11 - ADDITIONAL INFORMATION (classifications, specs, conservation, terminology, or FAQs)"
+    "s1": "Write 2-3 detailed paragraphs explaining what the subject is, what it represents, and why it matters [1].",
+    "s2": "Write 2-3 detailed paragraphs on real-world creation/discovery vs in-universe origin and background [1].",
+    "s3": "Write 2-3 detailed paragraphs on powers/abilities, engine/specs, biology/diet, or scientific mechanisms [1].",
+    "s4": "Write 1-2 paragraphs describing visual design and how it looks across eras or adaptations.",
+    "s5": "Write 1-2 paragraphs summarizing key films, series, anime arcs, or documentaries featuring this subject.",
+    "s6": "Write 1-2 paragraphs on key owners, creators, allies, enemies, scientists, or related concepts.",
+    "s7": "Write 2-3 paragraphs on major chronological events, milestones, or breakthroughs (separating continuities or established vs disputed history) [1].",
+    "s8": "Write 2 paragraphs detailing distinct versions, models, adaptations, reboots, or scientific classifications without mixing continuities [1].",
+    "s9": "Write 3-5 verified behind-the-scenes, historical, or scientific facts (no unverified rumors) [1].",
+    "s10": "Write 1 concise sentence summarizing the verified sources consulted.",
+    "s11": "Write 1-2 paragraphs of subject-specific classifications, specs, conservation status, terminology, or FAQs."
   },
   "appearances": [
     { "title": "Movie/Show/Documentary Title", "year": "YYYY", "format": "Movie / Anime / TV / Documentary", "arcOrEpisode": "Arc or Episode if known", "role": "Significance of appearance" }
@@ -43122,6 +43146,13 @@ JSON SCHEMA:
           return tm ? { ...app, tmdbId: tm.id, media_type: tm.media_type, poster_path: tm.poster_path } : app;
         });
 
+        const mergedSections = { ...fallback.sections };
+        for (const k of ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11']) {
+          const val = String(ai.sections?.[k] || '').trim();
+          if (val && !isWikiPlaceholderText(val) && !/^Write \d+/i.test(val)) {
+            mergedSections[k] = val;
+          }
+        }
         return {
           ...fallback,
           title: ai.title || fallback.title,
@@ -43129,7 +43160,7 @@ JSON SCHEMA:
           summaryLine: ai.summaryLine || fallback.summaryLine,
           aiSynthesized: true,
           factCheckNotes: ai.factCheckNotes || '',
-          sections: { ...fallback.sections, ...ai.sections },
+          sections: mergedSections,
           appearances: mergedAppearances,
           connections: Array.isArray(ai.connections) && ai.connections.length ? ai.connections : fallback.connections,
           history: [{ version: 1, date: new Date().toISOString().slice(0, 10), note: 'Full 11-section multi-source research (Wikipedia + TMDB + Gemini)' }]
@@ -43683,7 +43714,7 @@ JSON SCHEMA:
       bindWikiEvents();
 
 
-      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v109) ====================
+      // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v111) ====================
       const VIEW_TO_NAV_GROUP = {
         search: 'discover', galaxy: 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
@@ -43773,7 +43804,7 @@ JSON SCHEMA:
       bindGroupedNavEvents();
 
 
-      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v109) ====================
+      // ==================== PHASE 3: UNIVERSAL SEARCH ENGINE (v111) ====================
       const UNI_SEARCH_HISTORY_KEY = 'abs_cinema_search_history_v109';
       const UNI_SEARCH_CATS = [
         { id: 'all', label: '🌐 All Results' },
@@ -43888,9 +43919,10 @@ JSON SCHEMA:
           items.push(it);
         };
 
-        // 1. Vault Items
+        // 1. Vault Items (title, director, cast, genres, vibeTags)
         (state.vault || []).forEach(v => {
-          const blob = `${v.title} ${v.director || ''} ${(v.genres || []).join(' ')} ${(v.vibeTags || []).join(' ')}`.toLowerCase();
+          const castTxt = Array.isArray(v.cast) ? v.cast.map(c => typeof c === 'string' ? c : (c.name || '') + ' ' + (c.character || '')).join(' ') : '';
+          const blob = `${v.title} ${v.director || ''} ${castTxt} ${(v.genres || []).join(' ')} ${(v.vibeTags || []).join(' ')}`.toLowerCase();
           if (blob.includes(ql)) {
             const isDoc = (v.genres || []).some(g => /documentary/i.test(g));
             const cat = isDoc ? 'documentary' : v.type === 'anime' ? 'anime' : v.type === 'cartoon' ? 'cartoon' : v.type === 'series' ? 'tv' : 'movie';
@@ -44012,7 +44044,9 @@ JSON SCHEMA:
               const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(q)}&include_adult=false`);
               if (!res.ok) return;
               const data = await res.json();
+              let topPerson = null;
               (data.results || []).forEach(r => {
+                if (r.media_type === 'person' && !topPerson) topPerson = r;
                 if (r.media_type === 'person') {
                   addItem({
                     id: 'tmdb_p_' + r.id,
@@ -44061,12 +44095,88 @@ JSON SCHEMA:
                   });
                 }
               });
+              // Expand top person's movies, TV shows & characters
+              if (topPerson && topPerson.id) {
+                try {
+                  const crRes = await fetch(`https://api.themoviedb.org/3/person/${topPerson.id}/combined_credits?api_key=${encodeURIComponent(key)}`);
+                  if (crRes.ok) {
+                    const cr = await crRes.json();
+                    const credits = [...(cr.cast || []), ...(cr.crew || []).filter(c => /director|creator|writer/i.test(c.job || ''))]
+                      .filter(c => c.title || c.name)
+                      .sort((a, b) => (b.popularity || 0) - (a.popularity || 0))
+                      .slice(0, 12);
+                    credits.forEach((c, cIdx) => {
+                      const gIds = c.genre_ids || [];
+                      const isDoc = gIds.includes(99);
+                      const isAnim = gIds.includes(16);
+                      const isAnime = isAnim && c.original_language === 'ja';
+                      const cat = isDoc ? 'documentary' : isAnime ? 'anime' : isAnim ? 'cartoon' : c.media_type === 'tv' ? 'tv' : 'movie';
+                      const yr = Number((c.release_date || c.first_air_date || '').slice(0, 4)) || 0;
+                      const roleTxt = c.character ? `As ${c.character}` : (c.job || 'Featured');
+                      addItem({
+                        id: 'tmdb_cr_' + c.id,
+                        source: `${topPerson.name} Credit`,
+                        category: cat,
+                        title: c.title || c.name || '',
+                        year: yr,
+                        rating: Number(c.vote_average) || 0,
+                        genres: gIds.map(id => UNI_TMDB_GENRE_MAP[id]).filter(Boolean),
+                        desc: `${roleTxt}${c.overview ? ' • ' + c.overview : ''}`,
+                        poster: c.poster_path ? `https://image.tmdb.org/t/p/w342${c.poster_path}` : '',
+                        score: 83 - cIdx * 0.5,
+                        actionType: 'tmdb',
+                        payload: {
+                          id: c.id,
+                          media_type: c.media_type || 'movie',
+                          title: c.title || c.name,
+                          name: c.name || c.title,
+                          release_date: c.release_date || c.first_air_date || '',
+                          poster_path: c.poster_path || '',
+                          backdrop_path: c.backdrop_path || '',
+                          overview: c.overview || '',
+                          vote_average: c.vote_average || 0
+                        }
+                      });
+                      if (c.character && cIdx < 6) {
+                        const charClean = c.character.split('/')[0].replace(/\(.*?\)/g, '').trim();
+                        if (charClean && charClean.length > 2 && !/self|himself|herself|archive/i.test(charClean)) {
+                          addItem({
+                            id: 'tmdb_ch_' + c.id + '_' + charClean,
+                            source: `${topPerson.name} Role`,
+                            category: 'character',
+                            title: charClean,
+                            year: yr,
+                            rating: Number(c.vote_average) || 0,
+                            genres: ['action'],
+                            desc: `Played by ${topPerson.name} in ${c.title || c.name}${yr ? ' (' + yr + ')' : ''}`,
+                            poster: c.poster_path ? `https://image.tmdb.org/t/p/w342${c.poster_path}` : '',
+                            score: 81 - cIdx * 0.5,
+                            actionType: 'tmdb',
+                            payload: {
+                              id: c.id,
+                              media_type: c.media_type || 'movie',
+                              title: c.title || c.name,
+                              name: c.name || c.title,
+                              release_date: c.release_date || c.first_air_date || '',
+                              poster_path: c.poster_path || '',
+                              poster_path: c.poster_path || '',
+                              overview: c.overview || '',
+                              vote_average: c.vote_average || 0
+                            }
+                          });
+                        }
+                      }
+                    });
+                  }
+                } catch (_) {}
+              }
             } catch (_) {}
           })(),
           (async () => {
             if (typeof fetchWikiOpenSearch !== 'function') return;
             const hits = await fetchWikiOpenSearch(q);
-            hits.forEach((h, idx) => {
+            const filteredHits = hits.filter(h => !/\((disambiguation|soccer|footballer|baseball|politician|general hospital)\)/i.test(h.title));
+            (filteredHits.length ? filteredHits : hits).slice(0, 3).forEach((h, idx) => {
               addItem({
                 id: 'wiki_live_' + h.title,
                 source: 'Wikipedia Live',
@@ -44077,7 +44187,7 @@ JSON SCHEMA:
                 genres: ['documentary'],
                 desc: h.desc || 'Encyclopedia Knowledge Subject',
                 poster: '',
-                score: 78 - idx,
+                score: 76 - idx,
                 actionType: 'wiki',
                 payload: h.title
               });
@@ -44241,7 +44351,7 @@ JSON SCHEMA:
             if (!item) return;
             if (item.actionType === 'vault' && typeof openDetailModal === 'function') openDetailModal(item.payload);
             else if (item.actionType === 'tmdb' && typeof openExternalPreviewModal === 'function') openExternalPreviewModal(item.payload);
-            else if (item.actionType === 'person' && typeof openActorProfileModal === 'function') openActorProfileModal(item.payload);
+            else if (item.actionType === 'person' && typeof openActorProfilePage === 'function') openActorProfilePage(item.payload?.name || item.title);
             else if (item.actionType === 'universe' && typeof openUniverseModal === 'function') { switchView('universes'); openUniverseModal(item.payload); }
             else if (item.actionType === 'timeline') { activeTimelineId = item.payload; switchView('timelines'); }
             else if (item.actionType === 'character') {
