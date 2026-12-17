@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v149</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v150</div>
         </div>
       </button>
 
@@ -38107,8 +38107,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         if (state.activeView === 'vault') { renderHero(); renderNextUpStrip(); renderCollectionsShelf(); renderVaultView(); }
         else if (state.activeView === 'dna') { renderTasteDnaView(); renderLiveTrendingFeed(); }
         else if (state.activeView === 'actors') { renderSharedCastWeb(); renderActorsView(); }
-        else if (state.activeView === 'wrapped') { renderWrappedView(); if (window.__renderPersonalTimelineV149) window.__renderPersonalTimelineV149(); }
-        else if (state.activeView === 'arena') { if (window.__loadWheelPoolV149) window.__loadWheelPoolV149(false); renderArenaView(); renderArcadeStage(); }
+        else if (state.activeView === 'wrapped') { renderWrappedView(); if (window.__renderPersonalTimelineV150) window.__renderPersonalTimelineV150(); }
+        else if (state.activeView === 'arena') { if (window.__loadWheelPoolV150) window.__loadWheelPoolV150(false); renderArenaView(); renderArcadeStage(); }
         else if (state.activeView === 'universes') renderUniversesView();
         else if (state.activeView === 'characters') renderCharactersView();
         else if (state.activeView === 'music') renderMusicView();
@@ -47113,40 +47113,8 @@ document.addEventListener('DOMContentLoaded', () => {
         setInterval(updateDoomsdayCountdown, 1000);
         hydrateLivePosters();
       });
-    })();
-  
-      // --- Scroll Isolation: Lock background app scroll when any modal is open & isolate dropdown wheel scroll ---
-      (function initScrollIsolation() {
-        const syncBodyScrollLock = () => {
-          const anyModalOpen = Array.from(document.querySelectorAll('div.fixed.inset-0')).some(el => {
-            if (el.classList.contains('hidden')) return false;
-            const cs = window.getComputedStyle(el);
-            return cs.display !== 'none' && cs.visibility !== 'hidden';
-          });
-          document.body.classList.toggle('ac-modal-open', anyModalOpen);
-        };
-        const obs = new MutationObserver(syncBodyScrollLock);
-        document.querySelectorAll('div.fixed.inset-0').forEach(el => {
-          obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
-        });
-        syncBodyScrollLock();
 
-        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages', 'wikiSearchDropdown', 'uniSearchSugDropdown'].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.addEventListener('wheel', ev => {
-            const atTop = el.scrollTop <= 0 && ev.deltaY < 0;
-            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && ev.deltaY > 0;
-            if (atTop || atBottom) ev.preventDefault();
-            ev.stopPropagation();
-          }, { passive: false });
-        });
-
-
-
-
-
-      // ==================== v149: LIVE RELEASE CALENDAR, PERSONAL TIMELINE & MOVIE-NIGHT WHEEL (IN-SCOPE) ====================
+      // ==================== v150: LIVE RELEASE CALENDAR, PERSONAL TIMELINE & MOVIE-NIGHT WHEEL (IN-SCOPE) ====================
         // ---- #3: Live Release Calendar ----
         const openCalBtn = document.getElementById('openReleaseCalBtn');
         const closeCalBtn = document.getElementById('closeReleaseCalBtn');
@@ -47462,8 +47430,42 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => loadWheelPool(false), 100);
 
       // Expose timeline & wheel refreshers inside main IIFE
-      window.__renderPersonalTimelineV149 = renderPersonalTimeline;
-      window.__loadWheelPoolV149 = loadWheelPool;
+      window.__renderPersonalTimelineV150 = renderPersonalTimeline;
+      window.__loadWheelPoolV150 = loadWheelPool;
+
+    })();
+  
+      // --- Scroll Isolation: Lock background app scroll when any modal is open & isolate dropdown wheel scroll ---
+      (function initScrollIsolation() {
+        const syncBodyScrollLock = () => {
+          const anyModalOpen = Array.from(document.querySelectorAll('div.fixed.inset-0')).some(el => {
+            if (el.classList.contains('hidden')) return false;
+            const cs = window.getComputedStyle(el);
+            return cs.display !== 'none' && cs.visibility !== 'hidden';
+          });
+          document.body.classList.toggle('ac-modal-open', anyModalOpen);
+        };
+        const obs = new MutationObserver(syncBodyScrollLock);
+        document.querySelectorAll('div.fixed.inset-0').forEach(el => {
+          obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+        syncBodyScrollLock();
+
+        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages', 'wikiSearchDropdown', 'uniSearchSugDropdown'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('wheel', ev => {
+            const atTop = el.scrollTop <= 0 && ev.deltaY < 0;
+            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && ev.deltaY > 0;
+            if (atTop || atBottom) ev.preventDefault();
+            ev.stopPropagation();
+          }, { passive: false });
+        });
+
+
+
+
+
       })();
 </script>
 <script>
