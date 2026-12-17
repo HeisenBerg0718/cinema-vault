@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v135</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v136</div>
         </div>
       </button>
 
@@ -2838,9 +2838,13 @@
         <button id="closeAddModalBtn" type="button" class="text-zinc-400 hover:text-white text-xl">&times;</button>
       </div>
       <form id="addTitleForm" class="space-y-3">
-        <div class="space-y-1">
-          <label for="addTitleName" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Title</label>
-          <input id="addTitleName" type="text" required placeholder="Movie, Series, or Anime Title (e.g. KGF, Inception)" class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500" />
+        <div class="space-y-1 relative">
+          <label for="addTitleName" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 flex items-center justify-between">
+            <span>Title</span>
+            <span class="text-[9px] text-cinema-gold font-semibold normal-case tracking-normal">Auto-suggests name, year &amp; runtime</span>
+          </label>
+          <input id="addTitleName" type="text" required autocomplete="off" placeholder="Type title (e.g. Pushpa, KGF, Inception)..." class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold/60 outline-none text-xs text-white placeholder:text-zinc-500" />
+          <div id="addTitleSuggestions" class="hidden absolute left-0 right-0 top-[62px] z-40 rounded-2xl bg-obsidian-950/98 border border-white/15 shadow-2xl overflow-hidden max-h-64 overflow-y-auto backdrop-blur-xl"></div>
         </div>
         <div class="grid grid-cols-3 gap-2">
           <div class="space-y-1">
@@ -2861,7 +2865,7 @@
           </div>
           <div class="space-y-1">
             <label for="addTitleYear" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Release Year</label>
-            <input id="addTitleYear" type="number" min="1920" max="2035" value="2025" class="w-full h-10 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white tabular-nums" />
+            <input id="addTitleYear" type="number" min="1920" max="2035" placeholder="Auto (TMDB)" class="w-full h-10 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 tabular-nums" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -41237,17 +41241,139 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         document.getElementById('openAddModalBtn')?.addEventListener('click', () => { addM?.classList.remove('hidden'); addM?.classList.add('flex'); });
         document.getElementById('closeAddModalBtn')?.addEventListener('click', () => { addM?.classList.add('hidden'); addM?.classList.remove('flex'); });
         addM?.addEventListener('click', e => { if (e.target === addM) { addM.classList.add('hidden'); addM.classList.remove('flex'); } });
+        // Live TMDB Autocomplete for Add to Your Vault modal (v136)
+        let pendingAddTmdb = null;
+        let addSuggestTimer = null;
+        let addSuggestSeq = 0;
+        const TMDB_GENRE_MAP_V136 = {
+          28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Documentary',
+          18:'Drama',10751:'Family',14:'Fantasy',36:'History',27:'Horror',10402:'Music',
+          9648:'Mystery',10749:'Romance',878:'Sci-Fi',10770:'TV Movie',53:'Thriller',10752:'War',37:'Western',
+          10759:'Action & Adventure',10762:'Kids',10763:'News',10764:'Reality',10765:'Sci-Fi & Fantasy',10766:'Soap',10767:'Talk',10768:'War & Politics'
+        };
+        const addNameInput = document.getElementById('addTitleName');
+        const addSuggestBox = document.getElementById('addTitleSuggestions');
+        const hideAddSuggestions = () => { if (addSuggestBox) { addSuggestBox.classList.add('hidden'); addSuggestBox.innerHTML = ''; } };
+
+        addNameInput?.addEventListener('input', () => {
+          pendingAddTmdb = null;
+          const q = addNameInput.value.trim();
+          clearTimeout(addSuggestTimer);
+          if (q.length < 2 || !state.tmdbKey) { hideAddSuggestions(); return; }
+          addSuggestTimer = setTimeout(async () => {
+            const seq = ++addSuggestSeq;
+            try {
+              const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(q)}&include_adult=false`);
+              if (!res.ok || seq !== addSuggestSeq) return;
+              const data = await res.json();
+              const hits = (data.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').slice(0, 6);
+              if (!hits.length) {
+                addSuggestBox.innerHTML = '<div class="px-3.5 py-2.5 text-[11px] text-zinc-400">No TMDB matches found.</div>';
+                addSuggestBox.classList.remove('hidden');
+                return;
+              }
+              addSuggestBox.innerHTML = hits.map((r, i) => {
+                const isTv = r.media_type === 'tv';
+                const label = r.title || r.name || 'Untitled';
+                const dateStr = r.release_date || r.first_air_date || '';
+                const yr = dateStr ? dateStr.slice(0, 4) : '—';
+                const isAnime = isTv && (r.genre_ids || []).includes(16) && r.original_language === 'ja';
+                const typeLabel = isAnime ? 'ANIME' : (isTv ? 'TV' : 'MOVIE');
+                const posterUrl = r.poster_path ? `https://image.tmdb.org/t/p/w92${r.poster_path}` : '';
+                return `<button type="button" data-add-pick="${i}" class="w-full px-3 py-2 flex items-center gap-3 hover:bg-white/10 text-left border-b border-white/5 last:border-0 transition">
+                  ${posterUrl ? `<img src="${posterUrl}" class="w-8 h-12 rounded-md object-cover shrink-0 bg-zinc-900" alt="" />` : `<div class="w-8 h-12 rounded-md bg-zinc-900 shrink-0 flex items-center justify-center text-[10px] text-zinc-500">🎬</div>`}
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-extrabold text-white truncate">${escHtml(label)}</div>
+                    <div class="text-[10px] text-zinc-400 mt-0.5 flex items-center gap-1.5">
+                      <span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-bold text-cinema-gold">${typeLabel}</span>
+                      <span class="tabular-nums font-semibold text-zinc-300">${yr}</span>
+                    </div>
+                  </div>
+                </button>`;
+              }).join('');
+              addSuggestBox.classList.remove('hidden');
+              addSuggestBox.querySelectorAll('[data-add-pick]').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                  const pick = hits[Number(btn.getAttribute('data-add-pick'))];
+                  if (!pick) return;
+                  const isTv = pick.media_type === 'tv';
+                  const title = pick.title || pick.name || '';
+                  const yrStr = (pick.release_date || pick.first_air_date || '').slice(0, 4);
+                  const isAnime = isTv && (pick.genre_ids || []).includes(16) && pick.original_language === 'ja';
+                  const typeVal = isAnime ? 'anime' : (isTv ? 'series' : 'movie');
+                  const genres = (pick.genre_ids || []).map(id => TMDB_GENRE_MAP_V136[id]).filter(Boolean);
+                  addNameInput.value = title;
+                  document.getElementById('addTitleType').value = typeVal;
+                  document.getElementById('addTitleYear').value = yrStr || '';
+                  document.getElementById('addTitleGenres').value = genres.join(', ');
+                  pendingAddTmdb = {
+                    tmdbId: pick.id,
+                    mediaType: pick.media_type,
+                    title,
+                    year: yrStr ? Number(yrStr) : null,
+                    type: typeVal,
+                    genres,
+                    synopsis: pick.overview || '',
+                    poster: pick.poster_path ? `https://image.tmdb.org/t/p/w500${pick.poster_path}` : '',
+                    cast: [],
+                    director: '',
+                    runtimeHrs: null
+                  };
+                  hideAddSuggestions();
+                  // Fetch exact runtime + cast + director silently in background
+                  try {
+                    const dRes = await fetch(`https://api.themoviedb.org/3/${pick.media_type}/${pick.id}?api_key=${encodeURIComponent(state.tmdbKey)}&append_to_response=credits`);
+                    if (dRes.ok) {
+                      const d = await dRes.json();
+                      if (pendingAddTmdb && pendingAddTmdb.tmdbId === pick.id) {
+                        if (!isTv && Number(d.runtime) > 0) {
+                          pendingAddTmdb.runtimeHrs = Number((d.runtime / 60).toFixed(1));
+                        } else if (isTv && Number(d.number_of_episodes) > 0) {
+                          const epMin = (Array.isArray(d.episode_run_time) && Number(d.episode_run_time[0])) || (isAnime ? 23 : 45);
+                          pendingAddTmdb.runtimeHrs = Number(((d.number_of_episodes * epMin) / 60).toFixed(1));
+                        }
+                        if (Array.isArray(d.genres) && d.genres.length) {
+                          pendingAddTmdb.genres = d.genres.map(g => g.name);
+                          document.getElementById('addTitleGenres').value = pendingAddTmdb.genres.join(', ');
+                        }
+                        const castNames = (d.credits?.cast || []).slice(0, 5).map(c => c.name).filter(Boolean);
+                        if (castNames.length) {
+                          pendingAddTmdb.cast = castNames;
+                          if (!document.getElementById('addTitleCast').value.trim()) {
+                            document.getElementById('addTitleCast').value = castNames.join(', ');
+                          }
+                        }
+                        const dir = (d.credits?.crew || []).find(c => c.job === 'Director');
+                        if (dir?.name) pendingAddTmdb.director = dir.name;
+                        else if (Array.isArray(d.created_by) && d.created_by[0]?.name) pendingAddTmdb.director = d.created_by[0].name;
+                      }
+                    }
+                  } catch (_) {}
+                });
+              });
+            } catch (_) {}
+          }, 220);
+        });
+
+        document.addEventListener('click', e => {
+          if (addSuggestBox && !addSuggestBox.contains(e.target) && e.target !== addNameInput) {
+            hideAddSuggestions();
+          }
+        });
+
         document.getElementById('addTitleForm')?.addEventListener('submit', e => {
           e.preventDefault();
           const title = document.getElementById('addTitleName').value.trim();
           const type = document.getElementById('addTitleType').value;
           const status = document.getElementById('addTitleStatus').value;
-          const year = Number(document.getElementById('addTitleYear').value) || 2025;
+          const yearRaw = document.getElementById('addTitleYear').value.trim();
+          const year = yearRaw ? Number(yearRaw) : (pendingAddTmdb?.year || new Date().getFullYear());
           const genres = document.getElementById('addTitleGenres').value.split(',').map(s => s.trim()).filter(Boolean);
           const rating = status === 'watchlist' ? 0 : (Number(document.getElementById('addTitleRating').value) || 8.5);
           const cast = document.getElementById('addTitleCast').value.split(',').map(s => s.trim()).filter(Boolean);
           const quote = document.getElementById('addTitleQuote').value.trim();
           if (!title) return;
+          const picked = (pendingAddTmdb && pendingAddTmdb.title.toLowerCase() === title.toLowerCase()) ? pendingAddTmdb : null;
           state.vault.unshift({
             id: 'v_' + Date.now(),
             title,
@@ -41255,13 +41381,14 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             status,
             year,
             rating,
-            runtimeHrs: type === 'movie' ? 2.2 : 12,
-            genres: genres.length ? genres : ['Drama'],
-            director: '',
-            cast,
+            runtimeHrs: picked?.runtimeHrs || (type === 'movie' ? 2.2 : 12),
+            genres: genres.length ? genres : (picked?.genres?.length ? picked.genres : ['Drama']),
+            director: picked?.director || '',
+            cast: cast.length ? cast : (picked?.cast || []),
+            tmdbId: picked?.tmdbId || undefined,
             quote,
             quoteChar: title,
-            synopsis: 'Added to your personal Absolute Cinema vault.',
+            synopsis: picked?.synopsis || 'Added to your personal Absolute Cinema vault.',
             rewatches: status === 'watched' ? 1 : 0,
             verdict: document.getElementById('addTitleVerdict')?.value || '',
             watchFormat: document.getElementById('addTitleFormat')?.value || '',
@@ -41270,6 +41397,11 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             elo: 1180,
             palette: Math.floor(Math.random() * POSTER_PALETTES.length)
           });
+          if (picked?.poster) {
+            state.posterCache[title.toLowerCase()] = picked.poster;
+          }
+          pendingAddTmdb = null;
+          hideAddSuggestions();
           e.target.reset();
           addM?.classList.add('hidden');
           addM?.classList.remove('flex');
@@ -41278,7 +41410,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           renderActiveView();
           hydrateLivePosters();
           enrichTitleFromTmdb(addedItem);
-          showToast(`Added "${title}" to your Vault!`);
+          showToast(`Added "${title}" (${year}${picked?.runtimeHrs ? ` • ${picked.runtimeHrs} hrs` : ''}) to your Vault!`);
         });
 
         // TMDB API Key Modal
