@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v136</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v138</div>
         </div>
       </button>
 
@@ -2838,13 +2838,19 @@
         <button id="closeAddModalBtn" type="button" class="text-zinc-400 hover:text-white text-xl">&times;</button>
       </div>
       <form id="addTitleForm" class="space-y-3">
-        <div class="space-y-1 relative">
-          <label for="addTitleName" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 flex items-center justify-between">
-            <span>Title</span>
-            <span class="text-[9px] text-cinema-gold font-semibold normal-case tracking-normal">Auto-suggests name, year &amp; runtime</span>
-          </label>
-          <input id="addTitleName" type="text" required autocomplete="off" placeholder="Type title (e.g. Pushpa, KGF, Inception)..." class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold/60 outline-none text-xs text-white placeholder:text-zinc-500" />
-          <div id="addTitleSuggestions" class="hidden absolute left-0 right-0 top-[62px] z-40 rounded-2xl bg-obsidian-950/98 border border-white/15 shadow-2xl overflow-hidden max-h-64 overflow-y-auto backdrop-blur-xl"></div>
+        <div class="space-y-1.5 relative">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label for="addTitleName" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Title</label>
+            <div id="addSearchFilters" class="flex items-center gap-1 flex-wrap">
+              <button type="button" data-add-filter="all" class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-cinema-red text-white border border-cinema-red/70 transition">All</button>
+              <button type="button" data-add-filter="movie" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Movie</button>
+              <button type="button" data-add-filter="series" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">TV</button>
+              <button type="button" data-add-filter="anime" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Anime</button>
+              <button type="button" data-add-filter="indian" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🇮🇳 Indian</button>
+            </div>
+          </div>
+          <input id="addTitleName" type="text" required autocomplete="off" placeholder="Pick filter above, then type title (e.g. Ready, Pushpa)..." class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold/60 outline-none text-xs text-white placeholder:text-zinc-500" />
+          <div id="addTitleSuggestions" style="background:#0b0b12;" class="hidden absolute left-0 right-0 top-[68px] z-50 rounded-2xl border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.95)] overflow-hidden max-h-72 overflow-y-auto"></div>
         </div>
         <div class="grid grid-cols-3 gap-2">
           <div class="space-y-1">
@@ -41253,20 +41259,66 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         };
         const addNameInput = document.getElementById('addTitleName');
         const addSuggestBox = document.getElementById('addTitleSuggestions');
+        const addFilterBtns = Array.from(document.querySelectorAll('#addSearchFilters [data-add-filter]'));
+        let activeAddFilter = 'all';
         const hideAddSuggestions = () => { if (addSuggestBox) { addSuggestBox.classList.add('hidden'); addSuggestBox.innerHTML = ''; } };
 
-        addNameInput?.addEventListener('input', () => {
+        const runAddSearch = () => {
           pendingAddTmdb = null;
-          const q = addNameInput.value.trim();
+          const q = (addNameInput?.value || '').trim();
           clearTimeout(addSuggestTimer);
           if (q.length < 2 || !state.tmdbKey) { hideAddSuggestions(); return; }
           addSuggestTimer = setTimeout(async () => {
             const seq = ++addSuggestSeq;
             try {
-              const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(q)}&include_adult=false`);
-              if (!res.ok || seq !== addSuggestSeq) return;
-              const data = await res.json();
-              const hits = (data.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').slice(0, 6);
+              const key = encodeURIComponent(state.tmdbKey);
+              const qEnc = encodeURIComponent(q);
+              const reqs = [];
+              if (activeAddFilter === 'movie') {
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+              } else if (activeAddFilter === 'series' || activeAddFilter === 'anime') {
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${key}&query=${qEnc}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'tv', results: d.results || [] })));
+              } else if (activeAddFilter === 'indian') {
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN&with_original_language=hi&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${key}&query=${qEnc}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'tv', results: d.results || [] })));
+              } else {
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/multi?api_key=${key}&query=${qEnc}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: null, results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+              }
+              const batches = await Promise.all(reqs);
+              if (seq !== addSuggestSeq) return;
+              const seen = new Set();
+              const IN_LANGS = new Set(['hi', 'te', 'ta', 'ml', 'kn', 'mr', 'bn', 'pa', 'gu']);
+              let combined = [];
+              batches.forEach(b => {
+                b.results.forEach(r => {
+                  const mt = b.type || r.media_type;
+                  if (mt !== 'movie' && mt !== 'tv') return;
+                  if (activeAddFilter === 'anime' && !(mt === 'tv' && (r.genre_ids || []).includes(16) && r.original_language === 'ja')) return;
+                  if (activeAddFilter === 'indian' && !IN_LANGS.has(r.original_language)) return;
+                  const k = `${mt}:${r.id}`;
+                  if (seen.has(k)) return;
+                  seen.add(k);
+                  combined.push({ ...r, media_type: mt });
+                });
+              });
+
+              const qLow = q.toLowerCase();
+              combined.sort((a, b) => {
+                const at = (a.title || a.name || '').toLowerCase();
+                const bt = (b.title || b.name || '').toLowerCase();
+                const aExact = at === qLow ? 1 : 0;
+                const bExact = bt === qLow ? 1 : 0;
+                if (aExact !== bExact) return bExact - aExact;
+                const aStart = at.startsWith(qLow) ? 1 : 0;
+                const bStart = bt.startsWith(qLow) ? 1 : 0;
+                if (aStart !== bStart) return bStart - aStart;
+                const aScore = (Number(a.popularity) || 0) + (IN_LANGS.has(a.original_language) ? 18 : 0) + (a.media_type === 'movie' ? 6 : 0);
+                const bScore = (Number(b.popularity) || 0) + (IN_LANGS.has(b.original_language) ? 18 : 0) + (b.media_type === 'movie' ? 6 : 0);
+                return bScore - aScore;
+              });
+              const hits = combined.slice(0, 10);
               if (!hits.length) {
                 addSuggestBox.innerHTML = '<div class="px-3.5 py-2.5 text-[11px] text-zinc-400">No TMDB matches found.</div>';
                 addSuggestBox.classList.remove('hidden');
@@ -41279,13 +41331,15 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                 const yr = dateStr ? dateStr.slice(0, 4) : '—';
                 const isAnime = isTv && (r.genre_ids || []).includes(16) && r.original_language === 'ja';
                 const typeLabel = isAnime ? 'ANIME' : (isTv ? 'TV' : 'MOVIE');
+                const langTag = (r.original_language || '').toUpperCase();
                 const posterUrl = r.poster_path ? `https://image.tmdb.org/t/p/w92${r.poster_path}` : '';
-                return `<button type="button" data-add-pick="${i}" class="w-full px-3 py-2 flex items-center gap-3 hover:bg-white/10 text-left border-b border-white/5 last:border-0 transition">
+                return `<button type="button" data-add-pick="${i}" class="w-full px-3 py-2 flex items-center gap-3 hover:bg-white/10 text-left border-b border-white/10 last:border-0 transition">
                   ${posterUrl ? `<img src="${posterUrl}" class="w-8 h-12 rounded-md object-cover shrink-0 bg-zinc-900" alt="" />` : `<div class="w-8 h-12 rounded-md bg-zinc-900 shrink-0 flex items-center justify-center text-[10px] text-zinc-500">🎬</div>`}
                   <div class="min-w-0 flex-1">
                     <div class="text-xs font-extrabold text-white truncate">${escHtml(label)}</div>
                     <div class="text-[10px] text-zinc-400 mt-0.5 flex items-center gap-1.5">
                       <span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-bold text-cinema-gold">${typeLabel}</span>
+                      ${langTag ? `<span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-bold text-zinc-300">${langTag}</span>` : ''}
                       <span class="tabular-nums font-semibold text-zinc-300">${yr}</span>
                     </div>
                   </div>
@@ -41353,6 +41407,25 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
               });
             } catch (_) {}
           }, 220);
+        };
+
+        addNameInput?.addEventListener('input', runAddSearch);
+        addFilterBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeAddFilter = btn.getAttribute('data-add-filter') || 'all';
+            addFilterBtns.forEach(b => {
+              const active = b === btn;
+              b.className = active
+                ? 'px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-cinema-red text-white border border-cinema-red/70 transition'
+                : 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
+            });
+            const typeSel = document.getElementById('addTitleType');
+            if (typeSel && (activeAddFilter === 'movie' || activeAddFilter === 'series' || activeAddFilter === 'anime')) {
+              typeSel.value = activeAddFilter;
+            }
+            addNameInput?.focus();
+            if ((addNameInput?.value || '').trim().length >= 2) runAddSearch();
+          });
         });
 
         document.addEventListener('click', e => {
