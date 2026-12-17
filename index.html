@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v148</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v149</div>
         </div>
       </button>
 
@@ -3097,6 +3097,22 @@
           <input id="importVaultInput" type="file" accept="application/json" class="hidden" />
         </label>
       </div>
+    </div>
+  </div>
+
+  <!-- LIVE RELEASE CALENDAR MODAL (v148) -->
+  <div id="releaseCalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="glass-panel rounded-3xl w-full max-w-4xl p-5 sm:p-6 border border-white/15 max-h-[88vh] flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-sky-400">Live TMDB Tracker</div>
+          <h3 class="font-cinema text-3xl sm:text-4xl text-white leading-none mt-0.5">Release Calendar</h3>
+          <p class="text-xs text-zinc-400 mt-1">Upcoming movies &amp; returning seasons tied to your Hype Radar, Watching, and Watchlist.</p>
+        </div>
+        <button id="closeReleaseCalBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-black shrink-0 transition">✕</button>
+      </div>
+      <div id="releaseCalStatus" class="text-[11px] font-bold text-cinema-gold hidden"></div>
+      <div id="releaseCalBody" class="overflow-y-auto space-y-5 pr-1"></div>
     </div>
   </div>
 
@@ -38091,8 +38107,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         if (state.activeView === 'vault') { renderHero(); renderNextUpStrip(); renderCollectionsShelf(); renderVaultView(); }
         else if (state.activeView === 'dna') { renderTasteDnaView(); renderLiveTrendingFeed(); }
         else if (state.activeView === 'actors') { renderSharedCastWeb(); renderActorsView(); }
-        else if (state.activeView === 'wrapped') renderWrappedView();
-        else if (state.activeView === 'arena') { renderArenaView(); renderArcadeStage(); }
+        else if (state.activeView === 'wrapped') { renderWrappedView(); if (window.__renderPersonalTimelineV149) window.__renderPersonalTimelineV149(); }
+        else if (state.activeView === 'arena') { if (window.__loadWheelPoolV149) window.__loadWheelPoolV149(false); renderArenaView(); renderArcadeStage(); }
         else if (state.activeView === 'universes') renderUniversesView();
         else if (state.activeView === 'characters') renderCharactersView();
         else if (state.activeView === 'music') renderMusicView();
@@ -47129,6 +47145,325 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+      // ==================== v149: LIVE RELEASE CALENDAR, PERSONAL TIMELINE & MOVIE-NIGHT WHEEL (IN-SCOPE) ====================
+        // ---- #3: Live Release Calendar ----
+        const openCalBtn = document.getElementById('openReleaseCalBtn');
+        const closeCalBtn = document.getElementById('closeReleaseCalBtn');
+        const calModal = document.getElementById('releaseCalModal');
+        const calBody = document.getElementById('releaseCalBody');
+        const calStatus = document.getElementById('releaseCalStatus');
+      
+        async function renderReleaseCalendar() {
+          if (!calBody) return;
+          calBody.innerHTML = '';
+          if (calStatus) { calStatus.classList.remove('hidden'); calStatus.textContent = 'Checking live TMDB dates...'; }
+      
+          const entries = [];
+          const seen = new Set();
+          const pushEntry = (title, type, dateHint, sourceLabel, tmdbId) => {
+            const k = (title || '').trim().toLowerCase();
+            if (!k || seen.has(k)) return;
+            seen.add(k);
+            entries.push({ title: title.trim(), type: type || 'series', dateStr: dateHint || '', sourceLabel, tmdbId: tmdbId || null, note: '' });
+          };
+      
+          (state.hypeRadar || []).forEach(h => pushEntry(h.title, h.type || 'movie', h.date || h.releaseDate || '', 'Hype Radar', h.tmdbId));
+          (state.vault || []).filter(v => v.status === 'watching' || v.status === 'watchlist').forEach(v => pushEntry(v.title, v.type || 'series', '', v.status === 'watching' ? 'Watching' : 'Watchlist', v.tmdbId));
+      
+          const key = (state.tmdbKey || '').trim();
+          if (key) {
+            await Promise.all(entries.slice(0, 14).map(async item => {
+              try {
+                const isMov = item.type === 'movie';
+                let tid = item.tmdbId;
+                if (!tid) {
+                  const sRes = await fetch(`https://api.themoviedb.org/3/search/${isMov ? 'movie' : 'tv'}?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(item.title)}`);
+                  if (sRes.ok) {
+                    const sData = await sRes.json();
+                    tid = sData.results?.[0]?.id || null;
+                    if (tid) item.tmdbId = tid;
+                  }
+                }
+                if (!tid) return;
+                const dRes = await fetch(`https://api.themoviedb.org/3/${isMov ? 'movie' : 'tv'}/${tid}?api_key=${encodeURIComponent(key)}`);
+                if (!dRes.ok) return;
+                const d = await dRes.json();
+                if (isMov && d.release_date) {
+                  item.dateStr = d.release_date;
+                } else if (!isMov) {
+                  if (d.next_episode_to_air?.air_date) {
+                    item.dateStr = d.next_episode_to_air.air_date;
+                    item.note = `S${d.next_episode_to_air.season_number}·E${d.next_episode_to_air.episode_number}`;
+                  } else if (d.status) {
+                    item.note = d.status;
+                  }
+                }
+                if (d.poster_path) item.poster = `https://image.tmdb.org/t/p/w154${d.poster_path}`;
+              } catch (_) {}
+            }));
+          }
+      
+          if (calStatus) calStatus.classList.add('hidden');
+          const now = new Date(); now.setHours(0, 0, 0, 0);
+          const dated = [], tba = [];
+          entries.forEach(it => {
+            if (it.dateStr && !isNaN(new Date(it.dateStr).getTime())) {
+              const dt = new Date(it.dateStr); dt.setHours(0, 0, 0, 0);
+              it.diffDays = Math.round((dt - now) / 86400000);
+              dated.push(it);
+            } else {
+              tba.push(it);
+            }
+          });
+          dated.sort((a, b) => a.diffDays - b.diffDays);
+      
+          const renderGroup = (heading, colorCls, arr) => {
+            if (!arr.length) return '';
+            return `<div class="space-y-2.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] ${colorCls}">${heading} (${arr.length})</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${arr.map(it => {
+                  const badge = it.dateStr
+                    ? (it.diffDays > 0 ? `In ${it.diffDays} days` : (it.diffDays === 0 ? 'Today!' : `Released ${it.dateStr}`))
+                    : (it.note || 'Date TBA');
+                  const bCls = it.diffDays > 0 && it.diffDays <= 60 ? 'bg-emerald-500/20 text-emerald-300' : (it.diffDays === 0 ? 'bg-cinema-gold text-black' : 'bg-white/10 text-zinc-300');
+                  return `<div class="rounded-2xl p-3 bg-obsidian-950/90 border border-white/10 flex items-center gap-3">
+                    ${it.poster ? `<img src="${it.poster}" class="w-11 h-16 rounded-lg object-cover shrink-0 bg-zinc-900" alt="" />` : `<div class="w-11 h-16 rounded-lg bg-zinc-900 shrink-0 flex items-center justify-center text-xs text-zinc-500">📅</div>`}
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-extrabold text-white truncate">${escHtml(it.title)}</div>
+                      <div class="text-[10px] text-zinc-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                        <span class="px-1.5 py-0.5 rounded ${bCls} font-extrabold">${escHtml(badge)}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-white/5 text-zinc-400 font-bold">${escHtml(it.sourceLabel)}</span>
+                        ${it.note && it.dateStr ? `<span class="text-sky-300 font-bold">${escHtml(it.note)}</span>` : ''}
+                      </div>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>`;
+          };
+      
+          const upcoming = dated.filter(x => x.diffDays >= 0);
+          const recent = dated.filter(x => x.diffDays < 0);
+          calBody.innerHTML = (
+            renderGroup('Upcoming & Countdown', 'text-emerald-400', upcoming) +
+            renderGroup('Recently Released / Returning', 'text-cinema-gold', recent.slice(-8).reverse()) +
+            renderGroup('Waiting for Date / TBA', 'text-zinc-400', tba)
+          ) || '<div class="text-xs text-zinc-400 py-8 text-center">No tracked releases yet. Add titles to Hype Radar or Watchlist!</div>';
+        }
+      
+        openCalBtn?.addEventListener('click', () => {
+          calModal?.classList.remove('hidden');
+          calModal?.classList.add('flex');
+          renderReleaseCalendar();
+        });
+        closeCalBtn?.addEventListener('click', () => { calModal?.classList.add('hidden'); calModal?.classList.remove('flex'); });
+        calModal?.addEventListener('click', e => { if (e.target === calModal) { calModal.classList.add('hidden'); calModal.classList.remove('flex'); } });
+      
+        // ---- #4: Personal Cinema Timeline (in Wrapped) ----
+        const origRenderWrapped = window.renderWrappedView || (typeof renderWrappedView === 'function' ? renderWrappedView : null);
+        function renderPersonalTimeline() {
+          const tlEl = document.getElementById('wrapPersonalTimeline');
+          const spanEl = document.getElementById('wrapTimelineSpanBadge');
+          if (!tlEl) return;
+          const watched = (state.vault || []).filter(v => v.status === 'watched' && Number(v.year) >= 1920);
+          if (!watched.length) { tlEl.innerHTML = '<div class="text-xs text-zinc-500">Watch dated titles to unlock your timeline.</div>'; return; }
+          const years = watched.map(v => Number(v.year));
+          if (spanEl) spanEl.textContent = `${Math.min(...years)} → ${Math.max(...years)} • ${watched.length} titles`;
+          const byDec = {};
+          watched.forEach(v => {
+            const dec = Math.floor(Number(v.year) / 10) * 10;
+            if (!byDec[dec]) byDec[dec] = [];
+            byDec[dec].push(v);
+          });
+          const decKeys = Object.keys(byDec).map(Number).sort((a, b) => b - a);
+          tlEl.innerHTML = decKeys.map(dec => {
+            const list = byDec[dec].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+            const crown = list[0];
+            const hrs = list.reduce((acc, x) => acc + (typeof getItemWatchedHours === 'function' ? getItemWatchedHours(x) : (Number(x.runtimeHrs) || 0)), 0);
+            const poster = typeof getPosterUrl === 'function' ? getPosterUrl(crown.title, crown.type || 'movie', crown.poster || '') : '';
+            return `<div class="relative pl-5 border-l-2 border-cinema-gold/40 space-y-2">
+              <div class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-cinema-gold shadow-[0_0_12px_rgba(245,197,24,0.8)]"></div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-cinema text-2xl text-white">${dec}s</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-zinc-300 tabular-nums">${list.length} titles</span>
+                  <span class="px-2 py-0.5 rounded-full bg-cinema-gold/15 text-[10px] font-extrabold text-cinema-gold tabular-nums">${hrs.toFixed(1)} hrs</span>
+                </div>
+                <span class="text-[10px] font-bold text-zinc-400">👑 Crown: <strong class="text-white">${escHtml(crown.title)}</strong>${crown.rating ? ` (★ ${crown.rating})` : ''}</span>
+              </div>
+              <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                ${poster ? `<img src="${poster}" data-poster-title="${escHtml(crown.title)}" class="w-10 h-14 rounded-lg object-cover shrink-0 border border-cinema-gold/60 bg-zinc-900" alt="" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />` : ''}
+                ${list.map(it => `<button type="button" data-tl-open="${escHtml(it.id)}" class="shrink-0 px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/10 hover:border-cinema-gold/45 text-[10px] font-bold text-zinc-200 transition">${escHtml(it.title)} <span class="text-zinc-500">(${it.year})</span></button>`).join('')}
+              </div>
+            </div>`;
+          }).join('');
+          tlEl.querySelectorAll('[data-tl-open]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-tl-open');
+              if (id && typeof openDetailModal === 'function') openDetailModal(id);
+            });
+          });
+        }
+        if (origRenderWrapped) {
+          window.renderWrappedView = function () {
+            origRenderWrapped();
+            renderPersonalTimeline();
+          };
+        }
+        // Hook into Wrapped button click too in case direct call bypasses window reference
+        document.addEventListener('click', e => {
+          if (e.target.closest('[data-view="wrapped"]') || e.target.closest('[data-nav="wrapped"]')) {
+            setTimeout(renderPersonalTimeline, 60);
+          }
+        });
+        setTimeout(() => { if (state.activeView === 'wrapped') renderPersonalTimeline(); }, 250);
+      
+        // ---- #5: Animated Movie-Night Wheel (in Arena) ----
+        const wheelCanvas = document.getElementById('movieWheelCanvas');
+        const wheelResult = document.getElementById('wheelResultCard');
+        let wheelSource = 'watchlist';
+        let wheelItems = [];
+        let wheelAngle = 0;
+        let wheelSpinning = false;
+        const WHEEL_COLORS = ['#e50914', '#181822', '#b91c1c', '#232333', '#f5c518', '#15151f', '#dc2626', '#262636'];
+      
+        function playWheelTone(freq, dur, vol) {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!window._wheelAudioCtx) window._wheelAudioCtx = new AC();
+            const ctx = window._wheelAudioCtx;
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.value = freq;
+            g.gain.setValueAtTime(vol || 0.05, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (dur || 0.05));
+            o.connect(g); g.connect(ctx.destination);
+            o.start(); o.stop(ctx.currentTime + (dur || 0.05));
+          } catch (_) {}
+        }
+      
+        function loadWheelPool(shuffle) {
+          const all = state.vault || [];
+          let pool = [];
+          if (wheelSource === 'watchlist') pool = all.filter(v => v.status === 'watchlist');
+          else if (wheelSource === 'watching') pool = all.filter(v => v.status === 'watching');
+          else if (wheelSource === 'top') pool = all.filter(v => v.status === 'watched' && Number(v.rating) >= 9);
+          else pool = all.filter(v => v.status === 'watched');
+          if (!pool.length) pool = all.slice(0, 8);
+          if (shuffle) pool = pool.slice().sort(() => Math.random() - 0.5);
+          wheelItems = pool.slice(0, 8);
+          drawWheel();
+        }
+      
+        function drawWheel() {
+          if (!wheelCanvas) return;
+          const ctx = wheelCanvas.getContext('2d');
+          const W = wheelCanvas.width, H = wheelCanvas.height, R = W / 2 - 4, cx = W / 2, cy = H / 2;
+          ctx.clearRect(0, 0, W, H);
+          if (!wheelItems.length) return;
+          const slice = (Math.PI * 2) / wheelItems.length;
+          wheelItems.forEach((item, i) => {
+            const start = wheelAngle + i * slice;
+            const end = start + slice;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, R, start, end);
+            ctx.closePath();
+            ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+      
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(start + slice / 2);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length] === '#f5c518' ? '#09090d' : '#ffffff';
+            ctx.font = 'bold 12px Inter, system-ui, sans-serif';
+            const label = (item.title || '').length > 16 ? (item.title || '').slice(0, 15) + '…' : (item.title || '');
+            ctx.fillText(label, R - 14, 4);
+            ctx.restore();
+          });
+        }
+      
+        function spinWheel() {
+          if (wheelSpinning || !wheelItems.length) return;
+          wheelSpinning = true;
+          const startAngle = wheelAngle;
+          const spinAmount = (Math.PI * 2) * (5 + Math.random() * 3) + Math.random() * Math.PI * 2;
+          const dur = 3600;
+          const t0 = performance.now();
+          let lastIdx = -1;
+          const slice = (Math.PI * 2) / wheelItems.length;
+      
+          const frame = (now) => {
+            const p = Math.min(1, (now - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3.2);
+            wheelAngle = startAngle + spinAmount * eased;
+            drawWheel();
+            const pointerAngle = (-Math.PI / 2 - wheelAngle) % (Math.PI * 2);
+            const norm = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+            const idx = Math.floor(norm / slice) % wheelItems.length;
+            if (idx !== lastIdx) { lastIdx = idx; playWheelTone(520 + (p * 120), 0.04, 0.03); }
+            if (p < 1) {
+              requestAnimationFrame(frame);
+            } else {
+              wheelSpinning = false;
+              const winner = wheelItems[idx];
+              playWheelTone(660, 0.14, 0.06);
+              setTimeout(() => playWheelTone(880, 0.25, 0.06), 110);
+              if (wheelResult && winner) {
+                const poster = typeof getPosterUrl === 'function' ? getPosterUrl(winner.title, winner.type || 'movie', winner.poster || '') : '';
+                wheelResult.innerHTML = `<div class="flex flex-col sm:flex-row items-center gap-4 text-left w-full">
+                  ${poster ? `<img src="${poster}" class="w-24 h-36 rounded-2xl object-cover shrink-0 shadow-xl border border-cinema-gold/50 bg-zinc-900" alt="" />` : ''}
+                  <div class="min-w-0 flex-1 space-y-2">
+                    <div class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">🎉 Tonight's Winner</div>
+                    <div class="font-cinema text-3xl text-white leading-none">${escHtml(winner.title)}</div>
+                    <div class="text-xs text-zinc-400 font-semibold">${escHtml((winner.type || '').toUpperCase())}${winner.year ? ` • ${winner.year}` : ''}${winner.rating ? ` • ★ ${winner.rating}` : ''}</div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      <button type="button" id="wheelOpenWinnerBtn" class="px-4 py-1.5 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold transition">Open Details</button>
+                      <button type="button" id="wheelRespinBtn" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-bold transition">Remove &amp; Re-spin</button>
+                    </div>
+                  </div>
+                </div>`;
+                document.getElementById('wheelOpenWinnerBtn')?.addEventListener('click', () => {
+                  if (typeof openDetailModal === 'function') openDetailModal(winner.id);
+                });
+                document.getElementById('wheelRespinBtn')?.addEventListener('click', () => {
+                  wheelItems = wheelItems.filter(x => x.id !== winner.id);
+                  drawWheel();
+                  if (wheelItems.length) spinWheel();
+                  else loadWheelPool(true);
+                });
+              }
+            }
+          };
+          requestAnimationFrame(frame);
+        }
+      
+        document.getElementById('spinWheelBtn')?.addEventListener('click', spinWheel);
+        document.getElementById('spinWheelCenterBtn')?.addEventListener('click', spinWheel);
+        document.getElementById('shuffleWheelBtn')?.addEventListener('click', () => loadWheelPool(true));
+        document.querySelectorAll('#wheelSourcePills [data-wheel-src]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            wheelSource = btn.getAttribute('data-wheel-src') || 'watchlist';
+            document.querySelectorAll('#wheelSourcePills [data-wheel-src]').forEach(b => {
+              b.className = b === btn
+                ? 'wheel-src-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-red text-white border border-cinema-red/70 transition'
+                : 'wheel-src-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
+            });
+            loadWheelPool(true);
+          });
+        });
+      
+        setTimeout(() => loadWheelPool(false), 100);
+
+      // Expose timeline & wheel refreshers inside main IIFE
+      window.__renderPersonalTimelineV149 = renderPersonalTimeline;
+      window.__loadWheelPoolV149 = loadWheelPool;
       })();
 </script>
 <script>
@@ -47137,341 +47472,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     .then(reg => { try { reg.update(); } catch (e) {} })
     .catch(() => {});
 }
-</script>
-
-  <!-- LIVE RELEASE CALENDAR MODAL (v148) -->
-  <div id="releaseCalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="glass-panel rounded-3xl w-full max-w-4xl p-5 sm:p-6 border border-white/15 max-h-[88vh] flex flex-col gap-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-sky-400">Live TMDB Tracker</div>
-          <h3 class="font-cinema text-3xl sm:text-4xl text-white leading-none mt-0.5">Release Calendar</h3>
-          <p class="text-xs text-zinc-400 mt-1">Upcoming movies &amp; returning seasons tied to your Hype Radar, Watching, and Watchlist.</p>
-        </div>
-        <button id="closeReleaseCalBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-black shrink-0 transition">✕</button>
-      </div>
-      <div id="releaseCalStatus" class="text-[11px] font-bold text-cinema-gold hidden"></div>
-      <div id="releaseCalBody" class="overflow-y-auto space-y-5 pr-1"></div>
-    </div>
-  </div>
-
-<script>
-// ==================== v148: LIVE RELEASE CALENDAR, PERSONAL TIMELINE & MOVIE-NIGHT WHEEL ====================
-(function () {
-  // ---- #3: Live Release Calendar ----
-  const openCalBtn = document.getElementById('openReleaseCalBtn');
-  const closeCalBtn = document.getElementById('closeReleaseCalBtn');
-  const calModal = document.getElementById('releaseCalModal');
-  const calBody = document.getElementById('releaseCalBody');
-  const calStatus = document.getElementById('releaseCalStatus');
-
-  async function renderReleaseCalendar() {
-    if (!calBody) return;
-    calBody.innerHTML = '';
-    if (calStatus) { calStatus.classList.remove('hidden'); calStatus.textContent = 'Checking live TMDB dates...'; }
-
-    const entries = [];
-    const seen = new Set();
-    const pushEntry = (title, type, dateHint, sourceLabel, tmdbId) => {
-      const k = (title || '').trim().toLowerCase();
-      if (!k || seen.has(k)) return;
-      seen.add(k);
-      entries.push({ title: title.trim(), type: type || 'series', dateStr: dateHint || '', sourceLabel, tmdbId: tmdbId || null, note: '' });
-    };
-
-    (state.hypeRadar || []).forEach(h => pushEntry(h.title, h.type || 'movie', h.date || h.releaseDate || '', 'Hype Radar', h.tmdbId));
-    (state.vault || []).filter(v => v.status === 'watching' || v.status === 'watchlist').forEach(v => pushEntry(v.title, v.type || 'series', '', v.status === 'watching' ? 'Watching' : 'Watchlist', v.tmdbId));
-
-    const key = (state.tmdbKey || '').trim();
-    if (key) {
-      await Promise.all(entries.slice(0, 14).map(async item => {
-        try {
-          const isMov = item.type === 'movie';
-          let tid = item.tmdbId;
-          if (!tid) {
-            const sRes = await fetch(`https://api.themoviedb.org/3/search/${isMov ? 'movie' : 'tv'}?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(item.title)}`);
-            if (sRes.ok) {
-              const sData = await sRes.json();
-              tid = sData.results?.[0]?.id || null;
-              if (tid) item.tmdbId = tid;
-            }
-          }
-          if (!tid) return;
-          const dRes = await fetch(`https://api.themoviedb.org/3/${isMov ? 'movie' : 'tv'}/${tid}?api_key=${encodeURIComponent(key)}`);
-          if (!dRes.ok) return;
-          const d = await dRes.json();
-          if (isMov && d.release_date) {
-            item.dateStr = d.release_date;
-          } else if (!isMov) {
-            if (d.next_episode_to_air?.air_date) {
-              item.dateStr = d.next_episode_to_air.air_date;
-              item.note = `S${d.next_episode_to_air.season_number}·E${d.next_episode_to_air.episode_number}`;
-            } else if (d.status) {
-              item.note = d.status;
-            }
-          }
-          if (d.poster_path) item.poster = `https://image.tmdb.org/t/p/w154${d.poster_path}`;
-        } catch (_) {}
-      }));
-    }
-
-    if (calStatus) calStatus.classList.add('hidden');
-    const now = new Date(); now.setHours(0, 0, 0, 0);
-    const dated = [], tba = [];
-    entries.forEach(it => {
-      if (it.dateStr && !isNaN(new Date(it.dateStr).getTime())) {
-        const dt = new Date(it.dateStr); dt.setHours(0, 0, 0, 0);
-        it.diffDays = Math.round((dt - now) / 86400000);
-        dated.push(it);
-      } else {
-        tba.push(it);
-      }
-    });
-    dated.sort((a, b) => a.diffDays - b.diffDays);
-
-    const renderGroup = (heading, colorCls, arr) => {
-      if (!arr.length) return '';
-      return `<div class="space-y-2.5">
-        <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] ${colorCls}">${heading} (${arr.length})</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          ${arr.map(it => {
-            const badge = it.dateStr
-              ? (it.diffDays > 0 ? `In ${it.diffDays} days` : (it.diffDays === 0 ? 'Today!' : `Released ${it.dateStr}`))
-              : (it.note || 'Date TBA');
-            const bCls = it.diffDays > 0 && it.diffDays <= 60 ? 'bg-emerald-500/20 text-emerald-300' : (it.diffDays === 0 ? 'bg-cinema-gold text-black' : 'bg-white/10 text-zinc-300');
-            return `<div class="rounded-2xl p-3 bg-obsidian-950/90 border border-white/10 flex items-center gap-3">
-              ${it.poster ? `<img src="${it.poster}" class="w-11 h-16 rounded-lg object-cover shrink-0 bg-zinc-900" alt="" />` : `<div class="w-11 h-16 rounded-lg bg-zinc-900 shrink-0 flex items-center justify-center text-xs text-zinc-500">📅</div>`}
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-extrabold text-white truncate">${escHtml(it.title)}</div>
-                <div class="text-[10px] text-zinc-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded ${bCls} font-extrabold">${escHtml(badge)}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-white/5 text-zinc-400 font-bold">${escHtml(it.sourceLabel)}</span>
-                  ${it.note && it.dateStr ? `<span class="text-sky-300 font-bold">${escHtml(it.note)}</span>` : ''}
-                </div>
-              </div>
-            </div>`;
-          }).join('')}
-        </div>
-      </div>`;
-    };
-
-    const upcoming = dated.filter(x => x.diffDays >= 0);
-    const recent = dated.filter(x => x.diffDays < 0);
-    calBody.innerHTML = (
-      renderGroup('Upcoming & Countdown', 'text-emerald-400', upcoming) +
-      renderGroup('Recently Released / Returning', 'text-cinema-gold', recent.slice(-8).reverse()) +
-      renderGroup('Waiting for Date / TBA', 'text-zinc-400', tba)
-    ) || '<div class="text-xs text-zinc-400 py-8 text-center">No tracked releases yet. Add titles to Hype Radar or Watchlist!</div>';
-  }
-
-  openCalBtn?.addEventListener('click', () => {
-    calModal?.classList.remove('hidden');
-    calModal?.classList.add('flex');
-    renderReleaseCalendar();
-  });
-  closeCalBtn?.addEventListener('click', () => { calModal?.classList.add('hidden'); calModal?.classList.remove('flex'); });
-  calModal?.addEventListener('click', e => { if (e.target === calModal) { calModal.classList.add('hidden'); calModal.classList.remove('flex'); } });
-
-  // ---- #4: Personal Cinema Timeline (in Wrapped) ----
-  const origRenderWrapped = window.renderWrappedView || (typeof renderWrappedView === 'function' ? renderWrappedView : null);
-  function renderPersonalTimeline() {
-    const tlEl = document.getElementById('wrapPersonalTimeline');
-    const spanEl = document.getElementById('wrapTimelineSpanBadge');
-    if (!tlEl) return;
-    const watched = (state.vault || []).filter(v => v.status === 'watched' && Number(v.year) >= 1920);
-    if (!watched.length) { tlEl.innerHTML = '<div class="text-xs text-zinc-500">Watch dated titles to unlock your timeline.</div>'; return; }
-    const years = watched.map(v => Number(v.year));
-    if (spanEl) spanEl.textContent = `${Math.min(...years)} → ${Math.max(...years)} • ${watched.length} titles`;
-    const byDec = {};
-    watched.forEach(v => {
-      const dec = Math.floor(Number(v.year) / 10) * 10;
-      if (!byDec[dec]) byDec[dec] = [];
-      byDec[dec].push(v);
-    });
-    const decKeys = Object.keys(byDec).map(Number).sort((a, b) => b - a);
-    tlEl.innerHTML = decKeys.map(dec => {
-      const list = byDec[dec].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
-      const crown = list[0];
-      const hrs = list.reduce((acc, x) => acc + (typeof getItemWatchedHours === 'function' ? getItemWatchedHours(x) : (Number(x.runtimeHrs) || 0)), 0);
-      const poster = typeof getPosterUrl === 'function' ? getPosterUrl(crown.title, crown.type || 'movie', crown.poster || '') : '';
-      return `<div class="relative pl-5 border-l-2 border-cinema-gold/40 space-y-2">
-        <div class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-cinema-gold shadow-[0_0_12px_rgba(245,197,24,0.8)]"></div>
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="font-cinema text-2xl text-white">${dec}s</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-zinc-300 tabular-nums">${list.length} titles</span>
-            <span class="px-2 py-0.5 rounded-full bg-cinema-gold/15 text-[10px] font-extrabold text-cinema-gold tabular-nums">${hrs.toFixed(1)} hrs</span>
-          </div>
-          <span class="text-[10px] font-bold text-zinc-400">👑 Crown: <strong class="text-white">${escHtml(crown.title)}</strong>${crown.rating ? ` (★ ${crown.rating})` : ''}</span>
-        </div>
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-          ${poster ? `<img src="${poster}" data-poster-title="${escHtml(crown.title)}" class="w-10 h-14 rounded-lg object-cover shrink-0 border border-cinema-gold/60 bg-zinc-900" alt="" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />` : ''}
-          ${list.map(it => `<button type="button" data-tl-open="${escHtml(it.id)}" class="shrink-0 px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/10 hover:border-cinema-gold/45 text-[10px] font-bold text-zinc-200 transition">${escHtml(it.title)} <span class="text-zinc-500">(${it.year})</span></button>`).join('')}
-        </div>
-      </div>`;
-    }).join('');
-    tlEl.querySelectorAll('[data-tl-open]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-tl-open');
-        if (id && typeof openDetailModal === 'function') openDetailModal(id);
-      });
-    });
-  }
-  if (origRenderWrapped) {
-    window.renderWrappedView = function () {
-      origRenderWrapped();
-      renderPersonalTimeline();
-    };
-  }
-  // Hook into Wrapped button click too in case direct call bypasses window reference
-  document.addEventListener('click', e => {
-    if (e.target.closest('[data-view="wrapped"]') || e.target.closest('[data-nav="wrapped"]')) {
-      setTimeout(renderPersonalTimeline, 60);
-    }
-  });
-  setTimeout(() => { if (state.activeView === 'wrapped') renderPersonalTimeline(); }, 250);
-
-  // ---- #5: Animated Movie-Night Wheel (in Arena) ----
-  const wheelCanvas = document.getElementById('movieWheelCanvas');
-  const wheelResult = document.getElementById('wheelResultCard');
-  let wheelSource = 'watchlist';
-  let wheelItems = [];
-  let wheelAngle = 0;
-  let wheelSpinning = false;
-  const WHEEL_COLORS = ['#e50914', '#181822', '#b91c1c', '#232333', '#f5c518', '#15151f', '#dc2626', '#262636'];
-
-  function playWheelTone(freq, dur, vol) {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!window._wheelAudioCtx) window._wheelAudioCtx = new AC();
-      const ctx = window._wheelAudioCtx;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle'; o.frequency.value = freq;
-      g.gain.setValueAtTime(vol || 0.05, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (dur || 0.05));
-      o.connect(g); g.connect(ctx.destination);
-      o.start(); o.stop(ctx.currentTime + (dur || 0.05));
-    } catch (_) {}
-  }
-
-  function loadWheelPool(shuffle) {
-    const all = state.vault || [];
-    let pool = [];
-    if (wheelSource === 'watchlist') pool = all.filter(v => v.status === 'watchlist');
-    else if (wheelSource === 'watching') pool = all.filter(v => v.status === 'watching');
-    else if (wheelSource === 'top') pool = all.filter(v => v.status === 'watched' && Number(v.rating) >= 9);
-    else pool = all.filter(v => v.status === 'watched');
-    if (!pool.length) pool = all.slice(0, 8);
-    if (shuffle) pool = pool.slice().sort(() => Math.random() - 0.5);
-    wheelItems = pool.slice(0, 8);
-    drawWheel();
-  }
-
-  function drawWheel() {
-    if (!wheelCanvas) return;
-    const ctx = wheelCanvas.getContext('2d');
-    const W = wheelCanvas.width, H = wheelCanvas.height, R = W / 2 - 4, cx = W / 2, cy = H / 2;
-    ctx.clearRect(0, 0, W, H);
-    if (!wheelItems.length) return;
-    const slice = (Math.PI * 2) / wheelItems.length;
-    wheelItems.forEach((item, i) => {
-      const start = wheelAngle + i * slice;
-      const end = start + slice;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, R, start, end);
-      ctx.closePath();
-      ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(start + slice / 2);
-      ctx.textAlign = 'right';
-      ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length] === '#f5c518' ? '#09090d' : '#ffffff';
-      ctx.font = 'bold 12px Inter, system-ui, sans-serif';
-      const label = (item.title || '').length > 16 ? (item.title || '').slice(0, 15) + '…' : (item.title || '');
-      ctx.fillText(label, R - 14, 4);
-      ctx.restore();
-    });
-  }
-
-  function spinWheel() {
-    if (wheelSpinning || !wheelItems.length) return;
-    wheelSpinning = true;
-    const startAngle = wheelAngle;
-    const spinAmount = (Math.PI * 2) * (5 + Math.random() * 3) + Math.random() * Math.PI * 2;
-    const dur = 3600;
-    const t0 = performance.now();
-    let lastIdx = -1;
-    const slice = (Math.PI * 2) / wheelItems.length;
-
-    const frame = (now) => {
-      const p = Math.min(1, (now - t0) / dur);
-      const eased = 1 - Math.pow(1 - p, 3.2);
-      wheelAngle = startAngle + spinAmount * eased;
-      drawWheel();
-      const pointerAngle = (-Math.PI / 2 - wheelAngle) % (Math.PI * 2);
-      const norm = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
-      const idx = Math.floor(norm / slice) % wheelItems.length;
-      if (idx !== lastIdx) { lastIdx = idx; playWheelTone(520 + (p * 120), 0.04, 0.03); }
-      if (p < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        wheelSpinning = false;
-        const winner = wheelItems[idx];
-        playWheelTone(660, 0.14, 0.06);
-        setTimeout(() => playWheelTone(880, 0.25, 0.06), 110);
-        if (wheelResult && winner) {
-          const poster = typeof getPosterUrl === 'function' ? getPosterUrl(winner.title, winner.type || 'movie', winner.poster || '') : '';
-          wheelResult.innerHTML = `<div class="flex flex-col sm:flex-row items-center gap-4 text-left w-full">
-            ${poster ? `<img src="${poster}" class="w-24 h-36 rounded-2xl object-cover shrink-0 shadow-xl border border-cinema-gold/50 bg-zinc-900" alt="" />` : ''}
-            <div class="min-w-0 flex-1 space-y-2">
-              <div class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">🎉 Tonight's Winner</div>
-              <div class="font-cinema text-3xl text-white leading-none">${escHtml(winner.title)}</div>
-              <div class="text-xs text-zinc-400 font-semibold">${escHtml((winner.type || '').toUpperCase())}${winner.year ? ` • ${winner.year}` : ''}${winner.rating ? ` • ★ ${winner.rating}` : ''}</div>
-              <div class="flex flex-wrap gap-2 pt-1">
-                <button type="button" id="wheelOpenWinnerBtn" class="px-4 py-1.5 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold transition">Open Details</button>
-                <button type="button" id="wheelRespinBtn" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-bold transition">Remove &amp; Re-spin</button>
-              </div>
-            </div>
-          </div>`;
-          document.getElementById('wheelOpenWinnerBtn')?.addEventListener('click', () => {
-            if (typeof openDetailModal === 'function') openDetailModal(winner.id);
-          });
-          document.getElementById('wheelRespinBtn')?.addEventListener('click', () => {
-            wheelItems = wheelItems.filter(x => x.id !== winner.id);
-            drawWheel();
-            if (wheelItems.length) spinWheel();
-            else loadWheelPool(true);
-          });
-        }
-      }
-    };
-    requestAnimationFrame(frame);
-  }
-
-  document.getElementById('spinWheelBtn')?.addEventListener('click', spinWheel);
-  document.getElementById('spinWheelCenterBtn')?.addEventListener('click', spinWheel);
-  document.getElementById('shuffleWheelBtn')?.addEventListener('click', () => loadWheelPool(true));
-  document.querySelectorAll('#wheelSourcePills [data-wheel-src]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      wheelSource = btn.getAttribute('data-wheel-src') || 'watchlist';
-      document.querySelectorAll('#wheelSourcePills [data-wheel-src]').forEach(b => {
-        b.className = b === btn
-          ? 'wheel-src-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-red text-white border border-cinema-red/70 transition'
-          : 'wheel-src-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
-      });
-      loadWheelPool(true);
-    });
-  });
-
-  setTimeout(() => loadWheelPool(false), 300);
-})();
 </script>
 
 </body>
