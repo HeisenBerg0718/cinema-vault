@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v138</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v146</div>
         </div>
       </button>
 
@@ -2846,10 +2846,11 @@
               <button type="button" data-add-filter="movie" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Movie</button>
               <button type="button" data-add-filter="series" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">TV</button>
               <button type="button" data-add-filter="anime" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Anime</button>
+              <button type="button" data-add-filter="cartoon" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Cartoon</button>
               <button type="button" data-add-filter="indian" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🇮🇳 Indian</button>
             </div>
           </div>
-          <input id="addTitleName" type="text" required autocomplete="off" placeholder="Pick filter above, then type title (e.g. Ready, Pushpa)..." class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold/60 outline-none text-xs text-white placeholder:text-zinc-500" />
+          <input id="addTitleName" type="text" required autocomplete="off" placeholder="Type title or title + year (e.g. Ready 2011, Pushpa)..." class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold/60 outline-none text-xs text-white placeholder:text-zinc-500" />
           <div id="addTitleSuggestions" style="background:#0b0b12;" class="hidden absolute left-0 right-0 top-[68px] z-50 rounded-2xl border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.95)] overflow-hidden max-h-72 overflow-y-auto"></div>
         </div>
         <div class="grid grid-cols-3 gap-2">
@@ -2859,6 +2860,7 @@
               <option value="movie">Movie</option>
               <option value="series">TV Series</option>
               <option value="anime">Anime</option>
+              <option value="cartoon">Cartoon</option>
             </select>
           </div>
           <div class="space-y-1">
@@ -2871,7 +2873,7 @@
           </div>
           <div class="space-y-1">
             <label for="addTitleYear" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Release Year</label>
-            <input id="addTitleYear" type="number" min="1920" max="2035" placeholder="Auto (TMDB)" class="w-full h-10 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white placeholder:text-zinc-500 tabular-nums" />
+            <input id="addTitleYear" type="number" min="1920" max="2035" placeholder="Year filter / Auto" class="w-full h-10 px-3 rounded-xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold/60 outline-none text-xs text-white placeholder:text-zinc-500 tabular-nums" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -3380,7 +3382,7 @@
       const DEFAULT_COLLECTIONS = [
         { id: 'col_nolan', name: 'Christopher Nolan', tag: 'Director Mastery (All 13)', titles: ['Following', 'Memento', 'Insomnia', 'Batman Begins', 'The Prestige', 'The Dark Knight', 'Inception', 'The Dark Knight Rises', 'Interstellar', 'Dunkirk', 'Tenet', 'Oppenheimer', 'The Odyssey'] },
         { id: 'col_mcu', name: 'MCU: Road to Doomsday', tag: 'Multiverse Saga', titles: ['Iron Man', 'The Incredible Hulk', 'The Avengers', 'Captain America: The Winter Soldier', 'Guardians of the Galaxy', 'Captain America: Civil War', 'Thor: Ragnarok', 'Avengers: Infinity War', 'Avengers: Endgame', 'Loki', 'Spider-Man: No Way Home', 'Deadpool & Wolverine', 'The Fantastic Four: First Steps', 'Avengers: Doomsday'] },
-        { id: 'col_bb', name: 'Breaking Bad Universe', tag: 'Crime Drama (All 3)', titles: ['Breaking Bad', 'Better Call Saul', 'El Camino: A Breaking Bad Movie'] },
+        { id: 'col_bb', name: 'Breaking Bad Universe', tag: 'Crime Drama (All 3)', titles: ['Breaking Bad', 'El Camino: A Breaking Bad Movie'] },
         { id: 'col_madmax', name: 'Mad Max Wasteland', tag: 'High-Octane Sci-Fi (All 5)', titles: ['Mad Max', 'Mad Max 2', 'Mad Max Beyond Thunderdome', 'Mad Max: Fury Road', 'Furiosa: A Mad Max Saga'] }
       ];
 
@@ -3414,7 +3416,7 @@
         moodLists: [
           { id: 'mood_2am', name: '🌙 2 AM Mind-Benders', titles: ['Interstellar', 'Shutter Island', 'Death Note', 'From'] },
           { id: 'mood_imax', name: '⚡ Peak Adrenaline & IMAX', titles: ['The Dark Knight Rises', 'The Dark Knight', 'Mad Max: Fury Road', 'Attack on Titan'] },
-          { id: 'mood_char', name: '🏆 Elite Character Studies', titles: ['Breaking Bad', 'Better Call Saul', 'Vinland Saga', 'The Pursuit of Happyness'] }
+          { id: 'mood_char', name: '🏆 Elite Character Studies', titles: ['Breaking Bad', 'Vinland Saga', 'The Pursuit of Happyness'] }
         ],
         extraQuotes: []
       };
@@ -3592,7 +3594,7 @@
           if (p.backdropCache && typeof p.backdropCache === 'object') state.backdropCache = p.backdropCache;
           if (Array.isArray(p.vault) && (IS_FRESH_MODE || p.vault.length)) state.vault = p.vault;
           mergeVaultSeedIfNeeded(false, p);
-          applyExactWatchTimeMigrationV135(p);
+          // v146 audit fix (3.1): automatic startup watch-time migration disabled to protect user & friend Vaults.
           if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
           if (Array.isArray(p.collections) && p.collections.length) state.collections = p.collections;
           if (Array.isArray(p.hypeRadar) && p.hypeRadar.length) state.hypeRadar = p.hypeRadar;
@@ -28941,8 +28943,9 @@
         const u = activeUniverseData;
         const vaultMap = new Map(state.vault.map(v => [v.title.toLowerCase(), v]));
         const items = (u.items || []).map((it, idx) => ({ ...it, releaseIdx: idx + 1 }));
-        const watchedCount = items.filter(it => vaultMap.get(it.title.toLowerCase())?.status === 'watched').length;
-        const pct = items.length ? Math.round((watchedCount / items.length) * 100) : 0;
+        const uStats = computeUniverseStats(u);
+        const watchedCount = uStats.done;
+        const pct = uStats.pct;
 
         let shown = items.slice();
         if (universeFilterTab === 'movie') shown = shown.filter(x => x.type === 'movie');
@@ -28988,7 +28991,7 @@
             <div class="rounded-2xl p-3.5 bg-obsidian-900/90 border border-white/10 space-y-2">
               <div class="flex items-center justify-between text-xs font-bold">
                 <span class="text-zinc-300">Universe Completion</span>
-                <span class="text-cinema-gold font-extrabold">${watchedCount} / ${items.length} Watched (${pct}%)</span>
+                <span class="text-cinema-gold font-extrabold">${uStats.modalSub}</span>
               </div>
               <div class="h-2 rounded-full bg-obsidian-950 overflow-hidden">
                 <div class="h-full bg-gradient-to-r from-cinema-red via-cinema-gold to-emerald-400 transition-all duration-300" style="width:${pct}%"></div>
@@ -31171,6 +31174,59 @@
         return 0;
       }
 
+      function computeUniverseStats(u) {
+        const items = Array.isArray(u?.items) ? u.items : [];
+        const total = items.length;
+        if (!total) return { id: u?.id || '', name: u?.name || '', done: 0, watchingCount: 0, total: 0, pct: 0, sub: '0 / 0 watched', modalSub: '0 / 0 Watched (0%)' };
+        const vaultMap = new Map((state.vault || []).map(v => [(v.title || '').trim().toLowerCase(), v]));
+        let done = 0;
+        let watchingCount = 0;
+        let units = 0;
+
+        items.forEach(it => {
+          const rawTitle = (it.title || '').trim();
+          const key = rawTitle.toLowerCase();
+          let vObj = vaultMap.get(key);
+          // Recognize "(Season N)" sub-entries if the parent show has Season N marked watched in Vault
+          let seasonMatchedWatched = false;
+          if (!vObj) {
+            const smatch = rawTitle.match(/^(.+?)\s*\(Season\s+(\d+)\)\s*$/i);
+            if (smatch) {
+              const parentObj = vaultMap.get(smatch[1].trim().toLowerCase());
+              const sNum = Number(smatch[2]);
+              if (parentObj) {
+                const ws = Array.isArray(parentObj.watchedSeasons) && parentObj.watchedSeasons.includes(sNum);
+                const sEps = Array.isArray(parentObj.seasonMeta?.[String(sNum)]?.watchedEps) && parentObj.seasonMeta[String(sNum)].watchedEps.length > 0;
+                if (parentObj.status === 'watched' || ws || sEps) seasonMatchedWatched = true;
+              }
+            }
+          }
+          if (seasonMatchedWatched || vObj?.status === 'watched') {
+            done++;
+            units += 1;
+          } else if (vObj?.status === 'watching') {
+            watchingCount++;
+            let epDone = 0;
+            let epTotal = 0;
+            if (vObj.seasonMeta && typeof vObj.seasonMeta === 'object') {
+              Object.keys(vObj.seasonMeta).forEach(sk => {
+                const wEps = Array.isArray(vObj.seasonMeta[sk]?.watchedEps) ? vObj.seasonMeta[sk].watchedEps : [];
+                epDone += wEps.length;
+                const cached = typeof seasonEpisodesCache !== 'undefined' ? seasonEpisodesCache[`${key}__s${sk}`] : null;
+                if (Array.isArray(cached) && cached.length) epTotal += cached.length;
+              });
+            }
+            if (Number(vObj.totalEpisodes) > epTotal) epTotal = Number(vObj.totalEpisodes);
+            if (epDone > 0 && epTotal > 0) units += Math.min(0.99, epDone / epTotal);
+          }
+        });
+
+        const pct = Math.min(100, Math.round((units / total) * 100));
+        const sub = `${done} / ${total} watched${watchingCount ? ` · ${watchingCount} watching` : ''}`;
+        const modalSub = `${done} / ${total} Watched${watchingCount ? ` · ${watchingCount} Watching` : ''} (${pct}%)`;
+        return { id: u.id, name: u.name, done, watchingCount, total, pct, sub, modalSub };
+      }
+
       function renderWrappedView() {
         const watched = state.vault.filter(v => v.status === 'watched');
         const watchingWithEps = state.vault.filter(v => v.status === 'watching' && getItemWatchedHours(v) > 0);
@@ -31462,18 +31518,27 @@
           el.innerHTML = rows.map((r, idx) => {
             const avg = r.ratedCount ? (r.sum / r.ratedCount).toFixed(1) : '—';
             return `
-              <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-obsidian-950/85 border border-white/10">
+              <button type="button" data-wrap-person="${escHtml(r.name)}" class="w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-obsidian-950/85 hover:bg-cinema-gold/10 border border-white/10 hover:border-cinema-gold/45 cursor-pointer transition group">
                 <div class="flex items-center gap-3 min-w-0">
                   <span class="w-6 h-6 rounded-full bg-white/10 text-cinema-gold text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
-                  <span class="text-xs sm:text-sm font-bold text-white truncate">${escHtml(r.name)}</span>
+                  <span class="text-xs sm:text-sm font-bold text-white group-hover:text-cinema-gold truncate transition">${escHtml(r.name)}</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0 text-[11px] tabular-nums">
                   <span class="px-2 py-0.5 rounded-full bg-white/10 text-zinc-200 font-bold">${r.count} ${r.count === 1 ? 'title' : 'titles'}</span>
                   <span class="px-2 py-0.5 rounded-full bg-cinema-gold/15 text-cinema-gold font-extrabold">★ ${avg}</span>
+                  <span class="text-zinc-500 group-hover:text-cinema-gold font-bold transition">→</span>
                 </div>
-              </div>
+              </button>
             `;
           }).join('');
+          el.querySelectorAll('[data-wrap-person]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pName = btn.getAttribute('data-wrap-person');
+              if (pName && typeof openActorProfilePage === 'function') {
+                openActorProfilePage(pName);
+              }
+            });
+          });
         };
 
         const dirMap = {};
@@ -31564,45 +31629,10 @@
         // 5. Universe Completion Badges
         const uniEl = document.getElementById('wrapUniversesGrid');
         if (uniEl && typeof CURATED_UNIVERSES !== 'undefined') {
-          const watchedSet = new Set(watched.map(v => (v.title || '').trim().toLowerCase()));
-          const watchingMap = new Map(
-            state.vault
-              .filter(v => v.status === 'watching')
-              .map(v => [(v.title || '').trim().toLowerCase(), v])
-          );
           const uniStats = CURATED_UNIVERSES.map(u => {
-            const total = (u.items || []).length;
-            if (!total) return null;
-            let done = 0;
-            let watchingCount = 0;
-            let epDone = 0;
-            let epTotal = 0;
-            u.items.forEach(it => {
-              const key = (it.title || '').trim().toLowerCase();
-              if (watchedSet.has(key)) {
-                done++;
-              } else if (watchingMap.has(key)) {
-                watchingCount++;
-                const vObj = watchingMap.get(key);
-                if (vObj.seasonMeta && typeof vObj.seasonMeta === 'object') {
-                  Object.keys(vObj.seasonMeta).forEach(sk => {
-                    const wEps = Array.isArray(vObj.seasonMeta[sk]?.watchedEps) ? vObj.seasonMeta[sk].watchedEps : [];
-                    epDone += wEps.length;
-                    const cached = typeof seasonEpisodesCache !== 'undefined' ? seasonEpisodesCache[`${key}__s${sk}`] : null;
-                    if (Array.isArray(cached) && cached.length) epTotal += cached.length;
-                  });
-                }
-                if (Number(vObj.totalEpisodes) > epTotal) epTotal = Number(vObj.totalEpisodes);
-              }
-            });
-            if (!done && !watchingCount) return null;
-            const pct = (done === 0 && watchingCount > 0 && epDone > 0 && epTotal > 0)
-              ? Math.min(99, Math.max(1, Math.round((epDone / epTotal) * 100)))
-              : Math.round((done / total) * 100);
-            const sub = (done === 0 && watchingCount > 0)
-              ? (epDone > 0 ? `${epDone}${epTotal ? ' / ' + epTotal : ''} eps watching` : `${watchingCount} / ${total} watching`)
-              : `${done} / ${total} watched${watchingCount ? ` · ${watchingCount} watching` : ''}`;
-            return { id: u.id, name: u.name, done, watchingCount, total, pct, sub };
+            const st = computeUniverseStats(u);
+            if (!st.total || (!st.done && !st.watchingCount)) return null;
+            return st;
           }).filter(Boolean).sort((a, b) => b.pct - a.pct || b.done - a.done || b.watchingCount - a.watchingCount);
 
           uniEl.innerHTML = uniStats.length ? uniStats.map(u => `
@@ -41263,9 +41293,26 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         let activeAddFilter = 'all';
         const hideAddSuggestions = () => { if (addSuggestBox) { addSuggestBox.classList.add('hidden'); addSuggestBox.innerHTML = ''; } };
 
+        const addYearInput = document.getElementById('addTitleYear');
+        let lastPickedYear = '';
+
         const runAddSearch = () => {
+          if (pendingAddTmdb) {
+            const cEl = document.getElementById('addTitleCast');
+            const gEl = document.getElementById('addTitleGenres');
+            if (cEl) cEl.value = '';
+            if (gEl) gEl.value = '';
+          }
           pendingAddTmdb = null;
-          const q = (addNameInput?.value || '').trim();
+          let q = (addNameInput?.value || '').trim();
+          let yearVal = (addYearInput?.value || '').trim();
+          let yrParam = /^\d{4}$/.test(yearVal) && Number(yearVal) >= 1920 && Number(yearVal) <= 2035 ? yearVal : '';
+          // Allow typing "Ready 2011" directly in Title box
+          const inlineYr = q.match(/^(.+?)\s+((?:19[2-9]\d|20[0-3]\d))$/);
+          if (inlineYr) {
+            q = inlineYr[1].trim();
+            if (!yrParam) yrParam = inlineYr[2];
+          }
           clearTimeout(addSuggestTimer);
           if (q.length < 2 || !state.tmdbKey) { hideAddSuggestions(); return; }
           addSuggestTimer = setTimeout(async () => {
@@ -41273,18 +41320,24 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             try {
               const key = encodeURIComponent(state.tmdbKey);
               const qEnc = encodeURIComponent(q);
+              const mYr = yrParam ? `&primary_release_year=${yrParam}` : '';
+              const tYr = yrParam ? `&first_air_date_year=${yrParam}` : '';
               const reqs = [];
               if (activeAddFilter === 'movie') {
-                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
-                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}${mYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN${mYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
               } else if (activeAddFilter === 'series' || activeAddFilter === 'anime') {
-                reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${key}&query=${qEnc}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'tv', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${key}&query=${qEnc}${tYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'tv', results: d.results || [] })));
+              } else if (activeAddFilter === 'cartoon') {
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}${mYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${key}&query=${qEnc}${tYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'tv', results: d.results || [] })));
               } else if (activeAddFilter === 'indian') {
-                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN&with_original_language=hi&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
-                reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${key}&query=${qEnc}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'tv', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN${mYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${key}&query=${qEnc}${tYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'tv', results: d.results || [] })));
               } else {
-                reqs.push(fetch(`https://api.themoviedb.org/3/search/multi?api_key=${key}&query=${qEnc}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: null, results: d.results || [] })));
-                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}${mYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${key}&query=${qEnc}&region=IN${mYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'movie', results: d.results || [] })));
+                reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${key}&query=${qEnc}${tYr}&include_adult=false`).then(r => r.ok ? r.json() : { results: [] }).then(d => ({ type: 'tv', results: d.results || [] })));
               }
               const batches = await Promise.all(reqs);
               if (seq !== addSuggestSeq) return;
@@ -41296,7 +41349,12 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                   const mt = b.type || r.media_type;
                   if (mt !== 'movie' && mt !== 'tv') return;
                   if (activeAddFilter === 'anime' && !(mt === 'tv' && (r.genre_ids || []).includes(16) && r.original_language === 'ja')) return;
+                  if (activeAddFilter === 'cartoon' && !((r.genre_ids || []).includes(16) && r.original_language !== 'ja')) return;
                   if (activeAddFilter === 'indian' && !IN_LANGS.has(r.original_language)) return;
+                  if (yrParam) {
+                    const rYr = (r.release_date || r.first_air_date || '').slice(0, 4);
+                    if (rYr && rYr !== yrParam) return;
+                  }
                   const k = `${mt}:${r.id}`;
                   if (seen.has(k)) return;
                   seen.add(k);
@@ -41329,8 +41387,10 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                 const label = r.title || r.name || 'Untitled';
                 const dateStr = r.release_date || r.first_air_date || '';
                 const yr = dateStr ? dateStr.slice(0, 4) : '—';
-                const isAnime = isTv && (r.genre_ids || []).includes(16) && r.original_language === 'ja';
-                const typeLabel = isAnime ? 'ANIME' : (isTv ? 'TV' : 'MOVIE');
+                const isAnim = (r.genre_ids || []).includes(16);
+                const isAnime = isAnim && r.original_language === 'ja';
+                const isCartoon = isAnim && r.original_language !== 'ja';
+                const typeLabel = isAnime ? 'ANIME' : (isCartoon ? 'CARTOON' : (isTv ? 'TV' : 'MOVIE'));
                 const langTag = (r.original_language || '').toUpperCase();
                 const posterUrl = r.poster_path ? `https://image.tmdb.org/t/p/w92${r.poster_path}` : '';
                 return `<button type="button" data-add-pick="${i}" class="w-full px-3 py-2 flex items-center gap-3 hover:bg-white/10 text-left border-b border-white/10 last:border-0 transition">
@@ -41353,13 +41413,18 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                   const isTv = pick.media_type === 'tv';
                   const title = pick.title || pick.name || '';
                   const yrStr = (pick.release_date || pick.first_air_date || '').slice(0, 4);
-                  const isAnime = isTv && (pick.genre_ids || []).includes(16) && pick.original_language === 'ja';
-                  const typeVal = isAnime ? 'anime' : (isTv ? 'series' : 'movie');
+                  const isAnim = (pick.genre_ids || []).includes(16);
+                  const isAnime = isAnim && pick.original_language === 'ja';
+                  const isCartoon = isAnim && pick.original_language !== 'ja';
+                  const typeVal = isAnime ? 'anime' : (isCartoon ? 'cartoon' : (isTv ? 'series' : 'movie'));
                   const genres = (pick.genre_ids || []).map(id => TMDB_GENRE_MAP_V136[id]).filter(Boolean);
                   addNameInput.value = title;
                   document.getElementById('addTitleType').value = typeVal;
+                  lastPickedYear = yrStr || '';
                   document.getElementById('addTitleYear').value = yrStr || '';
                   document.getElementById('addTitleGenres').value = genres.join(', ');
+                  const castInputEl = document.getElementById('addTitleCast');
+                  if (castInputEl) { castInputEl.value = ''; castInputEl.placeholder = 'Fetching cast from TMDB...'; }
                   pendingAddTmdb = {
                     tmdbId: pick.id,
                     mediaType: pick.media_type,
@@ -41391,11 +41456,12 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                           document.getElementById('addTitleGenres').value = pendingAddTmdb.genres.join(', ');
                         }
                         const castNames = (d.credits?.cast || []).slice(0, 5).map(c => c.name).filter(Boolean);
+                        const castEl = document.getElementById('addTitleCast');
                         if (castNames.length) {
                           pendingAddTmdb.cast = castNames;
-                          if (!document.getElementById('addTitleCast').value.trim()) {
-                            document.getElementById('addTitleCast').value = castNames.join(', ');
-                          }
+                          if (castEl) { castEl.value = castNames.join(', '); castEl.placeholder = 'Leave blank to auto-fetch from TMDB'; }
+                        } else if (castEl) {
+                          castEl.placeholder = 'Leave blank to auto-fetch from TMDB';
                         }
                         const dir = (d.credits?.crew || []).find(c => c.job === 'Director');
                         if (dir?.name) pendingAddTmdb.director = dir.name;
@@ -41410,6 +41476,14 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         };
 
         addNameInput?.addEventListener('input', runAddSearch);
+        addYearInput?.addEventListener('input', () => {
+          const val = (addYearInput.value || '').trim();
+          if (val === lastPickedYear) return;
+          lastPickedYear = '';
+          if (val === '' || (/^\d{4}$/.test(val) && Number(val) >= 1920 && Number(val) <= 2035)) {
+            if ((addNameInput?.value || '').trim().length >= 2) runAddSearch();
+          }
+        });
         addFilterBtns.forEach(btn => {
           btn.addEventListener('click', () => {
             activeAddFilter = btn.getAttribute('data-add-filter') || 'all';
@@ -41420,7 +41494,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                 : 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
             });
             const typeSel = document.getElementById('addTitleType');
-            if (typeSel && (activeAddFilter === 'movie' || activeAddFilter === 'series' || activeAddFilter === 'anime')) {
+            if (typeSel && (activeAddFilter === 'movie' || activeAddFilter === 'series' || activeAddFilter === 'anime' || activeAddFilter === 'cartoon')) {
               typeSel.value = activeAddFilter;
             }
             addNameInput?.focus();
@@ -41446,6 +41520,12 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const cast = document.getElementById('addTitleCast').value.split(',').map(s => s.trim()).filter(Boolean);
           const quote = document.getElementById('addTitleQuote').value.trim();
           if (!title) return;
+          try {
+            const ds = getDeletedSeedTitlesSet();
+            if (ds.delete(title.toLowerCase())) {
+              localStorage.setItem('ac_deleted_seed_titles', JSON.stringify([...ds]));
+            }
+          } catch (_) {}
           const picked = (pendingAddTmdb && pendingAddTmdb.title.toLowerCase() === title.toLowerCase()) ? pendingAddTmdb : null;
           state.vault.unshift({
             id: 'v_' + Date.now(),
@@ -41454,7 +41534,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             status,
             year,
             rating,
-            runtimeHrs: picked?.runtimeHrs || (type === 'movie' ? 2.2 : 12),
+            runtimeHrs: picked?.runtimeHrs || ((type === 'movie' || type === 'cartoon') ? 1.8 : 12),
             genres: genres.length ? genres : (picked?.genres?.length ? picked.genres : ['Drama']),
             director: picked?.director || '',
             cast: cast.length ? cast : (picked?.cast || []),
@@ -41780,7 +41860,9 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         bkM?.addEventListener('click', e => { if (e.target === bkM) { bkM.classList.add('hidden'); bkM.classList.remove('flex'); } });
         document.getElementById('exportVaultBtn')?.addEventListener('click', () => {
           const payload = {
+            schemaVersion: 2,
             exportedAt: new Date().toISOString(),
+            deletedSeedTitles: [...getDeletedSeedTitlesSet()],
             vault: state.vault,
             extraQuotes: state.extraQuotes,
             continueWatching: Array.isArray(state.continueWatching) ? state.continueWatching : [],
@@ -41812,12 +41894,15 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           r.onload = () => {
             try {
               const p = JSON.parse(String(r.result || '{}'));
-              if (Array.isArray(p.vault) && p.vault.length) state.vault = p.vault;
+              if (Array.isArray(p.deletedSeedTitles)) {
+                localStorage.setItem('ac_deleted_seed_titles', JSON.stringify([...new Set(p.deletedSeedTitles.map(s => String(s || '').trim().toLowerCase()).filter(Boolean))]));
+              }
+              if (Array.isArray(p.vault)) state.vault = p.vault;
               if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
               if (Array.isArray(p.continueWatching)) state.continueWatching = p.continueWatching;
-              if (Array.isArray(p.collections) && p.collections.length) state.collections = p.collections;
-              if (Array.isArray(p.hypeRadar) && p.hypeRadar.length) state.hypeRadar = p.hypeRadar;
-              if (Array.isArray(p.moodLists) && p.moodLists.length) state.moodLists = p.moodLists;
+              if (Array.isArray(p.collections)) state.collections = p.collections;
+              if (Array.isArray(p.hypeRadar)) state.hypeRadar = p.hypeRadar;
+              if (Array.isArray(p.moodLists)) state.moodLists = p.moodLists;
               if (Array.isArray(p.favoriteSongs)) state.favoriteSongs = p.favoriteSongs;
               if (p.songRatings && typeof p.songRatings === 'object') state.songRatings = p.songRatings;
               if (p.pinnedSongVideos && typeof p.pinnedSongVideos === 'object') state.pinnedSongVideos = p.pinnedSongVideos;
@@ -41890,11 +41975,11 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (typeof p.aiAccurateMode === 'boolean') state.aiAccurateMode = p.aiAccurateMode;
           if (typeof p.cinemaTheme === 'string') { state.cinemaTheme = p.cinemaTheme; applyCinemaTheme(); }
           if (Number.isInteger(p.arcadeBest)) state.arcadeBest = p.arcadeBest;
-          if (Array.isArray(p.vault) && (IS_FRESH_MODE || p.vault.length)) state.vault = p.vault;
+          if (Array.isArray(p.vault)) state.vault = p.vault;
           mergeVaultSeedIfNeeded(true);
-          if (Array.isArray(p.collections) && p.collections.length) state.collections = p.collections;
-          if (Array.isArray(p.hypeRadar) && p.hypeRadar.length) state.hypeRadar = p.hypeRadar;
-          if (Array.isArray(p.moodLists) && p.moodLists.length) state.moodLists = p.moodLists;
+          if (Array.isArray(p.collections)) state.collections = p.collections;
+          if (Array.isArray(p.hypeRadar)) state.hypeRadar = p.hypeRadar;
+          if (Array.isArray(p.moodLists)) state.moodLists = p.moodLists;
           if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
           if (Array.isArray(p.continueWatching)) state.continueWatching = p.continueWatching;
           if (Array.isArray(p.favoriteSongs)) state.favoriteSongs = p.favoriteSongs;
@@ -43108,9 +43193,9 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         try {
           const catDesc = quotesActiveCat === 'all' ? 'Hollywood, Bollywood, Anime, and Cartoons' : quotesActiveCat;
           const prompt = `Return ONLY a JSON array of 12 real, famous dialogues from ${catDesc}. Format: [{"text":"...","char":"...","title":"...","cat":"${quotesActiveCat === 'all' ? 'hollywood' : quotesActiveCat}","mood":"hype"}]`;
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`, {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
             body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
           });
           const data = await res.json();
