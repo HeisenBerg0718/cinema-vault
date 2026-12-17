@@ -594,7 +594,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v132</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v134</div>
         </div>
       </button>
 
@@ -1218,6 +1218,13 @@
           <h3 class="font-cinema text-3xl text-white mt-0.5">Cinema Superlatives &amp; Persona</h3>
         </div>
         <div id="wrapSuperlativesRow" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums"></div>
+        <div class="pt-4 mt-4 border-t border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">⏱ Top Watch-Time Contributors (Click to Edit or Remove)</div>
+            <span id="wrapTopHoursSumBadge" class="text-[11px] font-bold text-zinc-400"></span>
+          </div>
+          <div id="wrapTopHoursList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </div>
       </section>
 
       <!-- Top Directors & Actors -->
@@ -3235,7 +3242,6 @@
         { id: 'v_bb', title: 'Breaking Bad', type: 'series', status: 'watched', year: 2008, rating: 10, runtimeHrs: 50, genres: ['Crime', 'Drama', 'Thriller'], director: 'Vince Gilligan', cast: ['Bryan Cranston', 'Aaron Paul', 'Bob Odenkirk', 'Giancarlo Esposito'], quote: 'I am not in danger. I am the danger. I am the one who knocks.', quoteChar: 'Walter White', synopsis: 'A high school chemistry teacher turned ruthless meth kingpin descends into the criminal underworld.', rewatches: 2, note: 'Greatest television character arc ever written.', elo: 1290, palette: 4 },
         { id: 'v_aot', title: 'Attack on Titan', type: 'anime', status: 'watched', year: 2013, rating: 10, runtimeHrs: 36, genres: ['Action', 'Mystery', 'Dark Fantasy'], director: 'Tetsuro Araki / Yuichiro Hayashi', cast: ['Yuki Kaji', 'Hiroshi Kamiya', 'Daisuke Ono'], quote: 'My soldiers, rage! My soldiers, scream! My soldiers, fight!', quoteChar: 'Commander Erwin Smith', synopsis: 'Humanity fights for survival behind colossal walls against man-eating Titans, uncovering a devastating global conspiracy.', rewatches: 1, note: 'Peak foreshadowing and soundtrack.', elo: 1270, palette: 0 },
         { id: 'v_interstellar', title: 'Interstellar', type: 'movie', status: 'watched', year: 2014, rating: 10, runtimeHrs: 2.8, genres: ['Sci-Fi', 'Drama', 'Adventure'], director: 'Christopher Nolan', cast: ['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain', 'Matt Damon'], quote: 'Mankind was born on Earth. It was never meant to die here.', quoteChar: 'Cooper', synopsis: 'A team of explorers travel through a wormhole in space in an attempt to ensure humanity survival.', rewatches: 2, note: 'Hans Zimmer score + mind-bending physics.', elo: 1265, palette: 3 },
-        { id: 'v_bcs', title: 'Better Call Saul', type: 'series', status: 'watched', year: 2015, rating: 9.5, runtimeHrs: 52, genres: ['Crime', 'Drama'], director: 'Vince Gilligan & Peter Gould', cast: ['Bob Odenkirk', 'Rhea Seehorn', 'Jonathan Banks', 'Giancarlo Esposito'], quote: 'No more half-measures.', quoteChar: 'Mike Ehrmantraut', synopsis: 'The slow, gripping transformation of small-time lawyer Jimmy McGill into the morally compromised Saul Goodman.', rewatches: 1, note: 'Masterclass in slow-burn writing.', elo: 1230, palette: 2 },
         { id: 'v_vinland', title: 'Vinland Saga', type: 'anime', status: 'watched', year: 2019, rating: 9.5, runtimeHrs: 19, genres: ['Action', 'Drama', 'Historical'], director: 'Shuhei Yabuta', cast: ['Yuto Uemura', 'Naoya Uchida', 'Kenichiro Matsuda'], quote: 'I have no enemies. No one has any enemies.', quoteChar: 'Thorfinn', synopsis: 'Raised on tales of Vinland, young Thorfinn embarks on a brutal path of vengeance that evolves into a profound quest for redemption.', rewatches: 1, note: 'Season 2 character growth is unreal.', elo: 1225, palette: 4 },
         { id: 'v_deathnote', title: 'Death Note', type: 'anime', status: 'watched', year: 2006, rating: 9.5, runtimeHrs: 15, genres: ['Psychological', 'Mystery', 'Thriller'], director: 'Tetsuro Araki', cast: ['Mamoru Miyano', 'Kappei Yamaguchi'], quote: 'Sometimes, the questions are complicated and the answers are simple.', quoteChar: 'L', synopsis: 'A brilliant student discovers a supernatural notebook that kills anyone whose name is written in it, sparking a cat-and-mouse war with detective L.', rewatches: 1, note: 'Ultimate mind-game duel.', elo: 1220, palette: 1 },
         { id: 'v_furyroad', title: 'Mad Max: Fury Road', type: 'movie', status: 'watched', year: 2015, rating: 9.5, runtimeHrs: 2.0, genres: ['Action', 'Sci-Fi', 'Thriller'], director: 'George Miller', cast: ['Tom Hardy', 'Charlize Theron', 'Nicholas Hoult'], quote: 'Oh, what a day! What a lovely day!', quoteChar: 'Nux', synopsis: 'In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search of her homeland with the aid of a drifter named Max.', rewatches: 1, note: 'Non-stop practical stunt perfection.', elo: 1215, palette: 2 },
@@ -3244,21 +3250,21 @@
         { id: 'v_pursuit', title: 'The Pursuit of Happyness', type: 'movie', status: 'watched', year: 2006, rating: 9.5, runtimeHrs: 2.0, genres: ['Drama', 'Biography'], director: 'Gabriele Muccino', cast: ['Will Smith', 'Jaden Smith'], quote: "Don't ever let somebody tell you you can't do something. You got a dream, you gotta protect it.", quoteChar: 'Chris Gardner', synopsis: 'A struggling salesman takes custody of his son as he embarks on a life-changing professional journey.', rewatches: 1, note: 'Pure motivation.', elo: 1200, palette: 2 },
         { id: 'v_begins', title: 'Batman Begins', type: 'movie', status: 'watched', year: 2005, rating: 9, runtimeHrs: 2.3, genres: ['Action', 'Crime', 'Drama'], director: 'Christopher Nolan', cast: ['Christian Bale', 'Michael Caine', 'Liam Neeson', 'Cillian Murphy'], quote: 'Why do we fall, sir? So that we can learn to pick ourselves up.', quoteChar: 'Alfred Pennyworth', synopsis: 'After witnessing his parents murder, Bruce Wayne travels the world seeking the means to fight injustice and turn fear against those who prey on the fearful.', rewatches: 1, note: 'Best origin story in superhero cinema.', elo: 1190, palette: 1 },
         { id: 'v_loki', title: 'Loki', type: 'series', status: 'watched', year: 2021, rating: 9, runtimeHrs: 10, genres: ['Sci-Fi', 'Fantasy', 'Action'], director: 'Kate Herron / Justin Benson', cast: ['Tom Hiddleston', 'Owen Wilson', 'Sophia Di Martino'], quote: 'I am burdened with glorious purpose.', quoteChar: 'Loki', synopsis: 'The mercurial God of Mischief steps out of his brother shadow into a multiverse-shattering adventure with the TVA.', rewatches: 1, note: 'Crucial Doomsday setup.', elo: 1185, palette: 4 },
-        { id: 'v_boys', title: 'The Boys', type: 'series', status: 'watched', year: 2019, rating: 9, runtimeHrs: 32, genres: ['Action', 'Crime', 'Sci-Fi'], director: 'Eric Kripke', cast: ['Karl Urban', 'Antony Starr', 'Jack Quaid'], quote: 'Never meet your heroes.', quoteChar: 'Billy Butcher', synopsis: 'A group of vigilantes set out to take down corrupt superheroes who abuse their superpowers.', rewatches: 1, note: 'Wild, sharp satire.', elo: 1180, palette: 0 },
+        { id: 'v_boys', title: 'The Boys', type: 'series', status: 'watched', year: 2019, rating: 9, runtimeHrs: 32, watchedSeasons: [1, 2, 3, 4], genres: ['Action', 'Crime', 'Sci-Fi'], director: 'Eric Kripke', cast: ['Karl Urban', 'Antony Starr', 'Jack Quaid'], quote: 'Never meet your heroes.', quoteChar: 'Billy Butcher', synopsis: 'A group of vigilantes set out to take down corrupt superheroes who abuse their superpowers.', rewatches: 1, note: 'Wild, sharp satire.', elo: 1180, palette: 0 },
         { id: 'v_ironman', title: 'Iron Man', type: 'movie', status: 'watched', year: 2008, rating: 9, runtimeHrs: 2.1, genres: ['Action', 'Sci-Fi'], director: 'Jon Favreau', cast: ['Robert Downey Jr.', 'Gwyneth Paltrow', 'Jeff Bridges'], quote: 'I am Iron Man.', quoteChar: 'Tony Stark', synopsis: 'After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil.', rewatches: 2, note: 'MCU Doomsday Rewatch #1 done.', elo: 1175, palette: 0 },
-        { id: 'v_squid', title: 'Squid Game', type: 'series', status: 'watched', year: 2021, rating: 8.5, runtimeHrs: 14, genres: ['Thriller', 'Mystery', 'Drama'], director: 'Hwang Dong-hyuk', cast: ['Lee Jung-jae', 'Park Hae-soo', 'Wi Ha-joon'], quote: 'Gganbu means a good friend.', quoteChar: 'Oh Il-nam', synopsis: 'Hundreds of cash-strapped players accept a strange invitation to compete in children games for a tempting prize with deadly stakes.', rewatches: 1, note: 'Gripping survival drama.', elo: 1160, palette: 5 },
-        { id: 'v_from', title: 'From', type: 'series', status: 'watched', year: 2022, rating: 8.5, runtimeHrs: 24, genres: ['Mystery', 'Sci-Fi', 'Thriller'], director: 'John Griffin', cast: ['Harold Perrineau', 'Catalina Sandino Moreno'], quote: 'Nothing here is what it seems.', quoteChar: 'Boyd Stevens', synopsis: 'Unravel the mystery of a nightmarish town in middle America that traps all those who enter.', rewatches: 1, note: 'Addictive mystery box.', elo: 1155, palette: 1 },
+        { id: 'v_squid', title: 'Squid Game', type: 'series', status: 'watched', year: 2021, rating: 8.5, runtimeHrs: 20.2, genres: ['Thriller', 'Mystery', 'Drama'], director: 'Hwang Dong-hyuk', cast: ['Lee Jung-jae', 'Park Hae-soo', 'Wi Ha-joon'], quote: 'Gganbu means a good friend.', quoteChar: 'Oh Il-nam', synopsis: 'Hundreds of cash-strapped players accept a strange invitation to compete in children games for a tempting prize with deadly stakes.', rewatches: 1, note: 'Gripping survival drama.', elo: 1160, palette: 5 },
+        { id: 'v_from', title: 'From', type: 'series', status: 'watched', year: 2022, rating: 8.5, runtimeHrs: 25, watchedSeasons: [1, 2, 3], genres: ['Mystery', 'Sci-Fi', 'Thriller'], director: 'John Griffin', cast: ['Harold Perrineau', 'Catalina Sandino Moreno'], quote: 'Nothing here is what it seems.', quoteChar: 'Boyd Stevens', synopsis: 'Unravel the mystery of a nightmarish town in middle America that traps all those who enter.', rewatches: 1, note: 'Addictive mystery box.', elo: 1155, palette: 1 },
         { id: 'v_furiosa', title: 'Furiosa: A Mad Max Saga', type: 'movie', status: 'watchlist', year: 2024, rating: 0, runtimeHrs: 2.5, genres: ['Action', 'Sci-Fi', 'Adventure'], director: 'George Miller', cast: ['Anya Taylor-Joy', 'Chris Hemsworth', 'Tom Burke'], quote: 'I want my childhood back.', quoteChar: 'Furiosa', synopsis: 'The origin story of renegade warrior Furiosa before her encounter and teamup with Mad Max.', rewatches: 0, note: 'Next up after Fury Road!', elo: 1150, palette: 2 },
         { id: 'v_fmab', title: 'Fullmetal Alchemist: Brotherhood', type: 'anime', status: 'watchlist', year: 2009, rating: 0, runtimeHrs: 26, genres: ['Action', 'Dark Fantasy', 'Adventure'], director: 'Yasuhiro Irie', cast: ['Romi Park', 'Rie Kugimiya'], quote: 'A lesson without pain is meaningless.', quoteChar: 'Edward Elric', synopsis: 'Two brothers search for a Philosopher Stone after an attempt to revive their deceased mother goes awry.', rewatches: 0, note: 'Top anime binge candidate.', elo: 1150, palette: 0 },
         { id: 'v_doomsday', title: 'Avengers: Doomsday', type: 'movie', status: 'watchlist', year: 2026, rating: 0, runtimeHrs: 2.8, genres: ['Action', 'Sci-Fi', 'Adventure'], director: 'Anthony & Joe Russo', cast: ['Robert Downey Jr.', 'Tom Hiddleston', 'Pedro Pascal', 'Chris Hemsworth'], quote: 'The multiverse converges.', quoteChar: 'Doctor Doom', synopsis: 'Earth Mightiest Heroes, the Fantastic Four, and the X-Men collide against the rise of Doctor Doom (Dec 18, 2026).', rewatches: 0, note: 'Countdown locked for Dec 18, 2026!', elo: 1150, palette: 4 },
         { id: 'v_moneyheist', title: 'Money Heist', type: 'series', status: 'watched', year: 2017, rating: 9.0, runtimeHrs: 41.0, genres: ['Crime', 'Thriller', 'Drama'], director: 'Álex Pina', cast: ['Álvaro Morte', 'Úrsula Corberó', 'Pedro Alonso', 'Itziar Ituño'], quote: 'In this world, everything is governed by balance.', quoteChar: 'The Professor', synopsis: 'An unusual group of robbers attempt to carry out the most perfect robbery in Spanish history.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1220, palette: 0 },
-        { id: 'v_railwaymen', title: 'The Railway Men', type: 'series', status: 'watched', year: 2023, rating: 8.8, runtimeHrs: 4.0, genres: ['Drama', 'History', 'Thriller'], director: 'Shiv Rawail', cast: ['Kay Kay Menon', 'R. Madhavan', 'Divyenndu', 'Babil Khan'], quote: 'Heroes don’t wait for orders when lives are on the line.', quoteChar: 'Iftekaar Siddiqui', synopsis: 'Unsung railway workers risk everything to save lives during the 1984 Bhopal gas tragedy.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1200, palette: 1 },
-        { id: 'v_aliceborderland', title: 'Alice in Borderland', type: 'series', status: 'watched', year: 2020, rating: 8.8, runtimeHrs: 16.0, genres: ['Sci-Fi', 'Thriller', 'Action'], director: 'Shinsuke Sato', cast: ['Kento Yamazaki', 'Tao Tsuchiya', 'Nijiro Murakami'], quote: 'You have to play the game to stay alive.', quoteChar: 'Arisu', synopsis: 'Obsessed gamer Arisu and his friends are trapped in an abandoned Tokyo forced to compete in deadly games.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1205, palette: 2 },
-        { id: 'v_summerpretty', title: 'The Summer I Turned Pretty', type: 'series', status: 'watched', year: 2022, rating: 8.0, runtimeHrs: 18.0, genres: ['Drama', 'Romance'], director: 'Jenny Han', cast: ['Lola Tung', 'Christopher Briney', 'Gavin Casalegno'], quote: 'Everything good, everything magical happens between June and August.', quoteChar: 'Belly Conklin', synopsis: 'A love triangle between one girl and two brothers every summer at Cousins Beach.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1150, palette: 3 },
-        { id: 'v_wednesday', title: 'Wednesday', type: 'series', status: 'watched', year: 2022, rating: 8.4, runtimeHrs: 8.0, genres: ['Mystery', 'Fantasy', 'Comedy'], director: 'Tim Burton', cast: ['Jenna Ortega', 'Emma Myers', 'Christina Ricci'], quote: 'I act as if I don’t care if people dislike me. Deep down... I secretly enjoy it.', quoteChar: 'Wednesday Addams', synopsis: 'Wednesday Addams investigates a murder spree while mastering her psychic ability at Nevermore Academy.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1180, palette: 4 },
-        { id: 'v_halfca', title: 'Half CA', type: 'series', status: 'watched', year: 2023, rating: 8.5, runtimeHrs: 4.5, genres: ['Drama', 'Comedy'], director: 'Pratish Mehta', cast: ['Ahsaas Channa', 'Gyanendra Tripathi', 'Prit Kamani'], quote: 'CA aspirants don’t quit — they just attempt again.', quoteChar: 'Archie', synopsis: 'The highs, heartbreaks, and hustle of students chasing the Chartered Accountancy dream in India.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1170, palette: 5 },
-        { id: 'v_gutargu', title: 'Gutar Gu', type: 'series', status: 'watched', year: 2023, rating: 8.4, runtimeHrs: 4.0, genres: ['Romance', 'Comedy', 'Drama'], director: 'Saqib Pandor', cast: ['Vishesh Bansal', 'Ashlesha Thakur'], quote: 'First love never plays by the rules.', quoteChar: 'Anuj', synopsis: 'A sweet small-town teenage romance navigating strict parents and growing up.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1165, palette: 0 },
-        { id: 'v_mourinho', title: 'Mourinho', type: 'series', status: 'watched', year: 2026, rating: 8.5, runtimeHrs: 4.0, genres: ['Documentary', 'Sport'], director: 'Netflix Sports', cast: ['José Mourinho'], quote: 'Please don’t call me arrogant, I’m European champion and I think I’m a Special One.', quoteChar: 'José Mourinho', synopsis: 'Inside the legendary, unfiltered managerial career of The Special One, José Mourinho.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1175, palette: 1 },
+        { id: 'v_railwaymen', title: 'The Railway Men', type: 'series', status: 'watched', year: 2023, rating: 8.8, runtimeHrs: 3.9, genres: ['Drama', 'History', 'Thriller'], director: 'Shiv Rawail', cast: ['Kay Kay Menon', 'R. Madhavan', 'Divyenndu', 'Babil Khan'], quote: 'Heroes don’t wait for orders when lives are on the line.', quoteChar: 'Iftekaar Siddiqui', synopsis: 'Unsung railway workers risk everything to save lives during the 1984 Bhopal gas tragedy.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1200, palette: 1 },
+        { id: 'v_aliceborderland', title: 'Alice in Borderland', type: 'series', status: 'watched', year: 2020, rating: 8.8, runtimeHrs: 15.0, watchedSeasons: [1, 2], genres: ['Sci-Fi', 'Thriller', 'Action'], director: 'Shinsuke Sato', cast: ['Kento Yamazaki', 'Tao Tsuchiya', 'Nijiro Murakami'], quote: 'You have to play the game to stay alive.', quoteChar: 'Arisu', synopsis: 'Obsessed gamer Arisu and his friends are trapped in an abandoned Tokyo forced to compete in deadly games.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1205, palette: 2 },
+        { id: 'v_summerpretty', title: 'The Summer I Turned Pretty', type: 'series', status: 'watched', year: 2022, rating: 8.0, runtimeHrs: 24.0, genres: ['Drama', 'Romance'], director: 'Jenny Han', cast: ['Lola Tung', 'Christopher Briney', 'Gavin Casalegno'], quote: 'Everything good, everything magical happens between June and August.', quoteChar: 'Belly Conklin', synopsis: 'A love triangle between one girl and two brothers every summer at Cousins Beach.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1150, palette: 3 },
+        { id: 'v_wednesday', title: 'Wednesday', type: 'series', status: 'watched', year: 2022, rating: 8.4, runtimeHrs: 6.8, watchedSeasons: [1], genres: ['Mystery', 'Fantasy', 'Comedy'], director: 'Tim Burton', cast: ['Jenna Ortega', 'Emma Myers', 'Christina Ricci'], quote: 'I act as if I don’t care if people dislike me. Deep down... I secretly enjoy it.', quoteChar: 'Wednesday Addams', synopsis: 'Wednesday Addams investigates a murder spree while mastering her psychic ability at Nevermore Academy.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1180, palette: 4 },
+        { id: 'v_halfca', title: 'Half CA', type: 'series', status: 'watched', year: 2023, rating: 8.5, runtimeHrs: 3.2, watchedSeasons: [1], genres: ['Drama', 'Comedy'], director: 'Pratish Mehta', cast: ['Ahsaas Channa', 'Gyanendra Tripathi', 'Prit Kamani'], quote: 'CA aspirants don’t quit — they just attempt again.', quoteChar: 'Archie', synopsis: 'The highs, heartbreaks, and hustle of students chasing the Chartered Accountancy dream in India.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1170, palette: 5 },
+        { id: 'v_gutargu', title: 'Gutar Gu', type: 'series', status: 'watched', year: 2023, rating: 8.4, runtimeHrs: 2.6, watchedSeasons: [1], genres: ['Romance', 'Comedy', 'Drama'], director: 'Saqib Pandor', cast: ['Vishesh Bansal', 'Ashlesha Thakur'], quote: 'First love never plays by the rules.', quoteChar: 'Anuj', synopsis: 'A sweet small-town teenage romance navigating strict parents and growing up.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1165, palette: 0 },
+        { id: 'v_mourinho', title: 'Mourinho', type: 'series', status: 'watched', year: 2026, rating: 8.5, runtimeHrs: 2.9, genres: ['Documentary', 'Sport'], director: 'Netflix Sports', cast: ['José Mourinho'], quote: 'Please don’t call me arrogant, I’m European champion and I think I’m a Special One.', quoteChar: 'José Mourinho', synopsis: 'Inside the legendary, unfiltered managerial career of The Special One, José Mourinho.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1175, palette: 1 },
         { id: 'v_allofusaredead', title: 'All of Us Are Dead', type: 'series', status: 'watched', year: 2022, rating: 8.6, runtimeHrs: 12.0, genres: ['Horror', 'Action', 'Drama'], director: 'Lee Jae-kyoo', cast: ['Park Ji-hu', 'Yoon Chan-young', 'Cho Yi-hyun', 'Lomon'], quote: 'Nobody is coming for us. We have to get out ourselves.', quoteChar: 'On-jo', synopsis: 'High school students fight for survival when a zombie virus outbreak traps them inside Hyosan High.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1190, palette: 2 },
         { id: 'v_ff1', title: 'The Fast and the Furious', type: 'movie', status: 'watched', year: 2001, rating: 8.2, runtimeHrs: 1.8, genres: ['Action', 'Crime', 'Thriller'], director: 'Rob Cohen', cast: ['Paul Walker', 'Vin Diesel', 'Michelle Rodriguez'], quote: 'I live my life a quarter mile at a time.', quoteChar: 'Dominic Toretto', synopsis: 'Undercover cop Brian O’Conner infiltrates the LA street racing scene.', rewatches: 0, note: 'Added from Absolute Movies.', elo: 1170, palette: 0 },
         { id: 'v_ff2', title: '2 Fast 2 Furious', type: 'movie', status: 'watched', year: 2003, rating: 7.9, runtimeHrs: 1.8, genres: ['Action', 'Crime', 'Thriller'], director: 'John Singleton', cast: ['Paul Walker', 'Tyrese Gibson', 'Eva Mendes'], quote: 'Ejecto seato, cuz!', quoteChar: 'Roman Pearce', synopsis: 'Brian O’Conner teams up with Roman Pearce in Miami to bring down a cartel boss.', rewatches: 0, note: 'Added from Absolute Movies.', elo: 1150, palette: 1 },
@@ -3447,30 +3453,118 @@
         if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
       }
 
+      function getDeletedSeedTitlesSet() {
+        try {
+          const raw = localStorage.getItem('ac_deleted_seed_titles');
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr.map(s => String(s).trim().toLowerCase()).filter(Boolean) : []);
+        } catch (e) { return new Set(); }
+      }
+
+      function markSeedTitleDeleted(title) {
+        try {
+          const k = String(title || '').trim().toLowerCase();
+          if (!k) return;
+          const set = getDeletedSeedTitlesSet();
+          set.add(k);
+          localStorage.setItem('ac_deleted_seed_titles', JSON.stringify([...set]));
+        } catch (e) {}
+      }
+
       function mergeVaultSeedIfNeeded(pushCloud = false, basePayload = null) {
         if (IS_FRESH_MODE) return false;
         try {
           const seedVer = 'v66_moctale_87';
           const alreadySeeded = localStorage.getItem('ac_vault_seed_ver') === seedVer;
+          const deletedSet = getDeletedSeedTitlesSet();
+          if (alreadySeeded) {
+            if (deletedSet.size && Array.isArray(state.vault)) {
+              state.vault = state.vault.filter(v => !deletedSet.has((v.title || '').trim().toLowerCase()));
+            }
+            return false;
+          }
           const existingTitles = new Set((state.vault || []).map(v => (v.title || '').trim().toLowerCase()));
           let added = 0;
           DEFAULT_VAULT.forEach(dv => {
             const k = (dv.title || '').trim().toLowerCase();
-            if (k && !existingTitles.has(k)) {
+            if (k && !existingTitles.has(k) && !deletedSet.has(k)) {
               state.vault.push(JSON.parse(JSON.stringify(dv)));
               existingTitles.add(k);
               added++;
             }
           });
-          if (!alreadySeeded || added > 0) {
-            localStorage.setItem('ac_vault_seed_ver', seedVer);
-            if (pushCloud) {
-              saveState();
-            } else if (basePayload) {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...basePayload, vault: state.vault }));
-            }
-            return true;
+          localStorage.setItem('ac_vault_seed_ver', seedVer);
+          if (pushCloud) {
+            saveState();
+          } else if (basePayload) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...basePayload, vault: state.vault }));
           }
+          return added > 0;
+        } catch (e) {}
+        return false;
+      }
+
+
+      const EXACT_WATCH_TIME_AUDIT_V135 = {
+        'breaking bad': { hrs: 50.0 },
+        'attack on titan': { hrs: 36.0 },
+        'vinland saga': { hrs: 19.0 },
+        'death note': { hrs: 15.0 },
+        'chernobyl': { hrs: 5.5 },
+        'loki': { hrs: 10.0 },
+        'the boys': { hrs: 32.0, watchedSeasons: [1, 2, 3, 4] },
+        'squid game': { hrs: 20.2 },
+        'from': { hrs: 25.0, watchedSeasons: [1, 2, 3] },
+        'money heist': { hrs: 41.0 },
+        'the railway men': { hrs: 3.9 },
+        'alice in borderland': { hrs: 15.0, watchedSeasons: [1, 2] },
+        'the summer i turned pretty': { hrs: 24.0 },
+        'wednesday': { hrs: 6.8, watchedSeasons: [1] },
+        'half ca': { hrs: 3.2, watchedSeasons: [1] },
+        'gutar gu': { hrs: 2.6, watchedSeasons: [1] },
+        'mourinho': { hrs: 2.9 },
+        'all of us are dead': { hrs: 12.0 },
+        'taarak mehta ka ooltah chashmah': { hrs: 621.25 }
+      };
+
+      function applyExactWatchTimeMigrationV135(basePayload = null) {
+        if (IS_FRESH_MODE) return false;
+        try {
+          const migVer = 'v135_exact_audit';
+          if (localStorage.getItem('ac_exact_watchtime_ver') === migVer) return false;
+          if (!Array.isArray(state.vault)) return false;
+
+          // Ensure permanently excluded title stays removed
+          const exclKey = 'better call saul';
+          const delSet = getDeletedSeedTitlesSet();
+          if (!delSet.has(exclKey)) {
+            delSet.add(exclKey);
+            localStorage.setItem('ac_deleted_seed_titles', JSON.stringify([...delSet]));
+          }
+          state.vault = state.vault.filter(v => (v.title || '').trim().toLowerCase() !== exclKey);
+
+          let updated = 0;
+          state.vault.forEach(v => {
+            const k = (v.title || '').trim().toLowerCase();
+            let rule = EXACT_WATCH_TIME_AUDIT_V135[k];
+            if (!rule && /taarak mehta|\btmkoc\b/i.test(k)) {
+              rule = EXACT_WATCH_TIME_AUDIT_V135['taarak mehta ka ooltah chashmah'];
+            }
+            if (!rule) return;
+            v.runtimeHrs = Number(rule.hrs.toFixed(1));
+            v.verifiedRuntimeHrs = rule.hrs;
+            v.verifiedRuntimeLocked = true;
+            if (Array.isArray(rule.watchedSeasons)) {
+              v.watchedSeasons = rule.watchedSeasons.slice();
+            }
+            updated++;
+          });
+
+          localStorage.setItem('ac_exact_watchtime_ver', migVer);
+          if (basePayload) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...basePayload, vault: state.vault }));
+          }
+          return updated > 0;
         } catch (e) {}
         return false;
       }
@@ -3488,6 +3582,7 @@
           if (p.backdropCache && typeof p.backdropCache === 'object') state.backdropCache = p.backdropCache;
           if (Array.isArray(p.vault) && (IS_FRESH_MODE || p.vault.length)) state.vault = p.vault;
           mergeVaultSeedIfNeeded(false, p);
+          applyExactWatchTimeMigrationV135(p);
           if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
           if (Array.isArray(p.collections) && p.collections.length) state.collections = p.collections;
           if (Array.isArray(p.hypeRadar) && p.hypeRadar.length) state.hypeRadar = p.hypeRadar;
@@ -31039,6 +31134,9 @@
 
       function getItemWatchedHours(v) {
         if (!v) return 0;
+        if (v.verifiedRuntimeLocked && Number.isFinite(Number(v.verifiedRuntimeHrs)) && Number(v.verifiedRuntimeHrs) > 0) {
+          return Number(v.verifiedRuntimeHrs);
+        }
         const sm = v.seasonMeta && typeof v.seasonMeta === 'object' ? v.seasonMeta : null;
         let epMins = 0;
         let epCount = 0;
@@ -31058,8 +31156,9 @@
           });
         }
         const epHrs = epCount > 0 ? (epMins / 60) : 0;
-        if (v.status === 'watched') return Math.max(Number(v.runtimeHrs) || 2, epHrs);
-        return epHrs;
+        if (epCount > 0 && v.type !== 'movie') return epHrs;
+        if (v.status === 'watched') return Number(v.runtimeHrs) || 2;
+        return 0;
       }
 
       function renderWrappedView() {
@@ -31078,7 +31177,7 @@
 
         document.getElementById('wrapWatchedCount').textContent = String(watched.length);
         document.getElementById('wrapBreakdownSub').textContent = `${movies} Movies • ${series} Series • ${anime} Anime${cartoons ? ` • ${cartoons} Cartoon` : ''}`;
-        document.getElementById('wrapHoursCount').textContent = `${Math.round(totalHrs)} hrs`;
+        document.getElementById('wrapHoursCount').textContent = `${totalHrs.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} hrs`;
         document.getElementById('wrapDaysSub').textContent = `${(totalHrs / 24).toFixed(1)} full days of cinema`;
         document.getElementById('wrapAvgRating').textContent = avgRating;
         document.getElementById('wrapHofCount').textContent = String(hofCount);
@@ -31275,9 +31374,35 @@
         }
 
         // 1. Cinema Superlatives & Persona
+        const topHrsListEl = document.getElementById('wrapTopHoursList');
+        const topHrsSumEl = document.getElementById('wrapTopHoursSumBadge');
+        if (topHrsListEl) {
+          const contributors = state.vault
+            .filter(v => v.status === 'watched' || v.status === 'watching')
+            .map(v => ({ item: v, hrs: getItemWatchedHours(v) }))
+            .filter(x => x.hrs > 0)
+            .sort((a, b) => b.hrs - a.hrs);
+          if (topHrsSumEl) topHrsSumEl.textContent = `${contributors.length} titles counted • ${totalHrs.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} hrs total`;
+          topHrsListEl.innerHTML = contributors.slice(0, 12).map(({ item, hrs }) => `
+            <button type="button" data-wrap-open-id="${escHtml(item.id)}" class="text-left rounded-xl px-3 py-2 bg-obsidian-950/90 hover:bg-cinema-gold/10 border border-white/10 hover:border-cinema-gold/40 flex items-center justify-between gap-2 transition">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-white truncate">${escHtml(item.title)}</div>
+                <div class="text-[10px] text-zinc-400 uppercase">${escHtml(item.type || 'movie')} • ${escHtml(item.status || '')}</div>
+              </div>
+              <span class="text-xs font-black text-cinema-gold shrink-0">${hrs.toFixed(1)} hrs</span>
+            </button>
+          `).join('');
+          topHrsListEl.querySelectorAll('[data-wrap-open-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-wrap-open-id');
+              if (id && typeof openDetailModal === 'function') openDetailModal(id);
+            });
+          });
+        }
+
         const supEl = document.getElementById('wrapSuperlativesRow');
         if (supEl) {
-          const longest = watched.slice().sort((a, b) => (Number(b.runtimeHrs) || 0) - (Number(a.runtimeHrs) || 0))[0];
+          const longest = watched.slice().sort((a, b) => getItemWatchedHours(b) - getItemWatchedHours(a))[0];
           const totalRewatches = watched.reduce((s, v) => s + (Number(v.rewatches) || 0), 0);
           const mostRewatched = watched.filter(v => (v.rewatches || 0) > 0).sort((a, b) => (b.rewatches || 0) - (a.rewatches || 0))[0];
           const dated = watched.filter(v => Number(v.year) > 1900).sort((a, b) => a.year - b.year);
@@ -31298,7 +31423,7 @@
             <div class="rounded-2xl p-4 bg-obsidian-950/90 border border-cinema-red/30">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-red">Longest Binge</div>
               <div class="text-base font-black text-white mt-1.5 truncate">${longest ? escHtml(longest.title) : '—'}</div>
-              <div class="text-xs text-zinc-400 mt-1">${longest ? `${Number(longest.runtimeHrs || 2).toFixed(1)} hrs total` : 'Add watched titles'}</div>
+              <div class="text-xs text-zinc-400 mt-1">${longest ? `${getItemWatchedHours(longest).toFixed(1)} hrs total` : 'Add watched titles'}</div>
             </div>
             <div class="rounded-2xl p-4 bg-obsidian-950/90 border border-emerald-400/30">
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Rewatch Loyalty</div>
@@ -31890,7 +32015,11 @@
                   item.episodes = d.number_of_episodes;
                   item.seasons = d.number_of_seasons || 1;
                   const epMin = (Array.isArray(d.episode_run_time) && d.episode_run_time[0]) || 42;
-                  item.runtimeHrs = Math.round(((d.number_of_episodes * epMin) / 60) * 10) / 10;
+                  const hasPartialTracking = (Array.isArray(item.watchedSeasons) && item.watchedSeasons.length > 0) ||
+                    (item.seasonMeta && Object.values(item.seasonMeta).some(m => Array.isArray(m?.watchedEps) && m.watchedEps.length > 0));
+                  if (!hasPartialTracking) {
+                    item.runtimeHrs = Math.round(((d.number_of_episodes * epMin) / 60) * 10) / 10;
+                  }
                 }
                 if (Array.isArray(d.genres) && d.genres.length) item.genres = d.genres.map(g => g.name).slice(0, 3);
                 if (d.vote_average) item.audienceScore = Number(d.vote_average.toFixed(1));
@@ -33005,7 +33134,33 @@
       }
 
       let activeSeasonPageNum = null;
+      const SEASON_RT_CACHE_KEY = 'ac_season_rt_cache_v134';
       const seasonEpisodesCache = {};
+      function loadSeasonRuntimeCache() {
+        try {
+          const raw = localStorage.getItem(SEASON_RT_CACHE_KEY);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          Object.keys(obj || {}).forEach(k => {
+            if (Array.isArray(obj[k]) && !seasonEpisodesCache[k]) {
+              seasonEpisodesCache[k] = obj[k].map(([episode_number, runtime]) => ({ episode_number, runtime }));
+            }
+          });
+        } catch (e) {}
+      }
+      function saveSeasonRuntimeCache() {
+        try {
+          const compact = {};
+          Object.keys(seasonEpisodesCache).forEach(k => {
+            const arr = seasonEpisodesCache[k];
+            if (Array.isArray(arr) && arr.length) {
+              compact[k] = arr.map(e => [Number(e.episode_number) || 0, Number(e.runtime) || 0]);
+            }
+          });
+          localStorage.setItem(SEASON_RT_CACHE_KEY, JSON.stringify(compact));
+        } catch (e) {}
+      }
+      loadSeasonRuntimeCache();
 
       function updateDetailBackBtnVisibility() {
         const backBtn = document.getElementById('detailBackStepBtn');
@@ -34010,6 +34165,7 @@
                 if (eps.length) {
                   loadedEps = eps;
                   seasonEpisodesCache[cacheKey] = eps;
+                  saveSeasonRuntimeCache();
                   saveState();
                   if (activeSeasonPageNum === sNum) {
                     renderSeasonPageGauge();
@@ -39593,6 +39749,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           }
           showToast(`Syncing live India OTT for ${targets.length} titles...`);
           for (const item of targets) {
+            if (item.verifiedRuntimeLocked) { delete item.verifiedRuntimeLocked; delete item.verifiedRuntimeHrs; }
             await enrichTitleFromTmdb(item);
           }
           showToast('India OTT sync complete — filter by Netflix / Prime / JioHotstar!');
@@ -39770,6 +39927,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         });
         document.getElementById('detailDeleteBtn')?.addEventListener('click', () => {
           if (!activeDetailId) return;
+          const target = state.vault.find(v => v.id === activeDetailId);
+          if (target?.title) markSeedTitleDeleted(target.title);
           state.vault = state.vault.filter(v => v.id !== activeDetailId);
           saveState();
           closeDetailModal();
@@ -40666,6 +40825,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (!text) return;
           state.extraQuotes.unshift({ text, char, title });
           e.target.reset();
+          saveSeasonRuntimeCache();
           saveState();
           renderWrappedView();
           showToast('Pinned to Iconic Quotes Vault!');
@@ -46268,7 +46428,7 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
                   }
                 }
                 if (totalMins > 0) {
-                  item.runtimeHrs = Math.max(Number(item.runtimeHrs) || 0, Number((totalMins / 60).toFixed(1)));
+                  item.runtimeHrs = Number((totalMins / 60).toFixed(1));
                 }
               }
             }
