@@ -630,7 +630,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v165</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v166</div>
         </div>
       </button>
 
@@ -2265,10 +2265,10 @@
                 <button type="button" id="studioLenEpicBtn" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white transition">📖 Epic (800–1000w)</button>
                 <button type="button" id="studioLenShortBtn" class="px-3 py-1 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition">⚡ Short</button>
               </div>
-              <div class="inline-flex items-center gap-1 p-1 rounded-full bg-obsidian-900 border border-white/10">
+              <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-obsidian-900 border border-white/10">
                 <button type="button" id="studioTabMashupBtn" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-purple-600 text-white transition">⚡ Crossover Mashup</button>
                 <button type="button" id="studioTabEndingBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition">🔄 Alternate Ending</button>
-                <button type="button" id="studioTabMixerBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition">🎨 Poster Mixer</button>
+                <button type="button" id="studioTabMixerBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition">🎨 AI Poster Fusion</button>
               </div>
             </div>
           </div>
@@ -2366,22 +2366,32 @@
             </div>
           </div>
 
-          <!-- v164: Theatrical Poster Mixer (exact same Vault + TMDB + Surprise options, 0 extra keys) -->
+          <!-- v166: Genuine AI Poster Fusion Engine (Gemini Art Director + Cloudflare Workers AI FLUX.2 Multi-Reference) -->
           <div id="studioMixerControls" class="hidden space-y-4">
+            <div id="fusionWorkerBanner" class="hidden rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="text-xs text-amber-200 leading-relaxed">
+                <strong class="text-amber-300">⚡ Free AI Poster Engine Setup:</strong> Paste your free Cloudflare Workers AI URL (FLUX.2 multi-reference) to generate brand-new unified 2:3 AI posters.
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <input id="fusionQuickWorkerUrl" type="url" placeholder="https://cinema-poster-ai.xxx.workers.dev" class="h-9 w-56 sm:w-64 px-3 rounded-xl bg-obsidian-950 border border-amber-400/40 text-[11px] text-white font-mono focus:outline-none focus:border-amber-300" />
+                <button type="button" id="fusionQuickWorkerSave" class="h-9 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black text-[11px] font-black transition whitespace-nowrap">Save URL</button>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-2.5 items-start">
               <div class="space-y-1.5 relative">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Poster A (Vault or TMDB)</div>
-                <select id="mixerTitleA" aria-label="First poster title" class="w-full h-10 px-3 rounded-2xl bg-obsidian-950 border border-rose-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-rose-400"></select>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-rose-300">Movie A (Vault or TMDB)</div>
+                <select id="mixerTitleA" aria-label="First movie for AI fusion" class="w-full h-10 px-3 rounded-2xl bg-obsidian-950 border border-rose-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-rose-400"></select>
                 <div class="relative">
                   <input id="mixerSearchA" type="text" autocomplete="off" placeholder="🔍 Or search ANY movie/show/anime (TMDB)..." class="w-full h-9 px-3 rounded-xl bg-[#0b0b12] border border-sky-400/30 focus:border-sky-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
                   <div id="mixerSugA" class="hidden absolute left-0 right-0 top-10 max-h-64 overflow-y-auto rounded-2xl bg-[#0b0b12] border border-sky-400/50 shadow-2xl z-[85] p-1.5 space-y-1"></div>
                 </div>
                 <div id="mixerExtBadgeA" class="hidden"></div>
               </div>
-              <button type="button" id="mixerSwapBtn" title="Swap Poster A & B" class="mt-6 h-9 px-3 rounded-full bg-white/10 hover:bg-cinema-gold/25 border border-white/15 text-xs font-black text-cinema-gold transition mx-auto">⇄</button>
+              <button type="button" id="mixerSwapBtn" title="Swap Movie A & B" class="mt-6 h-9 px-3 rounded-full bg-white/10 hover:bg-cinema-gold/25 border border-white/15 text-xs font-black text-cinema-gold transition mx-auto">⇄</button>
               <div class="space-y-1.5 relative">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Poster B (Vault or TMDB)</div>
-                <select id="mixerTitleB" aria-label="Second poster title" class="w-full h-10 px-3 rounded-2xl bg-obsidian-950 border border-sky-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-sky-400"></select>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Movie B (Vault or TMDB)</div>
+                <select id="mixerTitleB" aria-label="Second movie for AI fusion" class="w-full h-10 px-3 rounded-2xl bg-obsidian-950 border border-sky-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-sky-400"></select>
                 <div class="relative">
                   <input id="mixerSearchB" type="text" autocomplete="off" placeholder="🔍 Or search ANY movie/show/anime (TMDB)..." class="w-full h-9 px-3 rounded-xl bg-[#0b0b12] border border-sky-400/30 focus:border-sky-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
                   <div id="mixerSugB" class="hidden absolute left-0 right-0 top-10 max-h-64 overflow-y-auto rounded-2xl bg-[#0b0b12] border border-sky-400/50 shadow-2xl z-[85] p-1.5 space-y-1"></div>
@@ -2390,17 +2400,21 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input id="mixerCustomTitle" type="text" placeholder="Optional poster title (defaults to Title A × Title B)..." class="h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-rose-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
-              <input id="mixerCustomTagline" type="text" placeholder="Optional tagline (e.g. 'Two worlds collide.')..." class="h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-rose-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
+            <div class="space-y-2">
+              <input id="fusionCustomDirection" type="text" placeholder="Optional creative direction (e.g. 'Batman driving a rusted wasteland Batmobile through a Gotham sandstorm')..." class="w-full h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-rose-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="mixerCustomTitle" type="text" placeholder="Optional crossover title (AI invents one if blank)..." class="h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-rose-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
+                <input id="mixerCustomTagline" type="text" placeholder="Optional tagline (e.g. 'Two worlds. One destiny.')..." class="h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-rose-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2.5">
-              <div id="mixerStylePills" class="flex flex-wrap gap-1.5">
-                <button type="button" data-mix-style="diagonal" class="mix-style-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-600 text-white border border-rose-400/60 transition">Diagonal Split</button>
-                <button type="button" data-mix-style="vertical" class="mix-style-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Half &amp; Half</button>
-                <button type="button" data-mix-style="exposure" class="mix-style-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Double Exposure</button>
-                <button type="button" data-mix-style="fade" class="mix-style-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Layered Fade</button>
+              <div id="fusionModePills" class="flex flex-wrap gap-1.5">
+                <button type="button" data-fusion-mode="character" class="fusion-mode-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🎭 Character Fusion</button>
+                <button type="button" data-fusion-mode="world" class="fusion-mode-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🌍 World Fusion</button>
+                <button type="button" data-fusion-mode="crossover" class="fusion-mode-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-rose-600 text-white border border-rose-400/60 transition">🎬 Cinematic Crossover</button>
+                <button type="button" data-fusion-mode="dark" class="fusion-mode-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🌑 Dark Fusion</button>
+                <button type="button" data-fusion-mode="epic" class="fusion-mode-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🔥 Epic Fusion</button>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <select id="mixerSurpriseModeSelect" aria-label="Surprise poster pair mode" class="h-10 px-3 rounded-full bg-obsidian-950 border border-sky-400/35 text-[11px] font-bold text-sky-200 focus:outline-none focus:border-sky-400 cursor-pointer">
@@ -2411,32 +2425,38 @@
                   <option value="tmdb_any">TMDB: Absolute Random</option>
                 </select>
                 <button type="button" id="mixerSurpriseBtn" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition whitespace-nowrap inline-flex items-center gap-1.5"><span class="ac-dice-icon">🎲</span><span>Surprise Pair</span></button>
-                <button type="button" id="mixerRenderBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-rose-600 to-cinema-gold hover:brightness-110 text-black text-xs font-black transition whitespace-nowrap">🎨 Mix Posters</button>
+                <button type="button" id="mixerRenderBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-cinema-gold hover:brightness-110 text-white text-xs font-black transition shadow-lg shadow-rose-700/25 whitespace-nowrap">✨ Generate AI Poster</button>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-4 pt-1">
-              <label class="flex items-center gap-2 text-[11px] font-bold text-zinc-300">
-                <span>Blend</span>
-                <input id="mixerBlendSlider" type="range" min="15" max="85" value="50" class="w-32 sm:w-44 accent-rose-500" />
-                <span id="mixerBlendLabel" class="text-cinema-gold tabular-nums w-9">50%</span>
-              </label>
-              <div id="mixerGlowPills" class="flex items-center gap-1.5">
-                <span class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Seam:</span>
-                <button type="button" data-mix-glow="#f5c518" class="mix-glow-btn w-5 h-5 rounded-full bg-[#f5c518] ring-2 ring-white transition" title="Gold"></button>
-                <button type="button" data-mix-glow="#e50914" class="mix-glow-btn w-5 h-5 rounded-full bg-[#e50914] opacity-70 hover:opacity-100 transition" title="Crimson"></button>
-                <button type="button" data-mix-glow="#38bdf8" class="mix-glow-btn w-5 h-5 rounded-full bg-[#38bdf8] opacity-70 hover:opacity-100 transition" title="Sky"></button>
-                <button type="button" data-mix-glow="#a855f7" class="mix-glow-btn w-5 h-5 rounded-full bg-[#a855f7] opacity-70 hover:opacity-100 transition" title="Purple"></button>
-                <button type="button" data-mix-glow="#ffffff" class="mix-glow-btn w-5 h-5 rounded-full bg-white opacity-70 hover:opacity-100 transition" title="White"></button>
+            <div id="mixerResultWrap" class="rounded-3xl p-4 sm:p-6 bg-[#06060b] border border-white/10 flex flex-col lg:flex-row items-center justify-center gap-6">
+              <div class="relative w-full max-w-[320px] sm:max-w-[360px] aspect-[2/3] rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.85)] border border-white/15 bg-gradient-to-b from-[#0f0f1a] to-[#06060a] flex items-center justify-center">
+                <img id="fusionPreviewImg" alt="AI Generated Crossover Poster" class="hidden w-full h-full object-cover" />
+                <div id="fusionEmptyState" class="p-6 text-center space-y-2.5">
+                  <div class="text-4xl">🎬</div>
+                  <div class="font-cinema text-2xl tracking-wider text-white">AI POSTER FUSION</div>
+                  <p class="text-[11px] text-zinc-400 leading-relaxed">Two movies enter. One brand-new unified cinematic universe comes out — generated from scratch in 2:3 poster format.</p>
+                </div>
+                <div id="fusionLoadingOverlay" class="hidden absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-3">
+                  <div class="w-10 h-10 rounded-full border-2 border-rose-500 border-t-transparent animate-spin"></div>
+                  <div id="fusionLoadingStep" class="text-xs font-extrabold text-white">Analyzing both universes...</div>
+                  <div class="text-[10px] text-zinc-400">Genuine AI image generation takes ~15–35 seconds</div>
+                </div>
               </div>
-            </div>
-
-            <div id="mixerResultWrap" class="rounded-3xl p-4 sm:p-5 bg-[#06060b] border border-white/10 flex flex-col lg:flex-row items-center justify-center gap-5">
-              <canvas id="mixerCanvas" width="600" height="900" class="w-full max-w-[320px] sm:max-w-[360px] h-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.85)] border border-white/15 bg-zinc-950"></canvas>
-              <div class="space-y-3 text-center lg:text-left max-w-xs">
-                <div class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">Live 600×900 Poster Canvas</div>
-                <div id="mixerStatusText" class="text-xs text-zinc-300">Pick any two titles (Vault or TMDB), choose a mix style, and hit <strong class="text-white">🎨 Mix Posters</strong>.</div>
-                <button type="button" id="mixerDownloadBtn" class="h-10 px-5 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-black transition inline-flex items-center gap-1.5">⬇ Download PNG</button>
+              <div class="space-y-3.5 text-center lg:text-left max-w-sm w-full">
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                  <span class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">2:3 AI Cinematic Poster</span>
+                  <span id="fusionModelBadge" class="hidden px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300"></span>
+                </div>
+                <div id="mixerStatusText" class="text-xs text-zinc-300 leading-relaxed">Select Movie A &amp; Movie B, choose a Fusion Mode, and hit <strong class="text-white">✨ Generate AI Poster</strong>.</div>
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                  <button type="button" id="fusionRegenBtn" disabled class="h-10 px-4 rounded-full bg-white/10 hover:bg-white/15 disabled:opacity-40 disabled:cursor-not-allowed border border-white/15 text-white text-xs font-extrabold transition inline-flex items-center gap-1.5">🔄 Regenerate</button>
+                  <button type="button" id="mixerDownloadBtn" disabled class="h-10 px-5 rounded-full bg-cinema-gold hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-black text-xs font-black transition inline-flex items-center gap-1.5">⬇ Download PNG</button>
+                </div>
+                <details id="fusionBriefWrap" class="hidden text-left rounded-2xl bg-white/[0.03] border border-white/10 p-3">
+                  <summary class="text-[11px] font-bold text-zinc-300 cursor-pointer select-none">🎞️ View AI Art-Director Brief</summary>
+                  <p id="fusionBriefText" class="mt-2 text-[11px] text-zinc-400 leading-relaxed whitespace-pre-wrap"></p>
+                </details>
               </div>
             </div>
           </div>
@@ -3251,6 +3271,13 @@
           </div>
           <input id="geminiApiKeyInput" type="password" placeholder="Paste your free Google AI Studio Gemini key..." class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white font-mono" />
         </div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label for="posterWorkerUrlInput" class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">🎨 Poster AI Worker URL (Free Cloudflare FLUX.2)</label>
+            <a href="https://dash.cloudflare.com" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-sky-400 hover:underline">Cloudflare ↗</a>
+          </div>
+          <input id="posterWorkerUrlInput" type="url" placeholder="https://cinema-poster-ai.your-name.workers.dev" class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white font-mono" />
+        </div>
         <div class="flex gap-2 pt-1">
           <button type="submit" class="flex-1 h-10 rounded-full bg-cinema-gold hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold transition">Save &amp; Sync Posters</button>
           <button id="clearTmdbKeyBtn" type="button" class="h-10 px-4 rounded-full bg-obsidian-900 border border-white/15 text-xs font-bold text-zinc-300">Clear</button>
@@ -3559,7 +3586,8 @@
             return nativeFetch(finalInput, finalInit);
           }
           const isGemini = url.includes('generativelanguage.googleapis.com');
-          const timeoutMs = isTmdb ? 3500 : (isGemini ? 18000 : 8500);
+          const isPosterWorker = url.includes('.workers.dev') || (window.__acPosterWorkerHost && url.includes(window.__acPosterWorkerHost));
+          const timeoutMs = isTmdb ? 3500 : (isPosterWorker ? 90000 : (isGemini ? 30000 : 8500));
           const ctrl = new AbortController();
           const tid = setTimeout(() => ctrl.abort(), timeoutMs);
           finalInit.signal = ctrl.signal;
@@ -3781,6 +3809,7 @@
             tmdbKey: state.tmdbKey,
             ytApiKey: state.ytApiKey || '',
             geminiApiKey: state.geminiApiKey || '',
+            posterWorkerUrl: state.posterWorkerUrl || '',
             aiAccurateMode: state.aiAccurateMode !== false,
             posterCache: state.posterCache,
             backdropCache: state.backdropCache,
@@ -3928,6 +3957,7 @@
           if (typeof p.tmdbKey === 'string') state.tmdbKey = p.tmdbKey;
           if (typeof p.ytApiKey === 'string') state.ytApiKey = p.ytApiKey;
           if (typeof p.geminiApiKey === 'string') state.geminiApiKey = p.geminiApiKey;
+          if (typeof p.posterWorkerUrl === 'string') { state.posterWorkerUrl = p.posterWorkerUrl; try { window.__acPosterWorkerHost = p.posterWorkerUrl ? new URL(p.posterWorkerUrl).host : ''; } catch(_) {} }
           if (typeof p.aiAccurateMode === 'boolean') state.aiAccurateMode = p.aiAccurateMode;
           if (p.posterCache && typeof p.posterCache === 'object') state.posterCache = p.posterCache;
           if (p.backdropCache && typeof p.backdropCache === 'object') state.backdropCache = p.backdropCache;
@@ -42051,6 +42081,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (ytInp) ytInp.value = state.ytApiKey || '';
           const gemInp = document.getElementById('geminiApiKeyInput');
           if (gemInp) gemInp.value = state.geminiApiKey || '';
+          const pwInp = document.getElementById('posterWorkerUrlInput');
+          if (pwInp) pwInp.value = state.posterWorkerUrl || '';
           apiM?.classList.remove('hidden');
           apiM?.classList.add('flex');
         });
@@ -42063,6 +42095,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (ytInp) state.ytApiKey = ytInp.value.trim();
           const gemInp = document.getElementById('geminiApiKeyInput');
           if (gemInp) state.geminiApiKey = gemInp.value.trim();
+          const pwInp = document.getElementById('posterWorkerUrlInput');
+          if (pwInp) { state.posterWorkerUrl = pwInp.value.trim().replace(/\/+$/, ''); try { window.__acPosterWorkerHost = state.posterWorkerUrl ? new URL(state.posterWorkerUrl).host : ''; } catch(_) {} }
           saveState();
           apiM?.classList.add('hidden');
           apiM?.classList.remove('flex');
@@ -42073,12 +42107,16 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (state.tmdbKey) savedParts.push('TMDB');
           if (state.ytApiKey) savedParts.push('YouTube');
           if (state.geminiApiKey) savedParts.push('Cinema AI');
+          if (state.posterWorkerUrl) savedParts.push('Poster AI');
           showToast(savedParts.length ? `Saved: ${savedParts.join(' + ')} connected! 🎬✨` : 'API keys cleared');
         });
         document.getElementById('clearTmdbKeyBtn')?.addEventListener('click', () => {
           state.tmdbKey = '';
           state.ytApiKey = '';
           state.geminiApiKey = '';
+          state.posterWorkerUrl = '';
+          window.__acPosterWorkerHost = '';
+          const pwClr = document.getElementById('posterWorkerUrlInput'); if (pwClr) pwClr.value = '';
           document.getElementById('tmdbKeyInput').value = '';
           const ytInp = document.getElementById('ytApiKeyInput');
           if (ytInp) ytInp.value = '';
@@ -42424,6 +42462,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           tmdbKey: state.tmdbKey || '',
           ytApiKey: state.ytApiKey || '',
           geminiApiKey: state.geminiApiKey || '',
+            posterWorkerUrl: state.posterWorkerUrl || '',
           aiAccurateMode: state.aiAccurateMode !== false,
           cinemaTheme: state.cinemaTheme || 'crimson',
           arcadeBest: Number.isInteger(state.arcadeBest) ? state.arcadeBest : 0,
@@ -42449,6 +42488,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (typeof p.tmdbKey === 'string') state.tmdbKey = p.tmdbKey;
           if (typeof p.ytApiKey === 'string') state.ytApiKey = p.ytApiKey;
           if (typeof p.geminiApiKey === 'string') state.geminiApiKey = p.geminiApiKey;
+          if (typeof p.posterWorkerUrl === 'string') { state.posterWorkerUrl = p.posterWorkerUrl; try { window.__acPosterWorkerHost = p.posterWorkerUrl ? new URL(p.posterWorkerUrl).host : ''; } catch(_) {} }
           if (typeof p.aiAccurateMode === 'boolean') state.aiAccurateMode = p.aiAccurateMode;
           if (typeof p.cinemaTheme === 'string') { state.cinemaTheme = p.cinemaTheme; applyCinemaTheme(); }
           if (Number.isInteger(p.arcadeBest)) state.arcadeBest = p.arcadeBest;
@@ -48100,7 +48140,7 @@ IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and tit
           tabMashup.className = isM ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-purple-600 text-white transition' : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition';
           tabEnding.className = isE ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cinema-gold text-black transition' : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition';
           if (tabMixer) tabMixer.className = isX ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-rose-600 text-white transition' : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition';
-          if (isX && typeof window.__renderMixerV164 === 'function') window.__renderMixerV164();
+          if (isX && typeof window.__syncFusionBannerV166 === 'function') window.__syncFusionBannerV166();
         }
 
         tabMashup?.addEventListener('click', () => setStudioTab('mashup'));
@@ -48436,32 +48476,52 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
         selA?.addEventListener('change', () => { extPicks.A = null; renderExtBadge('A', document.getElementById('mashupExtBadgeA')); });
         selB?.addEventListener('change', () => { extPicks.B = null; renderExtBadge('B', document.getElementById('mashupExtBadgeB')); });
         selEnd?.addEventListener('change', () => { extPicks.E = null; renderExtBadge('E', document.getElementById('endingExtBadge')); });
-        selMixA?.addEventListener('change', () => { extPicks.MA = null; renderExtBadge('MA', document.getElementById('mixerExtBadgeA')); renderMixer(); });
-        selMixB?.addEventListener('change', () => { extPicks.MB = null; renderExtBadge('MB', document.getElementById('mixerExtBadgeB')); renderMixer(); });
+        selMixA?.addEventListener('change', () => { extPicks.MA = null; renderExtBadge('MA', document.getElementById('mixerExtBadgeA')); });
+        selMixB?.addEventListener('change', () => { extPicks.MB = null; renderExtBadge('MB', document.getElementById('mixerExtBadgeB')); });
 
-        // ---- Poster Mixer Engine (100% browser Canvas, 0 extra keys) ----
-        let mixStyle = 'diagonal';
-        let mixGlow = '#f5c518';
-        const mixCanvas = document.getElementById('mixerCanvas');
-        const mixSlider = document.getElementById('mixerBlendSlider');
-        const mixBlendLbl = document.getElementById('mixerBlendLabel');
+        // ---- v166: Genuine AI Poster Fusion Engine (Gemini Art Director + Cloudflare FLUX.2 Multi-Reference) ----
+        let fusionMode = 'crossover';
+        let fusionBusy = false;
+        let fusionLastBlobUrl = '';
+        let fusionLastFilename = 'absolute-cinema-fusion-poster.png';
         const mixStatus = document.getElementById('mixerStatusText');
         const mixTitleInp = document.getElementById('mixerCustomTitle');
         const mixTagInp = document.getElementById('mixerCustomTagline');
+        const fusionDirInp = document.getElementById('fusionCustomDirection');
+        const fusionImg = document.getElementById('fusionPreviewImg');
+        const fusionEmpty = document.getElementById('fusionEmptyState');
+        const fusionLoading = document.getElementById('fusionLoadingOverlay');
+        const fusionLoadingStep = document.getElementById('fusionLoadingStep');
+        const fusionModelBadge = document.getElementById('fusionModelBadge');
+        const fusionRegenBtn = document.getElementById('fusionRegenBtn');
+        const fusionDlBtn = document.getElementById('mixerDownloadBtn');
+        const fusionGenBtn = document.getElementById('mixerRenderBtn');
+        const fusionBriefWrap = document.getElementById('fusionBriefWrap');
+        const fusionBriefText = document.getElementById('fusionBriefText');
+        const fusionWorkerBanner = document.getElementById('fusionWorkerBanner');
+        const fusionQuickWorkerUrl = document.getElementById('fusionQuickWorkerUrl');
 
-        function loadOneImg(url, useCors) {
-          return new Promise(resolve => {
-            if (!url) return resolve(null);
-            const img = new Image();
-            if (useCors) img.crossOrigin = 'anonymous';
-            img.onload = () => resolve(img.naturalWidth > 0 ? img : null);
-            img.onerror = () => resolve(null);
-            const finalUrl = (useCors && /^https?:/i.test(url))
-              ? (url + (url.includes('?') ? '&' : '?') + 'ac_cors=1')
-              : url;
-            img.src = finalUrl;
-          });
+        function syncFusionBanner() {
+          const hasUrl = !!(state.posterWorkerUrl || '').trim();
+          if (fusionWorkerBanner) fusionWorkerBanner.classList.toggle('hidden', hasUrl);
+          if (fusionQuickWorkerUrl && hasUrl) fusionQuickWorkerUrl.value = state.posterWorkerUrl;
         }
+        window.__syncFusionBannerV166 = syncFusionBanner;
+        syncFusionBanner();
+
+        document.getElementById('fusionQuickWorkerSave')?.addEventListener('click', () => {
+          const val = (fusionQuickWorkerUrl?.value || '').trim().replace(/\/+$/, '');
+          if (!/^https?:\/\//i.test(val)) {
+            if (mixStatus) mixStatus.textContent = 'Please paste a valid https://...workers.dev URL.';
+            return;
+          }
+          state.posterWorkerUrl = val;
+          try { window.__acPosterWorkerHost = new URL(val).host; } catch (_) {}
+          saveState();
+          syncFusionBanner();
+          if (mixStatus) mixStatus.textContent = 'Poster AI Worker connected! Pick Movie A & Movie B and hit ✨ Generate AI Poster.';
+          if (typeof showToast === 'function') showToast('Poster AI Worker connected! 🎨✨');
+        });
 
         async function fetchFreshTmdbPoster(item) {
           const key = (state.tmdbKey || '').trim();
@@ -48476,199 +48536,201 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
           } catch (_) { return ''; }
         }
 
-        async function loadImgSafe(url, item) {
-          // 1) Try CORS-clean load (keeps Download PNG working)
-          let img = await loadOneImg(url, true);
-          if (img) return { img, tainted: false };
-          // 2) Try fresh TMDB w500 poster with CORS
-          const freshUrl = await fetchFreshTmdbPoster(item);
-          if (freshUrl) {
-            img = await loadOneImg(freshUrl, true);
-            if (img) return { img, tainted: false };
+        const FUSION_MODE_GUIDES = {
+          character: 'CHARACTER FUSION: Merge the iconic lead characters, costumes, armor, gear, and visual identities of both movies into unified original hybrid characters interacting naturally inside one shared cinematic world.',
+          world: 'WORLD FUSION: Blend the signature environments, architecture, skyline, weather, vehicles, and atmosphere of both movies into one seamless, believable physical setting with unified perspective and lighting.',
+          crossover: 'CINEMATIC CROSSOVER: Imagine an entirely new official theatrical crossover blockbuster featuring both universes colliding organically in one dramatic, story-rich composition with coherent foreground, midground, and background.',
+          dark: 'DARK FUSION: Reimagine the merged universe in a darker, grittier, neo-noir high-contrast aesthetic with moody shadows, storm/smoke atmosphere, weathered textures, and intense rim lighting.',
+          epic: 'EPIC FUSION: Create a monumental IMAX-scale blockbuster poster with sweeping dramatic scale, heroic low-angle composition, volumetric god-rays, debris/sparks, and grand theatrical energy.'
+        };
+
+        async function craftFusionArtBrief(itemA, itemB, modeKey, customDir, customTitle, customTag, variationNum) {
+          const modeGuide = FUSION_MODE_GUIDES[modeKey] || FUSION_MODE_GUIDES.crossover;
+          const titleLine = customTitle
+            ? `Exact main poster title text to render in bold professional theatrical typography at the bottom center: "${customTitle}"`
+            : `Invent a punchy, original theatrical crossover movie title combining both universes and render it in bold professional cinematic typography at the bottom center.`;
+          const tagLine = customTag
+            ? `Include subtle theatrical tagline text: "${customTag}"`
+            : `Include a short, dramatic 3–6 word theatrical tagline above or below the title.`;
+
+          const fallbackBrief = `Official 2:3 theatrical movie poster for a brand-new crossover film fusing "${itemA.title}" (${itemA.year || ''}) and "${itemB.title}" (${itemB.year || ''}). ${modeGuide} ${customDir ? `Specific creative direction: ${customDir}. ` : ''}Synthesize the iconic characters, costumes, vehicles, props, architecture, color palette, and mood of both films into ONE single unified cinematic scene with consistent lighting, perspective, and foreground/background storytelling. Strictly NO split-screen, NO diagonal seam, NO collage, NO side-by-side panels, NO pasted original posters. ${titleLine}. ${tagLine}. Ultra-detailed photorealistic 35mm cinema still aesthetic, rich atmospheric depth, theatrical color grading. Visual variation seed #${variationNum}.`;
+
+          const key = (state.geminiApiKey || '').trim();
+          if (!key) return fallbackBrief;
+
+          const sysPrompt = `You are a Hollywood key-art director writing a single dense image-generation prompt for FLUX.2 (which also receives the two original posters as visual references input_image_0 and input_image_1).
+Movie A: "${itemA.title}" (${itemA.type || 'movie'}, ${itemA.year || ''}${itemA.genre ? ', ' + itemA.genre : ''})
+Movie B: "${itemB.title}" (${itemB.type || 'movie'}, ${itemB.year || ''}${itemB.genre ? ', ' + itemB.genre : ''})
+Fusion Mode: ${modeGuide}
+${customDir ? `User Creative Direction: ${customDir}` : ''}
+${titleLine}
+${tagLine}
+Variation #: ${variationNum} (make the composition, angle, and visual storytelling distinct).
+
+Analyze both movies' characters, costumes, iconic vehicles/objects, environments, cinematography, lighting, and color palettes, then write ONE cohesive, vivid 120–170 word image-generation prompt describing a SINGLE unified 2:3 theatrical movie poster scene where both worlds physically merge.
+CRITICAL RULES:
+- Explicitly forbid split-screen, collage, dividing seams, side-by-side panels, or leaving original posters intact.
+- Specify unified foreground, midground, background, lighting direction, color grade, and camera angle.
+- Include the exact poster title & tagline placement in theatrical typography.
+- Output ONLY the final image prompt text (no markdown, no bullets, no preamble).`;
+
+          const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.0-flash'];
+          for (const mdl of models) {
+            try {
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                body: JSON.stringify({
+                  contents: [{ role: 'user', parts: [{ text: sysPrompt }] }],
+                  generationConfig: { temperature: 0.95, maxOutputTokens: 450 }
+                })
+              });
+              if (!res.ok) continue;
+              const d = await res.json();
+              const txt = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+              if (txt && txt.length > 60) return txt;
+            } catch (_) {}
           }
-          // 3) Guaranteed visual fallback without crossOrigin (never blank canvas!)
-          img = await loadOneImg(freshUrl || url, false);
-          if (img) return { img, tainted: true };
-          return { img: null, tainted: false };
+          return fallbackBrief;
         }
 
-        function drawCover(ctx, img, W, H) {
-          if (!img || !img.naturalWidth) return;
-          const ir = img.naturalWidth / img.naturalHeight;
-          const cr = W / H;
-          let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
-          if (ir > cr) { sw = img.naturalHeight * cr; sx = (img.naturalWidth - sw) / 2; }
-          else { sh = img.naturalWidth / cr; sy = (img.naturalHeight - sh) / 2; }
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+        async function convertDataUrlToPngBlob(dataUrl) {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              const c = document.createElement('canvas');
+              c.width = img.naturalWidth || 768;
+              c.height = img.naturalHeight || 1152;
+              const ctx = c.getContext('2d');
+              ctx.drawImage(img, 0, 0, c.width, c.height);
+              c.toBlob(b => b ? resolve(b) : reject(new Error('PNG export failed')), 'image/png');
+            };
+            img.onerror = () => reject(new Error('Image decode failed'));
+            img.src = dataUrl;
+          });
         }
 
-        async function renderMixer() {
-          if (!mixCanvas) return;
-          const ctx = mixCanvas.getContext('2d');
-          const W = mixCanvas.width, H = mixCanvas.height;
-          ctx.fillStyle = '#07070c';
-          ctx.fillRect(0, 0, W, H);
-
+        async function generateAiFusionPoster(isRegen) {
+          if (fusionBusy) return;
           const byId = new Map((state.vault || []).map(x => [x.id, x]));
           const itemA = extPicks.MA || byId.get(selMixA?.value || '');
           const itemB = extPicks.MB || byId.get(selMixB?.value || '');
           if (!itemA || !itemB) {
-            ctx.fillStyle = '#a1a1aa';
-            ctx.font = 'bold 20px Inter, system-ui, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('Pick Poster A & Poster B', W / 2, H / 2);
-            if (mixStatus) mixStatus.textContent = 'Select a title for both Poster A and Poster B (Vault or TMDB).';
+            if (mixStatus) mixStatus.textContent = 'Select both Movie A and Movie B (Vault or TMDB) first.';
+            return;
+          }
+          if (itemA.title.toLowerCase() === itemB.title.toLowerCase()) {
+            if (mixStatus) mixStatus.textContent = 'Pick two different movies to fuse!';
+            return;
+          }
+          const workerUrl = (state.posterWorkerUrl || '').trim().replace(/\/+$/, '');
+          if (!workerUrl) {
+            syncFusionBanner();
+            if (mixStatus) mixStatus.textContent = 'Paste your free Cloudflare Poster AI Worker URL in the banner above (or in Settings 🔑) to generate AI posters.';
             return;
           }
 
-          if (mixStatus) mixStatus.textContent = `Mixing ${itemA.title} × ${itemB.title}...`;
-          const urlA = itemA.poster || resolvePoster(itemA);
-          const urlB = itemB.poster || resolvePoster(itemB);
-          const [resA, resB] = await Promise.all([loadImgSafe(urlA, itemA), loadImgSafe(urlB, itemB)]);
-          const imgA = resA.img, imgB = resB.img;
-          const anyTainted = resA.tainted || resB.tainted;
-          const blend = Math.max(15, Math.min(85, Number(mixSlider?.value || 50))) / 100;
+          fusionBusy = true;
+          if (fusionGenBtn) fusionGenBtn.disabled = true;
+          if (fusionRegenBtn) fusionRegenBtn.disabled = true;
+          if (fusionLoading) fusionLoading.classList.remove('hidden');
+          if (fusionLoadingStep) fusionLoadingStep.textContent = 'Step 1/2: Analyzing both universes & writing art brief...';
+          if (mixStatus) mixStatus.textContent = `Analyzing ${itemA.title} × ${itemB.title} (${fusionMode} mode)...`;
 
-          ctx.save();
-          if (mixStyle === 'diagonal') {
-            const topX = W * Math.min(0.95, Math.max(0.05, blend + 0.14));
-            const botX = W * Math.min(0.95, Math.max(0.05, blend - 0.14));
-            drawCover(ctx, imgB, W, H);
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(0, 0); ctx.lineTo(topX, 0); ctx.lineTo(botX, H); ctx.lineTo(0, H); ctx.closePath();
-            ctx.clip();
-            drawCover(ctx, imgA, W, H);
-            ctx.restore();
-            ctx.strokeStyle = mixGlow;
-            ctx.lineWidth = 7;
-            ctx.shadowColor = mixGlow;
-            ctx.shadowBlur = 22;
-            ctx.beginPath(); ctx.moveTo(topX, 0); ctx.lineTo(botX, H); ctx.stroke();
-          } else if (mixStyle === 'vertical') {
-            const sx = W * blend;
-            drawCover(ctx, imgB, W, H);
-            ctx.save();
-            ctx.beginPath(); ctx.rect(0, 0, sx, H); ctx.clip();
-            drawCover(ctx, imgA, W, H);
-            ctx.restore();
-            ctx.strokeStyle = mixGlow;
-            ctx.lineWidth = 6;
-            ctx.shadowColor = mixGlow;
-            ctx.shadowBlur = 22;
-            ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); ctx.stroke();
-          } else if (mixStyle === 'exposure') {
-            drawCover(ctx, imgA, W, H);
-            ctx.globalAlpha = blend;
-            ctx.globalCompositeOperation = 'screen';
-            drawCover(ctx, imgB, W, H);
-            ctx.globalAlpha = blend * 0.45;
-            ctx.globalCompositeOperation = 'source-over';
-            drawCover(ctx, imgB, W, H);
-          } else {
-            drawCover(ctx, imgA, W, H);
-            const tmp = document.createElement('canvas');
-            tmp.width = W; tmp.height = H;
-            const tctx = tmp.getContext('2d');
-            drawCover(tctx, imgB, W, H);
-            tctx.globalCompositeOperation = 'destination-in';
-            const gMask = tctx.createLinearGradient(0, 0, W, H);
-            gMask.addColorStop(Math.max(0, blend - 0.32), 'rgba(0,0,0,0)');
-            gMask.addColorStop(Math.min(1, blend + 0.32), 'rgba(0,0,0,1)');
-            tctx.fillStyle = gMask;
-            tctx.fillRect(0, 0, W, H);
-            ctx.drawImage(tmp, 0, 0);
+          try {
+            const variationNum = Math.floor(Math.random() * 899999 + 100000);
+            const customDir = (fusionDirInp?.value || '').trim();
+            const customTitle = (mixTitleInp?.value || '').trim();
+            const customTag = (mixTagInp?.value || '').trim();
+
+            // Resolve clean TMDB poster URLs for 2-image visual reference
+            let posterUrlA = itemA.poster || resolvePoster(itemA) || '';
+            let posterUrlB = itemB.poster || resolvePoster(itemB) || '';
+            if (!posterUrlA || !/^https?:/i.test(posterUrlA)) posterUrlA = await fetchFreshTmdbPoster(itemA);
+            if (!posterUrlB || !/^https?:/i.test(posterUrlB)) posterUrlB = await fetchFreshTmdbPoster(itemB);
+
+            const artPrompt = await craftFusionArtBrief(itemA, itemB, fusionMode, customDir, customTitle, customTag, variationNum);
+            if (fusionBriefText) fusionBriefText.textContent = artPrompt;
+            if (fusionBriefWrap) fusionBriefWrap.classList.remove('hidden');
+
+            if (fusionLoadingStep) fusionLoadingStep.textContent = isRegen
+              ? 'Step 2/2: Generating a fresh 2:3 AI poster variation...'
+              : 'Step 2/2: Generating unified 2:3 AI poster via FLUX.2...';
+            if (mixStatus) mixStatus.textContent = `Generating original AI poster for ${itemA.title} × ${itemB.title}...`;
+
+            const res = await fetch(workerUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                prompt: artPrompt,
+                posterUrlA,
+                posterUrlB,
+                width: 768,
+                height: 1152,
+                steps: 20,
+                seed: variationNum
+              })
+            });
+
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.image) {
+              throw new Error(data.error || `Worker returned HTTP ${res.status}`);
+            }
+
+            const mime = data.mimeType || 'image/jpeg';
+            const dataUrl = data.image.startsWith('data:') ? data.image : `data:${mime};base64,${data.image}`;
+            const pngBlob = await convertDataUrlToPngBlob(dataUrl);
+            if (fusionLastBlobUrl) URL.revokeObjectURL(fusionLastBlobUrl);
+            fusionLastBlobUrl = URL.createObjectURL(pngBlob);
+
+            const safeSlug = `${itemA.title}-x-${itemB.title}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
+            fusionLastFilename = `absolute-cinema-${safeSlug}-${fusionMode}.png`;
+
+            if (fusionImg) {
+              fusionImg.src = fusionLastBlobUrl;
+              fusionImg.classList.remove('hidden');
+            }
+            if (fusionEmpty) fusionEmpty.classList.add('hidden');
+            if (fusionDlBtn) fusionDlBtn.disabled = false;
+            if (fusionRegenBtn) fusionRegenBtn.disabled = false;
+            if (fusionModelBadge) {
+              const refTxt = data.refsUsed ? `${data.refsUsed} poster refs` : 'text-guided';
+              fusionModelBadge.textContent = `${data.modelUsed || 'FLUX.2'} • ${refTxt}`;
+              fusionModelBadge.classList.remove('hidden');
+            }
+            if (mixStatus) mixStatus.textContent = `Ready! Unified 2:3 AI poster for ${itemA.title} × ${itemB.title} (${fusionMode} mode).`;
+          } catch (err) {
+            const msg = err?.name === 'AbortError'
+              ? 'Request timed out — Cloudflare AI may be busy. Try clicking Generate again.'
+              : (err?.message || 'Generation failed.');
+            if (mixStatus) mixStatus.innerHTML = `<span class="text-rose-400 font-bold">Could not generate poster:</span> ${escHtml(msg)}`;
+            if (fusionRegenBtn && fusionLastBlobUrl) fusionRegenBtn.disabled = false;
+          } finally {
+            fusionBusy = false;
+            if (fusionGenBtn) fusionGenBtn.disabled = false;
+            if (fusionLoading) fusionLoading.classList.add('hidden');
           }
-          ctx.restore();
-
-          // Dramatic bottom gradient for crisp theatrical title lockup
-          const grad = ctx.createLinearGradient(0, H * 0.56, 0, H);
-          grad.addColorStop(0, 'rgba(0,0,0,0)');
-          grad.addColorStop(0.65, 'rgba(0,0,0,0.72)');
-          grad.addColorStop(1, 'rgba(0,0,0,0.96)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, H * 0.56, W, H * 0.44);
-
-          // Top neon accent bar
-          ctx.fillStyle = mixGlow;
-          ctx.fillRect(0, 0, W, 6);
-
-          // Theatrical Title & Tagline
-          const posterTitle = (mixTitleInp?.value || '').trim() || `${itemA.title} × ${itemB.title}`;
-          const posterTag = (mixTagInp?.value || '').trim() || 'TWO WORLDS. ONE COLLISION.';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = mixGlow;
-          ctx.font = '800 13px Inter, system-ui, sans-serif';
-          ctx.fillText('ABSOLUTE CINEMA PRESENTS', W / 2, H - 122);
-
-          ctx.fillStyle = '#ffffff';
-          let fs = posterTitle.length > 34 ? 26 : (posterTitle.length > 22 ? 32 : 40);
-          ctx.font = `900 ${fs}px "Bebas Neue", Impact, system-ui, sans-serif`;
-          // Wrap cleanly into max 2 lines
-          const words = posterTitle.toUpperCase().split(/\s+/);
-          const linesOut = [];
-          let cur = '';
-          words.forEach(w => {
-            const test = cur ? cur + ' ' + w : w;
-            if (ctx.measureText(test).width > W - 56 && cur) { linesOut.push(cur); cur = w; }
-            else cur = test;
-          });
-          if (cur) linesOut.push(cur);
-          linesOut.slice(0, 2).forEach((ln, idx) => {
-            ctx.fillText(ln, W / 2, H - 80 + idx * (fs - 2) - (linesOut.length > 1 ? 16 : 0));
-          });
-
-          ctx.fillStyle = 'rgba(244,244,245,0.82)';
-          ctx.font = '700 12px Inter, system-ui, sans-serif';
-          ctx.fillText(posterTag.toUpperCase().slice(0, 56), W / 2, H - 28);
-
-          if (mixStatus) mixStatus.textContent = (!imgA || !imgB)
-            ? 'One poster could not be loaded — try searching it via TMDB above.'
-            : (anyTainted
-              ? `Ready! ${itemA.title} × ${itemB.title} (${mixStyle}). Tip: right-click poster to save if Download is blocked.`
-              : `Ready! ${itemA.title} × ${itemB.title} (${mixStyle}).`);
         }
 
-        window.__renderMixerV164 = renderMixer;
-
-        document.querySelectorAll('#mixerStylePills [data-mix-style]').forEach(btn => {
+        document.querySelectorAll('#fusionModePills [data-fusion-mode]').forEach(btn => {
           btn.addEventListener('click', () => {
-            mixStyle = btn.getAttribute('data-mix-style') || 'diagonal';
-            document.querySelectorAll('#mixerStylePills [data-mix-style]').forEach(b => {
+            fusionMode = btn.getAttribute('data-fusion-mode') || 'crossover';
+            document.querySelectorAll('#fusionModePills [data-fusion-mode]').forEach(b => {
               b.className = b === btn
-                ? 'mix-style-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-600 text-white border border-rose-400/60 transition'
-                : 'mix-style-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
+                ? 'fusion-mode-btn px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-rose-600 text-white border border-rose-400/60 transition'
+                : 'fusion-mode-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
             });
-            renderMixer();
           });
         });
 
-        document.querySelectorAll('#mixerGlowPills [data-mix-glow]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            mixGlow = btn.getAttribute('data-mix-glow') || '#f5c518';
-            document.querySelectorAll('#mixerGlowPills [data-mix-glow]').forEach(b => {
-              b.classList.toggle('ring-2', b === btn);
-              b.classList.toggle('ring-white', b === btn);
-              b.classList.toggle('opacity-70', b !== btn);
-            });
-            renderMixer();
-          });
-        });
-
-        mixSlider?.addEventListener('input', () => {
-          if (mixBlendLbl) mixBlendLbl.textContent = `${mixSlider.value}%`;
-          renderMixer();
-        });
-        mixTitleInp?.addEventListener('input', renderMixer);
-        mixTagInp?.addEventListener('input', renderMixer);
-        document.getElementById('mixerRenderBtn')?.addEventListener('click', renderMixer);
+        fusionGenBtn?.addEventListener('click', () => generateAiFusionPoster(false));
+        fusionRegenBtn?.addEventListener('click', () => generateAiFusionPoster(true));
 
         document.getElementById('mixerSwapBtn')?.addEventListener('click', () => {
           const tVal = selMixA.value; selMixA.value = selMixB.value; selMixB.value = tVal;
           const tExt = extPicks.MA; extPicks.MA = extPicks.MB; extPicks.MB = tExt;
           renderExtBadge('MA', document.getElementById('mixerExtBadgeA'));
           renderExtBadge('MB', document.getElementById('mixerExtBadgeB'));
-          renderMixer();
         });
 
         document.getElementById('mixerSurpriseBtn')?.addEventListener('click', async () => {
@@ -48687,7 +48749,7 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
             renderExtBadge('MB', document.getElementById('mixerExtBadgeB'));
             selMixA.value = items[i1].id;
             selMixB.value = items[i2].id;
-            renderMixer();
+            if (mixStatus) mixStatus.textContent = `Rolled ${items[i1].title} × ${items[i2].title}! Hit ✨ Generate AI Poster when ready.`;
             return;
           }
           const key = (state.tmdbKey || '').trim();
@@ -48708,7 +48770,7 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
             selMixA.value = ''; selMixB.value = '';
             renderExtBadge('MA', document.getElementById('mixerExtBadgeA'));
             renderExtBadge('MB', document.getElementById('mixerExtBadgeB'));
-            renderMixer();
+            if (mixStatus) mixStatus.textContent = `Rolled ${pA.title} × ${pB.title}! Hit ✨ Generate AI Poster when ready.`;
           } catch (e) {
             if (mixStatus) mixStatus.textContent = `TMDB roll failed: ${e.message || 'Network error'}`;
           } finally {
@@ -48717,15 +48779,12 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
           }
         });
 
-        document.getElementById('mixerDownloadBtn')?.addEventListener('click', () => {
-          try {
-            const link = document.createElement('a');
-            link.download = `absolute-cinema-mashup-poster.png`;
-            link.href = mixCanvas.toDataURL('image/png');
-            link.click();
-          } catch (_) {
-            if (mixStatus) mixStatus.textContent = 'Download blocked by image CORS — right-click the poster canvas to save instead.';
-          }
+        fusionDlBtn?.addEventListener('click', () => {
+          if (!fusionLastBlobUrl) return;
+          const link = document.createElement('a');
+          link.download = fusionLastFilename;
+          link.href = fusionLastBlobUrl;
+          link.click();
         });
 
         refreshStudioSelects();
