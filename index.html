@@ -630,7 +630,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v164</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v165</div>
         </div>
       </button>
 
@@ -48449,15 +48449,47 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
         const mixTitleInp = document.getElementById('mixerCustomTitle');
         const mixTagInp = document.getElementById('mixerCustomTagline');
 
-        function loadImgSafe(url) {
+        function loadOneImg(url, useCors) {
           return new Promise(resolve => {
             if (!url) return resolve(null);
             const img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = () => resolve(img);
+            if (useCors) img.crossOrigin = 'anonymous';
+            img.onload = () => resolve(img.naturalWidth > 0 ? img : null);
             img.onerror = () => resolve(null);
-            img.src = url;
+            const finalUrl = (useCors && /^https?:/i.test(url))
+              ? (url + (url.includes('?') ? '&' : '?') + 'ac_cors=1')
+              : url;
+            img.src = finalUrl;
           });
+        }
+
+        async function fetchFreshTmdbPoster(item) {
+          const key = (state.tmdbKey || '').trim();
+          if (!key || !item?.title) return '';
+          try {
+            const ep = item.type === 'movie' ? 'movie' : 'multi';
+            const res = await fetch(`https://api.themoviedb.org/3/search/${ep}?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(item.title)}&include_adult=false`);
+            if (!res.ok) return '';
+            const d = await res.json();
+            const hit = (d.results || []).find(r => r.poster_path);
+            return hit?.poster_path ? `https://image.tmdb.org/t/p/w500${hit.poster_path}` : '';
+          } catch (_) { return ''; }
+        }
+
+        async function loadImgSafe(url, item) {
+          // 1) Try CORS-clean load (keeps Download PNG working)
+          let img = await loadOneImg(url, true);
+          if (img) return { img, tainted: false };
+          // 2) Try fresh TMDB w500 poster with CORS
+          const freshUrl = await fetchFreshTmdbPoster(item);
+          if (freshUrl) {
+            img = await loadOneImg(freshUrl, true);
+            if (img) return { img, tainted: false };
+          }
+          // 3) Guaranteed visual fallback without crossOrigin (never blank canvas!)
+          img = await loadOneImg(freshUrl || url, false);
+          if (img) return { img, tainted: true };
+          return { img: null, tainted: false };
         }
 
         function drawCover(ctx, img, W, H) {
@@ -48492,7 +48524,9 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
           if (mixStatus) mixStatus.textContent = `Mixing ${itemA.title} × ${itemB.title}...`;
           const urlA = itemA.poster || resolvePoster(itemA);
           const urlB = itemB.poster || resolvePoster(itemB);
-          const [imgA, imgB] = await Promise.all([loadImgSafe(urlA), loadImgSafe(urlB)]);
+          const [resA, resB] = await Promise.all([loadImgSafe(urlA, itemA), loadImgSafe(urlB, itemB)]);
+          const imgA = resA.img, imgB = resB.img;
+          const anyTainted = resA.tainted || resB.tainted;
           const blend = Math.max(15, Math.min(85, Number(mixSlider?.value || 50))) / 100;
 
           ctx.save();
@@ -48589,8 +48623,10 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
           ctx.fillText(posterTag.toUpperCase().slice(0, 56), W / 2, H - 28);
 
           if (mixStatus) mixStatus.textContent = (!imgA || !imgB)
-            ? 'Mixed with available poster(s) — one source blocked image loading (CORS).'
-            : `Ready! ${itemA.title} × ${itemB.title} (${mixStyle}).`;
+            ? 'One poster could not be loaded — try searching it via TMDB above.'
+            : (anyTainted
+              ? `Ready! ${itemA.title} × ${itemB.title} (${mixStyle}). Tip: right-click poster to save if Download is blocked.`
+              : `Ready! ${itemA.title} × ${itemB.title} (${mixStyle}).`);
         }
 
         window.__renderMixerV164 = renderMixer;
