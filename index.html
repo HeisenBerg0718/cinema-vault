@@ -32,36 +32,35 @@
     :root {
       --ac-primary: #e50914;
       --ac-gold: #f5c518;
-      --ac-bg: #050507;
-      --ac-glow-a: rgba(229, 9, 20, 0.14);
-      --ac-glow-b: rgba(245, 197, 24, 0.08);
+      --ac-bg: #06060a;
+      --ac-glow-a: transparent;
+      --ac-glow-b: transparent;
     }
     html[data-cinema-theme="interstellar"] {
       --ac-primary: #2563eb;
       --ac-gold: #38bdf8;
-      --ac-bg: #040712;
-      --ac-glow-a: rgba(37, 99, 235, 0.18);
-      --ac-glow-b: rgba(56, 189, 248, 0.10);
+      --ac-bg: #06060a;
+      --ac-glow-a: transparent;
+      --ac-glow-b: transparent;
     }
     html[data-cinema-theme="dune"] {
       --ac-primary: #ea580c;
       --ac-gold: #fbbf24;
-      --ac-bg: #090604;
-      --ac-glow-a: rgba(234, 88, 12, 0.18);
-      --ac-glow-b: rgba(251, 191, 36, 0.11);
+      --ac-bg: #06060a;
+      --ac-glow-a: transparent;
+      --ac-glow-b: transparent;
     }
     html[data-cinema-theme="matrix"] {
       --ac-primary: #10b981;
       --ac-gold: #4ade80;
-      --ac-bg: #030a06;
-      --ac-glow-a: rgba(16, 185, 129, 0.16);
-      --ac-glow-b: rgba(74, 222, 128, 0.10);
+      --ac-bg: #06060a;
+      --ac-glow-a: transparent;
+      --ac-glow-b: transparent;
     }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background-color: var(--ac-bg);
-      background-image: radial-gradient(circle at 15% 0%, var(--ac-glow-a), transparent 45%),
-                        radial-gradient(circle at 85% 12%, var(--ac-glow-b), transparent 40%);
+      background-image: none;
       color: #f4f4f6;
       overflow-x: hidden;
       transition: background-color 0.35s ease;
@@ -588,7 +587,7 @@
 
   <!-- Sticky Luxury Glass Top Navigation -->
   <header class="sticky top-0 z-40 glass-nav">
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-2 sm:gap-2">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-5 py-2 sm:py-0 sm:h-16 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-2 gap-y-2 sm:gap-2">
       <!-- Brand (Custom Flat Vector Film-Frame & Play-Slice Lockup) -->
       <button id="brandHomeBtn" type="button" class="order-1 sm:order-none flex items-center gap-2 sm:gap-2.5 shrink-0 text-left group">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 38" class="w-8 h-6 sm:w-10 sm:h-[30px] shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
@@ -614,11 +613,11 @@
           <circle cx="25.2" cy="19" r="3.1" fill="#F5C518"/>
         </svg>
         <div class="leading-none">
-          <div class="flex items-baseline gap-1 sm:gap-1.5 font-extrabold text-[14px] sm:text-[19px] tracking-[0.05em] sm:tracking-[0.06em] text-white">
+          <div class="flex items-baseline gap-1 font-extrabold text-[14px] sm:text-[16px] xl:text-[18px] tracking-[0.04em] text-white">
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v153</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v155</div>
         </div>
       </button>
 
@@ -626,7 +625,7 @@
       <nav id="desktopGroupedNav" class="hidden lg:flex items-center gap-1 bg-obsidian-900/90 border border-white/10 rounded-full p-1 relative shrink-0">
         <!-- DISCOVER -->
         <div class="relative nav-group-wrap">
-          <button type="button" data-nav-group="discover" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
+          <button type="button" data-nav-group="discover" class="nav-group-btn px-2 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
             <span>🔍 Discover</span><span class="text-[9px] opacity-70">▾</span>
           </button>
           <div data-nav-menu="discover" class="nav-group-menu hidden absolute left-0 top-10 w-52 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
@@ -639,7 +638,7 @@
 
         <!-- MY ENTERTAINMENT -->
         <div class="relative nav-group-wrap">
-          <button type="button" data-nav-group="entertainment" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
+          <button type="button" data-nav-group="entertainment" class="nav-group-btn px-2 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
             <span>🎬 My Entertainment</span><span class="text-[9px] opacity-70">▾</span>
           </button>
           <div data-nav-menu="entertainment" class="nav-group-menu hidden absolute left-0 top-10 w-56 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
@@ -655,7 +654,7 @@
 
         <!-- EXPLORE WORLDS -->
         <div class="relative nav-group-wrap">
-          <button type="button" data-nav-group="worlds" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
+          <button type="button" data-nav-group="worlds" class="nav-group-btn px-2 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
             <span>🌍 Explore Worlds</span><span class="text-[9px] opacity-70">▾</span>
           </button>
           <div data-nav-menu="worlds" class="nav-group-menu hidden absolute left-0 top-10 w-52 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
@@ -672,7 +671,7 @@
 
         <!-- EXPERIENCE -->
         <div class="relative nav-group-wrap">
-          <button type="button" data-nav-group="experience" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
+          <button type="button" data-nav-group="experience" class="nav-group-btn px-2 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition inline-flex items-center gap-1 whitespace-nowrap">
             <span>🎵 Experience</span><span class="text-[9px] opacity-70">▾</span>
           </button>
           <div data-nav-menu="experience" class="nav-group-menu hidden absolute right-0 top-10 w-48 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
@@ -684,7 +683,7 @@
       </nav>
 
       <!-- Search (Row 2 full-width on mobile, inline on sm+) -->
-      <div id="globalSearchWrap" class="relative order-3 w-full sm:order-none sm:w-36 lg:w-32 xl:w-40 shrink-0 sm:ml-auto lg:ml-0">
+      <div id="globalSearchWrap" class="relative order-3 w-full sm:order-none sm:flex-1 sm:min-w-[110px] sm:max-w-[170px] xl:max-w-[210px] sm:ml-auto lg:ml-0">
         <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
         <input id="globalSearchInput" type="text" autocomplete="off" placeholder="Search movies, shows, anime, actors, directors..." class="w-full h-9 pl-8 pr-7 rounded-full bg-obsidian-900 border border-white/15 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-cinema-gold/70 transition" />
         <button id="globalSearchClearBtn" type="button" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-zinc-400 hover:text-white text-xs items-center justify-center">&times;</button>
@@ -700,7 +699,7 @@
 
         <button id="openApiModalBtn" type="button" title="Connect free TMDB key for live HD posters & actor upcoming movies" class="h-8 px-2 sm:h-9 sm:px-2.5 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-cinema-gold/35 text-cinema-gold text-xs font-bold inline-flex items-center gap-1 transition shrink-0">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-          <span id="tmdbStatusLabel" class="hidden sm:inline">TMDB</span>
+          <span id="tmdbStatusLabel" class="hidden 2xl:inline">TMDB</span>
         </button>
 
         <button id="cycleThemeBtn" type="button" title="Switch Studio Cinema Theme (Crimson / Interstellar / Dune / Matrix)" class="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/10 text-cinema-gold hover:text-white inline-flex items-center justify-center transition shrink-0">
@@ -709,7 +708,7 @@
 
         <button id="cloudSyncBtn" type="button" title="Google Cloud Sync (Phone ↔ Laptop)" class="h-8 px-2 sm:h-9 sm:px-2.5 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-emerald-500/35 text-emerald-300 text-xs font-bold inline-flex items-center gap-1 transition shrink-0">
           <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
-          <span id="cloudSyncLabel" class="hidden sm:inline">Sync</span>
+          <span id="cloudSyncLabel" class="hidden 2xl:inline">Sync</span>
         </button>
 
         <button id="openBackupModalBtn" type="button" title="Backup & Restore Vault" class="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/10 text-zinc-300 hover:text-white inline-flex items-center justify-center transition shrink-0">
@@ -2240,7 +2239,7 @@
         <!-- Unverified AI Suggestions (clearly separated) -->
         <section id="aiDiscSuggestionsStage" class="space-y-3"></section>
 
-        <!-- v152: Cross-Universe Mashup & Alternate Ending Studio -->
+        <!-- v155: Cross-Universe Mashup & Alternate Ending Studio (Upgraded: #1, #2, #3, #5) -->
         <section id="mashupStudioSection" class="glass-panel rounded-3xl p-5 sm:p-7 border border-purple-400/35 space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
@@ -2260,12 +2259,15 @@
               <span class="text-center font-cinema text-2xl text-purple-300">×</span>
               <select id="mashupTitleB" aria-label="Second mashup title" class="h-11 px-3 rounded-2xl bg-obsidian-950 border border-purple-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-purple-400"></select>
             </div>
+            <input id="mashupCustomPrompt" type="text" placeholder="Optional custom idea (e.g. 'set in Mumbai during monsoon', 'enemies to allies')..." class="w-full h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-purple-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div id="mashupTonePills" class="flex flex-wrap gap-1.5">
                 <button type="button" data-studio-tone="Dark & Gritty" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-purple-600 text-white border border-purple-400/60 transition">Dark &amp; Gritty</button>
                 <button type="button" data-studio-tone="Blockbuster Epic" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Blockbuster Epic</button>
                 <button type="button" data-studio-tone="Mind-Bending" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Mind-Bending</button>
                 <button type="button" data-studio-tone="Comedy Chaos" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Comedy Chaos</button>
+                <button type="button" data-studio-tone="Bollywood Remake" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🇮🇳 Bollywood Remake</button>
+                <button type="button" data-studio-tone="Time Loop" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">⏳ Time Loop</button>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" id="mashupSurpriseBtn" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition">🎲 Surprise Pair</button>
@@ -2276,18 +2278,31 @@
 
           <div id="studioEndingControls" class="hidden space-y-3">
             <select id="endingTitleSelect" aria-label="Title for alternate ending" class="w-full h-11 px-3 rounded-2xl bg-obsidian-950 border border-amber-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-cinema-gold"></select>
+            <input id="endingCustomPrompt" type="text" placeholder="Optional custom twist (e.g. 'everyone survives', 'it was a simulation', 'post-credits teaser')..." class="w-full h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div id="endingTwistPills" class="flex flex-wrap gap-1.5">
                 <button type="button" data-studio-twist="Villain Wins" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black border border-cinema-gold/70 transition">Villain Wins</button>
                 <button type="button" data-studio-twist="Heartbreaking Twist" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Heartbreaking Twist</button>
                 <button type="button" data-studio-twist="Shocking Cliffhanger" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Shocking Cliffhanger</button>
                 <button type="button" data-studio-twist="Perfect Happy Ending" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Happy Ending</button>
+                <button type="button" data-studio-twist="Ultimate Betrayal" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🗡️ Betrayal</button>
+                <button type="button" data-studio-twist="Time Loop" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">⏳ Time Loop</button>
+                <button type="button" data-studio-twist="Bollywood Remake" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🇮🇳 Bollywood Remake</button>
               </div>
               <button type="button" id="endingGenerateBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-cinema-gold to-amber-500 hover:brightness-110 text-black text-xs font-black transition">🎬 Rewrite Ending</button>
             </div>
           </div>
 
-          <div id="studioOutputCard" class="hidden rounded-3xl p-5 bg-[#080810] border border-purple-400/40 space-y-3"></div>
+          <div id="studioOutputCard" class="hidden rounded-3xl p-5 bg-[#080810] border border-purple-400/40 space-y-4"></div>
+
+          <!-- Separate Saved Pitches Archive (never touches Vault) -->
+          <div class="pt-3 border-t border-white/10 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-cinema-gold">⭐ Saved What-If Archive <span id="studioSavedCount" class="text-zinc-400">(0)</span></div>
+              <span class="text-[10px] text-zinc-500">Stored separately • never edits your Vault</span>
+            </div>
+            <div id="studioSavedList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+          </div>
         </section>
       </main>
     </div>
@@ -47593,8 +47608,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.__refreshMultiverseV152 = () => { if (mvActive) { buildGraph(); resizeCanvas(); } };
       })();
 
-      // ---- #2: Cross-Universe Mashup & Alternate Ending Studio (in Discover -> AI Discovery) ----
+      // ---- #2: Cross-Universe Mashup & Alternate Ending Studio (v155: #1 Dual Posters, #2 Custom Input, #3 Saved Archive, #5 Presets + Different Take) ----
       (function initMashupStudioV152() {
+        const SAVED_KEY = 'ac_studio_saved_pitches_v1';
         const tabMashup = document.getElementById('studioTabMashupBtn');
         const tabEnding = document.getElementById('studioTabEndingBtn');
         const mashupCtrl = document.getElementById('studioMashupControls');
@@ -47602,12 +47618,28 @@ document.addEventListener('DOMContentLoaded', () => {
         const selA = document.getElementById('mashupTitleA');
         const selB = document.getElementById('mashupTitleB');
         const selEnd = document.getElementById('endingTitleSelect');
+        const mashupCustom = document.getElementById('mashupCustomPrompt');
+        const endingCustom = document.getElementById('endingCustomPrompt');
         const outCard = document.getElementById('studioOutputCard');
+        const savedListEl = document.getElementById('studioSavedList');
+        const savedCountEl = document.getElementById('studioSavedCount');
         if (!outCard || !selA) return;
 
         let activeTone = 'Dark & Gritty';
         let activeTwist = 'Villain Wins';
-        let lastPlainText = '';
+        let lastPitch = null;
+        let lastGenMeta = null;
+
+        function loadSaved() {
+          try {
+            const raw = localStorage.getItem(SAVED_KEY);
+            const arr = raw ? JSON.parse(raw) : [];
+            return Array.isArray(arr) ? arr : [];
+          } catch (_) { return []; }
+        }
+        function saveArchive(arr) {
+          try { localStorage.setItem(SAVED_KEY, JSON.stringify(arr.slice(0, 30))); } catch (_) {}
+        }
 
         function refreshStudioSelects() {
           const items = (state.vault || []).slice().sort((a, b) => (a.title || '').localeCompare(b.title || ''));
@@ -47618,6 +47650,123 @@ document.addEventListener('DOMContentLoaded', () => {
             if (items.length) {
               sel.value = items.some(x => x.id === prev) ? prev : items[Math.min(idx, items.length - 1)].id;
             }
+          });
+        }
+
+        function resolvePoster(item) {
+          if (!item) return '';
+          if (typeof getPosterUrl === 'function') return getPosterUrl(item.title, item.type || 'movie', item.poster || '');
+          return item.poster || '';
+        }
+
+        function renderOutputCard(pitchObj) {
+          if (!pitchObj) return;
+          lastPitch = pitchObj;
+          outCard.classList.remove('hidden');
+          const posters = (pitchObj.posters || []).filter(p => p && p.url);
+          let bannerHtml = '';
+          if (posters.length === 2) {
+            bannerHtml = `<div class="flex items-center justify-center gap-3 pb-3 border-b border-white/10">
+              <div class="text-center">
+                <img src="${posters[0].url}" class="w-20 h-28 sm:w-24 sm:h-36 rounded-2xl object-cover border border-purple-400/55 shadow-xl bg-zinc-900" alt="" onerror="this.style.display='none'" />
+                <div class="text-[9px] font-bold text-zinc-400 mt-1 max-w-[96px] truncate">${escHtml(posters[0].title)}</div>
+              </div>
+              <span class="font-cinema text-3xl text-cinema-gold">×</span>
+              <div class="text-center">
+                <img src="${posters[1].url}" class="w-20 h-28 sm:w-24 sm:h-36 rounded-2xl object-cover border border-cinema-red/55 shadow-xl bg-zinc-900" alt="" onerror="this.style.display='none'" />
+                <div class="text-[9px] font-bold text-zinc-400 mt-1 max-w-[96px] truncate">${escHtml(posters[1].title)}</div>
+              </div>
+            </div>`;
+          } else if (posters.length === 1) {
+            bannerHtml = `<div class="flex items-center gap-3 pb-3 border-b border-white/10">
+              <img src="${posters[0].url}" class="w-16 h-24 sm:w-20 sm:h-28 rounded-2xl object-cover border border-cinema-gold/55 shadow-xl bg-zinc-900 shrink-0" alt="" onerror="this.style.display='none'" />
+              <div class="min-w-0">
+                <div class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">${escHtml(pitchObj.mode === 'mashup' ? 'Crossover Pitch' : 'Alternate Ending')}</div>
+                <div class="font-cinema text-2xl sm:text-3xl text-white leading-tight truncate">${escHtml(posters[0].title)}</div>
+              </div>
+            </div>`;
+          }
+
+          const formatted = escHtml(pitchObj.text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
+            .replace(/\n/g, '<br/>');
+
+          outCard.innerHTML = `
+            ${bannerHtml}
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+              <div class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">${escHtml(pitchObj.heading)}</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" id="studioDiffTakeBtn" class="px-3 py-1 rounded-full bg-purple-600/25 hover:bg-purple-600/45 border border-purple-400/40 text-[10px] font-bold text-purple-200 transition">🔁 Different Take</button>
+                <button type="button" id="studioSaveBtn" class="px-3 py-1 rounded-full bg-cinema-gold/20 hover:bg-cinema-gold/35 border border-cinema-gold/50 text-[10px] font-bold text-cinema-gold transition">⭐ Save</button>
+                <button type="button" id="studioCopyBtn" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-zinc-200 transition">📋 Copy</button>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${formatted}</div>`;
+
+          document.getElementById('studioCopyBtn')?.addEventListener('click', () => {
+            navigator.clipboard?.writeText(pitchObj.text);
+            const b = document.getElementById('studioCopyBtn');
+            if (b) { b.textContent = '✓ Copied!'; setTimeout(() => { b.textContent = '📋 Copy'; }, 1500); }
+          });
+
+          document.getElementById('studioSaveBtn')?.addEventListener('click', () => {
+            const arr = loadSaved();
+            const dup = arr.some(x => x.heading === pitchObj.heading && x.text === pitchObj.text);
+            if (!dup) {
+              arr.unshift({ id: `sp_${Date.now()}`, ...pitchObj, savedAt: new Date().toLocaleDateString() });
+              saveArchive(arr);
+              renderSavedArchive();
+            }
+            const b = document.getElementById('studioSaveBtn');
+            if (b) { b.textContent = dup ? '✓ Already Saved' : '✓ Saved!'; setTimeout(() => { b.textContent = '⭐ Save'; }, 1600); }
+          });
+
+          document.getElementById('studioDiffTakeBtn')?.addEventListener('click', () => {
+            if (!lastGenMeta) return;
+            const freshPrompt = lastGenMeta.prompt + `
+
+IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and title than before (Variation #${Math.floor(Math.random() * 900 + 100)}).`;
+            runGeminiStudio(freshPrompt, lastGenMeta.heading, lastGenMeta.mode, lastGenMeta.posters, true);
+          });
+        }
+
+        function renderSavedArchive() {
+          if (!savedListEl) return;
+          const arr = loadSaved();
+          if (savedCountEl) savedCountEl.textContent = `(${arr.length})`;
+          if (!arr.length) {
+            savedListEl.innerHTML = `<div class="text-[11px] text-zinc-500 col-span-full">No saved pitches yet — hit <strong class="text-cinema-gold">⭐ Save</strong> on any crossover or ending to keep it here.</div>`;
+            return;
+          }
+          savedListEl.innerHTML = arr.map(sp => `
+            <div class="rounded-2xl p-3 bg-obsidian-950/90 border border-white/10 flex items-center gap-3">
+              ${sp.posters?.[0]?.url ? `<img src="${sp.posters[0].url}" class="w-10 h-14 rounded-lg object-cover shrink-0 bg-zinc-900" alt="" onerror="this.style.display='none'" />` : ''}
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-extrabold text-white truncate">${escHtml(sp.heading)}</div>
+                <div class="text-[10px] text-zinc-500">${escHtml(sp.mode === 'mashup' ? 'Crossover' : 'Alternate Ending')} • ${escHtml(sp.savedAt || '')}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-sp-open="${escHtml(sp.id)}" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-cinema-gold/25 text-[10px] font-bold text-zinc-200 transition">Open</button>
+                <button type="button" data-sp-del="${escHtml(sp.id)}" class="w-6 h-6 rounded-full bg-white/5 hover:bg-red-500/30 text-[10px] font-bold text-zinc-400 hover:text-red-300 transition">✕</button>
+              </div>
+            </div>`).join('');
+
+          savedListEl.querySelectorAll('[data-sp-open]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const found = loadSaved().find(x => x.id === btn.getAttribute('data-sp-open'));
+              if (found) {
+                lastGenMeta = null;
+                renderOutputCard(found);
+                outCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            });
+          });
+          savedListEl.querySelectorAll('[data-sp-del]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-sp-del');
+              saveArchive(loadSaved().filter(x => x.id !== id));
+              renderSavedArchive();
+            });
           });
         }
 
@@ -47664,13 +47813,14 @@ document.addEventListener('DOMContentLoaded', () => {
           selB.value = items[i2].id;
         });
 
-        async function runGeminiStudio(prompt, heading) {
+        async function runGeminiStudio(prompt, heading, mode, posters, isFreshTake) {
+          lastGenMeta = { prompt, heading, mode, posters };
           outCard.classList.remove('hidden');
           if (!state.geminiApiKey) {
             outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">🔑 Connect your free Gemini API key in Cinema AI settings first to unlock Crossover Mashups &amp; Alternate Endings.</div>`;
             return;
           }
-          outCard.innerHTML = `<div class="flex items-center gap-2 text-xs font-bold text-purple-300"><span class="animate-spin inline-block">✨</span> Writing ${escHtml(heading)}...</div>`;
+          outCard.innerHTML = `<div class="flex items-center gap-2 text-xs font-bold text-purple-300"><span class="animate-spin inline-block">✨</span> Writing ${escHtml(heading)}${isFreshTake ? ' (fresh take)' : ''}...</div>`;
           const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
           let reply = '', lastErr = '';
           for (const mdl of models) {
@@ -47680,7 +47830,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
                 body: JSON.stringify({
                   contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                  generationConfig: { temperature: 0.9, maxOutputTokens: 750 }
+                  generationConfig: { temperature: isFreshTake ? 1.0 : 0.9, maxOutputTokens: 750 }
                 })
               });
               const data = await res.json();
@@ -47693,21 +47843,7 @@ document.addEventListener('DOMContentLoaded', () => {
             outCard.innerHTML = `<div class="text-xs text-red-400 font-bold">Could not generate right now: ${escHtml(lastErr || 'Network error')}</div>`;
             return;
           }
-          lastPlainText = reply;
-          const formatted = escHtml(reply)
-            .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
-            .replace(/\n/g, '<br/>');
-          outCard.innerHTML = `
-            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
-              <div class="text-[10px] font-black uppercase tracking-[0.22em] text-cinema-gold">${escHtml(heading)}</div>
-              <button type="button" id="studioCopyBtn" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-zinc-200 transition">📋 Copy Pitch</button>
-            </div>
-            <div class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${formatted}</div>`;
-          document.getElementById('studioCopyBtn')?.addEventListener('click', () => {
-            navigator.clipboard?.writeText(lastPlainText);
-            const b = document.getElementById('studioCopyBtn');
-            if (b) { b.textContent = '✓ Copied!'; setTimeout(() => { b.textContent = '📋 Copy Pitch'; }, 1500); }
-          });
+          renderOutputCard({ heading, mode, posters, text: reply });
         }
 
         document.getElementById('mashupGenerateBtn')?.addEventListener('click', () => {
@@ -47719,18 +47855,43 @@ document.addEventListener('DOMContentLoaded', () => {
             outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Pick two different titles for a crossover!</div>`;
             return;
           }
-          const prompt = `Create a wild, cinematic crossover pitch combining "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) and "${b.title}" (${b.type || 'movie'}, ${b.year || ''}). Tone: ${activeTone}. Format with bold section labels:\n**Title:** (punchy theatrical title)\n**Tagline:** (1 killer poster line)\n**Logline:** (2 sentences)\n**Lead Dynamics:** (3 bullet lines pairing characters)\n**Cold Open Scene:** (short dramatic 4-6 sentence teaser scene). Keep total under 220 words.`;
-          runGeminiStudio(prompt, `${a.title} × ${b.title} (${activeTone})`);
+          const customNote = (mashupCustom?.value || '').trim();
+          const customLine = customNote ? `
+Custom user twist/requirement to weave in: "${customNote}"` : '';
+          const prompt = `Create a wild, cinematic crossover pitch combining "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) and "${b.title}" (${b.type || 'movie'}, ${b.year || ''}). Tone: ${activeTone}.${customLine}
+Format with bold section labels:
+**Title:** (punchy theatrical title)
+**Tagline:** (1 killer poster line)
+**Logline:** (2 sentences)
+**Lead Dynamics:** (3 bullet lines pairing characters)
+**Cold Open Scene:** (short dramatic 4-6 sentence teaser scene). Keep total under 230 words.`;
+          const posters = [
+            { title: a.title, url: resolvePoster(a) },
+            { title: b.title, url: resolvePoster(b) }
+          ];
+          const heading = `${a.title} × ${b.title} • ${customNote ? customNote.slice(0, 28) : activeTone}`;
+          runGeminiStudio(prompt, heading, 'mashup', posters, false);
         });
 
         document.getElementById('endingGenerateBtn')?.addEventListener('click', () => {
           const a = (state.vault || []).find(x => x.id === selEnd.value);
           if (!a) return;
-          const prompt = `Write a bold, cinematic alternate ending for "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) with this twist: ${activeTwist}. Format with bold section labels:\n**Alternate Ending Title:**\n**Turning Point:** (what changes)\n**Final Scene:** (vivid 5-7 sentence climax/ending shot)\n**Last Line of Dialogue:** (1 unforgettable line). Keep total under 210 words.`;
-          runGeminiStudio(prompt, `${a.title} • ${activeTwist}`);
+          const customNote = (endingCustom?.value || '').trim();
+          const customLine = customNote ? `
+Custom user twist/requirement to execute: "${customNote}"` : '';
+          const prompt = `Write a bold, cinematic alternate ending for "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) with this twist: ${activeTwist}.${customLine}
+Format with bold section labels:
+**Alternate Ending Title:**
+**Turning Point:** (what changes)
+**Final Scene:** (vivid 5-7 sentence climax/ending shot)
+**Last Line of Dialogue:** (1 unforgettable line). Keep total under 220 words.`;
+          const posters = [{ title: a.title, url: resolvePoster(a) }];
+          const heading = `${a.title} • ${customNote ? customNote.slice(0, 28) : activeTwist}`;
+          runGeminiStudio(prompt, heading, 'ending', posters, false);
         });
 
         refreshStudioSelects();
+        renderSavedArchive();
         window.__refreshStudioSelectsV152 = refreshStudioSelects;
       })();
 
