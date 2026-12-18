@@ -630,7 +630,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v162</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v163</div>
         </div>
       </button>
 
@@ -48193,29 +48193,50 @@ IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and tit
             return;
           }
           outCard.innerHTML = `<div class="flex items-center gap-2 text-xs font-bold text-purple-300"><span class="animate-spin inline-block">✨</span> Writing ${escHtml(heading)}${isFreshTake ? ' (fresh take)' : ''}...</div>`;
-          const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-          let reply = '', lastErr = '';
-          for (const mdl of models) {
-            try {
-              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
-                body: JSON.stringify({
-                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                  generationConfig: { temperature: isFreshTake ? 1.0 : 0.9, maxOutputTokens: activeLength === 'epic' ? 2800 : 800 }
-                })
-              });
-              const data = await res.json();
-              if (!res.ok) { lastErr = data?.error?.message || `HTTP ${res.status}`; continue; }
-              const txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-              if (txt) { reply = txt; break; }
-            } catch (e) { lastErr = e.message || String(e); }
+          const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+          let reply = '', lastErr = '', usedBackup = false;
+          const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+          for (let mi = 0; mi < models.length && !reply; mi++) {
+            const mdl = models[mi];
+            for (let attempt = 0; attempt < 2 && !reply; attempt++) {
+              try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
+                  body: JSON.stringify({
+                    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                    generationConfig: { temperature: isFreshTake ? 1.0 : 0.9, maxOutputTokens: activeLength === 'epic' ? 2800 : 800 }
+                  })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                  lastErr = data?.error?.message || `HTTP ${res.status}`;
+                  const busy = res.status === 503 || res.status === 429 || /high demand|overloaded|try again/i.test(lastErr);
+                  if (busy && attempt === 0) { await sleep(1000); continue; }
+                  break;
+                }
+                const txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+                if (txt) { reply = txt; usedBackup = mi >= 3; break; }
+                break;
+              } catch (e) {
+                lastErr = e.message || String(e);
+                if (attempt === 0) { await sleep(800); continue; }
+                break;
+              }
+            }
           }
           if (!reply) {
-            outCard.innerHTML = `<div class="text-xs text-red-400 font-bold">Could not generate right now: ${escHtml(lastErr || 'Network error')}</div>`;
+            outCard.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-red-400 font-bold">Could not generate right now: ${escHtml(lastErr || 'Network error')}</div>
+              <button type="button" id="studioRetryBtn" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-cinema-gold/25 border border-white/15 hover:border-cinema-gold/50 text-xs font-bold text-white transition shrink-0">↻ Retry</button>
+            </div>`;
+            document.getElementById('studioRetryBtn')?.addEventListener('click', () => {
+              runGeminiStudio(prompt, heading, mode, posters, isFreshTake);
+            });
             return;
           }
-          renderOutputCard({ heading, mode, posters, text: reply });
+          const finalHeading = usedBackup ? `${heading} • backup` : heading;
+          renderOutputCard({ heading: finalHeading, mode, posters, text: reply });
         }
 
         document.getElementById('mashupGenerateBtn')?.addEventListener('click', () => {
