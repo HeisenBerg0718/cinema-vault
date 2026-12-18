@@ -617,7 +617,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v157</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v158</div>
         </div>
       </button>
 
@@ -47518,7 +47518,11 @@ document.addEventListener('DOMContentLoaded', () => {
           highlightNodes.clear(); highlightEdges.clear();
           const byId = new Map(nodes.map(n => [n.id, n]));
           const a = byId.get(idA), b = byId.get(idB);
-          if (!a || !b) return;
+          if (!a || !b) {
+            outCard.classList.remove('hidden');
+            outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Pick a title for both <strong>Title A</strong> and <strong>Title B</strong> (from the Vault dropdown or TMDB search below).</div>`;
+            return;
+          }
           if (idA === idB) {
             pathBanner.classList.remove('hidden');
             pathBanner.innerHTML = `<div class="text-xs font-bold text-zinc-300">Pick two <span class="text-cinema-gold">different</span> titles to trace their connection.</div>`;
@@ -47809,6 +47813,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     inp.value = '';
                     box.classList.add('hidden');
                     box.innerHTML = '';
+                    const slotSel = slotKey === 'A' ? selA : (slotKey === 'B' ? selB : selEnd);
+                    if (slotSel) slotSel.value = '';
                     renderExtBadge(slotKey, badge);
                   });
                 });
@@ -47840,11 +47846,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function refreshStudioSelects() {
           const items = (state.vault || []).slice().sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-          const opts = items.map(it => `<option value="${escHtml(it.id)}">${escHtml(it.title)}${it.year ? ` (${it.year})` : ''}</option>`).join('');
+          const opts = `<option value="">— None (use TMDB search below) —</option>` + items.map(it => `<option value="${escHtml(it.id)}">${escHtml(it.title)}${it.year ? ` (${it.year})` : ''}</option>`).join('');
           [selA, selB, selEnd].forEach((sel, idx) => {
             const prev = sel.value;
             sel.innerHTML = opts;
-            if (items.length) {
+            if (prev === '') {
+              sel.value = '';
+            } else if (items.length) {
               sel.value = items.some(x => x.id === prev) ? prev : items[Math.min(idx, items.length - 1)].id;
             }
           });
@@ -48086,7 +48094,11 @@ Custom user twist/requirement to weave in: "${customNote}"` : '';
 
         document.getElementById('endingGenerateBtn')?.addEventListener('click', () => {
           const a = extPicks.E || (state.vault || []).find(x => x.id === selEnd.value);
-          if (!a) return;
+          if (!a) {
+            outCard.classList.remove('hidden');
+            outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Pick a target title from the Vault dropdown or TMDB search below.</div>`;
+            return;
+          }
           const customNote = (endingCustom?.value || '').trim();
           const customLine = customNote ? `
 Custom user twist/requirement to execute: "${customNote}"` : '';
