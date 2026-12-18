@@ -488,6 +488,30 @@
   }
   .passport-stamp-card:hover { transform: translateY(-2px); }
 
+
+    /* v152: Living Theater Mode */
+    @keyframes acKenBurnsA {
+      0%   { transform: scale(1.04) translate3d(-1.5%, -1%, 0); }
+      100% { transform: scale(1.16) translate3d(1.5%, 1%, 0); }
+    }
+    @keyframes acKenBurnsB {
+      0%   { transform: scale(1.14) translate3d(1.5%, -1%, 0); }
+      100% { transform: scale(1.04) translate3d(-1.5%, 1.2%, 0); }
+    }
+    .ac-kb-a { animation: acKenBurnsA 11s ease-in-out forwards; }
+    .ac-kb-b { animation: acKenBurnsB 11s ease-in-out forwards; }
+    .ac-theater-grain {
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
+      background-size: 3px 3px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    .ac-letterbox-bar {
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #livingTheaterOverlay.ac-lb-on .ac-letterbox-bar { height: 9vh; }
+    #livingTheaterOverlay:not(.ac-lb-on) .ac-letterbox-bar { height: 0vh; }
+    .ac-theater-fade { transition: opacity 1.1s ease; }
 </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -594,7 +618,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v150</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v152</div>
         </div>
       </button>
 
@@ -676,6 +700,10 @@
         <button id="openApiModalBtn" type="button" title="Connect free TMDB key for live HD posters & actor upcoming movies" class="h-8 px-2 sm:h-9 sm:px-2.5 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-cinema-gold/35 text-cinema-gold text-xs font-bold inline-flex items-center gap-1 transition shrink-0">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span id="tmdbStatusLabel" class="hidden sm:inline">TMDB</span>
+        </button>
+
+        <button id="openTheaterBtn" type="button" title="Living Theater Mode (Ambient Showcase)" class="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-obsidian-900 hover:bg-cinema-red/25 border border-cinema-gold/40 text-cinema-gold hover:text-white inline-flex items-center justify-center transition shrink-0">
+          <i data-lucide="tv" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
         </button>
 
         <button id="cycleThemeBtn" type="button" title="Switch Studio Cinema Theme (Crimson / Interstellar / Dune / Matrix)" class="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-white/10 text-cinema-gold hover:text-white inline-flex items-center justify-center transition shrink-0">
@@ -801,7 +829,6 @@
             <h2 class="font-cinema text-3xl text-white mt-0.5">Upcoming Hype Radar</h2>
           </div>
           <div class="flex items-center gap-2 flex-wrap">
-            <button id="openReleaseCalBtn" type="button" class="h-8 px-3.5 rounded-full bg-obsidian-900 hover:bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold inline-flex items-center gap-1.5 transition">📅 Live Calendar</button>
             <button id="toggleAddHypeBtn" type="button" class="h-8 px-3.5 rounded-full bg-obsidian-900 hover:bg-obsidian-800 border border-cinema-gold/40 text-cinema-gold text-xs font-bold inline-flex items-center gap-1.5 transition">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
             <span>Add Countdown</span>
@@ -1283,18 +1310,6 @@
         </div>
       </section>
 
-      <!-- Personal Cinema Timeline (1983 -> 2026) (v148) -->
-      <section class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">Your Eras</div>
-            <h3 class="font-cinema text-3xl text-white mt-0.5">Personal Cinema Timeline</h3>
-            <p class="text-xs text-zinc-400 mt-1">Every decade you've explored, crowned by your highest-rated masterpiece of each era.</p>
-          </div>
-          <span id="wrapTimelineSpanBadge" class="text-[11px] font-extrabold text-zinc-400 tabular-nums"></span>
-        </div>
-        <div id="wrapPersonalTimeline" class="space-y-4"></div>
-      </section>
 
       <!-- Universe Completion Badges -->
       <section class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-4">
@@ -1312,43 +1327,6 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <!-- Watch Showdown: Compare 2–4 Movies, TV Shows, or Anime -->
       <!-- Quick Arena & AI Discovery Jump Bar -->
-      <!-- Animated Movie-Night Wheel (v148) -->
-      <section id="movieWheelSection" class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-5">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-red">Group &amp; Solo Picker</div>
-            <h3 class="font-cinema text-3xl sm:text-4xl text-white mt-0.5">Movie-Night Wheel</h3>
-            <p class="text-xs text-zinc-400 mt-1">Pick a pool, spin the wheel, and let cinema destiny choose tonight's watch.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5" id="wheelSourcePills">
-            <button type="button" data-wheel-src="watchlist" class="wheel-src-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-red text-white border border-cinema-red/70 transition">Watchlist</button>
-            <button type="button" data-wheel-src="watching" class="wheel-src-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Watching</button>
-            <button type="button" data-wheel-src="top" class="wheel-src-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Top Rated (9+)</button>
-            <button type="button" data-wheel-src="watched" class="wheel-src-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Rewatch Pool</button>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
-          <div class="flex flex-col items-center gap-4">
-            <div class="relative w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] flex items-center justify-center">
-              <div class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[22px] border-t-cinema-gold drop-shadow-[0_4px_10px_rgba(245,197,24,0.8)]"></div>
-              <canvas id="movieWheelCanvas" width="340" height="340" class="w-full h-full rounded-full shadow-[0_0_50px_rgba(229,9,20,0.22)]"></canvas>
-              <button id="spinWheelCenterBtn" type="button" class="absolute w-16 h-16 rounded-full bg-gradient-to-br from-cinema-gold to-amber-500 hover:brightness-110 active:scale-95 text-black font-black text-xs uppercase tracking-wider shadow-[0_0_24px_rgba(245,197,24,0.6)] border-4 border-obsidian-950 transition">Spin</button>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="spinWheelBtn" type="button" class="h-10 px-6 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold transition">🎡 Spin Tonight's Pick</button>
-              <button id="shuffleWheelBtn" type="button" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-zinc-200 text-xs font-bold transition">↻ Shuffle 8</button>
-            </div>
-          </div>
-          <div id="wheelResultCard" class="rounded-3xl p-5 bg-obsidian-950/90 border border-white/10 min-h-[220px] flex items-center justify-center text-center">
-            <div class="space-y-2 max-w-xs">
-              <div class="text-3xl">🍿</div>
-              <div class="text-sm font-extrabold text-white">Ready to spin</div>
-              <div class="text-xs text-zinc-400">Hit <strong class="text-cinema-gold">Spin</strong> to pick tonight's watch from your selected Vault pool.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold mr-1">Arena &amp; AI Lab:</span>
         <a href="#watchCompareSection" class="px-3 py-1 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-zinc-200 transition">⚖️ Compare 2–4</a>
@@ -1939,6 +1917,44 @@
         </div>
       </section>
 
+      <!-- v152: Mode Switch (Floating Wall vs Six Degrees Star-Map) -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-1 p-1 rounded-full bg-obsidian-900 border border-white/10">
+          <button type="button" id="galaxyModeWallBtn" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cinema-red text-white transition">🌌 Floating Wall</button>
+          <button type="button" id="galaxyModeMapBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition">🕸️ Six Degrees Star-Map</button>
+        </div>
+        <div id="mvLegend" class="hidden flex flex-wrap items-center gap-3 text-[10px] font-bold text-zinc-400">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>Movie</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>Series</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Anime</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>Cartoon</span>
+        </div>
+      </div>
+
+      <!-- v152: Interactive Six Degrees Multiverse Engine -->
+      <section id="multiverseSection" class="hidden glass-panel rounded-3xl p-4 sm:p-5 border border-cinema-gold/35 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_auto] gap-2 items-center">
+          <select id="mvTitleA" aria-label="First title" class="h-10 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-cinema-gold"></select>
+          <span class="text-center text-xs font-black text-cinema-gold">⟷</span>
+          <select id="mvTitleB" aria-label="Second title" class="h-10 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-xs font-bold text-white focus:outline-none focus:border-cinema-gold"></select>
+          <button type="button" id="mvConnectBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-cinema-gold to-amber-500 hover:brightness-110 text-black text-xs font-black transition whitespace-nowrap">✨ Connect</button>
+          <button type="button" id="mvRandomBtn" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-zinc-200 text-xs font-bold transition whitespace-nowrap">🎲 Random Pair</button>
+        </div>
+
+        <div id="mvPathBanner" class="hidden rounded-2xl p-3.5 bg-obsidian-950/90 border border-cinema-gold/45 space-y-2"></div>
+
+        <div class="relative w-full h-[58vh] min-h-[420px] rounded-2xl overflow-hidden border border-white/10 bg-[#05050a]">
+          <canvas id="mvCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+          <div id="mvTooltip" class="hidden pointer-events-none fixed z-[95] px-3 py-2 rounded-xl bg-[#0b0b12]/95 border border-cinema-gold/50 shadow-2xl text-xs max-w-[240px]"></div>
+          <div class="absolute bottom-3 left-3 flex items-center gap-1.5">
+            <button type="button" id="mvZoomInBtn" class="w-8 h-8 rounded-full bg-black/70 hover:bg-white/15 border border-white/15 text-white text-sm font-black transition">+</button>
+            <button type="button" id="mvZoomOutBtn" class="w-8 h-8 rounded-full bg-black/70 hover:bg-white/15 border border-white/15 text-white text-sm font-black transition">−</button>
+            <button type="button" id="mvResetBtn" class="h-8 px-3 rounded-full bg-black/70 hover:bg-white/15 border border-white/15 text-zinc-200 text-[10px] font-bold transition">Reset View</button>
+          </div>
+          <div class="absolute bottom-3 right-3 text-[10px] font-bold text-zinc-500 bg-black/60 px-2.5 py-1 rounded-full border border-white/5 pointer-events-none">Drag to pan • Scroll to zoom • Click star to open</div>
+        </div>
+      </section>
+
       <section id="galaxyStage" class="relative w-full min-h-[76vh] rounded-3xl bg-obsidian-950/85 border border-white/10 overflow-hidden p-4"></section>
     </main>
   </div>
@@ -2221,6 +2237,56 @@
 
         <!-- Unverified AI Suggestions (clearly separated) -->
         <section id="aiDiscSuggestionsStage" class="space-y-3"></section>
+
+        <!-- v152: Cross-Universe Mashup & Alternate Ending Studio -->
+        <section id="mashupStudioSection" class="glass-panel rounded-3xl p-5 sm:p-7 border border-purple-400/35 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-purple-300">Gemini Creative Lab • Read-Only On Your Vault</div>
+              <h2 class="font-cinema text-3xl sm:text-4xl text-white tracking-wide mt-0.5">Mashup &amp; Alternate Ending Studio</h2>
+              <p class="text-xs text-zinc-400 mt-1">Collide any two titles into a theatrical crossover pitch, or rewrite the ending of any movie, show, or anime.</p>
+            </div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-obsidian-900 border border-white/10 shrink-0">
+              <button type="button" id="studioTabMashupBtn" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-purple-600 text-white transition">⚡ Crossover Mashup</button>
+              <button type="button" id="studioTabEndingBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition">🔄 Alternate Ending</button>
+            </div>
+          </div>
+
+          <div id="studioMashupControls" class="space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-2 items-center">
+              <select id="mashupTitleA" aria-label="First mashup title" class="h-11 px-3 rounded-2xl bg-obsidian-950 border border-purple-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-purple-400"></select>
+              <span class="text-center font-cinema text-2xl text-purple-300">×</span>
+              <select id="mashupTitleB" aria-label="Second mashup title" class="h-11 px-3 rounded-2xl bg-obsidian-950 border border-purple-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-purple-400"></select>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="mashupTonePills" class="flex flex-wrap gap-1.5">
+                <button type="button" data-studio-tone="Dark & Gritty" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-purple-600 text-white border border-purple-400/60 transition">Dark &amp; Gritty</button>
+                <button type="button" data-studio-tone="Blockbuster Epic" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Blockbuster Epic</button>
+                <button type="button" data-studio-tone="Mind-Bending" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Mind-Bending</button>
+                <button type="button" data-studio-tone="Comedy Chaos" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Comedy Chaos</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="mashupSurpriseBtn" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition">🎲 Surprise Pair</button>
+                <button type="button" id="mashupGenerateBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-purple-600 to-cinema-red hover:brightness-110 text-white text-xs font-black transition shadow-lg shadow-purple-700/25">✨ Generate Crossover</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="studioEndingControls" class="hidden space-y-3">
+            <select id="endingTitleSelect" aria-label="Title for alternate ending" class="w-full h-11 px-3 rounded-2xl bg-obsidian-950 border border-amber-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-cinema-gold"></select>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="endingTwistPills" class="flex flex-wrap gap-1.5">
+                <button type="button" data-studio-twist="Villain Wins" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black border border-cinema-gold/70 transition">Villain Wins</button>
+                <button type="button" data-studio-twist="Heartbreaking Twist" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Heartbreaking Twist</button>
+                <button type="button" data-studio-twist="Shocking Cliffhanger" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Shocking Cliffhanger</button>
+                <button type="button" data-studio-twist="Perfect Happy Ending" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Happy Ending</button>
+              </div>
+              <button type="button" id="endingGenerateBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-cinema-gold to-amber-500 hover:brightness-110 text-black text-xs font-black transition">🎬 Rewrite Ending</button>
+            </div>
+          </div>
+
+          <div id="studioOutputCard" class="hidden rounded-3xl p-5 bg-[#080810] border border-purple-400/40 space-y-3"></div>
+        </section>
       </main>
     </div>
 
@@ -3100,19 +3166,41 @@
     </div>
   </div>
 
-  <!-- LIVE RELEASE CALENDAR MODAL (v148) -->
-  <div id="releaseCalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="glass-panel rounded-3xl w-full max-w-4xl p-5 sm:p-6 border border-white/15 max-h-[88vh] flex flex-col gap-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-sky-400">Live TMDB Tracker</div>
-          <h3 class="font-cinema text-3xl sm:text-4xl text-white leading-none mt-0.5">Release Calendar</h3>
-          <p class="text-xs text-zinc-400 mt-1">Upcoming movies &amp; returning seasons tied to your Hype Radar, Watching, and Watchlist.</p>
+
+  <!-- v152: LIVING THEATER MODE FULL-SCREEN OVERLAY -->
+  <div id="livingTheaterOverlay" class="fixed inset-0 z-[120] hidden bg-black overflow-hidden select-none ac-lb-on">
+    <div id="theaterAmbientGlow" class="absolute inset-0 opacity-65 transition-all duration-1000" style="background: radial-gradient(circle at 30% 40%, rgba(229,9,20,0.45), transparent 60%), radial-gradient(circle at 75% 65%, rgba(245,197,24,0.28), transparent 60%);"></div>
+    <img id="theaterImgA" src="" alt="" class="ac-theater-fade absolute inset-0 w-full h-full object-cover opacity-0" />
+    <img id="theaterImgB" src="" alt="" class="ac-theater-fade absolute inset-0 w-full h-full object-cover opacity-0" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/55 pointer-events-none"></div>
+    <div class="absolute inset-0 ac-theater-grain"></div>
+    <div class="ac-letterbox-bar absolute top-0 left-0 right-0 bg-black z-10 pointer-events-none"></div>
+    <div class="ac-letterbox-bar absolute bottom-0 left-0 right-0 bg-black z-10 pointer-events-none"></div>
+
+    <div class="absolute top-[11vh] right-6 z-20 flex items-center gap-2">
+      <span id="theaterCounter" class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-bold text-zinc-200 tabular-nums">1 / 1</span>
+      <button type="button" id="theaterCloseBtn" class="h-9 px-4 rounded-full bg-black/65 hover:bg-cinema-red backdrop-blur-md border border-white/20 text-white text-xs font-extrabold transition">✕ Exit</button>
+    </div>
+
+    <div id="theaterCredits" class="absolute bottom-[11vh] left-6 right-6 z-20 flex flex-col lg:flex-row lg:items-end justify-between gap-5 transition-opacity duration-700">
+      <div class="max-w-2xl space-y-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="theaterTypeBadge" class="px-2.5 py-0.5 rounded-full bg-cinema-red text-white text-[10px] font-black uppercase tracking-[0.2em]">Movie</span>
+          <span id="theaterYearBadge" class="text-xs font-bold text-zinc-300 tabular-nums"></span>
+          <span id="theaterRatingBadge" class="px-2 py-0.5 rounded-full bg-cinema-gold text-black text-[11px] font-black tabular-nums"></span>
         </div>
-        <button id="closeReleaseCalBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-black shrink-0 transition">✕</button>
+        <h2 id="theaterTitle" class="font-cinema text-5xl sm:text-7xl text-white leading-[0.95] drop-shadow-[0_6px_30px_rgba(0,0,0,0.9)]"></h2>
+        <div id="theaterMeta" class="text-xs sm:text-sm font-semibold text-zinc-300 drop-shadow"></div>
+        <p id="theaterQuote" class="text-xs sm:text-sm italic text-cinema-gold/90 max-w-xl drop-shadow hidden"></p>
       </div>
-      <div id="releaseCalStatus" class="text-[11px] font-bold text-cinema-gold hidden"></div>
-      <div id="releaseCalBody" class="overflow-y-auto space-y-5 pr-1"></div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button type="button" id="theaterPrevBtn" class="h-10 w-10 rounded-full bg-black/60 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-sm font-black transition" title="Previous (←)">‹</button>
+        <button type="button" id="theaterPlayPauseBtn" class="h-10 px-4 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-black transition" title="Pause / Resume (Space)">⏸ Pause</button>
+        <button type="button" id="theaterNextBtn" class="h-10 w-10 rounded-full bg-black/60 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-sm font-black transition" title="Next (→)">›</button>
+        <button type="button" id="theaterShuffleBtn" class="h-10 px-3.5 rounded-full bg-black/60 hover:bg-white/20 backdrop-blur-md border border-white/20 text-zinc-200 text-xs font-bold transition">↻ Shuffle</button>
+        <button type="button" id="theaterLetterboxBtn" class="h-10 px-3.5 rounded-full bg-black/60 hover:bg-white/20 backdrop-blur-md border border-white/20 text-zinc-200 text-xs font-bold transition">▭ Bars</button>
+        <button type="button" id="theaterOpenDetailBtn" class="h-10 px-3.5 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-md border border-white/20 text-white text-xs font-bold transition">Details</button>
+      </div>
     </div>
   </div>
 
@@ -38107,17 +38195,17 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         if (state.activeView === 'vault') { renderHero(); renderNextUpStrip(); renderCollectionsShelf(); renderVaultView(); }
         else if (state.activeView === 'dna') { renderTasteDnaView(); renderLiveTrendingFeed(); }
         else if (state.activeView === 'actors') { renderSharedCastWeb(); renderActorsView(); }
-        else if (state.activeView === 'wrapped') { renderWrappedView(); if (window.__renderPersonalTimelineV150) window.__renderPersonalTimelineV150(); }
-        else if (state.activeView === 'arena') { if (window.__loadWheelPoolV150) window.__loadWheelPoolV150(false); renderArenaView(); renderArcadeStage(); }
+        else if (state.activeView === 'wrapped') renderWrappedView();
+        else if (state.activeView === 'arena') { renderArenaView(); renderArcadeStage(); }
         else if (state.activeView === 'universes') renderUniversesView();
         else if (state.activeView === 'characters') renderCharactersView();
         else if (state.activeView === 'music') renderMusicView();
-        else if (state.activeView === 'galaxy') renderGalaxyView();
+        else if (state.activeView === 'galaxy') { renderGalaxyView(); if (window.__refreshMultiverseV152) window.__refreshMultiverseV152(); }
         else if (state.activeView === 'quotes') renderQuotesPage();
         else if (state.activeView === 'timelines') renderTimelinesView();
         else if (state.activeView === 'wiki') renderWikiView();
         else if (state.activeView === 'search') renderUniversalSearchView();
-        else if (state.activeView === 'ai-discover') renderAiDiscoveryView();
+        else if (state.activeView === 'ai-discover') { renderAiDiscoveryView(); if (window.__refreshStudioSelectsV152) window.__refreshStudioSelectsV152(); }
         else if (state.activeView === 'relations') renderRelationsView();
         else if (state.activeView === 'passport') renderPassportView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
@@ -47114,324 +47202,677 @@ document.addEventListener('DOMContentLoaded', () => {
         hydrateLivePosters();
       });
 
-      // ==================== v150: LIVE RELEASE CALENDAR, PERSONAL TIMELINE & MOVIE-NIGHT WHEEL (IN-SCOPE) ====================
-        // ---- #3: Live Release Calendar ----
-        const openCalBtn = document.getElementById('openReleaseCalBtn');
-        const closeCalBtn = document.getElementById('closeReleaseCalBtn');
-        const calModal = document.getElementById('releaseCalModal');
-        const calBody = document.getElementById('releaseCalBody');
-        const calStatus = document.getElementById('releaseCalStatus');
-      
-        async function renderReleaseCalendar() {
-          if (!calBody) return;
-          calBody.innerHTML = '';
-          if (calStatus) { calStatus.classList.remove('hidden'); calStatus.textContent = 'Checking live TMDB dates...'; }
-      
-          const entries = [];
-          const seen = new Set();
-          const pushEntry = (title, type, dateHint, sourceLabel, tmdbId) => {
-            const k = (title || '').trim().toLowerCase();
-            if (!k || seen.has(k)) return;
-            seen.add(k);
-            entries.push({ title: title.trim(), type: type || 'series', dateStr: dateHint || '', sourceLabel, tmdbId: tmdbId || null, note: '' });
-          };
-      
-          (state.hypeRadar || []).forEach(h => pushEntry(h.title, h.type || 'movie', h.date || h.releaseDate || '', 'Hype Radar', h.tmdbId));
-          (state.vault || []).filter(v => v.status === 'watching' || v.status === 'watchlist').forEach(v => pushEntry(v.title, v.type || 'series', '', v.status === 'watching' ? 'Watching' : 'Watchlist', v.tmdbId));
-      
-          const key = (state.tmdbKey || '').trim();
-          if (key) {
-            await Promise.all(entries.slice(0, 14).map(async item => {
-              try {
-                const isMov = item.type === 'movie';
-                let tid = item.tmdbId;
-                if (!tid) {
-                  const sRes = await fetch(`https://api.themoviedb.org/3/search/${isMov ? 'movie' : 'tv'}?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(item.title)}`);
-                  if (sRes.ok) {
-                    const sData = await sRes.json();
-                    tid = sData.results?.[0]?.id || null;
-                    if (tid) item.tmdbId = tid;
+      // ==================== v152: SIX DEGREES MULTIVERSE, MASHUP STUDIO & LIVING THEATER MODE (IN-SCOPE, READ-ONLY) ====================
+
+      // ---- #1: Six Degrees Multiverse Star-Map (in Discover -> Cinema Galaxy) ----
+      (function initMultiverseV152() {
+        const wallBtn = document.getElementById('galaxyModeWallBtn');
+        const mapBtn = document.getElementById('galaxyModeMapBtn');
+        const galaxyStage = document.getElementById('galaxyStage');
+        const mvSection = document.getElementById('multiverseSection');
+        const mvLegend = document.getElementById('mvLegend');
+        const canvas = document.getElementById('mvCanvas');
+        const tooltip = document.getElementById('mvTooltip');
+        const selA = document.getElementById('mvTitleA');
+        const selB = document.getElementById('mvTitleB');
+        const pathBanner = document.getElementById('mvPathBanner');
+        if (!canvas || !mvSection) return;
+
+        let mvActive = false;
+        let nodes = [];
+        let edges = [];
+        let adj = new Map();
+        let highlightNodes = new Set();
+        let highlightEdges = new Set();
+        let hoveredNode = null;
+        let camX = 0, camY = 0, camZ = 1;
+        let dragging = false, moved = false, dragX = 0, dragY = 0;
+        let rafId = null;
+        let pulsePhase = 0;
+
+        const TYPE_COLOR = { movie: '#ef4444', series: '#38bdf8', anime: '#f5c518', cartoon: '#a855f7' };
+        const normTokens = (val) => {
+          if (!val) return [];
+          const arr = Array.isArray(val) ? val : String(val).split(/[,/|;&]+/);
+          return arr.map(s => String(s).trim()).filter(s => s.length >= 2);
+        };
+
+        function populateSelects() {
+          const items = (state.vault || []).slice().sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+          const opts = items.map(it => `<option value="${escHtml(it.id)}">${escHtml(it.title)}${it.year ? ` (${it.year})` : ''}</option>`).join('');
+          const prevA = selA.value, prevB = selB.value;
+          selA.innerHTML = opts;
+          selB.innerHTML = opts;
+          if (items.length >= 2) {
+            selA.value = items.some(x => x.id === prevA) ? prevA : items[0].id;
+            selB.value = items.some(x => x.id === prevB) ? prevB : items[Math.min(1, items.length - 1)].id;
+          }
+        }
+
+        function buildGraph() {
+          const items = (state.vault || []).slice();
+          nodes = items.map((it, i) => {
+            const angle = (i / Math.max(1, items.length)) * Math.PI * 2;
+            const ring = 140 + (i % 4) * 75 + Math.random() * 40;
+            return {
+              id: it.id,
+              item: it,
+              title: it.title || 'Untitled',
+              type: (it.type || 'movie').toLowerCase(),
+              rating: Number(it.rating) || 7,
+              year: it.year || '',
+              x: Math.cos(angle) * ring,
+              y: Math.sin(angle) * ring,
+              vx: 0, vy: 0,
+              r: Math.max(5.5, Math.min(14, (Number(it.rating) || 7) * 1.15)),
+              directors: new Set(normTokens(it.director).map(s => s.toLowerCase())),
+              cast: new Set(normTokens(it.cast).map(s => s.toLowerCase())),
+              genres: new Set(normTokens(it.genres || it.genre).map(s => s.toLowerCase())),
+              dirDisplay: normTokens(it.director),
+              castDisplay: normTokens(it.cast),
+              genreDisplay: normTokens(it.genres || it.genre),
+              deg: 0
+            };
+          });
+
+          edges = [];
+          adj = new Map();
+          nodes.forEach(n => adj.set(n.id, []));
+
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const a = nodes[i], b = nodes[j];
+              let reason = '', weight = 0;
+              for (const d of a.directors) {
+                if (b.directors.has(d)) {
+                  const pretty = a.dirDisplay.find(x => x.toLowerCase() === d) || d;
+                  reason = `Director: ${pretty}`; weight = 3; break;
+                }
+              }
+              if (!reason) {
+                for (const c of a.cast) {
+                  if (b.cast.has(c)) {
+                    const pretty = a.castDisplay.find(x => x.toLowerCase() === c) || c;
+                    reason = `Cast: ${pretty}`; weight = 2; break;
                   }
                 }
-                if (!tid) return;
-                const dRes = await fetch(`https://api.themoviedb.org/3/${isMov ? 'movie' : 'tv'}/${tid}?api_key=${encodeURIComponent(key)}`);
-                if (!dRes.ok) return;
-                const d = await dRes.json();
-                if (isMov && d.release_date) {
-                  item.dateStr = d.release_date;
-                } else if (!isMov) {
-                  if (d.next_episode_to_air?.air_date) {
-                    item.dateStr = d.next_episode_to_air.air_date;
-                    item.note = `S${d.next_episode_to_air.season_number}·E${d.next_episode_to_air.episode_number}`;
-                  } else if (d.status) {
-                    item.note = d.status;
-                  }
+              }
+              if (!reason && a.deg < 3 && b.deg < 3) {
+                const sharedG = [...a.genres].filter(g => b.genres.has(g));
+                if (sharedG.length >= 2 || (sharedG.length === 1 && a.type === b.type && a.deg < 1)) {
+                  const pretty = a.genreDisplay.find(x => x.toLowerCase() === sharedG[0]) || sharedG[0];
+                  reason = `Genre: ${pretty}`; weight = 1;
                 }
-                if (d.poster_path) item.poster = `https://image.tmdb.org/t/p/w154${d.poster_path}`;
-              } catch (_) {}
-            }));
-          }
-      
-          if (calStatus) calStatus.classList.add('hidden');
-          const now = new Date(); now.setHours(0, 0, 0, 0);
-          const dated = [], tba = [];
-          entries.forEach(it => {
-            if (it.dateStr && !isNaN(new Date(it.dateStr).getTime())) {
-              const dt = new Date(it.dateStr); dt.setHours(0, 0, 0, 0);
-              it.diffDays = Math.round((dt - now) / 86400000);
-              dated.push(it);
-            } else {
-              tba.push(it);
-            }
-          });
-          dated.sort((a, b) => a.diffDays - b.diffDays);
-      
-          const renderGroup = (heading, colorCls, arr) => {
-            if (!arr.length) return '';
-            return `<div class="space-y-2.5">
-              <div class="text-[10px] font-extrabold uppercase tracking-[0.2em] ${colorCls}">${heading} (${arr.length})</div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                ${arr.map(it => {
-                  const badge = it.dateStr
-                    ? (it.diffDays > 0 ? `In ${it.diffDays} days` : (it.diffDays === 0 ? 'Today!' : `Released ${it.dateStr}`))
-                    : (it.note || 'Date TBA');
-                  const bCls = it.diffDays > 0 && it.diffDays <= 60 ? 'bg-emerald-500/20 text-emerald-300' : (it.diffDays === 0 ? 'bg-cinema-gold text-black' : 'bg-white/10 text-zinc-300');
-                  return `<div class="rounded-2xl p-3 bg-obsidian-950/90 border border-white/10 flex items-center gap-3">
-                    ${it.poster ? `<img src="${it.poster}" class="w-11 h-16 rounded-lg object-cover shrink-0 bg-zinc-900" alt="" />` : `<div class="w-11 h-16 rounded-lg bg-zinc-900 shrink-0 flex items-center justify-center text-xs text-zinc-500">📅</div>`}
-                    <div class="min-w-0 flex-1">
-                      <div class="text-xs font-extrabold text-white truncate">${escHtml(it.title)}</div>
-                      <div class="text-[10px] text-zinc-400 mt-0.5 flex items-center gap-1.5 flex-wrap">
-                        <span class="px-1.5 py-0.5 rounded ${bCls} font-extrabold">${escHtml(badge)}</span>
-                        <span class="px-1.5 py-0.5 rounded bg-white/5 text-zinc-400 font-bold">${escHtml(it.sourceLabel)}</span>
-                        ${it.note && it.dateStr ? `<span class="text-sky-300 font-bold">${escHtml(it.note)}</span>` : ''}
-                      </div>
-                    </div>
-                  </div>`;
-                }).join('')}
-              </div>
-            </div>`;
-          };
-      
-          const upcoming = dated.filter(x => x.diffDays >= 0);
-          const recent = dated.filter(x => x.diffDays < 0);
-          calBody.innerHTML = (
-            renderGroup('Upcoming & Countdown', 'text-emerald-400', upcoming) +
-            renderGroup('Recently Released / Returning', 'text-cinema-gold', recent.slice(-8).reverse()) +
-            renderGroup('Waiting for Date / TBA', 'text-zinc-400', tba)
-          ) || '<div class="text-xs text-zinc-400 py-8 text-center">No tracked releases yet. Add titles to Hype Radar or Watchlist!</div>';
-        }
-      
-        openCalBtn?.addEventListener('click', () => {
-          calModal?.classList.remove('hidden');
-          calModal?.classList.add('flex');
-          renderReleaseCalendar();
-        });
-        closeCalBtn?.addEventListener('click', () => { calModal?.classList.add('hidden'); calModal?.classList.remove('flex'); });
-        calModal?.addEventListener('click', e => { if (e.target === calModal) { calModal.classList.add('hidden'); calModal.classList.remove('flex'); } });
-      
-        // ---- #4: Personal Cinema Timeline (in Wrapped) ----
-        const origRenderWrapped = window.renderWrappedView || (typeof renderWrappedView === 'function' ? renderWrappedView : null);
-        function renderPersonalTimeline() {
-          const tlEl = document.getElementById('wrapPersonalTimeline');
-          const spanEl = document.getElementById('wrapTimelineSpanBadge');
-          if (!tlEl) return;
-          const watched = (state.vault || []).filter(v => v.status === 'watched' && Number(v.year) >= 1920);
-          if (!watched.length) { tlEl.innerHTML = '<div class="text-xs text-zinc-500">Watch dated titles to unlock your timeline.</div>'; return; }
-          const years = watched.map(v => Number(v.year));
-          if (spanEl) spanEl.textContent = `${Math.min(...years)} → ${Math.max(...years)} • ${watched.length} titles`;
-          const byDec = {};
-          watched.forEach(v => {
-            const dec = Math.floor(Number(v.year) / 10) * 10;
-            if (!byDec[dec]) byDec[dec] = [];
-            byDec[dec].push(v);
-          });
-          const decKeys = Object.keys(byDec).map(Number).sort((a, b) => b - a);
-          tlEl.innerHTML = decKeys.map(dec => {
-            const list = byDec[dec].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
-            const crown = list[0];
-            const hrs = list.reduce((acc, x) => acc + (typeof getItemWatchedHours === 'function' ? getItemWatchedHours(x) : (Number(x.runtimeHrs) || 0)), 0);
-            const poster = typeof getPosterUrl === 'function' ? getPosterUrl(crown.title, crown.type || 'movie', crown.poster || '') : '';
-            return `<div class="relative pl-5 border-l-2 border-cinema-gold/40 space-y-2">
-              <div class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-cinema-gold shadow-[0_0_12px_rgba(245,197,24,0.8)]"></div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="font-cinema text-2xl text-white">${dec}s</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-zinc-300 tabular-nums">${list.length} titles</span>
-                  <span class="px-2 py-0.5 rounded-full bg-cinema-gold/15 text-[10px] font-extrabold text-cinema-gold tabular-nums">${hrs.toFixed(1)} hrs</span>
-                </div>
-                <span class="text-[10px] font-bold text-zinc-400">👑 Crown: <strong class="text-white">${escHtml(crown.title)}</strong>${crown.rating ? ` (★ ${crown.rating})` : ''}</span>
-              </div>
-              <div class="flex items-center gap-2 overflow-x-auto pb-1">
-                ${poster ? `<img src="${poster}" data-poster-title="${escHtml(crown.title)}" class="w-10 h-14 rounded-lg object-cover shrink-0 border border-cinema-gold/60 bg-zinc-900" alt="" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />` : ''}
-                ${list.map(it => `<button type="button" data-tl-open="${escHtml(it.id)}" class="shrink-0 px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/10 hover:border-cinema-gold/45 text-[10px] font-bold text-zinc-200 transition">${escHtml(it.title)} <span class="text-zinc-500">(${it.year})</span></button>`).join('')}
-              </div>
-            </div>`;
-          }).join('');
-          tlEl.querySelectorAll('[data-tl-open]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const id = btn.getAttribute('data-tl-open');
-              if (id && typeof openDetailModal === 'function') openDetailModal(id);
-            });
-          });
-        }
-        if (origRenderWrapped) {
-          window.renderWrappedView = function () {
-            origRenderWrapped();
-            renderPersonalTimeline();
-          };
-        }
-        // Hook into Wrapped button click too in case direct call bypasses window reference
-        document.addEventListener('click', e => {
-          if (e.target.closest('[data-view="wrapped"]') || e.target.closest('[data-nav="wrapped"]')) {
-            setTimeout(renderPersonalTimeline, 60);
-          }
-        });
-        setTimeout(() => { if (state.activeView === 'wrapped') renderPersonalTimeline(); }, 250);
-      
-        // ---- #5: Animated Movie-Night Wheel (in Arena) ----
-        const wheelCanvas = document.getElementById('movieWheelCanvas');
-        const wheelResult = document.getElementById('wheelResultCard');
-        let wheelSource = 'watchlist';
-        let wheelItems = [];
-        let wheelAngle = 0;
-        let wheelSpinning = false;
-        const WHEEL_COLORS = ['#e50914', '#181822', '#b91c1c', '#232333', '#f5c518', '#15151f', '#dc2626', '#262636'];
-      
-        function playWheelTone(freq, dur, vol) {
-          try {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return;
-            if (!window._wheelAudioCtx) window._wheelAudioCtx = new AC();
-            const ctx = window._wheelAudioCtx;
-            const o = ctx.createOscillator(), g = ctx.createGain();
-            o.type = 'triangle'; o.frequency.value = freq;
-            g.gain.setValueAtTime(vol || 0.05, ctx.currentTime);
-            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (dur || 0.05));
-            o.connect(g); g.connect(ctx.destination);
-            o.start(); o.stop(ctx.currentTime + (dur || 0.05));
-          } catch (_) {}
-        }
-      
-        function loadWheelPool(shuffle) {
-          const all = state.vault || [];
-          let pool = [];
-          if (wheelSource === 'watchlist') pool = all.filter(v => v.status === 'watchlist');
-          else if (wheelSource === 'watching') pool = all.filter(v => v.status === 'watching');
-          else if (wheelSource === 'top') pool = all.filter(v => v.status === 'watched' && Number(v.rating) >= 9);
-          else pool = all.filter(v => v.status === 'watched');
-          if (!pool.length) pool = all.slice(0, 8);
-          if (shuffle) pool = pool.slice().sort(() => Math.random() - 0.5);
-          wheelItems = pool.slice(0, 8);
-          drawWheel();
-        }
-      
-        function drawWheel() {
-          if (!wheelCanvas) return;
-          const ctx = wheelCanvas.getContext('2d');
-          const W = wheelCanvas.width, H = wheelCanvas.height, R = W / 2 - 4, cx = W / 2, cy = H / 2;
-          ctx.clearRect(0, 0, W, H);
-          if (!wheelItems.length) return;
-          const slice = (Math.PI * 2) / wheelItems.length;
-          wheelItems.forEach((item, i) => {
-            const start = wheelAngle + i * slice;
-            const end = start + slice;
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.arc(cx, cy, R, start, end);
-            ctx.closePath();
-            ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-      
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(start + slice / 2);
-            ctx.textAlign = 'right';
-            ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length] === '#f5c518' ? '#09090d' : '#ffffff';
-            ctx.font = 'bold 12px Inter, system-ui, sans-serif';
-            const label = (item.title || '').length > 16 ? (item.title || '').slice(0, 15) + '…' : (item.title || '');
-            ctx.fillText(label, R - 14, 4);
-            ctx.restore();
-          });
-        }
-      
-        function spinWheel() {
-          if (wheelSpinning || !wheelItems.length) return;
-          wheelSpinning = true;
-          const startAngle = wheelAngle;
-          const spinAmount = (Math.PI * 2) * (5 + Math.random() * 3) + Math.random() * Math.PI * 2;
-          const dur = 3600;
-          const t0 = performance.now();
-          let lastIdx = -1;
-          const slice = (Math.PI * 2) / wheelItems.length;
-      
-          const frame = (now) => {
-            const p = Math.min(1, (now - t0) / dur);
-            const eased = 1 - Math.pow(1 - p, 3.2);
-            wheelAngle = startAngle + spinAmount * eased;
-            drawWheel();
-            const pointerAngle = (-Math.PI / 2 - wheelAngle) % (Math.PI * 2);
-            const norm = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
-            const idx = Math.floor(norm / slice) % wheelItems.length;
-            if (idx !== lastIdx) { lastIdx = idx; playWheelTone(520 + (p * 120), 0.04, 0.03); }
-            if (p < 1) {
-              requestAnimationFrame(frame);
-            } else {
-              wheelSpinning = false;
-              const winner = wheelItems[idx];
-              playWheelTone(660, 0.14, 0.06);
-              setTimeout(() => playWheelTone(880, 0.25, 0.06), 110);
-              if (wheelResult && winner) {
-                const poster = typeof getPosterUrl === 'function' ? getPosterUrl(winner.title, winner.type || 'movie', winner.poster || '') : '';
-                wheelResult.innerHTML = `<div class="flex flex-col sm:flex-row items-center gap-4 text-left w-full">
-                  ${poster ? `<img src="${poster}" class="w-24 h-36 rounded-2xl object-cover shrink-0 shadow-xl border border-cinema-gold/50 bg-zinc-900" alt="" />` : ''}
-                  <div class="min-w-0 flex-1 space-y-2">
-                    <div class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">🎉 Tonight's Winner</div>
-                    <div class="font-cinema text-3xl text-white leading-none">${escHtml(winner.title)}</div>
-                    <div class="text-xs text-zinc-400 font-semibold">${escHtml((winner.type || '').toUpperCase())}${winner.year ? ` • ${winner.year}` : ''}${winner.rating ? ` • ★ ${winner.rating}` : ''}</div>
-                    <div class="flex flex-wrap gap-2 pt-1">
-                      <button type="button" id="wheelOpenWinnerBtn" class="px-4 py-1.5 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold transition">Open Details</button>
-                      <button type="button" id="wheelRespinBtn" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 text-xs font-bold transition">Remove &amp; Re-spin</button>
-                    </div>
-                  </div>
-                </div>`;
-                document.getElementById('wheelOpenWinnerBtn')?.addEventListener('click', () => {
-                  if (typeof openDetailModal === 'function') openDetailModal(winner.id);
-                });
-                document.getElementById('wheelRespinBtn')?.addEventListener('click', () => {
-                  wheelItems = wheelItems.filter(x => x.id !== winner.id);
-                  drawWheel();
-                  if (wheelItems.length) spinWheel();
-                  else loadWheelPool(true);
-                });
+              }
+              if (reason) {
+                const eKey = `${a.id}__${b.id}`;
+                edges.push({ key: eKey, a, b, reason, weight });
+                adj.get(a.id).push({ to: b.id, reason, key: eKey });
+                adj.get(b.id).push({ to: a.id, reason, key: eKey });
+                a.deg++; b.deg++;
               }
             }
-          };
-          requestAnimationFrame(frame);
-        }
-      
-        document.getElementById('spinWheelBtn')?.addEventListener('click', spinWheel);
-        document.getElementById('spinWheelCenterBtn')?.addEventListener('click', spinWheel);
-        document.getElementById('shuffleWheelBtn')?.addEventListener('click', () => loadWheelPool(true));
-        document.querySelectorAll('#wheelSourcePills [data-wheel-src]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            wheelSource = btn.getAttribute('data-wheel-src') || 'watchlist';
-            document.querySelectorAll('#wheelSourcePills [data-wheel-src]').forEach(b => {
-              b.className = b === btn
-                ? 'wheel-src-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-red text-white border border-cinema-red/70 transition'
-                : 'wheel-src-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
+          }
+
+          for (let step = 0; step < 80; step++) {
+            for (let i = 0; i < nodes.length; i++) {
+              for (let j = i + 1; j < nodes.length; j++) {
+                const a = nodes[i], b = nodes[j];
+                let dx = b.x - a.x, dy = b.y - a.y;
+                let d2 = dx * dx + dy * dy + 25;
+                let f = 2200 / d2;
+                let d = Math.sqrt(d2);
+                a.vx -= (dx / d) * f; a.vy -= (dy / d) * f;
+                b.vx += (dx / d) * f; b.vy += (dy / d) * f;
+              }
+            }
+            edges.forEach(e => {
+              const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
+              const d = Math.sqrt(dx * dx + dy * dy) || 1;
+              const target = e.weight >= 3 ? 85 : (e.weight === 2 ? 120 : 175);
+              const f = (d - target) * 0.03;
+              e.a.vx += (dx / d) * f; e.a.vy += (dy / d) * f;
+              e.b.vx -= (dx / d) * f; e.b.vy -= (dy / d) * f;
             });
-            loadWheelPool(true);
+            nodes.forEach(n => {
+              n.vx -= n.x * 0.008;
+              n.vy -= n.y * 0.008;
+              n.vx *= 0.82; n.vy *= 0.82;
+              n.x += n.vx; n.y += n.vy;
+            });
+          }
+          populateSelects();
+        }
+
+        function resizeCanvas() {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function worldToScreen(wx, wy, w, h) {
+          return { x: w / 2 + (wx + camX) * camZ, y: h / 2 + (wy + camY) * camZ };
+        }
+
+        function draw() {
+          if (!mvActive) return;
+          const rect = canvas.getBoundingClientRect();
+          const w = rect.width, h = rect.height;
+          if (w < 10 || h < 10) return;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, w, h);
+
+          ctx.fillStyle = 'rgba(255,255,255,0.16)';
+          for (let i = 0; i < 65; i++) {
+            const sx = ((i * 197 + 33) % Math.max(1, Math.floor(w)));
+            const sy = ((i * 131 + 17) % Math.max(1, Math.floor(h)));
+            ctx.fillRect(sx, sy, 1.3, 1.3);
+          }
+
+          const hasFocus = highlightNodes.size > 0;
+          pulsePhase += 0.045;
+
+          edges.forEach(e => {
+            const p1 = worldToScreen(e.a.x, e.a.y, w, h);
+            const p2 = worldToScreen(e.b.x, e.b.y, w, h);
+            const isHi = highlightEdges.has(e.key);
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            if (isHi) {
+              ctx.strokeStyle = `rgba(245,197,24,${0.78 + 0.22 * Math.sin(pulsePhase)})`;
+              ctx.lineWidth = 3.2;
+            } else if (hasFocus) {
+              ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+              ctx.lineWidth = 1;
+            } else {
+              ctx.strokeStyle = e.weight >= 3 ? 'rgba(245,197,24,0.28)' : (e.weight === 2 ? 'rgba(56,189,248,0.20)' : 'rgba(255,255,255,0.07)');
+              ctx.lineWidth = e.weight >= 3 ? 1.5 : 1;
+            }
+            ctx.stroke();
+          });
+
+          nodes.forEach(n => {
+            const p = worldToScreen(n.x, n.y, w, h);
+            if (p.x < -60 || p.x > w + 60 || p.y < -60 || p.y > h + 60) return;
+            const isHi = highlightNodes.has(n.id);
+            const isHover = hoveredNode && hoveredNode.id === n.id;
+            const rad = n.r * Math.max(0.75, Math.min(1.5, camZ)) * (isHi || isHover ? 1.35 : 1);
+            const col = isHi ? '#f5c518' : (TYPE_COLOR[n.type] || '#ef4444');
+            const alpha = hasFocus && !isHi && !isHover ? 0.22 : 1;
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            if (isHi || isHover) {
+              ctx.shadowColor = col;
+              ctx.shadowBlur = 18;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+            ctx.fillStyle = col;
+            ctx.fill();
+            ctx.lineWidth = isHi ? 2.5 : 1.2;
+            ctx.strokeStyle = isHi ? '#ffffff' : 'rgba(0,0,0,0.65)';
+            ctx.stroke();
+            ctx.restore();
+
+            if (isHi || isHover || (camZ > 1.25 && !hasFocus)) {
+              ctx.save();
+              ctx.font = `${isHi || isHover ? 'bold 11px' : '600 10px'} Inter, system-ui, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.fillStyle = isHi ? '#fde68a' : '#f4f4f5';
+              const lbl = n.title.length > 22 ? n.title.slice(0, 20) + '…' : n.title;
+              ctx.fillText(lbl, p.x, p.y - rad - 6);
+              ctx.restore();
+            }
+          });
+
+          rafId = requestAnimationFrame(draw);
+        }
+
+        function findShortestPath(idA, idB) {
+          if (!idA || !idB || idA === idB) return null;
+          const q = [[idA]];
+          const visited = new Set([idA]);
+          const edgeInfo = new Map();
+          while (q.length) {
+            const path = q.shift();
+            const curr = path[path.length - 1];
+            const nbrs = adj.get(curr) || [];
+            for (const nb of nbrs) {
+              if (visited.has(nb.to)) continue;
+              visited.add(nb.to);
+              edgeInfo.set(`${curr}->${nb.to}`, nb);
+              const next = path.concat(nb.to);
+              if (nb.to === idB) return { path: next, edgeInfo };
+              q.push(next);
+            }
+          }
+          return null;
+        }
+
+        function runConnect() {
+          const idA = selA.value, idB = selB.value;
+          highlightNodes.clear(); highlightEdges.clear();
+          const byId = new Map(nodes.map(n => [n.id, n]));
+          const a = byId.get(idA), b = byId.get(idB);
+          if (!a || !b) return;
+          if (idA === idB) {
+            pathBanner.classList.remove('hidden');
+            pathBanner.innerHTML = `<div class="text-xs font-bold text-zinc-300">Pick two <span class="text-cinema-gold">different</span> titles to trace their connection.</div>`;
+            return;
+          }
+          const res = findShortestPath(idA, idB);
+          pathBanner.classList.remove('hidden');
+          if (!res) {
+            pathBanner.innerHTML = `<div class="text-xs font-bold text-zinc-300">No direct cast/director/genre bridge found yet between <strong class="text-white">${escHtml(a.title)}</strong> and <strong class="text-white">${escHtml(b.title)}</strong>. Try connecting titles with richer cast info!</div>`;
+            return;
+          }
+          res.path.forEach(id => highlightNodes.add(id));
+          let stepsHtml = '';
+          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+          res.path.forEach((id, idx) => {
+            const nd = byId.get(id);
+            minX = Math.min(minX, nd.x); maxX = Math.max(maxX, nd.x);
+            minY = Math.min(minY, nd.y); maxY = Math.max(maxY, nd.y);
+            stepsHtml += `<button type="button" data-mv-open="${escHtml(nd.id)}" class="px-2.5 py-1 rounded-full bg-cinema-gold/20 hover:bg-cinema-gold/35 border border-cinema-gold/50 text-[11px] font-extrabold text-white transition">${escHtml(nd.title)}</button>`;
+            if (idx < res.path.length - 1) {
+              const e = res.edgeInfo.get(`${id}->${res.path[idx + 1]}`);
+              if (e) highlightEdges.add(e.key);
+              stepsHtml += `<span class="text-[10px] font-bold text-cinema-gold px-1">→ ${escHtml(e?.reason || 'Link')} →</span>`;
+            }
+          });
+          camX = -((minX + maxX) / 2);
+          camY = -((minY + maxY) / 2);
+          camZ = 1.15;
+
+          const deg = res.path.length - 1;
+          pathBanner.innerHTML = `<div class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">Connected in ${deg} ${deg === 1 ? 'Degree' : 'Degrees'}!</div><div class="flex flex-wrap items-center gap-1.5">${stepsHtml}</div>`;
+          pathBanner.querySelectorAll('[data-mv-open]').forEach(btn => {
+            btn.addEventListener('click', () => { if (typeof openDetailModal === 'function') openDetailModal(btn.getAttribute('data-mv-open')); });
+          });
+        }
+
+        function setMode(mode) {
+          const isMap = mode === 'map';
+          mvActive = isMap;
+          wallBtn?.classList.toggle('bg-cinema-red', !isMap);
+          wallBtn?.classList.toggle('text-white', !isMap);
+          wallBtn?.classList.toggle('text-zinc-300', isMap);
+          mapBtn?.classList.toggle('bg-cinema-red', isMap);
+          mapBtn?.classList.toggle('text-white', isMap);
+          mapBtn?.classList.toggle('text-zinc-300', !isMap);
+          galaxyStage?.classList.toggle('hidden', isMap);
+          mvSection.classList.toggle('hidden', !isMap);
+          mvLegend?.classList.toggle('hidden', !isMap);
+          if (isMap) {
+            buildGraph();
+            resizeCanvas();
+            if (rafId) cancelAnimationFrame(rafId);
+            draw();
+          } else if (rafId) {
+            cancelAnimationFrame(rafId); rafId = null;
+          }
+        }
+
+        wallBtn?.addEventListener('click', () => setMode('wall'));
+        mapBtn?.addEventListener('click', () => setMode('map'));
+        document.getElementById('mvConnectBtn')?.addEventListener('click', runConnect);
+        document.getElementById('mvRandomBtn')?.addEventListener('click', () => {
+          if (nodes.length < 2) return;
+          const a = nodes[Math.floor(Math.random() * nodes.length)];
+          let b = nodes[Math.floor(Math.random() * nodes.length)];
+          if (b.id === a.id) b = nodes[(nodes.indexOf(a) + 1) % nodes.length];
+          selA.value = a.id; selB.value = b.id;
+          runConnect();
+        });
+        document.getElementById('mvZoomInBtn')?.addEventListener('click', () => { camZ = Math.min(3.5, camZ * 1.25); });
+        document.getElementById('mvZoomOutBtn')?.addEventListener('click', () => { camZ = Math.max(0.35, camZ / 1.25); });
+        document.getElementById('mvResetBtn')?.addEventListener('click', () => { camX = 0; camY = 0; camZ = 1; highlightNodes.clear(); highlightEdges.clear(); pathBanner.classList.add('hidden'); });
+
+        function hitTest(clientX, clientY) {
+          const rect = canvas.getBoundingClientRect();
+          const sx = clientX - rect.left, sy = clientY - rect.top;
+          let best = null, bestD = 18;
+          nodes.forEach(n => {
+            const p = worldToScreen(n.x, n.y, rect.width, rect.height);
+            const d = Math.hypot(p.x - sx, p.y - sy);
+            if (d < Math.max(bestD, n.r * camZ + 5)) { bestD = d; best = n; }
+          });
+          return best;
+        }
+
+        canvas.addEventListener('pointerdown', e => { dragging = true; moved = false; dragX = e.clientX; dragY = e.clientY; });
+        window.addEventListener('pointermove', e => {
+          if (!mvActive) return;
+          if (dragging) {
+            const dx = e.clientX - dragX, dy = e.clientY - dragY;
+            if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+            camX += dx / camZ; camY += dy / camZ;
+            dragX = e.clientX; dragY = e.clientY;
+            return;
+          }
+          const rect = canvas.getBoundingClientRect();
+          if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+            hoveredNode = hitTest(e.clientX, e.clientY);
+            if (hoveredNode && tooltip) {
+              tooltip.classList.remove('hidden');
+              tooltip.style.left = `${Math.min(window.innerWidth - 260, e.clientX + 14)}px`;
+              tooltip.style.top = `${Math.min(window.innerHeight - 100, e.clientY + 14)}px`;
+              tooltip.innerHTML = `<div class="font-extrabold text-white">${escHtml(hoveredNode.title)}</div><div class="text-[10px] text-zinc-400 mt-0.5">${escHtml(hoveredNode.type.toUpperCase())}${hoveredNode.year ? ` • ${hoveredNode.year}` : ''} • ★ ${hoveredNode.rating} • ${hoveredNode.deg} links</div>`;
+              canvas.style.cursor = 'pointer';
+            } else {
+              tooltip?.classList.add('hidden');
+              canvas.style.cursor = 'grab';
+            }
+          } else {
+            hoveredNode = null;
+            tooltip?.classList.add('hidden');
+          }
+        });
+        window.addEventListener('pointerup', e => {
+          if (!dragging) return;
+          dragging = false;
+          if (!moved && mvActive) {
+            const hit = hitTest(e.clientX, e.clientY);
+            if (hit && typeof openDetailModal === 'function') openDetailModal(hit.id);
+          }
+        });
+        canvas.addEventListener('wheel', e => {
+          e.preventDefault();
+          camZ = Math.max(0.35, Math.min(3.5, camZ * (e.deltaY < 0 ? 1.12 : 0.89)));
+        }, { passive: false });
+        window.addEventListener('resize', () => { if (mvActive) resizeCanvas(); });
+
+        window.__refreshMultiverseV152 = () => { if (mvActive) { buildGraph(); resizeCanvas(); } };
+      })();
+
+      // ---- #2: Cross-Universe Mashup & Alternate Ending Studio (in Discover -> AI Discovery) ----
+      (function initMashupStudioV152() {
+        const tabMashup = document.getElementById('studioTabMashupBtn');
+        const tabEnding = document.getElementById('studioTabEndingBtn');
+        const mashupCtrl = document.getElementById('studioMashupControls');
+        const endingCtrl = document.getElementById('studioEndingControls');
+        const selA = document.getElementById('mashupTitleA');
+        const selB = document.getElementById('mashupTitleB');
+        const selEnd = document.getElementById('endingTitleSelect');
+        const outCard = document.getElementById('studioOutputCard');
+        if (!outCard || !selA) return;
+
+        let activeTone = 'Dark & Gritty';
+        let activeTwist = 'Villain Wins';
+        let lastPlainText = '';
+
+        function refreshStudioSelects() {
+          const items = (state.vault || []).slice().sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+          const opts = items.map(it => `<option value="${escHtml(it.id)}">${escHtml(it.title)}${it.year ? ` (${it.year})` : ''}</option>`).join('');
+          [selA, selB, selEnd].forEach((sel, idx) => {
+            const prev = sel.value;
+            sel.innerHTML = opts;
+            if (items.length) {
+              sel.value = items.some(x => x.id === prev) ? prev : items[Math.min(idx, items.length - 1)].id;
+            }
+          });
+        }
+
+        function setStudioTab(tab) {
+          const isM = tab === 'mashup';
+          mashupCtrl.classList.toggle('hidden', !isM);
+          endingCtrl.classList.toggle('hidden', isM);
+          tabMashup.className = isM ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-purple-600 text-white transition' : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition';
+          tabEnding.className = !isM ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cinema-gold text-black transition' : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition';
+        }
+
+        tabMashup?.addEventListener('click', () => setStudioTab('mashup'));
+        tabEnding?.addEventListener('click', () => setStudioTab('ending'));
+
+        document.querySelectorAll('#mashupTonePills [data-studio-tone]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeTone = btn.getAttribute('data-studio-tone');
+            document.querySelectorAll('#mashupTonePills [data-studio-tone]').forEach(b => {
+              b.className = b === btn
+                ? 'studio-tone-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-purple-600 text-white border border-purple-400/60 transition'
+                : 'studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
+            });
           });
         });
-      
-        setTimeout(() => loadWheelPool(false), 100);
 
-      // Expose timeline & wheel refreshers inside main IIFE
-      window.__renderPersonalTimelineV150 = renderPersonalTimeline;
-      window.__loadWheelPoolV150 = loadWheelPool;
+        document.querySelectorAll('#endingTwistPills [data-studio-twist]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeTwist = btn.getAttribute('data-studio-twist');
+            document.querySelectorAll('#endingTwistPills [data-studio-twist]').forEach(b => {
+              b.className = b === btn
+                ? 'studio-twist-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black border border-cinema-gold/70 transition'
+                : 'studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
+            });
+          });
+        });
+
+        document.getElementById('mashupSurpriseBtn')?.addEventListener('click', () => {
+          const items = state.vault || [];
+          if (items.length < 2) return;
+          const i1 = Math.floor(Math.random() * items.length);
+          let i2 = Math.floor(Math.random() * items.length);
+          if (i2 === i1) i2 = (i1 + 1) % items.length;
+          selA.value = items[i1].id;
+          selB.value = items[i2].id;
+        });
+
+        async function runGeminiStudio(prompt, heading) {
+          outCard.classList.remove('hidden');
+          if (!state.geminiApiKey) {
+            outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">🔑 Connect your free Gemini API key in Cinema AI settings first to unlock Crossover Mashups &amp; Alternate Endings.</div>`;
+            return;
+          }
+          outCard.innerHTML = `<div class="flex items-center gap-2 text-xs font-bold text-purple-300"><span class="animate-spin inline-block">✨</span> Writing ${escHtml(heading)}...</div>`;
+          const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+          let reply = '', lastErr = '';
+          for (const mdl of models) {
+            try {
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiApiKey },
+                body: JSON.stringify({
+                  contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                  generationConfig: { temperature: 0.9, maxOutputTokens: 750 }
+                })
+              });
+              const data = await res.json();
+              if (!res.ok) { lastErr = data?.error?.message || `HTTP ${res.status}`; continue; }
+              const txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+              if (txt) { reply = txt; break; }
+            } catch (e) { lastErr = e.message || String(e); }
+          }
+          if (!reply) {
+            outCard.innerHTML = `<div class="text-xs text-red-400 font-bold">Could not generate right now: ${escHtml(lastErr || 'Network error')}</div>`;
+            return;
+          }
+          lastPlainText = reply;
+          const formatted = escHtml(reply)
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
+            .replace(/\n/g, '<br/>');
+          outCard.innerHTML = `
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+              <div class="text-[10px] font-black uppercase tracking-[0.22em] text-cinema-gold">${escHtml(heading)}</div>
+              <button type="button" id="studioCopyBtn" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold text-zinc-200 transition">📋 Copy Pitch</button>
+            </div>
+            <div class="text-xs sm:text-sm text-zinc-200 leading-relaxed">${formatted}</div>`;
+          document.getElementById('studioCopyBtn')?.addEventListener('click', () => {
+            navigator.clipboard?.writeText(lastPlainText);
+            const b = document.getElementById('studioCopyBtn');
+            if (b) { b.textContent = '✓ Copied!'; setTimeout(() => { b.textContent = '📋 Copy Pitch'; }, 1500); }
+          });
+        }
+
+        document.getElementById('mashupGenerateBtn')?.addEventListener('click', () => {
+          const byId = new Map((state.vault || []).map(x => [x.id, x]));
+          const a = byId.get(selA.value), b = byId.get(selB.value);
+          if (!a || !b) return;
+          if (a.id === b.id) {
+            outCard.classList.remove('hidden');
+            outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Pick two different titles for a crossover!</div>`;
+            return;
+          }
+          const prompt = `Create a wild, cinematic crossover pitch combining "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) and "${b.title}" (${b.type || 'movie'}, ${b.year || ''}). Tone: ${activeTone}. Format with bold section labels:\n**Title:** (punchy theatrical title)\n**Tagline:** (1 killer poster line)\n**Logline:** (2 sentences)\n**Lead Dynamics:** (3 bullet lines pairing characters)\n**Cold Open Scene:** (short dramatic 4-6 sentence teaser scene). Keep total under 220 words.`;
+          runGeminiStudio(prompt, `${a.title} × ${b.title} (${activeTone})`);
+        });
+
+        document.getElementById('endingGenerateBtn')?.addEventListener('click', () => {
+          const a = (state.vault || []).find(x => x.id === selEnd.value);
+          if (!a) return;
+          const prompt = `Write a bold, cinematic alternate ending for "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) with this twist: ${activeTwist}. Format with bold section labels:\n**Alternate Ending Title:**\n**Turning Point:** (what changes)\n**Final Scene:** (vivid 5-7 sentence climax/ending shot)\n**Last Line of Dialogue:** (1 unforgettable line). Keep total under 210 words.`;
+          runGeminiStudio(prompt, `${a.title} • ${activeTwist}`);
+        });
+
+        refreshStudioSelects();
+        window.__refreshStudioSelectsV152 = refreshStudioSelects;
+      })();
+
+      // ---- #4: Living Theater Mode (Ambient Screensaver, Top Header button) ----
+      (function initLivingTheaterV152() {
+        const openBtn = document.getElementById('openTheaterBtn');
+        const overlay = document.getElementById('livingTheaterOverlay');
+        const closeBtn = document.getElementById('theaterCloseBtn');
+        const imgA = document.getElementById('theaterImgA');
+        const imgB = document.getElementById('theaterImgB');
+        const glow = document.getElementById('theaterAmbientGlow');
+        const titleEl = document.getElementById('theaterTitle');
+        const metaEl = document.getElementById('theaterMeta');
+        const quoteEl = document.getElementById('theaterQuote');
+        const typeEl = document.getElementById('theaterTypeBadge');
+        const yearEl = document.getElementById('theaterYearBadge');
+        const rateEl = document.getElementById('theaterRatingBadge');
+        const countEl = document.getElementById('theaterCounter');
+        const playBtn = document.getElementById('theaterPlayPauseBtn');
+        const openDetailBtn = document.getElementById('theaterOpenDetailBtn');
+        if (!openBtn || !overlay) return;
+
+        let deck = [];
+        let idx = 0;
+        let activeLayer = 'A';
+        let playing = true;
+        let timer = null;
+        let currentItem = null;
+        const ACCENTS = [
+          ['rgba(229,9,20,0.52)', 'rgba(245,197,24,0.30)'],
+          ['rgba(56,189,248,0.45)', 'rgba(139,92,246,0.32)'],
+          ['rgba(245,197,24,0.42)', 'rgba(239,68,68,0.35)'],
+          ['rgba(16,185,129,0.40)', 'rgba(56,189,248,0.30)'],
+          ['rgba(168,85,247,0.45)', 'rgba(236,72,153,0.30)']
+        ];
+
+        function buildDeck(shuffle) {
+          const all = (state.vault || []).slice();
+          let pool = all.filter(v => (Number(v.rating) || 0) >= 8.5);
+          if (pool.length < 5) pool = all.filter(v => v.status === 'watched');
+          if (!pool.length) pool = all;
+          if (shuffle) pool.sort(() => Math.random() - 0.5);
+          else pool.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+          deck = pool;
+          idx = 0;
+        }
+
+        function resolveBackdrop(item) {
+          if (item.backdrop) return item.backdrop;
+          if (typeof getPosterUrl === 'function') return getPosterUrl(item.title, item.type || 'movie', item.poster || '');
+          return item.poster || '';
+        }
+
+        function showSlide(i) {
+          if (!deck.length) return;
+          idx = ((i % deck.length) + deck.length) % deck.length;
+          const item = deck[idx];
+          currentItem = item;
+
+          const url = resolveBackdrop(item);
+          const nextImg = activeLayer === 'A' ? imgB : imgA;
+          const prevImg = activeLayer === 'A' ? imgA : imgB;
+          activeLayer = activeLayer === 'A' ? 'B' : 'A';
+
+          nextImg.classList.remove('ac-kb-a', 'ac-kb-b');
+          void nextImg.offsetWidth;
+          if (url) nextImg.src = url;
+          nextImg.classList.add(activeLayer === 'A' ? 'ac-kb-a' : 'ac-kb-b');
+          nextImg.style.opacity = '1';
+          prevImg.style.opacity = '0';
+
+          const [c1, c2] = ACCENTS[idx % ACCENTS.length];
+          glow.style.background = `radial-gradient(circle at 28% 38%, ${c1}, transparent 60%), radial-gradient(circle at 75% 68%, ${c2}, transparent 60%)`;
+
+          typeEl.textContent = (item.type || 'movie').toUpperCase();
+          yearEl.textContent = item.year || '';
+          rateEl.textContent = item.rating ? `★ ${item.rating}` : '';
+          titleEl.textContent = item.title || 'Untitled';
+          const parts = [];
+          if (item.director) parts.push(`Dir. ${Array.isArray(item.director) ? item.director.join(', ') : item.director}`);
+          const g = Array.isArray(item.genres) ? item.genres.slice(0, 3).join(' • ') : (item.genres || item.genre || '');
+          if (g) parts.push(g);
+          metaEl.textContent = parts.join('   •   ');
+
+          const note = item.review || item.notes || item.quote || '';
+          if (note && String(note).trim().length > 4) {
+            quoteEl.textContent = `"${String(note).trim().slice(0, 170)}"`;
+            quoteEl.classList.remove('hidden');
+          } else {
+            quoteEl.classList.add('hidden');
+          }
+          countEl.textContent = `${idx + 1} / ${deck.length}`;
+        }
+
+        function scheduleNext() {
+          clearInterval(timer);
+          if (playing && !overlay.classList.contains('hidden')) {
+            timer = setInterval(() => showSlide(idx + 1), 8500);
+          }
+        }
+
+        function openTheater() {
+          buildDeck(true);
+          overlay.classList.remove('hidden');
+          document.body.classList.add('ac-modal-open');
+          playing = true;
+          playBtn.textContent = '⏸ Pause';
+          showSlide(0);
+          scheduleNext();
+          try { if (overlay.requestFullscreen) overlay.requestFullscreen().catch(() => {}); } catch (_) {}
+        }
+
+        function closeTheater() {
+          clearInterval(timer);
+          overlay.classList.add('hidden');
+          document.body.classList.remove('ac-modal-open');
+          try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (_) {}
+        }
+
+        openBtn.addEventListener('click', openTheater);
+        closeBtn?.addEventListener('click', closeTheater);
+        document.getElementById('theaterNextBtn')?.addEventListener('click', () => { showSlide(idx + 1); scheduleNext(); });
+        document.getElementById('theaterPrevBtn')?.addEventListener('click', () => { showSlide(idx - 1); scheduleNext(); });
+        document.getElementById('theaterShuffleBtn')?.addEventListener('click', () => { buildDeck(true); showSlide(0); scheduleNext(); });
+        document.getElementById('theaterLetterboxBtn')?.addEventListener('click', () => overlay.classList.toggle('ac-lb-on'));
+        playBtn?.addEventListener('click', () => {
+          playing = !playing;
+          playBtn.textContent = playing ? '⏸ Pause' : '▶ Play';
+          scheduleNext();
+        });
+        openDetailBtn?.addEventListener('click', () => {
+          const targetId = currentItem?.id;
+          closeTheater();
+          if (targetId && typeof openDetailModal === 'function') openDetailModal(targetId);
+        });
+        document.addEventListener('keydown', e => {
+          if (overlay.classList.contains('hidden')) return;
+          if (e.key === 'Escape') closeTheater();
+          else if (e.key === 'ArrowRight') { showSlide(idx + 1); scheduleNext(); }
+          else if (e.key === 'ArrowLeft') { showSlide(idx - 1); scheduleNext(); }
+          else if (e.key === ' ') { e.preventDefault(); playing = !playing; playBtn.textContent = playing ? '⏸ Pause' : '▶ Play'; scheduleNext(); }
+        });
+      })();
+
+
 
     })();
   
