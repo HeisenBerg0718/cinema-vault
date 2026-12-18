@@ -617,7 +617,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v156</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v157</div>
         </div>
       </button>
 
@@ -2259,11 +2259,38 @@
             </div>
           </div>
 
+          <!-- v157: Shared live TMDB filter pills (does NOT modify your Vault) -->
+          <div class="flex flex-wrap items-center gap-1.5" id="studioTmdbFilterPills">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-zinc-500 mr-1">TMDB Search Filter:</span>
+            <button type="button" data-st-filter="all" class="st-filter-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-600 text-white border border-sky-400/60 transition">All</button>
+            <button type="button" data-st-filter="movie" class="st-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Movie</button>
+            <button type="button" data-st-filter="tv" class="st-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">TV</button>
+            <button type="button" data-st-filter="anime" class="st-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Anime</button>
+            <button type="button" data-st-filter="cartoon" class="st-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Cartoon</button>
+            <button type="button" data-st-filter="indian" class="st-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🇮🇳 Indian</button>
+          </div>
+
           <div id="studioMashupControls" class="space-y-3">
-            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-2 items-center">
-              <select id="mashupTitleA" aria-label="First mashup title" class="h-11 px-3 rounded-2xl bg-obsidian-950 border border-purple-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-purple-400"></select>
-              <span class="text-center font-cinema text-2xl text-purple-300">×</span>
-              <select id="mashupTitleB" aria-label="Second mashup title" class="h-11 px-3 rounded-2xl bg-obsidian-950 border border-purple-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-purple-400"></select>
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-2.5 items-start">
+              <div class="space-y-1.5 relative">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300">Title A (Vault or TMDB)</div>
+                <select id="mashupTitleA" aria-label="First mashup title" class="w-full h-10 px-3 rounded-2xl bg-obsidian-950 border border-purple-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-purple-400"></select>
+                <div class="relative">
+                  <input id="mashupSearchA" type="text" autocomplete="off" placeholder="🔍 Or search ANY unwatched title (TMDB)..." class="w-full h-9 px-3 rounded-xl bg-[#0b0b12] border border-sky-400/30 focus:border-sky-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
+                  <div id="mashupSugA" class="hidden absolute left-0 right-0 top-10 max-h-64 overflow-y-auto rounded-2xl bg-[#0b0b12] border border-sky-400/50 shadow-2xl z-[85] p-1.5 space-y-1"></div>
+                </div>
+                <div id="mashupExtBadgeA" class="hidden"></div>
+              </div>
+              <span class="text-center font-cinema text-2xl text-purple-300 md:pt-7">×</span>
+              <div class="space-y-1.5 relative">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300">Title B (Vault or TMDB)</div>
+                <select id="mashupTitleB" aria-label="Second mashup title" class="w-full h-10 px-3 rounded-2xl bg-obsidian-950 border border-purple-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-purple-400"></select>
+                <div class="relative">
+                  <input id="mashupSearchB" type="text" autocomplete="off" placeholder="🔍 Or search ANY unwatched title (TMDB)..." class="w-full h-9 px-3 rounded-xl bg-[#0b0b12] border border-sky-400/30 focus:border-sky-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
+                  <div id="mashupSugB" class="hidden absolute left-0 right-0 top-10 max-h-64 overflow-y-auto rounded-2xl bg-[#0b0b12] border border-sky-400/50 shadow-2xl z-[85] p-1.5 space-y-1"></div>
+                </div>
+                <div id="mashupExtBadgeB" class="hidden"></div>
+              </div>
             </div>
             <input id="mashupCustomPrompt" type="text" placeholder="Optional custom idea (e.g. 'set in Mumbai during monsoon', 'enemies to allies')..." class="w-full h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-purple-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2283,7 +2310,15 @@
           </div>
 
           <div id="studioEndingControls" class="hidden space-y-3">
-            <select id="endingTitleSelect" aria-label="Title for alternate ending" class="w-full h-11 px-3 rounded-2xl bg-obsidian-950 border border-amber-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-cinema-gold"></select>
+            <div class="space-y-1.5 relative">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-cinema-gold">Target Title (Vault or TMDB)</div>
+              <select id="endingTitleSelect" aria-label="Title for alternate ending" class="w-full h-10 px-3 rounded-2xl bg-obsidian-950 border border-amber-400/35 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-cinema-gold"></select>
+              <div class="relative">
+                <input id="endingSearchInput" type="text" autocomplete="off" placeholder="🔍 Or search ANY unwatched title on TMDB..." class="w-full h-9 px-3 rounded-xl bg-[#0b0b12] border border-sky-400/30 focus:border-sky-400 text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
+                <div id="endingSugBox" class="hidden absolute left-0 right-0 top-10 max-h-64 overflow-y-auto rounded-2xl bg-[#0b0b12] border border-sky-400/50 shadow-2xl z-[85] p-1.5 space-y-1"></div>
+              </div>
+              <div id="endingExtBadge" class="hidden"></div>
+            </div>
             <input id="endingCustomPrompt" type="text" placeholder="Optional custom twist (e.g. 'everyone survives', 'it was a simulation', 'post-credits teaser')..." class="w-full h-10 px-4 rounded-2xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold text-xs text-white placeholder:text-zinc-500 focus:outline-none transition" />
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div id="endingTwistPills" class="flex flex-wrap gap-1.5">
@@ -47646,6 +47681,151 @@ document.addEventListener('DOMContentLoaded', () => {
         lenShortBtn?.addEventListener('click', () => setStudioLength('short'));
         let lastPitch = null;
         let lastGenMeta = null;
+        let stFilter = 'all';
+        const extPicks = { A: null, B: null, E: null };
+
+        document.querySelectorAll('#studioTmdbFilterPills [data-st-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            stFilter = btn.getAttribute('data-st-filter') || 'all';
+            document.querySelectorAll('#studioTmdbFilterPills [data-st-filter]').forEach(b => {
+              b.className = b === btn
+                ? 'st-filter-btn px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-600 text-white border border-sky-400/60 transition'
+                : 'st-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
+            });
+          });
+        });
+
+        function renderExtBadge(slotKey, badgeEl) {
+          if (!badgeEl) return;
+          const pick = extPicks[slotKey];
+          if (!pick) { badgeEl.classList.add('hidden'); badgeEl.innerHTML = ''; return; }
+          badgeEl.classList.remove('hidden');
+          badgeEl.innerHTML = `<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-400/50 text-[11px] font-bold text-sky-200 max-w-full">
+            ${pick.poster ? `<img src="${pick.poster}" class="w-4 h-6 rounded object-cover shrink-0" alt="" />` : ''}
+            <span class="truncate">Using TMDB: <strong class="text-white">${escHtml(pick.title)}</strong>${pick.year ? ` (${pick.year})` : ''}</span>
+            <button type="button" data-clear-ext="${slotKey}" class="text-sky-300 hover:text-white font-black ml-1 shrink-0" title="Clear & use Vault dropdown">✕</button>
+          </div>`;
+          badgeEl.querySelector('[data-clear-ext]')?.addEventListener('click', () => {
+            extPicks[slotKey] = null;
+            renderExtBadge(slotKey, badgeEl);
+          });
+        }
+
+        function attachStudioTmdbSearch(inputId, sugId, badgeId, slotKey) {
+          const inp = document.getElementById(inputId);
+          const box = document.getElementById(sugId);
+          const badge = document.getElementById(badgeId);
+          if (!inp || !box) return;
+          let debTimer = null;
+          let reqSeq = 0;
+
+          inp.addEventListener('input', () => {
+            clearTimeout(debTimer);
+            const rawQ = inp.value.trim();
+            if (rawQ.length < 2) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+            debTimer = setTimeout(async () => {
+              const mySeq = ++reqSeq;
+              const key = (state.tmdbKey || '').trim();
+              if (!key) {
+                box.classList.remove('hidden');
+                box.innerHTML = `<div class="px-3 py-2 text-[11px] text-amber-300 font-bold">Connect your free TMDB key (top header) to search unwatched titles.</div>`;
+                return;
+              }
+              box.classList.remove('hidden');
+              box.innerHTML = `<div class="px-3 py-2 text-[11px] text-zinc-400">Searching TMDB...</div>`;
+              try {
+                const yrMatch = rawQ.match(/(19\d{2}|20\d{2})/);
+                const qText = yrMatch ? rawQ.replace(yrMatch[0], '').trim() : rawQ;
+                const endpoint = stFilter === 'movie' ? 'movie' : ((stFilter === 'tv' || stFilter === 'anime' || stFilter === 'cartoon') ? 'tv' : 'multi');
+                const [r1, r2] = await Promise.all([
+                  fetch(`https://api.themoviedb.org/3/search/${endpoint}?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(qText || rawQ)}&include_adult=false`),
+                  stFilter === 'indian' ? fetch(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(key)}&query=${encodeURIComponent(qText || rawQ)}&region=IN&include_adult=false`) : Promise.resolve(null)
+                ]);
+                if (mySeq !== reqSeq) return;
+                let items = [];
+                if (r1.ok) { const d1 = await r1.json(); items = items.concat(d1.results || []); }
+                if (r2 && r2.ok) { const d2 = await r2.json(); items = items.concat(d2.results || []); }
+                const seen = new Set();
+                const INDIAN_LANGS = new Set(['hi', 'ta', 'te', 'ml', 'kn', 'bn', 'mr', 'pa', 'gu']);
+                const filtered = items.filter(it => {
+                  const mt = it.media_type || (endpoint === 'movie' ? 'movie' : 'tv');
+                  if (mt !== 'movie' && mt !== 'tv') return false;
+                  const title = it.title || it.name || '';
+                  if (!title) return false;
+                  const k = `${mt}_${it.id}`;
+                  if (seen.has(k)) return false;
+                  seen.add(k);
+                  const gids = Array.isArray(it.genre_ids) ? it.genre_ids : [];
+                  const lang = (it.original_language || '').toLowerCase();
+                  if (stFilter === 'anime' && !(gids.includes(16) && lang === 'ja')) return false;
+                  if (stFilter === 'cartoon' && !(gids.includes(16) && lang !== 'ja')) return false;
+                  if (stFilter === 'indian' && !INDIAN_LANGS.has(lang)) return false;
+                  if (yrMatch) {
+                    const y = (it.release_date || it.first_air_date || '').slice(0, 4);
+                    if (y && y !== yrMatch[0]) return false;
+                  }
+                  return true;
+                }).slice(0, 8);
+
+                if (!filtered.length) {
+                  box.innerHTML = `<div class="px-3 py-2 text-[11px] text-zinc-400">No matches for "${escHtml(rawQ)}" with this filter.</div>`;
+                  return;
+                }
+                box.innerHTML = filtered.map((it, i) => {
+                  const mt = it.media_type || (endpoint === 'movie' ? 'movie' : 'tv');
+                  const title = it.title || it.name || '';
+                  const yr = (it.release_date || it.first_air_date || '').slice(0, 4);
+                  const lang = (it.original_language || '').toUpperCase();
+                  const gids = Array.isArray(it.genre_ids) ? it.genre_ids : [];
+                  const typeLabel = gids.includes(16) ? (lang === 'JA' ? 'ANIME' : 'CARTOON') : (mt === 'movie' ? 'MOVIE' : 'SERIES');
+                  const poster = it.poster_path ? `https://image.tmdb.org/t/p/w185${it.poster_path}` : '';
+                  return `<button type="button" data-st-pick="${i}" class="w-full text-left flex items-center gap-2.5 p-1.5 rounded-xl hover:bg-sky-500/20 transition">
+                    ${poster ? `<img src="${poster}" class="w-8 h-11 rounded object-cover shrink-0 bg-zinc-900" alt="" />` : `<div class="w-8 h-11 rounded bg-zinc-900 shrink-0 flex items-center justify-center text-xs">🎬</div>`}
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-extrabold text-white truncate">${escHtml(title)}</div>
+                      <div class="text-[10px] text-zinc-400 flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded bg-white/10 text-sky-300 font-bold">${typeLabel}</span>
+                        ${yr ? `<span>${yr}</span>` : ''}
+                        ${lang ? `<span class="text-zinc-500">${lang}</span>` : ''}
+                      </div>
+                    </div>
+                  </button>`;
+                }).join('');
+
+                box.querySelectorAll('[data-st-pick]').forEach(btn => {
+                  btn.addEventListener('click', () => {
+                    const chosen = filtered[Number(btn.getAttribute('data-st-pick'))];
+                    if (!chosen) return;
+                    const mt = chosen.media_type || (endpoint === 'movie' ? 'movie' : 'tv');
+                    const lang = (chosen.original_language || '').toLowerCase();
+                    const gids = Array.isArray(chosen.genre_ids) ? chosen.genre_ids : [];
+                    extPicks[slotKey] = {
+                      id: `ext_${mt}_${chosen.id}`,
+                      title: chosen.title || chosen.name || '',
+                      type: gids.includes(16) ? (lang === 'ja' ? 'anime' : 'cartoon') : (mt === 'movie' ? 'movie' : 'series'),
+                      year: (chosen.release_date || chosen.first_air_date || '').slice(0, 4),
+                      poster: chosen.poster_path ? `https://image.tmdb.org/t/p/w342${chosen.poster_path}` : ''
+                    };
+                    inp.value = '';
+                    box.classList.add('hidden');
+                    box.innerHTML = '';
+                    renderExtBadge(slotKey, badge);
+                  });
+                });
+              } catch (_) {
+                box.innerHTML = `<div class="px-3 py-2 text-[11px] text-red-400">TMDB search failed — check internet.</div>`;
+              }
+            }, 300);
+          });
+
+          document.addEventListener('click', e => {
+            if (!inp.contains(e.target) && !box.contains(e.target)) box.classList.add('hidden');
+          });
+        }
+
+        attachStudioTmdbSearch('mashupSearchA', 'mashupSugA', 'mashupExtBadgeA', 'A');
+        attachStudioTmdbSearch('mashupSearchB', 'mashupSugB', 'mashupExtBadgeB', 'B');
+        attachStudioTmdbSearch('endingSearchInput', 'endingSugBox', 'endingExtBadge', 'E');
 
         function loadSaved() {
           try {
@@ -47826,6 +48006,9 @@ IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and tit
           const i1 = Math.floor(Math.random() * items.length);
           let i2 = Math.floor(Math.random() * items.length);
           if (i2 === i1) i2 = (i1 + 1) % items.length;
+          extPicks.A = null; extPicks.B = null;
+          renderExtBadge('A', document.getElementById('mashupExtBadgeA'));
+          renderExtBadge('B', document.getElementById('mashupExtBadgeB'));
           selA.value = items[i1].id;
           selB.value = items[i2].id;
         });
@@ -47865,9 +48048,10 @@ IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and tit
 
         document.getElementById('mashupGenerateBtn')?.addEventListener('click', () => {
           const byId = new Map((state.vault || []).map(x => [x.id, x]));
-          const a = byId.get(selA.value), b = byId.get(selB.value);
+          const a = extPicks.A || byId.get(selA.value);
+          const b = extPicks.B || byId.get(selB.value);
           if (!a || !b) return;
-          if (a.id === b.id) {
+          if (a.id === b.id || a.title.toLowerCase() === b.title.toLowerCase()) {
             outCard.classList.remove('hidden');
             outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Pick two different titles for a crossover!</div>`;
             return;
@@ -47901,7 +48085,7 @@ Custom user twist/requirement to weave in: "${customNote}"` : '';
         });
 
         document.getElementById('endingGenerateBtn')?.addEventListener('click', () => {
-          const a = (state.vault || []).find(x => x.id === selEnd.value);
+          const a = extPicks.E || (state.vault || []).find(x => x.id === selEnd.value);
           if (!a) return;
           const customNote = (endingCustom?.value || '').trim();
           const customLine = customNote ? `
@@ -47924,6 +48108,9 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
           runGeminiStudio(prompt, heading, 'ending', posters, false);
         });
 
+        selA?.addEventListener('change', () => { extPicks.A = null; renderExtBadge('A', document.getElementById('mashupExtBadgeA')); });
+        selB?.addEventListener('change', () => { extPicks.B = null; renderExtBadge('B', document.getElementById('mashupExtBadgeB')); });
+        selEnd?.addEventListener('change', () => { extPicks.E = null; renderExtBadge('E', document.getElementById('endingExtBadge')); });
         refreshStudioSelects();
         renderSavedArchive();
         window.__refreshStudioSelectsV152 = refreshStudioSelects;
