@@ -617,7 +617,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v158</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v161</div>
         </div>
       </button>
 
@@ -2303,7 +2303,14 @@
                 <button type="button" data-studio-tone="Time Loop" class="studio-tone-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">⏳ Time Loop</button>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" id="mashupSurpriseBtn" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition">🎲 Surprise Pair</button>
+                <select id="surpriseModeSelect" aria-label="Surprise Pair mode" class="h-10 px-3 rounded-full bg-obsidian-950 border border-sky-400/35 text-[11px] font-bold text-sky-200 focus:outline-none focus:border-sky-400 cursor-pointer">
+                  <option value="vault">Vault Random</option>
+                  <option value="movie_show">TMDB: Movie × Show</option>
+                  <option value="show_anime">TMDB: Show × Anime</option>
+                  <option value="anime_cartoon">TMDB: Anime × Cartoon</option>
+                  <option value="tmdb_any">TMDB: Absolute Random</option>
+                </select>
+                <button type="button" id="mashupSurpriseBtn" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition whitespace-nowrap">🎲 Surprise Pair</button>
                 <button type="button" id="mashupGenerateBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-purple-600 to-cinema-red hover:brightness-110 text-white text-xs font-black transition shadow-lg shadow-purple-700/25">✨ Generate Crossover</button>
               </div>
             </div>
@@ -2330,7 +2337,18 @@
                 <button type="button" data-studio-twist="Time Loop" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">⏳ Time Loop</button>
                 <button type="button" data-studio-twist="Bollywood Remake" class="studio-twist-btn px-3 py-1 rounded-full text-[11px] font-bold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">🇮🇳 Bollywood Remake</button>
               </div>
-              <button type="button" id="endingGenerateBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-cinema-gold to-amber-500 hover:brightness-110 text-black text-xs font-black transition">🎬 Rewrite Ending</button>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="endingSurpriseModeSelect" aria-label="Surprise ending mode" class="h-10 px-3 rounded-full bg-obsidian-950 border border-sky-400/35 text-[11px] font-bold text-sky-200 focus:outline-none focus:border-sky-400 cursor-pointer">
+                  <option value="vault">Vault Random</option>
+                  <option value="movie">TMDB: Random Movie</option>
+                  <option value="show">TMDB: Random Show</option>
+                  <option value="anime">TMDB: Random Anime</option>
+                  <option value="cartoon">TMDB: Random Cartoon</option>
+                  <option value="any">TMDB: Absolute Random</option>
+                </select>
+                <button type="button" id="endingSurpriseBtn" class="h-10 px-4 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition whitespace-nowrap">🎲 Surprise</button>
+                <button type="button" id="endingGenerateBtn" class="h-10 px-5 rounded-full bg-gradient-to-r from-cinema-gold to-amber-500 hover:brightness-110 text-black text-xs font-black transition whitespace-nowrap">🎬 Rewrite Ending</button>
+              </div>
             </div>
           </div>
 
@@ -48008,17 +48026,138 @@ IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and tit
           });
         });
 
-        document.getElementById('mashupSurpriseBtn')?.addEventListener('click', () => {
-          const items = state.vault || [];
-          if (items.length < 2) return;
-          const i1 = Math.floor(Math.random() * items.length);
-          let i2 = Math.floor(Math.random() * items.length);
-          if (i2 === i1) i2 = (i1 + 1) % items.length;
-          extPicks.A = null; extPicks.B = null;
-          renderExtBadge('A', document.getElementById('mashupExtBadgeA'));
-          renderExtBadge('B', document.getElementById('mashupExtBadgeB'));
-          selA.value = items[i1].id;
-          selB.value = items[i2].id;
+        function playDiceRollSound() {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!window._acDiceCtx) window._acDiceCtx = new AC();
+            const ctx = window._acDiceCtx;
+            if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+            const now = ctx.currentTime;
+            // Realistic wooden dice rattle -> tumble -> final clack
+            const hits = [0.00, 0.055, 0.115, 0.18, 0.255, 0.34, 0.44, 0.56];
+            hits.forEach((offset, idx) => {
+              const t = now + offset + (Math.random() * 0.012);
+              const isLast = idx === hits.length - 1;
+              // Short wooden click body
+              const osc = ctx.createOscillator();
+              const og = ctx.createGain();
+              osc.type = 'triangle';
+              const baseFreq = isLast ? 340 : (480 + Math.random() * 340);
+              osc.frequency.setValueAtTime(baseFreq, t);
+              osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.42, t + 0.032);
+              og.gain.setValueAtTime(isLast ? 0.16 : (0.07 + idx * 0.008), t);
+              og.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+              osc.connect(og); og.connect(ctx.destination);
+              osc.start(t); osc.stop(t + 0.05);
+              // Tiny dry clatter noise burst
+              const bufSize = Math.floor(ctx.sampleRate * 0.025);
+              const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+              const data = buf.getChannelData(0);
+              for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+              const noise = ctx.createBufferSource();
+              noise.buffer = buf;
+              const filter = ctx.createBiquadFilter();
+              filter.type = 'bandpass';
+              filter.frequency.value = isLast ? 1100 : (1600 + Math.random() * 900);
+              filter.Q.value = 2.4;
+              const ng = ctx.createGain();
+              ng.gain.setValueAtTime(isLast ? 0.20 : 0.09, t);
+              ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
+              noise.connect(filter); filter.connect(ng); ng.connect(ctx.destination);
+              noise.start(t); noise.stop(t + 0.026);
+            });
+          } catch (_) {}
+        }
+
+        async function fetchRandomTmdbPick(kind, key, excludeId) {
+          const randPage = (maxP) => Math.floor(Math.random() * maxP) + 1;
+          let actualKind = kind;
+          if (actualKind === 'any') {
+            const kinds = ['movie', 'show', 'anime', 'cartoon'];
+            actualKind = kinds[Math.floor(Math.random() * kinds.length)];
+          }
+          let url = '';
+          let mt = 'movie';
+          if (actualKind === 'movie') {
+            mt = 'movie';
+            url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(key)}&sort_by=popularity.desc&vote_count.gte=150&include_adult=false&page=${randPage(20)}`;
+          } else if (actualKind === 'show') {
+            mt = 'tv';
+            url = `https://api.themoviedb.org/3/discover/tv?api_key=${encodeURIComponent(key)}&sort_by=popularity.desc&vote_count.gte=100&without_genres=16&include_adult=false&page=${randPage(15)}`;
+          } else if (actualKind === 'anime') {
+            mt = 'tv';
+            url = `https://api.themoviedb.org/3/discover/tv?api_key=${encodeURIComponent(key)}&sort_by=popularity.desc&with_genres=16&with_original_language=ja&vote_count.gte=50&include_adult=false&page=${randPage(12)}`;
+          } else {
+            mt = 'tv';
+            url = `https://api.themoviedb.org/3/discover/tv?api_key=${encodeURIComponent(key)}&sort_by=popularity.desc&with_genres=16&without_original_language=ja&vote_count.gte=40&include_adult=false&page=${randPage(10)}`;
+          }
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          let pool = (data.results || []).filter(r => (r.title || r.name) && r.id !== excludeId);
+          if (!pool.length) pool = (data.results || []).filter(r => r.title || r.name);
+          if (!pool.length) throw new Error('Empty TMDB pool');
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          const lang = (chosen.original_language || '').toLowerCase();
+          const gids = Array.isArray(chosen.genre_ids) ? chosen.genre_ids : [];
+          return {
+            rawId: chosen.id,
+            id: `ext_${mt}_${chosen.id}`,
+            title: chosen.title || chosen.name || '',
+            type: gids.includes(16) ? (lang === 'ja' ? 'anime' : 'cartoon') : (mt === 'movie' ? 'movie' : 'series'),
+            year: (chosen.release_date || chosen.first_air_date || '').slice(0, 4),
+            poster: chosen.poster_path ? `https://image.tmdb.org/t/p/w342${chosen.poster_path}` : ''
+          };
+        }
+
+        document.getElementById('mashupSurpriseBtn')?.addEventListener('click', async () => {
+          playDiceRollSound();
+          const mode = document.getElementById('surpriseModeSelect')?.value || 'vault';
+          const btn = document.getElementById('mashupSurpriseBtn');
+          if (mode === 'vault') {
+            const items = state.vault || [];
+            if (items.length < 2) return;
+            const i1 = Math.floor(Math.random() * items.length);
+            let i2 = Math.floor(Math.random() * items.length);
+            if (i2 === i1) i2 = (i1 + 1) % items.length;
+            extPicks.A = null; extPicks.B = null;
+            renderExtBadge('A', document.getElementById('mashupExtBadgeA'));
+            renderExtBadge('B', document.getElementById('mashupExtBadgeB'));
+            selA.value = items[i1].id;
+            selB.value = items[i2].id;
+            return;
+          }
+          const key = (state.tmdbKey || '').trim();
+          if (!key) {
+            outCard.classList.remove('hidden');
+            outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Connect your free TMDB key (top header) first to roll random TMDB pairs!</div>`;
+            return;
+          }
+          const origLbl = btn ? btn.textContent : '🎲 Surprise Pair';
+          if (btn) { btn.disabled = true; btn.textContent = '🎲 Rolling...'; }
+          try {
+            const pairMap = {
+              movie_show: ['movie', 'show'],
+              show_anime: ['show', 'anime'],
+              anime_cartoon: ['anime', 'cartoon'],
+              tmdb_any: ['any', 'any']
+            };
+            const [kA, kB] = pairMap[mode] || ['any', 'any'];
+            const pickA = await fetchRandomTmdbPick(kA, key, null);
+            const pickB = await fetchRandomTmdbPick(kB, key, pickA.rawId);
+            extPicks.A = pickA;
+            extPicks.B = pickB;
+            selA.value = '';
+            selB.value = '';
+            renderExtBadge('A', document.getElementById('mashupExtBadgeA'));
+            renderExtBadge('B', document.getElementById('mashupExtBadgeB'));
+          } catch (e) {
+            outCard.classList.remove('hidden');
+            outCard.innerHTML = `<div class="text-xs text-red-400 font-bold">Could not roll TMDB pair right now: ${escHtml(e.message || 'Network error')}</div>`;
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = origLbl; }
+          }
         });
 
         async function runGeminiStudio(prompt, heading, mode, posters, isFreshTake) {
@@ -48090,6 +48229,40 @@ Custom user twist/requirement to weave in: "${customNote}"` : '';
           ];
           const heading = `${a.title} × ${b.title} • ${customNote ? customNote.slice(0, 28) : activeTone}`;
           runGeminiStudio(prompt, heading, 'mashup', posters, false);
+        });
+
+        document.getElementById('endingSurpriseBtn')?.addEventListener('click', async () => {
+          playDiceRollSound();
+          const mode = document.getElementById('endingSurpriseModeSelect')?.value || 'vault';
+          const btn = document.getElementById('endingSurpriseBtn');
+          if (mode === 'vault') {
+            const items = state.vault || [];
+            if (!items.length) return;
+            const pick = items[Math.floor(Math.random() * items.length)];
+            extPicks.E = null;
+            renderExtBadge('E', document.getElementById('endingExtBadge'));
+            selEnd.value = pick.id;
+            return;
+          }
+          const key = (state.tmdbKey || '').trim();
+          if (!key) {
+            outCard.classList.remove('hidden');
+            outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Connect your free TMDB key (top header) first to roll a random TMDB title!</div>`;
+            return;
+          }
+          const origLbl = btn ? btn.textContent : '🎲 Surprise';
+          if (btn) { btn.disabled = true; btn.textContent = '🎲 Rolling...'; }
+          try {
+            const pick = await fetchRandomTmdbPick(mode, key, null);
+            extPicks.E = pick;
+            selEnd.value = '';
+            renderExtBadge('E', document.getElementById('endingExtBadge'));
+          } catch (e) {
+            outCard.classList.remove('hidden');
+            outCard.innerHTML = `<div class="text-xs text-red-400 font-bold">Could not roll TMDB title right now: ${escHtml(e.message || 'Network error')}</div>`;
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = origLbl; }
+          }
         });
 
         document.getElementById('endingGenerateBtn')?.addEventListener('click', () => {
