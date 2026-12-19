@@ -630,7 +630,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v168</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v169</div>
         </div>
       </button>
 
@@ -1168,6 +1168,7 @@
                 <option value="release">📅 Release Order</option>
               </select>
               <button type="button" id="decOrderGoBtn" class="h-11 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:brightness-110 text-white text-xs font-black transition whitespace-nowrap shadow-lg shadow-sky-700/25">🗺️ Decode Order</button>
+              <button type="button" id="decOrderRefreshBtn" title="Bypass cache and fetch a fresh complete list" class="h-11 px-3.5 rounded-2xl bg-white/5 hover:bg-sky-500/20 border border-white/15 hover:border-sky-400/45 text-zinc-200 hover:text-white text-xs font-bold transition whitespace-nowrap">↻ Refresh</button>
             </div>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -48923,7 +48924,7 @@ CRITICAL RULES:
 
         let spoilerMode = 'safe';
         let lastOrderData = null;
-        const DEC_CACHE_KEY = 'ac_lore_decoder_cache_v1';
+        const DEC_CACHE_KEY = 'ac_lore_decoder_cache_v2';
 
         function readDecCache() {
           try { return JSON.parse(localStorage.getItem(DEC_CACHE_KEY) || '{}') || {}; } catch (_) { return {}; }
@@ -48996,7 +48997,7 @@ CRITICAL RULES:
           for (const mdl of models) {
             for (let attempt = 0; attempt < 2; attempt++) {
               try {
-                const cfg = { temperature: 0.35, maxOutputTokens: 4096 };
+                const cfg = { temperature: 0.35, maxOutputTokens: 8192 };
                 if (expectJson) cfg.responseMimeType = 'application/json';
                 const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
                   method: 'POST',
@@ -49087,18 +49088,21 @@ CRITICAL RULES:
 
         hideWatchedChk?.addEventListener('change', () => { if (lastOrderData) renderOrderResult(lastOrderData); });
 
-        async function runOrderDecode(queryOverride) {
+        async function runOrderDecode(queryOverride, forceRefresh = false) {
           const q = (queryOverride ?? orderInp?.value ?? '').trim();
           if (!q) return;
           if (orderInp) orderInp.value = q;
           const sortMode = orderType?.value || 'chronological';
           const cacheKey = `order::${q.toLowerCase()}::${sortMode}::${spoilerMode}`;
-          const cached = readDecCache()[cacheKey];
-          if (cached?.val) { renderOrderResult(cached.val); return; }
+          if (!forceRefresh) {
+            const cached = readDecCache()[cacheKey];
+            if (cached?.val) { renderOrderResult(cached.val); return; }
+          }
 
-          orderOut.innerHTML = `<div class="rounded-2xl p-5 bg-[#080810] border border-sky-400/30 flex items-center gap-2.5 text-xs font-bold text-sky-300"><span class="animate-spin inline-block">🧭</span> Decoding ${escHtml(q)} (${sortMode})...</div>`;
+          orderOut.innerHTML = `<div class="rounded-2xl p-5 bg-[#080810] border border-sky-400/30 flex items-center gap-2.5 text-xs font-bold text-sky-300"><span class="animate-spin inline-block">🧭</span> Decoding complete ${escHtml(q)} (${sortMode})...</div>`;
           const spRule = spoilerMode === 'safe' ? 'STRICTLY SPOILER-FREE (no plot twists or endings revealed).' : 'Full lore details allowed (spoilers okay).';
-          const prompt = `Create an accurate, easy-to-follow ${sortMode.toUpperCase()} watch order for "${q}" (covers movies, TV shows, anime, or cartoons as applicable). ${spRule}
+          const prompt = `Create the COMPLETE, EXHAUSTIVE ${sortMode.toUpperCase()} watch order for "${q}".
+CRITICAL: Include EVERY released movie, live-action TV show (list individual seasons separately where relevant), animated series, special presentation, and major tie-in/crossover across ALL phases and eras — do NOT stop after the first phase, arc, or a short sample list. If the universe has 30-70+ titles, include all of them in order. ${spRule}
 Return ONLY valid JSON:
 {
   "franchise": "Formal Franchise Name",
@@ -49122,7 +49126,7 @@ Return ONLY valid JSON:
             renderOrderResult(data);
           } catch (e) {
             orderOut.innerHTML = `<div class="rounded-2xl p-4 bg-rose-500/10 border border-rose-400/35 flex items-center justify-between gap-3"><span class="text-xs text-rose-300 font-bold">${escHtml(e.message)}</span><button type="button" id="decOrderRetry" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-extrabold text-white">↻ Retry</button></div>`;
-            document.getElementById('decOrderRetry')?.addEventListener('click', () => runOrderDecode(q));
+            document.getElementById('decOrderRetry')?.addEventListener('click', () => runOrderDecode(q, true));
           }
         }
 
@@ -49262,6 +49266,7 @@ Return ONLY valid JSON:
         }
 
         document.getElementById('decOrderGoBtn')?.addEventListener('click', () => runOrderDecode());
+        document.getElementById('decOrderRefreshBtn')?.addEventListener('click', () => runOrderDecode(undefined, true));
         orderInp?.addEventListener('keydown', e => { if (e.key === 'Enter') runOrderDecode(); });
         document.querySelectorAll('#decOrderPresets [data-dec-order]').forEach(b => {
           b.addEventListener('click', () => runOrderDecode(b.getAttribute('data-dec-order')));
