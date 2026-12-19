@@ -630,7 +630,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v180</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v182</div>
         </div>
       </button>
 
@@ -31464,7 +31464,31 @@
         try {
           const sRes = await fetch(`https://api.themoviedb.org/3/search/person?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(clean)}`);
           const sJson = await sRes.json();
-          const personHit = sJson?.results?.[0];
+          let personHit = sJson?.results?.[0];
+          let duoCandidates = [];
+          if (!personHit?.id && /\s*(?:&|\band\b|\/|,)\s*/i.test(clean)) {
+            const rawParts = clean.split(/\s*(?:&|\band\b|\/|,)\s*/i).map(p => p.trim()).filter(Boolean);
+            if (rawParts.length >= 2) {
+              const lastPartTokens = rawParts[rawParts.length - 1].split(/\s+/);
+              const sharedSurname = lastPartTokens.length >= 2 ? lastPartTokens[lastPartTokens.length - 1] : '';
+              duoCandidates = rawParts.map((part, idx) => {
+                if (idx < rawParts.length - 1 && sharedSurname && !part.includes(' ')) {
+                  return `${part} ${sharedSurname}`;
+                }
+                return part;
+              }).filter((v, i, a) => v && a.indexOf(v) === i);
+              for (const cand of duoCandidates) {
+                try {
+                  const cRes = await fetch(`https://api.themoviedb.org/3/search/person?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(cand)}`);
+                  const cJson = await cRes.json();
+                  if (cJson?.results?.[0]?.id) {
+                    personHit = cJson.results[0];
+                    break;
+                  }
+                } catch (_) {}
+              }
+            }
+          }
           if (!personHit?.id) {
             if (box) box.innerHTML = `<div class="text-center py-12 text-xs text-zinc-400">Could not find "${escHtml(clean)}" on TMDB.</div>`;
             return;
@@ -31538,6 +31562,24 @@
             extraCredits: Array.from(seenExtras.values())
           };
           renderActorProfileBody();
+          if (duoCandidates.length >= 2 && box) {
+            const bar = document.createElement('div');
+            bar.className = 'mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-white/[0.04] border border-cinema-gold/30 px-3.5 py-2';
+            const lbl = document.createElement('span');
+            lbl.className = 'text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold';
+            lbl.textContent = `Duo / Co-Creators (${clean}):`;
+            bar.appendChild(lbl);
+            duoCandidates.forEach(nm => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              const isCurrent = (personHit.name || '').toLowerCase() === nm.toLowerCase();
+              btn.className = `px-3 py-1 rounded-full text-[11px] font-bold transition ${isCurrent ? 'bg-cinema-gold text-black' : 'bg-white/10 hover:bg-white/20 text-white border border-white/15'}`;
+              btn.textContent = nm;
+              btn.addEventListener('click', () => openActorProfilePage(nm));
+              bar.appendChild(btn);
+            });
+            box.prepend(bar);
+          }
         } catch (err) {
           // Keyless Multi-API Fallback (Wikipedia Portrait & Bio + TVMaze TV Credits + Apple iTunes Movies — works 100% on Jio/Airtel!)
           try {
@@ -48516,7 +48558,9 @@ IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and tit
           const customNote = (mashupCustom?.value || '').trim();
           const customLine = customNote ? `\nCustom user twist/requirement to weave in: "${customNote}"` : '';
           const isBollywoodRemake = /bollywood/i.test(activeTone) || /bollywood/i.test(customNote);
-          const actorRule = `Always identify leads and key characters with their REAL actor/actress names on first mention (e.g. Character (Actor Name)) — never invent fictional actor names.${isBollywoodRemake ? ' Because this is a Bollywood Remake, also include a short **Dream Bollywood Recast:** section pairing the main roles with fitting real Bollywood actors and actresses.' : ''}`;
+          const actorRule = isBollywoodRemake
+            ? `First include a **Dream Bollywood Recast:** section pairing each main role with a fitting real Bollywood actor/actress (in the format: Original Role -> Bollywood Actor/Actress). CRITICAL: Throughout the ENTIRE story (every scene, escalation, climax, dialogue, and post-credits teaser), you MUST exclusively use those **Bollywood recast actor/actress names** (e.g. Shah Rukh Khan's character, Hrithik Roshan's character) as the performers on screen — do NOT fall back to the original Hollywood actors' names inside the narrative.`
+            : `Always identify leads and key characters with their REAL actor/actress names on first mention (e.g. Character (Actor Name)) — never invent fictional actor names.`;
           const prompt = activeLength === 'epic'
             ? `Write a rich, cinematic full-length crossover treatment combining "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) and "${b.title}" (${b.type || 'movie'}, ${b.year || ''}). Tone: ${activeTone}.${castLine}${customLine}\n${actorRule} Target length: 800-1000 words — vivid, atmospheric, zero filler. Format with bold section labels:
 **Title:** (punchy theatrical title)
@@ -48593,7 +48637,9 @@ IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and tit
           const customNote = (endingCustom?.value || '').trim();
           const customLine = customNote ? `\nCustom user twist/requirement to execute: "${customNote}"` : '';
           const isEndBollywood = /bollywood/i.test(activeTwist) || /bollywood/i.test(customNote);
-          const endActorRule = `Always identify every major character with their REAL actor/actress name on first mention (e.g. Matthew (Emile Hirsch), Kelly (Elisha Cuthbert), Terry (Timothy Olyphant)) — never invent fictional actor names.${isEndBollywood ? ' Because this is a Bollywood Remake, include a **Dream Bollywood Recast:** section pairing the main roles with fitting real Bollywood actors and actresses.' : ''}`;
+          const endActorRule = isEndBollywood
+            ? `First include a **Dream Bollywood Recast:** section pairing each major role with a fitting real Bollywood actor/actress (in the format: Original Role -> Bollywood Actor/Actress). CRITICAL: Throughout the ENTIRE alternate ending (Turning Point, Extended Climax, Fallout & Epilogue, Final Dialogue, and Post-Credits Tag), you MUST exclusively use those **Bollywood recast actor/actress names** as the performers on screen — do NOT fall back to the original Hollywood actors' names inside the story.`
+            : `Always identify every major character with their REAL actor/actress name on first mention (e.g. Matthew (Emile Hirsch), Kelly (Elisha Cuthbert), Terry (Timothy Olyphant)) — never invent fictional actor names.`;
           const prompt = activeLength === 'epic'
             ? `Write a rich, immersive, full-length alternate ending for "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) with this twist: ${activeTwist}.${endCastLine}${customLine}\n${endActorRule} Target length: 800-1000 words — deeply cinematic, emotional, zero filler. Format with bold section labels:
 **Alternate Ending Title:** (memorable finale title)${isEndBollywood ? '\n**Dream Bollywood Recast:** (pair each major role with a fitting real Bollywood actor/actress)' : ''}
