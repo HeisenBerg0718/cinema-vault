@@ -630,7 +630,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v167</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v168</div>
         </div>
       </button>
 
@@ -676,6 +676,7 @@
             <button type="button" data-nav-view="characters" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🦸 Characters</button>
             <button type="button" data-nav-view="relations" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🕸️ Relationship Explorer</button>
             <button type="button" data-nav-view="actors" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🎭 Actors</button>
+            <button type="button" data-nav-view="decoder" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🧭 Lore Decoder</button>
           </div>
         </div>
 
@@ -758,6 +759,7 @@
           <button type="button" data-nav-view="characters" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Characters</button>
           <button type="button" data-nav-view="relations" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🕸️ Relationships</button>
           <button type="button" data-nav-view="actors" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Actors</button>
+          <button type="button" data-nav-view="decoder" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🧭 Decoder</button>
         </div>
         <div data-mob-panel="knowledge" class="hidden flex-wrap items-center justify-center gap-1.5">
           <button type="button" data-nav-view="wiki" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">📚 Encyclopedia</button>
@@ -1130,6 +1132,100 @@
       </section>
 
       <div id="actorsSpotlightGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </main>
+  </div>
+
+  <!-- v168: VIEW - FRANCHISE & LORE DECODER (Movies, Shows, Anime & Cartoons) -->
+  <div id="view-decoder" class="app-view hidden">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
+      <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-sky-400/35 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-sky-300">Movies • Shows • Anime • Cartoons • Vault-Aware</div>
+            <h1 class="font-cinema text-3xl sm:text-5xl text-white tracking-wide mt-0.5">🧭 Franchise &amp; Lore Decoder</h1>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Untangle confusing timelines, watch orders, character aliases, variants, and every movie/show appearance (including cameos).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-obsidian-900 border border-white/10">
+              <button type="button" id="decSpoilerSafeBtn" class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white transition">🛡️ Spoiler-Free</button>
+              <button type="button" id="decSpoilerFullBtn" class="px-3 py-1 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition">💥 Full Spoilers</button>
+            </div>
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-obsidian-900 border border-white/10">
+              <button type="button" id="decTabOrderBtn" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-sky-600 text-white transition">🗺️ Watch Order</button>
+              <button type="button" id="decTabCharBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition">🦸 Character &amp; Cameos</button>
+              <button type="button" id="decTabQaBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition">💡 Untangle Q&amp;A</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: WATCH ORDER ROADMAP -->
+        <div id="decPanelOrder" class="space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="decOrderInput" type="text" placeholder="Type ANY franchise, universe, anime, or cartoon (e.g. Fox X-Men, MCU, Ben 10, Star Wars, LCU, Avatar, Fate)..." class="flex-1 h-11 px-4 rounded-2xl bg-obsidian-950 border border-sky-400/35 focus:border-sky-400 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none transition" />
+            <div class="flex items-center gap-2">
+              <select id="decOrderType" aria-label="Order sort mode" class="h-11 px-3 rounded-2xl bg-obsidian-950 border border-white/15 text-xs font-bold text-zinc-200 focus:outline-none">
+                <option value="chronological">⏳ Chronological</option>
+                <option value="release">📅 Release Order</option>
+              </select>
+              <button type="button" id="decOrderGoBtn" class="h-11 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:brightness-110 text-white text-xs font-black transition whitespace-nowrap shadow-lg shadow-sky-700/25">🗺️ Decode Order</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="decOrderPresets" class="flex flex-wrap gap-1.5">
+              <button type="button" data-dec-order="MCU / Avengers Doomsday & Secret Wars" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">MCU / Multiverse</button>
+              <button type="button" data-dec-order="Fox X-Men & Deadpool Universe" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">Fox X-Men</button>
+              <button type="button" data-dec-order="DC / Batman & Justice League" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">DC / Batman</button>
+              <button type="button" data-dec-order="Star Wars Saga" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">Star Wars</button>
+              <button type="button" data-dec-order="LCU (Lokesh Cinematic Universe)" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">🇮🇳 LCU</button>
+              <button type="button" data-dec-order="Ben 10 Cartoon Universe" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">🟢 Ben 10</button>
+              <button type="button" data-dec-order="Avatar: The Last Airbender & Korra" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">🌊 Avatar</button>
+              <button type="button" data-dec-order="Doraemon Movies & Specials" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">🤖 Doraemon</button>
+              <button type="button" data-dec-order="Spider-Verse & Spider-Man Movies" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">🕷️ Spider-Verse</button>
+              <button type="button" data-dec-order="Attack on Titan (Anime & OVAs)" class="dec-preset-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-sky-500/20 text-zinc-200 border border-white/10 transition">⚔️ Attack on Titan</button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-zinc-300 cursor-pointer select-none">
+              <input id="decHideWatchedChk" type="checkbox" class="accent-emerald-500 rounded" />
+              <span>Hide already in Vault</span>
+            </label>
+          </div>
+          <div id="decOrderOut" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 2: CHARACTER ALIASES, BACKSTORY & ALL APPEARANCES / CAMEOS -->
+        <div id="decPanelChar" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="decCharInput" type="text" placeholder="Type ANY character or alias (e.g. Professor X, Black Widow, Doctor Doom, Shang-Chi, Ben Tennyson, Spider-Man, Eren Yeager)..." class="flex-1 h-11 px-4 rounded-2xl bg-obsidian-950 border border-purple-400/35 focus:border-purple-400 text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none transition" />
+            <button type="button" id="decCharGoBtn" class="h-11 px-5 rounded-2xl bg-gradient-to-r from-purple-600 to-cinema-red hover:brightness-110 text-white text-xs font-black transition whitespace-nowrap shadow-lg shadow-purple-700/25">🦸 Decode Character</button>
+          </div>
+          <div id="decCharPresets" class="flex flex-wrap gap-1.5">
+            <button type="button" data-dec-char="Charles Xavier / Professor X" class="dec-char-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-purple-500/20 text-zinc-200 border border-white/10 transition">Professor X / Xavier</button>
+            <button type="button" data-dec-char="Black Widow (Natasha Romanoff & Yelena Belova)" class="dec-char-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-purple-500/20 text-zinc-200 border border-white/10 transition">Black Widow (Natasha / Yelena)</button>
+            <button type="button" data-dec-char="Doctor Doom (Victor von Doom)" class="dec-char-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-purple-500/20 text-zinc-200 border border-white/10 transition">Doctor Doom</button>
+            <button type="button" data-dec-char="Deadpool (Wade Wilson)" class="dec-char-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-purple-500/20 text-zinc-200 border border-white/10 transition">Deadpool</button>
+            <button type="button" data-dec-char="Shang-Chi" class="dec-char-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-purple-500/20 text-zinc-200 border border-white/10 transition">Shang-Chi</button>
+            <button type="button" data-dec-char="Wolverine (Logan)" class="dec-char-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-purple-500/20 text-zinc-200 border border-white/10 transition">Wolverine</button>
+            <button type="button" data-dec-char="Ben Tennyson (Ben 10)" class="dec-char-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-purple-500/20 text-zinc-200 border border-white/10 transition">Ben 10</button>
+            <button type="button" data-dec-char="Aang (Avatar)" class="dec-char-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-purple-500/20 text-zinc-200 border border-white/10 transition">Avatar Aang</button>
+          </div>
+          <div id="decCharOut" class="space-y-3"></div>
+        </div>
+
+        <!-- TAB 3: UNTANGLE CONFUSION Q&A -->
+        <div id="decPanelQa" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="decQaInput" type="text" placeholder="Ask any confusing lore question (e.g. 'Why are there 2 Xaviers in DOFP?', 'Which universe is Deadpool in?', 'Ben 10 Omniverse vs Reboot?')..." class="flex-1 h-11 px-4 rounded-2xl bg-obsidian-950 border border-cinema-gold/40 focus:border-cinema-gold text-xs sm:text-sm text-white placeholder:text-zinc-500 focus:outline-none transition" />
+            <button type="button" id="decQaGoBtn" class="h-11 px-5 rounded-2xl bg-gradient-to-r from-cinema-gold to-amber-500 hover:brightness-110 text-black text-xs font-black transition whitespace-nowrap">💡 Untangle</button>
+          </div>
+          <div id="decQaPresets" class="flex flex-wrap gap-1.5">
+            <button type="button" data-dec-qa="Why are there two Charles Xaviers in X-Men: Days of Future Past?" class="dec-qa-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-amber-500/20 text-zinc-200 border border-white/10 transition">Why 2 Xaviers in DOFP?</button>
+            <button type="button" data-dec-qa="Which universe is Deadpool in compared to the MCU and Fox X-Men?" class="dec-qa-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-amber-500/20 text-zinc-200 border border-white/10 transition">Deadpool's universe?</button>
+            <button type="button" data-dec-qa="How are Natasha Romanoff and Yelena Belova both Black Widow?" class="dec-qa-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-amber-500/20 text-zinc-200 border border-white/10 transition">Natasha vs Yelena?</button>
+            <button type="button" data-dec-qa="Which Fantastic Four movies connect to the MCU and Avengers: Doomsday?" class="dec-qa-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-amber-500/20 text-zinc-200 border border-white/10 transition">Which Fantastic Four counts?</button>
+            <button type="button" data-dec-qa="How do the Ben 10 classic, Alien Force, Ultimate Alien, Omniverse, and Reboot timelines connect?" class="dec-qa-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-amber-500/20 text-zinc-200 border border-white/10 transition">Ben 10 timeline?</button>
+          </div>
+          <div id="decQaOut" class="space-y-3"></div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -2366,7 +2462,7 @@
             </div>
           </div>
 
-          <!-- v167: Genuine AI Poster Fusion Engine (Gemini Art Director + Cloudflare Workers AI FLUX.2 Multi-Reference) -->
+          <!-- v168: Genuine AI Poster Fusion Engine (Gemini Art Director + Cloudflare Workers AI FLUX.2 Multi-Reference) -->
           <div id="studioMixerControls" class="hidden space-y-4">
             <div id="fusionWorkerBanner" class="hidden rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/35 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
               <div class="text-xs text-amber-200 leading-relaxed">
@@ -44997,7 +45093,7 @@ JSON SCHEMA:
       const VIEW_TO_NAV_GROUP = {
         search: 'discover', 'ai-discover': 'discover', galaxy: 'discover', passport: 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
-        universes: 'worlds', timelines: 'worlds', characters: 'worlds', relations: 'worlds', actors: 'worlds',
+        universes: 'worlds', timelines: 'worlds', characters: 'worlds', relations: 'worlds', actors: 'worlds', decoder: 'worlds',
         wiki: 'knowledge',
         music: 'experience', quotes: 'experience'
       };
@@ -48484,7 +48580,7 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
         selMixA?.addEventListener('change', () => { extPicks.MA = null; renderExtBadge('MA', document.getElementById('mixerExtBadgeA')); });
         selMixB?.addEventListener('change', () => { extPicks.MB = null; renderExtBadge('MB', document.getElementById('mixerExtBadgeB')); });
 
-        // ---- v167: Genuine AI Poster Fusion Engine (Gemini Art Director + Cloudflare FLUX.2 Multi-Reference) ----
+        // ---- v168: Genuine AI Poster Fusion Engine (Gemini Art Director + Cloudflare FLUX.2 Multi-Reference) ----
         let fusionMode = 'crossover';
         let fusionBusy = false;
         let fusionLastBlobUrl = '';
@@ -48799,6 +48895,389 @@ CRITICAL RULES:
         refreshStudioSelects();
         renderSavedArchive();
         window.__refreshStudioSelectsV152 = refreshStudioSelects;
+      })();
+
+      // ---- v168: Franchise & Lore Decoder (Movies, Shows, Anime & Cartoons — Read-Only On Vault) ----
+      (function initLoreDecoderV168() {
+        const tabOrder = document.getElementById('decTabOrderBtn');
+        const tabChar = document.getElementById('decTabCharBtn');
+        const tabQa = document.getElementById('decTabQaBtn');
+        const panOrder = document.getElementById('decPanelOrder');
+        const panChar = document.getElementById('decPanelChar');
+        const panQa = document.getElementById('decPanelQa');
+        const spSafe = document.getElementById('decSpoilerSafeBtn');
+        const spFull = document.getElementById('decSpoilerFullBtn');
+
+        const orderInp = document.getElementById('decOrderInput');
+        const orderType = document.getElementById('decOrderType');
+        const orderOut = document.getElementById('decOrderOut');
+        const hideWatchedChk = document.getElementById('decHideWatchedChk');
+
+        const charInp = document.getElementById('decCharInput');
+        const charOut = document.getElementById('decCharOut');
+
+        const qaInp = document.getElementById('decQaInput');
+        const qaOut = document.getElementById('decQaOut');
+
+        if (!tabOrder || !panOrder) return;
+
+        let spoilerMode = 'safe';
+        let lastOrderData = null;
+        const DEC_CACHE_KEY = 'ac_lore_decoder_cache_v1';
+
+        function readDecCache() {
+          try { return JSON.parse(localStorage.getItem(DEC_CACHE_KEY) || '{}') || {}; } catch (_) { return {}; }
+        }
+        function writeDecCache(k, val) {
+          try {
+            const c = readDecCache();
+            c[k] = { ts: Date.now(), val };
+            const keys = Object.keys(c);
+            if (keys.length > 35) {
+              keys.sort((a, b) => (c[a].ts || 0) - (c[b].ts || 0));
+              keys.slice(0, keys.length - 35).forEach(dk => delete c[dk]);
+            }
+            localStorage.setItem(DEC_CACHE_KEY, JSON.stringify(c));
+          } catch (_) {}
+        }
+
+        function normTitle(s) {
+          return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        }
+
+        function isWatchedInVault(title) {
+          const nt = normTitle(title);
+          if (!nt || nt.length < 3) return false;
+          return (state.vault || []).some(v => {
+            if (v.status !== 'watched' && v.status !== 'watching') return false;
+            const vt = normTitle(v.title);
+            return vt === nt || (vt.length > 5 && nt.includes(vt)) || (nt.length > 5 && vt.includes(nt));
+          });
+        }
+
+        function setDecTab(which) {
+          const isO = which === 'order', isC = which === 'char', isQ = which === 'qa';
+          panOrder?.classList.toggle('hidden', !isO);
+          panChar?.classList.toggle('hidden', !isC);
+          panQa?.classList.toggle('hidden', !isQ);
+          tabOrder.className = isO
+            ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-sky-600 text-white transition'
+            : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition';
+          tabChar.className = isC
+            ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-purple-600 text-white transition'
+            : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition';
+          tabQa.className = isQ
+            ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cinema-gold text-black transition'
+            : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition';
+        }
+        tabOrder.addEventListener('click', () => setDecTab('order'));
+        tabChar.addEventListener('click', () => setDecTab('char'));
+        tabQa.addEventListener('click', () => setDecTab('qa'));
+
+        function setSpoilerMode(mode) {
+          spoilerMode = mode;
+          spSafe.className = mode === 'safe'
+            ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white transition'
+            : 'px-3 py-1 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition';
+          spFull.className = mode === 'full'
+            ? 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-600 text-white transition'
+            : 'px-3 py-1 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition';
+        }
+        spSafe?.addEventListener('click', () => setSpoilerMode('safe'));
+        spFull?.addEventListener('click', () => setSpoilerMode('full'));
+
+        async function callDecoderGemini(promptText, expectJson) {
+          const key = (state.geminiApiKey || '').trim();
+          if (!key) throw new Error('Connect your free Gemini API key in Settings (🔑) to run the Lore Decoder.');
+          const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          let lastErr = 'Gemini could not respond right now.';
+
+          for (const mdl of models) {
+            for (let attempt = 0; attempt < 2; attempt++) {
+              try {
+                const cfg = { temperature: 0.35, maxOutputTokens: 4096 };
+                if (expectJson) cfg.responseMimeType = 'application/json';
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                  body: JSON.stringify({
+                    contents: [{ role: 'user', parts: [{ text: promptText }] }],
+                    generationConfig: cfg
+                  })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                  lastErr = data?.error?.message || `HTTP ${res.status}`;
+                  const busy = res.status === 503 || res.status === 429 || /high demand|overloaded/i.test(lastErr);
+                  if (busy && attempt === 0) { await sleep(1000); continue; }
+                  break;
+                }
+                const raw = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+                if (!raw) break;
+                if (!expectJson) return raw;
+                const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/,'').trim();
+                return JSON.parse(cleaned);
+              } catch (e) {
+                lastErr = e?.message || 'Parse error';
+                if (attempt === 0) { await sleep(600); continue; }
+              }
+            }
+          }
+          throw new Error(lastErr);
+        }
+
+        function renderOrderResult(data) {
+          lastOrderData = data;
+          if (!orderOut || !data) return;
+          const items = Array.isArray(data.entries) ? data.entries : [];
+          const hideW = !!hideWatchedChk?.checked;
+          const totalCount = items.length;
+          const watchedCount = items.filter(it => isWatchedInVault(it.title)).length;
+          const shown = hideW ? items.filter(it => !isWatchedInVault(it.title)) : items;
+
+          const prioBadge = p => {
+            const k = String(p || '').toLowerCase();
+            if (k.includes('must')) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/40">🔴 Must-Watch</span>';
+            if (k.includes('skip')) return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/5 text-zinc-400 border border-white/10">⚪ Skippable</span>';
+            return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">🟡 Optional</span>';
+          };
+
+          const aliasesHtml = Array.isArray(data.confusingNotes) && data.confusingNotes.length
+            ? `<div class="rounded-2xl p-4 bg-sky-500/[0.06] border border-sky-400/25 space-y-2">
+                <div class="text-[10px] font-black uppercase tracking-[0.2em] text-sky-300">⚡ Quick Confusion Busters</div>
+                <ul class="space-y-1.5 text-xs text-zinc-300 list-disc pl-4">
+                  ${data.confusingNotes.map(n => `<li>${escHtml(n)}</li>`).join('')}
+                </ul>
+              </div>`
+            : '';
+
+          orderOut.innerHTML = `
+            <div class="rounded-2xl p-4 bg-[#080810] border border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="font-cinema text-2xl sm:text-3xl text-white tracking-wide">${escHtml(data.franchise || 'Watch Order')}</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">${escHtml(data.overview || '')}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">✓ ${watchedCount}/${totalCount} in Your Vault</span>
+              </div>
+            </div>
+            ${aliasesHtml}
+            <div class="space-y-2">
+              ${shown.length ? shown.map((it, idx) => {
+                const watched = isWatchedInVault(it.title);
+                return `
+                  <div class="rounded-2xl p-3.5 bg-[#090912] border ${watched ? 'border-emerald-400/35' : 'border-white/10'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] font-black text-sky-400 tabular-nums">#${it.step || (idx + 1)}</span>
+                        <span class="text-sm font-extrabold text-white">${escHtml(it.title || '')}</span>
+                        ${it.year ? `<span class="text-[11px] text-zinc-500">(${escHtml(String(it.year))})</span>` : ''}
+                        ${it.medium ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase bg-white/5 text-zinc-300 border border-white/10">${escHtml(it.medium)}</span>` : ''}
+                        ${it.timeline ? `<span class="text-[10px] font-bold text-indigo-300">⏳ ${escHtml(it.timeline)}</span>` : ''}
+                        ${watched ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">✓ Watched</span>' : ''}
+                      </div>
+                      <p class="text-xs text-zinc-400 leading-relaxed">${escHtml(it.why || '')}</p>
+                    </div>
+                    <div class="shrink-0">${prioBadge(it.priority)}</div>
+                  </div>`;
+              }).join('') : '<div class="text-xs text-emerald-300 font-bold p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">You have watched every title in this roadmap!</div>'}
+            </div>`;
+        }
+
+        hideWatchedChk?.addEventListener('change', () => { if (lastOrderData) renderOrderResult(lastOrderData); });
+
+        async function runOrderDecode(queryOverride) {
+          const q = (queryOverride ?? orderInp?.value ?? '').trim();
+          if (!q) return;
+          if (orderInp) orderInp.value = q;
+          const sortMode = orderType?.value || 'chronological';
+          const cacheKey = `order::${q.toLowerCase()}::${sortMode}::${spoilerMode}`;
+          const cached = readDecCache()[cacheKey];
+          if (cached?.val) { renderOrderResult(cached.val); return; }
+
+          orderOut.innerHTML = `<div class="rounded-2xl p-5 bg-[#080810] border border-sky-400/30 flex items-center gap-2.5 text-xs font-bold text-sky-300"><span class="animate-spin inline-block">🧭</span> Decoding ${escHtml(q)} (${sortMode})...</div>`;
+          const spRule = spoilerMode === 'safe' ? 'STRICTLY SPOILER-FREE (no plot twists or endings revealed).' : 'Full lore details allowed (spoilers okay).';
+          const prompt = `Create an accurate, easy-to-follow ${sortMode.toUpperCase()} watch order for "${q}" (covers movies, TV shows, anime, or cartoons as applicable). ${spRule}
+Return ONLY valid JSON:
+{
+  "franchise": "Formal Franchise Name",
+  "overview": "1-2 sentence plain-English explanation of how the universe/timelines fit together",
+  "confusingNotes": ["2-4 short, super clear bullet clarifications for common viewer confusions, timeline splits, or universe connections"],
+  "entries": [
+    {
+      "step": 1,
+      "title": "Exact Movie/Show/Anime/Cartoon Title",
+      "year": "2011",
+      "medium": "Movie|Series|Anime|Cartoon",
+      "timeline": "e.g. 1962 or Season 1",
+      "priority": "Must-Watch|Optional|Skippable",
+      "why": "1 concise sentence on what it introduces or why it matters"
+    }
+  ]
+}`;
+          try {
+            const data = await callDecoderGemini(prompt, true);
+            writeDecCache(cacheKey, data);
+            renderOrderResult(data);
+          } catch (e) {
+            orderOut.innerHTML = `<div class="rounded-2xl p-4 bg-rose-500/10 border border-rose-400/35 flex items-center justify-between gap-3"><span class="text-xs text-rose-300 font-bold">${escHtml(e.message)}</span><button type="button" id="decOrderRetry" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-extrabold text-white">↻ Retry</button></div>`;
+            document.getElementById('decOrderRetry')?.addEventListener('click', () => runOrderDecode(q));
+          }
+        }
+
+        function renderCharResult(data) {
+          if (!charOut || !data) return;
+          const apps = Array.isArray(data.appearances) ? data.appearances : [];
+          const roleBadge = r => {
+            const k = String(r || '').toLowerCase();
+            if (k.includes('cameo') || k.includes('post-credit') || k.includes('credit')) {
+              return '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-500/20 text-purple-300 border border-purple-400/40">⚡ Cameo / Post-Credits</span>';
+            }
+            if (k.includes('lead') || k.includes('main')) {
+              return '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-cinema-gold/20 text-cinema-gold border border-cinema-gold/45">⭐ Lead / Main</span>';
+            }
+            return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/35">🎬 Supporting</span>';
+          };
+
+          const cameoCount = apps.filter(a => /cameo|credit/i.test(String(a.roleType || ''))).length;
+
+          charOut.innerHTML = `
+            <div class="rounded-2xl p-5 bg-[#080810] border border-purple-400/35 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="text-[10px] font-black uppercase tracking-[0.2em] text-purple-300">${escHtml(data.universe || 'Universe Profile')}</div>
+                  <h2 class="font-cinema text-3xl text-white tracking-wide mt-0.5">${escHtml(data.name || '')}</h2>
+                  ${data.aliases ? `<div class="text-xs text-cinema-gold font-bold mt-0.5">Aliases / Mantles: ${escHtml(Array.isArray(data.aliases) ? data.aliases.join(' • ') : data.aliases)}</div>` : ''}
+                  ${data.actors ? `<div class="text-xs text-zinc-400 mt-0.5">Played / Voiced by: <span class="text-zinc-200 font-semibold">${escHtml(Array.isArray(data.actors) ? data.actors.join(' • ') : data.actors)}</span></div>` : ''}
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-white/5 text-zinc-200 border border-white/15">${apps.length} Appearances</span>
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-purple-500/20 text-purple-300 border border-purple-400/40">⚡ ${cameoCount} Cameos</span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escHtml(data.backstory || '')}</p>
+              ${data.confusionFix ? `<div class="rounded-xl p-3 bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200"><strong class="text-amber-300">💡 Common Confusion Cleared:</strong> ${escHtml(data.confusionFix)}</div>` : ''}
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400 px-1">Complete Movie, Show, Anime &amp; Cartoon Appearances (Including Cameos)</div>
+              ${apps.map(a => {
+                const watched = isWatchedInVault(a.title);
+                return `
+                  <div class="rounded-2xl p-3.5 bg-[#090912] border ${watched ? 'border-emerald-400/35' : 'border-white/10'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-extrabold text-white">${escHtml(a.title || '')}</span>
+                        ${a.year ? `<span class="text-[11px] text-zinc-500">(${escHtml(String(a.year))})</span>` : ''}
+                        ${a.medium ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase bg-white/5 text-zinc-300 border border-white/10">${escHtml(a.medium)}</span>` : ''}
+                        ${a.variant ? `<span class="text-[10px] font-bold text-rose-300">${escHtml(a.variant)}</span>` : ''}
+                        ${watched ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">✓ Watched</span>' : ''}
+                      </div>
+                      <p class="text-xs text-zinc-400 leading-relaxed">${escHtml(a.note || '')}</p>
+                    </div>
+                    <div class="shrink-0">${roleBadge(a.roleType)}</div>
+                  </div>`;
+              }).join('')}
+            </div>`;
+        }
+
+        async function runCharDecode(queryOverride) {
+          const q = (queryOverride ?? charInp?.value ?? '').trim();
+          if (!q) return;
+          if (charInp) charInp.value = q;
+          const cacheKey = `char::${q.toLowerCase()}::${spoilerMode}`;
+          const cached = readDecCache()[cacheKey];
+          if (cached?.val) { renderCharResult(cached.val); return; }
+
+          charOut.innerHTML = `<div class="rounded-2xl p-5 bg-[#080810] border border-purple-400/30 flex items-center gap-2.5 text-xs font-bold text-purple-300"><span class="animate-spin inline-block">🦸</span> Decoding ${escHtml(q)} &amp; all appearances/cameos...</div>`;
+          const spRule = spoilerMode === 'safe' ? 'Keep backstory and appearance notes SPOILER-FREE (no major deaths or ending twists).' : 'Include full lore details and twists.';
+          const prompt = `Decode the character or mantle "${q}" across movies, TV shows, anime, or cartoons. ${spRule}
+CRITICAL: Explicitly list EVERY movie, TV show, anime, or cartoon appearance in chronological/release order, INCLUDING cameos and post-credits scenes, and tag each one accurately as "Lead", "Supporting", or "Cameo / Post-Credits".
+Return ONLY valid JSON:
+{
+  "name": "Character Full Name / Mantle",
+  "aliases": ["Alias 1", "Alias 2"],
+  "actors": ["Actor/Voice Actor (Era/Version)"],
+  "universe": "Universe(s) e.g. MCU Earth-616 / Fox Earth-10005 / Ben 10 Classic",
+  "backstory": "3-4 crisp sentences explaining their origin and role in plain English",
+  "confusionFix": "1-2 sentences clearing up the #1 thing viewers get confused about (recasts, variants, mantles, timelines)",
+  "appearances": [
+    {
+      "title": "Exact Movie / Show / Anime / Cartoon Title",
+      "year": "2010",
+      "medium": "Movie|Series|Anime|Cartoon",
+      "roleType": "Lead|Supporting|Cameo / Post-Credits",
+      "variant": "Optional e.g. Young version / Earth-838 variant / Post-credits",
+      "note": "1 concise sentence explaining their role or exact cameo context"
+    }
+  ]
+}`;
+          try {
+            const data = await callDecoderGemini(prompt, true);
+            writeDecCache(cacheKey, data);
+            renderCharResult(data);
+          } catch (e) {
+            charOut.innerHTML = `<div class="rounded-2xl p-4 bg-rose-500/10 border border-rose-400/35 flex items-center justify-between gap-3"><span class="text-xs text-rose-300 font-bold">${escHtml(e.message)}</span><button type="button" id="decCharRetry" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-extrabold text-white">↻ Retry</button></div>`;
+            document.getElementById('decCharRetry')?.addEventListener('click', () => runCharDecode(q));
+          }
+        }
+
+        async function runQaDecode(queryOverride) {
+          const q = (queryOverride ?? qaInp?.value ?? '').trim();
+          if (!q) return;
+          if (qaInp) qaInp.value = q;
+          const cacheKey = `qa::${q.toLowerCase()}::${spoilerMode}`;
+          const cached = readDecCache()[cacheKey];
+          const renderQa = data => {
+            const bullets = Array.isArray(data.bullets) ? data.bullets : [];
+            const related = Array.isArray(data.watchNext) ? data.watchNext : [];
+            qaOut.innerHTML = `
+              <div class="rounded-2xl p-5 bg-[#080810] border border-cinema-gold/35 space-y-3">
+                <div class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">${spoilerMode === 'safe' ? '🛡️ Spoiler-Free Answer' : '💥 Full Lore Answer'}</div>
+                <div class="text-sm sm:text-base font-extrabold text-white leading-snug">${escHtml(data.directAnswer || '')}</div>
+                ${bullets.length ? `<ul class="space-y-1.5 text-xs sm:text-sm text-zinc-300 list-disc pl-4">${bullets.map(b => `<li>${escHtml(b)}</li>`).join('')}</ul>` : ''}
+                ${related.length ? `<div class="pt-2 border-t border-white/10 flex flex-wrap items-center gap-1.5"><span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Related Titles:</span>${related.map(t => `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isWatchedInVault(t) ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35' : 'bg-white/5 text-zinc-200 border border-white/10'}">${isWatchedInVault(t) ? '✓ ' : ''}${escHtml(t)}</span>`).join('')}</div>` : ''}
+              </div>`;
+          };
+          if (cached?.val) { renderQa(cached.val); return; }
+
+          qaOut.innerHTML = `<div class="rounded-2xl p-5 bg-[#080810] border border-cinema-gold/30 flex items-center gap-2.5 text-xs font-bold text-cinema-gold"><span class="animate-spin inline-block">💡</span> Untangling your question...</div>`;
+          const spRule = spoilerMode === 'safe' ? 'STRICTLY SPOILER-FREE (do not ruin endings or twists).' : 'Full spoilers allowed.';
+          const prompt = `Answer this movie/TV/anime/cartoon lore or timeline confusion clearly and concisely in plain English: "${q}". ${spRule}
+Return ONLY valid JSON:
+{
+  "directAnswer": "1-2 sentence direct answer",
+  "bullets": ["3-5 short, punchy bullet clarifications"],
+  "watchNext": ["2-4 exact relevant movie/show/anime/cartoon titles"]
+}`;
+          try {
+            const data = await callDecoderGemini(prompt, true);
+            writeDecCache(cacheKey, data);
+            renderQa(data);
+          } catch (e) {
+            qaOut.innerHTML = `<div class="rounded-2xl p-4 bg-rose-500/10 border border-rose-400/35 flex items-center justify-between gap-3"><span class="text-xs text-rose-300 font-bold">${escHtml(e.message)}</span><button type="button" id="decQaRetry" class="px-3 py-1.5 rounded-full bg-white/10 text-xs font-extrabold text-white">↻ Retry</button></div>`;
+            document.getElementById('decQaRetry')?.addEventListener('click', () => runQaDecode(q));
+          }
+        }
+
+        document.getElementById('decOrderGoBtn')?.addEventListener('click', () => runOrderDecode());
+        orderInp?.addEventListener('keydown', e => { if (e.key === 'Enter') runOrderDecode(); });
+        document.querySelectorAll('#decOrderPresets [data-dec-order]').forEach(b => {
+          b.addEventListener('click', () => runOrderDecode(b.getAttribute('data-dec-order')));
+        });
+
+        document.getElementById('decCharGoBtn')?.addEventListener('click', () => runCharDecode());
+        charInp?.addEventListener('keydown', e => { if (e.key === 'Enter') runCharDecode(); });
+        document.querySelectorAll('#decCharPresets [data-dec-char]').forEach(b => {
+          b.addEventListener('click', () => runCharDecode(b.getAttribute('data-dec-char')));
+        });
+
+        document.getElementById('decQaGoBtn')?.addEventListener('click', () => runQaDecode());
+        qaInp?.addEventListener('keydown', e => { if (e.key === 'Enter') runQaDecode(); });
+        document.querySelectorAll('#decQaPresets [data-dec-qa]').forEach(b => {
+          b.addEventListener('click', () => runQaDecode(b.getAttribute('data-dec-qa')));
+        });
       })();
 
       // ---- #4: Living Theater Mode (Ambient Screensaver, Top Header button) ----
