@@ -630,7 +630,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v178</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v179</div>
         </div>
       </button>
 
@@ -3383,6 +3383,13 @@
           </div>
           <input id="posterWorkerUrlInput" type="url" placeholder="https://cinema-poster-ai.your-name.workers.dev" class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white font-mono" />
         </div>
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label for="posterWorkerBackupUrlInput" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">🔁 Backup Poster AI Worker URL (Auto-Failover)</label>
+            <span class="text-[9.5px] font-bold text-zinc-400">Used if primary hits 10k/day</span>
+          </div>
+          <input id="posterWorkerBackupUrlInput" type="url" placeholder="https://cinema-poster-backup.pjay20060718.workers.dev" class="w-full h-10 px-3.5 rounded-xl bg-obsidian-950 border border-white/15 text-xs text-white font-mono" />
+        </div>
         <div class="flex gap-2 pt-1">
           <button type="submit" class="flex-1 h-10 rounded-full bg-cinema-gold hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold transition">Save &amp; Sync Posters</button>
           <button id="clearTmdbKeyBtn" type="button" class="h-10 px-4 rounded-full bg-obsidian-900 border border-white/15 text-xs font-bold text-zinc-300">Clear</button>
@@ -3915,6 +3922,7 @@
             ytApiKey: state.ytApiKey || '',
             geminiApiKey: state.geminiApiKey || '',
             posterWorkerUrl: state.posterWorkerUrl || '',
+            posterWorkerBackupUrl: typeof state.posterWorkerBackupUrl === 'string' ? state.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev',
             aiAccurateMode: state.aiAccurateMode !== false,
             posterCache: state.posterCache,
             backdropCache: state.backdropCache,
@@ -4063,6 +4071,7 @@
           if (typeof p.ytApiKey === 'string') state.ytApiKey = p.ytApiKey;
           if (typeof p.geminiApiKey === 'string') state.geminiApiKey = p.geminiApiKey;
           if (typeof p.posterWorkerUrl === 'string') { state.posterWorkerUrl = p.posterWorkerUrl; try { window.__acPosterWorkerHost = p.posterWorkerUrl ? new URL(p.posterWorkerUrl).host : ''; } catch(_) {} }
+          state.posterWorkerBackupUrl = (typeof p.posterWorkerBackupUrl === 'string') ? p.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev';
           if (typeof p.aiAccurateMode === 'boolean') state.aiAccurateMode = p.aiAccurateMode;
           if (p.posterCache && typeof p.posterCache === 'object') state.posterCache = p.posterCache;
           if (p.backdropCache && typeof p.backdropCache === 'object') state.backdropCache = p.backdropCache;
@@ -42188,6 +42197,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (gemInp) gemInp.value = state.geminiApiKey || '';
           const pwInp = document.getElementById('posterWorkerUrlInput');
           if (pwInp) pwInp.value = state.posterWorkerUrl || '';
+          const pwBakInp = document.getElementById('posterWorkerBackupUrlInput');
+          if (pwBakInp) pwBakInp.value = (typeof state.posterWorkerBackupUrl === 'string') ? state.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev';
           apiM?.classList.remove('hidden');
           apiM?.classList.add('flex');
         });
@@ -42202,6 +42213,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (gemInp) state.geminiApiKey = gemInp.value.trim();
           const pwInp = document.getElementById('posterWorkerUrlInput');
           if (pwInp) { state.posterWorkerUrl = pwInp.value.trim().replace(/\/+$/, ''); try { window.__acPosterWorkerHost = state.posterWorkerUrl ? new URL(state.posterWorkerUrl).host : ''; } catch(_) {} }
+          const pwBakInp = document.getElementById('posterWorkerBackupUrlInput');
+          if (pwBakInp) { state.posterWorkerBackupUrl = pwBakInp.value.trim().replace(/\/+$/, ''); }
           saveState();
           apiM?.classList.add('hidden');
           apiM?.classList.remove('flex');
@@ -42213,6 +42226,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (state.ytApiKey) savedParts.push('YouTube');
           if (state.geminiApiKey) savedParts.push('Cinema AI');
           if (state.posterWorkerUrl) savedParts.push('Poster AI');
+          if (state.posterWorkerBackupUrl) savedParts.push('Backup Worker');
           showToast(savedParts.length ? `Saved: ${savedParts.join(' + ')} connected! 🎬✨` : 'API keys cleared');
         });
         document.getElementById('clearTmdbKeyBtn')?.addEventListener('click', () => {
@@ -42220,8 +42234,10 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           state.ytApiKey = '';
           state.geminiApiKey = '';
           state.posterWorkerUrl = '';
+          state.posterWorkerBackupUrl = '';
           window.__acPosterWorkerHost = '';
           const pwClr = document.getElementById('posterWorkerUrlInput'); if (pwClr) pwClr.value = '';
+          const pwBakClr = document.getElementById('posterWorkerBackupUrlInput'); if (pwBakClr) pwBakClr.value = '';
           document.getElementById('tmdbKeyInput').value = '';
           const ytInp = document.getElementById('ytApiKeyInput');
           if (ytInp) ytInp.value = '';
@@ -42568,6 +42584,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           ytApiKey: state.ytApiKey || '',
           geminiApiKey: state.geminiApiKey || '',
             posterWorkerUrl: state.posterWorkerUrl || '',
+            posterWorkerBackupUrl: typeof state.posterWorkerBackupUrl === 'string' ? state.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev',
           aiAccurateMode: state.aiAccurateMode !== false,
           cinemaTheme: state.cinemaTheme || 'crimson',
           arcadeBest: Number.isInteger(state.arcadeBest) ? state.arcadeBest : 0,
@@ -42594,6 +42611,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (typeof p.ytApiKey === 'string') state.ytApiKey = p.ytApiKey;
           if (typeof p.geminiApiKey === 'string') state.geminiApiKey = p.geminiApiKey;
           if (typeof p.posterWorkerUrl === 'string') { state.posterWorkerUrl = p.posterWorkerUrl; try { window.__acPosterWorkerHost = p.posterWorkerUrl ? new URL(p.posterWorkerUrl).host : ''; } catch(_) {} }
+          state.posterWorkerBackupUrl = (typeof p.posterWorkerBackupUrl === 'string') ? p.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev';
           if (typeof p.aiAccurateMode === 'boolean') state.aiAccurateMode = p.aiAccurateMode;
           if (typeof p.cinemaTheme === 'string') { state.cinemaTheme = p.cinemaTheme; applyCinemaTheme(); }
           if (Number.isInteger(p.arcadeBest)) state.arcadeBest = p.arcadeBest;
@@ -48608,7 +48626,7 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
         const fusionQuickWorkerUrl = document.getElementById('fusionQuickWorkerUrl');
 
         function syncFusionBanner() {
-          const hasUrl = !!(state.posterWorkerUrl || '').trim();
+          const hasUrl = !!((state.posterWorkerUrl || '').trim() || (state.posterWorkerBackupUrl || '').trim());
           if (fusionWorkerBanner) fusionWorkerBanner.classList.toggle('hidden', hasUrl);
           if (fusionQuickWorkerUrl && hasUrl) fusionQuickWorkerUrl.value = state.posterWorkerUrl;
         }
@@ -48729,8 +48747,10 @@ CRITICAL RULES:
             if (mixStatus) mixStatus.textContent = 'Pick two different movies to fuse!';
             return;
           }
-          const workerUrl = (state.posterWorkerUrl || '').trim().replace(/\/+$/, '');
-          if (!workerUrl) {
+          const primaryWorkerUrl = (state.posterWorkerUrl || '').trim().replace(/\/+$/, '');
+          const backupWorkerUrl = (typeof state.posterWorkerBackupUrl === 'string' ? state.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev').trim().replace(/\/+$/, '');
+          const workerUrls = [primaryWorkerUrl, backupWorkerUrl].filter((u, idx, arr) => u && arr.indexOf(u) === idx);
+          if (!workerUrls.length) {
             syncFusionBanner();
             if (mixStatus) mixStatus.textContent = 'Paste your free Cloudflare Poster AI Worker URL in the banner above (or in Settings 🔑) to generate AI posters.';
             return;
@@ -48766,24 +48786,46 @@ CRITICAL RULES:
               : `Step 2/2: Generating unified 2:3 AI poster via ${chosenLabel}...`;
             if (mixStatus) mixStatus.textContent = `Generating original AI poster for ${itemA.title} × ${itemB.title}...`;
 
-            const res = await fetch(workerUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                prompt: artPrompt,
-                model: chosenModel,
-                posterUrlA,
-                posterUrlB,
-                width: 768,
-                height: 1152,
-                steps: 20,
-                seed: variationNum
-              })
-            });
-
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || !data.image) {
-              throw new Error(data.error || `Worker returned HTTP ${res.status}`);
+            let data = null;
+            let usedBackupWorker = false;
+            let lastWorkerErr = null;
+            for (let wi = 0; wi < workerUrls.length; wi++) {
+              const targetWorkerUrl = workerUrls[wi];
+              const isBackupAttempt = (wi > 0) || (workerUrls.length === 1 && targetWorkerUrl === backupWorkerUrl && !primaryWorkerUrl);
+              if (wi > 0) {
+                if (fusionLoadingStep) fusionLoadingStep.textContent = `Primary quota hit — auto-switching to Backup Worker (${chosenLabel})...`;
+                if (mixStatus) mixStatus.textContent = `Primary worker quota used up — retrying on Backup Worker...`;
+              }
+              const res = await fetch(targetWorkerUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  prompt: artPrompt,
+                  model: chosenModel,
+                  posterUrlA,
+                  posterUrlB,
+                  width: 768,
+                  height: 1152,
+                  steps: 20,
+                  seed: variationNum
+                })
+              });
+              const parsed = await res.json().catch(() => ({}));
+              if (res.ok && parsed && parsed.image) {
+                data = parsed;
+                usedBackupWorker = isBackupAttempt;
+                break;
+              }
+              const errMsg = (parsed && parsed.error) || `Worker returned HTTP ${res.status}`;
+              lastWorkerErr = new Error(errMsg);
+              const isQuotaErr = res.status === 429 || /10,000 neurons|4006|quota/i.test(errMsg);
+              if (isQuotaErr && wi + 1 < workerUrls.length) {
+                continue;
+              }
+              throw lastWorkerErr;
+            }
+            if (!data || !data.image) {
+              throw lastWorkerErr || new Error('No image returned from worker.');
             }
 
             const mime = data.mimeType || 'image/jpeg';
@@ -48804,10 +48846,10 @@ CRITICAL RULES:
             if (fusionRegenBtn) fusionRegenBtn.disabled = false;
             if (fusionModelBadge) {
               const refTxt = data.refsUsed ? `${data.refsUsed} poster refs` : 'text-guided';
-              fusionModelBadge.textContent = `${data.modelUsed || 'FLUX.2'} • ${refTxt}`;
+              fusionModelBadge.textContent = `${data.modelUsed || 'FLUX.2'} • ${refTxt}${usedBackupWorker ? ' • Backup' : ''}`;
               fusionModelBadge.classList.remove('hidden');
             }
-            if (mixStatus) mixStatus.textContent = `Ready! Unified 2:3 AI poster for ${itemA.title} × ${itemB.title} (${fusionMode} mode).`;
+            if (mixStatus) mixStatus.textContent = `Ready${usedBackupWorker ? ' (via Backup Worker)' : ''}! Unified 2:3 AI poster for ${itemA.title} × ${itemB.title} (${fusionMode} mode).`;
           } catch (err) {
             const msg = err?.name === 'AbortError'
               ? 'Request timed out — Cloudflare AI may be busy. Try clicking Generate again.'
