@@ -630,7 +630,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v179</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v180</div>
         </div>
       </button>
 
@@ -2552,6 +2552,11 @@
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                   <span class="text-[10px] font-black uppercase tracking-[0.2em] text-cinema-gold">2:3 AI Cinematic Poster</span>
                   <span id="fusionModelBadge" class="hidden px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/15 border border-emerald-400/35 text-emerald-300"></span>
+                </div>
+                <div id="fusionTitleCard" class="hidden rounded-2xl bg-white/[0.04] border border-cinema-gold/30 px-3.5 py-2.5 text-center lg:text-left">
+                  <div class="text-[9px] font-black uppercase tracking-[0.18em] text-cinema-gold/90">AI Poster Title</div>
+                  <div id="fusionTitleText" class="text-base sm:text-lg font-black text-white tracking-wide leading-tight mt-0.5"></div>
+                  <div id="fusionTaglineText" class="text-[11px] italic text-zinc-300 mt-0.5"></div>
                 </div>
                 <div id="mixerStatusText" class="text-xs text-zinc-300 leading-relaxed">Select Movie A &amp; Movie B, choose a Fusion Mode, and hit <strong class="text-white">✨ Generate AI Poster</strong>.</div>
                 <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
@@ -48502,26 +48507,33 @@ IMPORTANT: Give a completely DIFFERENT, fresh, unexpected creative angle and tit
             outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Pick two different titles for a crossover!</div>`;
             return;
           }
+          const fmtCast = (it) => Array.isArray(it?.cast) ? it.cast.filter(Boolean).slice(0, 6).join(', ') : (typeof it?.cast === 'string' ? it.cast.trim() : '');
+          const castA = fmtCast(a);
+          const castB = fmtCast(b);
+          const castLine = (castA || castB)
+            ? `\nKnown real cast (use real actor/actress names): ${a.title} -> ${castA || 'use verified real cast'}; ${b.title} -> ${castB || 'use verified real cast'}.`
+            : '';
           const customNote = (mashupCustom?.value || '').trim();
-          const customLine = customNote ? `
-Custom user twist/requirement to weave in: "${customNote}"` : '';
+          const customLine = customNote ? `\nCustom user twist/requirement to weave in: "${customNote}"` : '';
+          const isBollywoodRemake = /bollywood/i.test(activeTone) || /bollywood/i.test(customNote);
+          const actorRule = `Always identify leads and key characters with their REAL actor/actress names on first mention (e.g. Character (Actor Name)) — never invent fictional actor names.${isBollywoodRemake ? ' Because this is a Bollywood Remake, also include a short **Dream Bollywood Recast:** section pairing the main roles with fitting real Bollywood actors and actresses.' : ''}`;
           const prompt = activeLength === 'epic'
-            ? `Write a rich, cinematic full-length crossover treatment combining "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) and "${b.title}" (${b.type || 'movie'}, ${b.year || ''}). Tone: ${activeTone}.${customLine} Target length: 800-1000 words — vivid, atmospheric, zero filler. Format with bold section labels:
+            ? `Write a rich, cinematic full-length crossover treatment combining "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) and "${b.title}" (${b.type || 'movie'}, ${b.year || ''}). Tone: ${activeTone}.${castLine}${customLine}\n${actorRule} Target length: 800-1000 words — vivid, atmospheric, zero filler. Format with bold section labels:
 **Title:** (punchy theatrical title)
 **Tagline:** (1 killer poster line)
 **World Fusion:** (how both universes naturally collide)
-**Cast & Character Dynamics:** (4 vivid bullet lines pairing leads and rivalries)
+**Cast & Character Dynamics:** (4 vivid bullet lines pairing leads and rivalries with real actor/actress names)${isBollywoodRemake ? '\n**Dream Bollywood Recast:** (pair each key role with a fitting real Bollywood actor/actress)' : ''}
 **Act I — The Collision:** (rich opening & inciting incident)
 **Act II — Escalation & Turning Point:** (major confrontation, betrayals, and rising stakes)
 **Act III — The Climax:** (full dramatic showdown written like a movie)
 **Standout Dialogue Exchange:** (short punchy back-and-forth between two iconic characters)
 **Post-Credits Teaser:** (goosebump-inducing final shot/hook).`
-            : `Create a wild, cinematic crossover pitch combining "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) and "${b.title}" (${b.type || 'movie'}, ${b.year || ''}). Tone: ${activeTone}.${customLine} Format with bold section labels:
+            : `Create a wild, cinematic crossover pitch combining "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) and "${b.title}" (${b.type || 'movie'}, ${b.year || ''}). Tone: ${activeTone}.${castLine}${customLine}\n${actorRule} Format with bold section labels:
 **Title:** (punchy theatrical title)
 **Tagline:** (1 killer poster line)
 **Logline:** (2 sentences)
-**Lead Dynamics:** (3 bullet lines pairing characters)
-**Cold Open Scene:** (short dramatic 4-6 sentence teaser scene). Keep total under 230 words.`;
+**Lead Dynamics:** (3 bullet lines pairing characters with real actor/actress names)${isBollywoodRemake ? '\n**Dream Bollywood Recast:** (short line pairing key roles with real Bollywood actors/actresses)' : ''}
+**Cold Open Scene:** (short dramatic 4-6 sentence teaser scene). Keep total under 260 words.`;
           const posters = [
             { title: a.title, url: resolvePoster(a) },
             { title: b.title, url: resolvePoster(b) }
@@ -48575,22 +48587,26 @@ Custom user twist/requirement to weave in: "${customNote}"` : '';
             outCard.innerHTML = `<div class="text-xs text-amber-300 font-bold">Pick a target title from the Vault dropdown or TMDB search below.</div>`;
             return;
           }
+          const fmtEndCast = (it) => Array.isArray(it?.cast) ? it.cast.filter(Boolean).slice(0, 6).join(', ') : (typeof it?.cast === 'string' ? it.cast.trim() : '');
+          const endCast = fmtEndCast(a);
+          const endCastLine = endCast ? `\nKnown real cast (use real actor/actress names): ${endCast}.` : '';
           const customNote = (endingCustom?.value || '').trim();
-          const customLine = customNote ? `
-Custom user twist/requirement to execute: "${customNote}"` : '';
+          const customLine = customNote ? `\nCustom user twist/requirement to execute: "${customNote}"` : '';
+          const isEndBollywood = /bollywood/i.test(activeTwist) || /bollywood/i.test(customNote);
+          const endActorRule = `Always identify every major character with their REAL actor/actress name on first mention (e.g. Matthew (Emile Hirsch), Kelly (Elisha Cuthbert), Terry (Timothy Olyphant)) — never invent fictional actor names.${isEndBollywood ? ' Because this is a Bollywood Remake, include a **Dream Bollywood Recast:** section pairing the main roles with fitting real Bollywood actors and actresses.' : ''}`;
           const prompt = activeLength === 'epic'
-            ? `Write a rich, immersive, full-length alternate ending for "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) with this twist: ${activeTwist}.${customLine} Target length: 800-1000 words — deeply cinematic, emotional, zero filler. Format with bold section labels:
-**Alternate Ending Title:** (memorable finale title)
+            ? `Write a rich, immersive, full-length alternate ending for "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) with this twist: ${activeTwist}.${endCastLine}${customLine}\n${endActorRule} Target length: 800-1000 words — deeply cinematic, emotional, zero filler. Format with bold section labels:
+**Alternate Ending Title:** (memorable finale title)${isEndBollywood ? '\n**Dream Bollywood Recast:** (pair each major role with a fitting real Bollywood actor/actress)' : ''}
 **The Turning Point:** (exact moment everything diverges from canon)
 **Extended Climax:** (detailed, tense play-by-play of the showdown or twist)
 **Fallout & Epilogue:** (what happens to every major character afterward)
 **Final Dialogue & Last Shot:** (vivid closing dialogue and final camera frame)
 **Post-Credits Tag:** (optional chilling or heartwarming final stinger).`
-            : `Write a bold, cinematic alternate ending for "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) with this twist: ${activeTwist}.${customLine} Format with bold section labels:
-**Alternate Ending Title:**
+            : `Write a bold, cinematic alternate ending for "${a.title}" (${a.type || 'movie'}, ${a.year || ''}) with this twist: ${activeTwist}.${endCastLine}${customLine}\n${endActorRule} Format with bold section labels:
+**Alternate Ending Title:**${isEndBollywood ? '\n**Dream Bollywood Recast:** (short line pairing main roles with real Bollywood actors/actresses)' : ''}
 **Turning Point:** (what changes)
 **Final Scene:** (vivid 5-7 sentence climax/ending shot)
-**Last Line of Dialogue:** (1 unforgettable line). Keep total under 220 words.`;
+**Last Line of Dialogue:** (1 unforgettable line). Keep total under 250 words.`;
           const posters = [{ title: a.title, url: resolvePoster(a) }];
           const heading = `${a.title} • ${customNote ? customNote.slice(0, 28) : activeTwist}`;
           runGeminiStudio(prompt, heading, 'ending', posters, false);
@@ -48670,33 +48686,30 @@ Custom user twist/requirement to execute: "${customNote}"` : '';
 
         async function craftFusionArtBrief(itemA, itemB, modeKey, customDir, customTitle, customTag, variationNum) {
           const modeGuide = FUSION_MODE_GUIDES[modeKey] || FUSION_MODE_GUIDES.crossover;
-          const titleLine = customTitle
-            ? `Exact main poster title text to render in bold professional theatrical typography at the bottom center: "${customTitle}"`
-            : `Invent a punchy, original theatrical crossover movie title combining both universes and render it in bold professional cinematic typography at the bottom center.`;
-          const tagLine = customTag
-            ? `Include subtle theatrical tagline text: "${customTag}"`
-            : `Include a short, dramatic 3–6 word theatrical tagline above or below the title.`;
-
+          const fallbackTitle = customTitle || `${itemA.title} × ${itemB.title}`;
+          const fallbackTagline = customTag || 'Two worlds. One destiny.';
+          const titleLine = `Exact main poster title text to render in bold professional theatrical typography at the bottom center: "${fallbackTitle}"`;
+          const tagLine = `Include subtle theatrical tagline text: "${fallbackTagline}"`;
           const fallbackBrief = `Official 2:3 theatrical movie poster for a brand-new crossover film fusing "${itemA.title}" (${itemA.year || ''}) and "${itemB.title}" (${itemB.year || ''}). ${modeGuide} ${customDir ? `Specific creative direction: ${customDir}. ` : ''}Synthesize the iconic characters, costumes, vehicles, props, architecture, color palette, and mood of both films into ONE single unified cinematic scene with consistent lighting, perspective, and foreground/background storytelling. Strictly NO split-screen, NO diagonal seam, NO collage, NO side-by-side panels, NO pasted original posters. ${titleLine}. ${tagLine}. Ultra-detailed photorealistic 35mm cinema still aesthetic, rich atmospheric depth, theatrical color grading. Visual variation seed #${variationNum}.`;
 
           const key = (state.geminiApiKey || '').trim();
-          if (!key) return fallbackBrief;
+          if (!key) return { title: fallbackTitle, tagline: fallbackTagline, prompt: fallbackBrief };
 
-          const sysPrompt = `You are a Hollywood key-art director writing a single dense image-generation prompt for FLUX.2 (which also receives the two original posters as visual references input_image_0 and input_image_1).
+          const sysPrompt = `You are a Hollywood key-art director writing a structured JSON response for a FLUX.2 movie poster generator (which also receives both original posters as visual references input_image_0 and input_image_1).
 Movie A: "${itemA.title}" (${itemA.type || 'movie'}, ${itemA.year || ''}${itemA.genre ? ', ' + itemA.genre : ''})
 Movie B: "${itemB.title}" (${itemB.type || 'movie'}, ${itemB.year || ''}${itemB.genre ? ', ' + itemB.genre : ''})
 Fusion Mode: ${modeGuide}
 ${customDir ? `User Creative Direction: ${customDir}` : ''}
-${titleLine}
-${tagLine}
+${customTitle ? `REQUIRED EXACT TITLE: "${customTitle}"` : 'Invent a punchy, original theatrical crossover movie title combining both universes (2-5 words).'}
+${customTag ? `REQUIRED EXACT TAGLINE: "${customTag}"` : 'Invent a short, dramatic 3-6 word theatrical tagline.'}
 Variation #: ${variationNum} (make the composition, angle, and visual storytelling distinct).
 
-Analyze both movies' characters, costumes, iconic vehicles/objects, environments, cinematography, lighting, and color palettes, then write ONE cohesive, vivid 120–170 word image-generation prompt describing a SINGLE unified 2:3 theatrical movie poster scene where both worlds physically merge.
-CRITICAL RULES:
-- Explicitly forbid split-screen, collage, dividing seams, side-by-side panels, or leaving original posters intact.
-- Specify unified foreground, midground, background, lighting direction, color grade, and camera angle.
-- Include the exact poster title & tagline placement in theatrical typography.
-- Output ONLY the final image prompt text (no markdown, no bullets, no preamble).`;
+Return ONLY valid JSON with these exact keys (no markdown fences, no commentary):
+{
+  "title": "the exact poster title",
+  "tagline": "the exact theatrical tagline",
+  "prompt": "ONE cohesive, vivid 120-170 word image-generation prompt describing a SINGLE unified 2:3 theatrical movie poster scene where both worlds physically merge. Explicitly forbid split-screen, collage, dividing seams, side-by-side panels, or leaving original posters intact. Specify unified foreground, midground, background, lighting direction, color grade, and camera angle, AND instruct rendering the exact title and tagline text verbatim in bold theatrical typography at the bottom center."
+}`;
 
           const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.0-flash'];
           for (const mdl of models) {
@@ -48706,16 +48719,31 @@ CRITICAL RULES:
                 headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
                 body: JSON.stringify({
                   contents: [{ role: 'user', parts: [{ text: sysPrompt }] }],
-                  generationConfig: { temperature: 0.95, maxOutputTokens: 450 }
+                  generationConfig: { temperature: 0.95, maxOutputTokens: 600, responseMimeType: 'application/json' }
                 })
               });
               if (!res.ok) continue;
               const d = await res.json();
-              const txt = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-              if (txt && txt.length > 60) return txt;
+              const raw = d?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+              if (!raw) continue;
+              let parsed = null;
+              try {
+                parsed = JSON.parse(raw.replace(/^```(?:json)?\s*/i, '').replace(/```$/i, '').trim());
+              } catch (_) {
+                const m = raw.match(/\{[\s\S]*\}/);
+                if (m) { try { parsed = JSON.parse(m[0]); } catch (_) {} }
+              }
+              if (parsed && typeof parsed.prompt === 'string' && parsed.prompt.length > 60) {
+                const finalTitle = customTitle || (typeof parsed.title === 'string' && parsed.title.trim()) || fallbackTitle;
+                const finalTag = customTag || (typeof parsed.tagline === 'string' && parsed.tagline.trim()) || fallbackTagline;
+                return { title: finalTitle, tagline: finalTag, prompt: parsed.prompt.trim() };
+              }
+              if (raw.length > 60 && !raw.startsWith('{')) {
+                return { title: fallbackTitle, tagline: fallbackTagline, prompt: raw };
+              }
             } catch (_) {}
           }
-          return fallbackBrief;
+          return { title: fallbackTitle, tagline: fallbackTagline, prompt: fallbackBrief };
         }
 
         async function convertDataUrlToPngBlob(dataUrl) {
@@ -48775,7 +48803,16 @@ CRITICAL RULES:
             if (!posterUrlA || !/^https?:/i.test(posterUrlA)) posterUrlA = await fetchFreshTmdbPoster(itemA);
             if (!posterUrlB || !/^https?:/i.test(posterUrlB)) posterUrlB = await fetchFreshTmdbPoster(itemB);
 
-            const artPrompt = await craftFusionArtBrief(itemA, itemB, fusionMode, customDir, customTitle, customTag, variationNum);
+            const briefObj = await craftFusionArtBrief(itemA, itemB, fusionMode, customDir, customTitle, customTag, variationNum);
+            const artPrompt = briefObj.prompt;
+            const fusionTitle = briefObj.title;
+            const fusionTagline = briefObj.tagline;
+            const fusionTitleCard = document.getElementById('fusionTitleCard');
+            const fusionTitleText = document.getElementById('fusionTitleText');
+            const fusionTaglineText = document.getElementById('fusionTaglineText');
+            if (fusionTitleText) fusionTitleText.textContent = fusionTitle;
+            if (fusionTaglineText) fusionTaglineText.textContent = fusionTagline || '';
+            if (fusionTitleCard) fusionTitleCard.classList.remove('hidden');
             if (fusionBriefText) fusionBriefText.textContent = artPrompt;
             if (fusionBriefWrap) fusionBriefWrap.classList.remove('hidden');
 
@@ -48834,7 +48871,7 @@ CRITICAL RULES:
             if (fusionLastBlobUrl) URL.revokeObjectURL(fusionLastBlobUrl);
             fusionLastBlobUrl = URL.createObjectURL(pngBlob);
 
-            const safeSlug = `${itemA.title}-x-${itemB.title}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
+            const safeSlug = (fusionTitle || `${itemA.title}-x-${itemB.title}`).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64);
             fusionLastFilename = `absolute-cinema-${safeSlug}-${fusionMode}.png`;
 
             if (fusionImg) {
