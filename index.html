@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v193</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v194</div>
         </div>
       </button>
 
@@ -3461,6 +3461,17 @@
             <label for="addTitleYear" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Release Year</label>
             <input id="addTitleYear" type="number" min="1920" max="2035" placeholder="Year filter / Auto" class="w-full h-10 px-3 rounded-xl bg-obsidian-950 border border-white/15 focus:border-cinema-gold/60 outline-none text-xs text-white placeholder:text-zinc-500 tabular-nums" />
           </div>
+        </div>
+        <div id="addTitleSeasonsWrap" class="hidden space-y-1.5 rounded-2xl bg-obsidian-950/80 border border-sky-400/25 p-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="text-[10px] font-bold uppercase tracking-wider text-sky-400">📺 Seasons Watched <span id="addSeasonsDetectedLabel" class="text-zinc-400 font-semibold normal-case tracking-normal ml-1"></span></label>
+            <div class="flex items-center gap-1.5">
+              <button id="addSeasonsAllBtn" type="button" class="px-2 py-0.5 rounded-full bg-white/10 hover:bg-emerald-500/25 text-[10px] font-bold text-zinc-200 hover:text-emerald-300 transition">All</button>
+              <button id="addSeasonsClearBtn" type="button" class="px-2 py-0.5 rounded-full bg-white/10 hover:bg-rose-500/25 text-[10px] font-bold text-zinc-200 hover:text-rose-300 transition">Clear</button>
+              <button id="addSeasonsMoreBtn" type="button" title="Add season pill" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-black text-zinc-200 inline-flex items-center justify-center transition">+</button>
+            </div>
+          </div>
+          <div id="addTitleSeasonsPills" class="flex flex-wrap gap-1.5"></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div class="space-y-1">
@@ -42191,11 +42202,80 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
 
         // Add Title Modal
         const addM = document.getElementById('addTitleModal');
-        document.getElementById('openAddModalBtn')?.addEventListener('click', () => { addM?.classList.remove('hidden'); addM?.classList.add('flex'); });
+        document.getElementById('openAddModalBtn')?.addEventListener('click', () => { resetAddSeasons(0); addM?.classList.remove('hidden'); addM?.classList.add('flex'); });
         document.getElementById('closeAddModalBtn')?.addEventListener('click', () => { addM?.classList.add('hidden'); addM?.classList.remove('flex'); });
         addM?.addEventListener('click', e => { if (e.target === addM) { addM.classList.add('hidden'); addM.classList.remove('flex'); } });
-        // Live TMDB Autocomplete for Add to Your Vault modal (v136)
+        // Live TMDB Autocomplete + Auto Season Picker for Add to Your Vault modal (v194)
         let pendingAddTmdb = null;
+        let pendingAddSeasonCount = 0;
+        let pendingAddSeasonEpCounts = {};
+        let pendingAddWatchedSeasons = new Set();
+
+        function renderAddSeasonPills() {
+          const wrap = document.getElementById('addTitleSeasonsWrap');
+          const pillsEl = document.getElementById('addTitleSeasonsPills');
+          const lbl = document.getElementById('addSeasonsDetectedLabel');
+          const typeVal = document.getElementById('addTitleType')?.value || 'movie';
+          const isTvType = typeVal === 'series' || typeVal === 'anime' || typeVal === 'cartoon';
+          if (!wrap || !pillsEl) return;
+          if (!isTvType) {
+            wrap.classList.add('hidden');
+            return;
+          }
+          wrap.classList.remove('hidden');
+          const count = Math.max(1, pendingAddSeasonCount || 1);
+          if (lbl) {
+            lbl.textContent = pendingAddSeasonCount > 0 ? `(${pendingAddSeasonCount} detected)` : '(pick seasons)';
+          }
+          pillsEl.innerHTML = Array.from({ length: count }, (_, i) => {
+            const s = i + 1;
+            const active = pendingAddWatchedSeasons.has(s);
+            const epCnt = pendingAddSeasonEpCounts[s] ? ` · ${pendingAddSeasonEpCounts[s]}e` : '';
+            return `<button type="button" data-add-season="${s}" class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition ${active ? 'bg-sky-500 text-obsidian-950 border-sky-400' : 'bg-white/5 text-zinc-300 border-white/15 hover:bg-white/10'}">S${s}${epCnt}</button>`;
+          }).join('');
+        }
+
+        function resetAddSeasons(defaultCount = 0) {
+          pendingAddSeasonCount = defaultCount;
+          pendingAddSeasonEpCounts = {};
+          pendingAddWatchedSeasons = new Set();
+          renderAddSeasonPills();
+        }
+
+        document.getElementById('addTitleType')?.addEventListener('change', () => {
+          renderAddSeasonPills();
+        });
+        document.getElementById('addTitleStatus')?.addEventListener('change', (e) => {
+          const st = e.target.value;
+          if (st === 'watched' && pendingAddSeasonCount > 0 && pendingAddWatchedSeasons.size === 0) {
+            for (let s = 1; s <= pendingAddSeasonCount; s++) pendingAddWatchedSeasons.add(s);
+            renderAddSeasonPills();
+          } else if (st === 'watchlist') {
+            pendingAddWatchedSeasons.clear();
+            renderAddSeasonPills();
+          }
+        });
+        document.getElementById('addTitleSeasonsPills')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-add-season]');
+          if (!btn) return;
+          const s = Number(btn.getAttribute('data-add-season'));
+          if (pendingAddWatchedSeasons.has(s)) pendingAddWatchedSeasons.delete(s);
+          else pendingAddWatchedSeasons.add(s);
+          renderAddSeasonPills();
+        });
+        document.getElementById('addSeasonsAllBtn')?.addEventListener('click', () => {
+          const count = Math.max(1, pendingAddSeasonCount || 1);
+          for (let s = 1; s <= count; s++) pendingAddWatchedSeasons.add(s);
+          renderAddSeasonPills();
+        });
+        document.getElementById('addSeasonsClearBtn')?.addEventListener('click', () => {
+          pendingAddWatchedSeasons.clear();
+          renderAddSeasonPills();
+        });
+        document.getElementById('addSeasonsMoreBtn')?.addEventListener('click', () => {
+          pendingAddSeasonCount = Math.max(1, pendingAddSeasonCount || 1) + 1;
+          renderAddSeasonPills();
+        });
         let addSuggestTimer = null;
         let addSuggestSeq = 0;
         const TMDB_GENRE_MAP_V136 = {
@@ -42376,6 +42456,23 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                           const epMin = (Array.isArray(d.episode_run_time) && Number(d.episode_run_time[0])) || (isAnime ? 23 : 45);
                           pendingAddTmdb.runtimeHrs = Number(((d.number_of_episodes * epMin) / 60).toFixed(1));
                         }
+                        if (isTv) {
+                          const realSeasons = Array.isArray(d.seasons) ? d.seasons.filter(s => Number(s.season_number) > 0) : [];
+                          const numSeasons = Number(d.number_of_seasons) || realSeasons.length || 1;
+                          pendingAddSeasonCount = numSeasons;
+                          pendingAddSeasonEpCounts = {};
+                          realSeasons.forEach(s => {
+                            if (Number(s.episode_count) > 0) pendingAddSeasonEpCounts[Number(s.season_number)] = Number(s.episode_count);
+                          });
+                          pendingAddTmdb.totalSeasons = numSeasons;
+                          pendingAddTmdb.totalEpisodes = Number(d.number_of_episodes) || 0;
+                          const stVal = document.getElementById('addTitleStatus')?.value || 'watched';
+                          pendingAddWatchedSeasons.clear();
+                          if (stVal === 'watched') {
+                            for (let s = 1; s <= numSeasons; s++) pendingAddWatchedSeasons.add(s);
+                          }
+                          renderAddSeasonPills();
+                        }
                         if (Array.isArray(d.genres) && d.genres.length) {
                           pendingAddTmdb.genres = d.genres.map(g => g.name);
                           document.getElementById('addTitleGenres').value = pendingAddTmdb.genres.join(', ');
@@ -42471,6 +42568,18 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             verdict: document.getElementById('addTitleVerdict')?.value || '',
             watchFormat: document.getElementById('addTitleFormat')?.value || '',
             watchedDate: status === 'watched' ? new Date().toISOString().slice(0, 10) : '',
+            totalSeasons: (type !== 'movie' && (picked?.totalSeasons || pendingAddSeasonCount)) ? Number(picked?.totalSeasons || pendingAddSeasonCount) : undefined,
+            totalEpisodes: (type !== 'movie' && picked?.totalEpisodes) ? Number(picked.totalEpisodes) : undefined,
+            watchedSeasons: (type !== 'movie' && pendingAddWatchedSeasons.size > 0) ? [...pendingAddWatchedSeasons].sort((a, b) => a - b) : undefined,
+            seasonMeta: (type !== 'movie' && pendingAddWatchedSeasons.size > 0) ? Object.fromEntries(
+              [...pendingAddWatchedSeasons].sort((a, b) => a - b).map(s => {
+                const epC = Number(pendingAddSeasonEpCounts[s]) || 0;
+                return [String(s), {
+                  totalEps: epC,
+                  watchedEps: epC > 0 ? Array.from({ length: epC }, (_, i) => i + 1) : []
+                }];
+              })
+            ) : undefined,
             note: '',
             elo: 1180,
             palette: Math.floor(Math.random() * POSTER_PALETTES.length)
@@ -42478,7 +42587,12 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (picked?.poster) {
             state.posterCache[title.toLowerCase()] = picked.poster;
           }
+          const _justAdded = state.vault[0];
+          if (_justAdded && _justAdded.type !== 'movie' && Array.isArray(_justAdded.watchedSeasons) && _justAdded.totalSeasons && _justAdded.watchedSeasons.length > 0 && _justAdded.watchedSeasons.length < _justAdded.totalSeasons) {
+            _justAdded.status = 'watching';
+          }
           pendingAddTmdb = null;
+          resetAddSeasons(0);
           hideAddSuggestions();
           e.target.reset();
           addM?.classList.add('hidden');
