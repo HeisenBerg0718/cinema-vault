@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v191</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v193</div>
         </div>
       </button>
 
@@ -3584,6 +3584,7 @@
             <input id="pinnedTitleInput" type="text" placeholder="e.g. Avengers: Secret Wars" class="sm:col-span-3 h-9 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-[11px] text-white" />
             <input id="pinnedDateInput" type="date" class="sm:col-span-2 h-9 px-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-[11px] text-white" />
           </div>
+          <div id="pinnedLookupStatus" class="text-[10px] text-zinc-400 min-h-[14px]">Type a movie or show name to auto-fetch its release date (or pick a date manually).</div>
           <button id="presetSecretWarsBtn" type="button" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-cinema-gold/30 text-[10px] font-bold text-cinema-gold transition">+ Quick Pin: Avengers: Secret Wars (Dec 17, 2027)</button>
         </div>
         <div class="flex gap-2 pt-1">
@@ -38701,8 +38702,15 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           nextE = 1;
         }
         const totalEps = Number(v.totalEpisodes) || 0;
-        const pct = totalEps > 0 ? Math.min(99, Math.round((epDone / totalEps) * 100)) : (epDone > 0 ? 50 : 5);
-        return { nextS, nextE, epDone, totalEps, pct };
+        const seasonsDone = ws.length;
+        const totalSeasons = Number(v.totalSeasons) || 0;
+        let pct;
+        if (totalEps > 0 && epDone > 0) pct = Math.min(99, Math.round((epDone / totalEps) * 100));
+        else if (totalSeasons > 0 && seasonsDone > 0) pct = Math.min(95, Math.round((seasonsDone / totalSeasons) * 100));
+        else if (epDone > 0) pct = 50;
+        else if (seasonsDone > 0) pct = Math.min(85, Math.max(40, seasonsDone * 25));
+        else pct = 5;
+        return { nextS, nextE, epDone, totalEps, seasonsDone, totalSeasons, pct };
       }
 
       function renderNextUpStrip() {
@@ -38722,7 +38730,13 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const info = getNextUpInfo(v);
           const poster = (typeof getPosterUrl === 'function') ? getPosterUrl(v.title, v.type || 'series', v.poster || '') : (v.poster || '');
           const epTag = `S${info.nextS} · E${info.nextE}`;
-          const sub = info.totalEps > 0 ? `${info.epDone} / ${info.totalEps} eps` : (info.epDone > 0 ? `${info.epDone} eps logged` : 'Ready to start');
+          const sub = (info.totalEps > 0 && info.epDone > 0)
+            ? `${info.epDone} / ${info.totalEps} eps`
+            : (info.epDone > 0
+              ? `${info.epDone} eps logged`
+              : (info.seasonsDone > 0
+                ? `${info.seasonsDone} ${info.seasonsDone === 1 ? 'season' : 'seasons'} watched`
+                : 'Ready to start'));
           return `
             <div class="rounded-2xl p-3 bg-obsidian-950/90 border border-white/10 hover:border-sky-400/45 flex items-center gap-3 transition group">
               <button type="button" data-nextup-open="${escHtml(v.id)}" class="shrink-0">
@@ -40181,9 +40195,24 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const item = getActiveDetailItem();
           if (!item || !activeSeasonPageNum) return;
           ensureSeasonData(item);
+          const meta = ensureSeasonMeta(item, activeSeasonPageNum);
+          const cacheKey = `${item.title.toLowerCase()}__s${activeSeasonPageNum}`;
+          const eps = (typeof seasonEpisodesCache !== 'undefined' && Array.isArray(seasonEpisodesCache[cacheKey])) ? seasonEpisodesCache[cacheKey] : [];
           const idx = item.watchedSeasons.indexOf(activeSeasonPageNum);
-          if (idx === -1) item.watchedSeasons.push(activeSeasonPageNum);
-          else item.watchedSeasons.splice(idx, 1);
+          if (idx === -1) {
+            item.watchedSeasons.push(activeSeasonPageNum);
+            // Automatically mark all episodes of this season watched
+            if (eps.length) {
+              meta.watchedEps = eps.map(e => e.episode_number);
+              meta.totalEps = eps.length;
+            } else if (Number(meta.totalEps) > 0) {
+              meta.watchedEps = Array.from({ length: Number(meta.totalEps) }, (_, i) => i + 1);
+            }
+          } else {
+            item.watchedSeasons.splice(idx, 1);
+            // Keep episodes in sync when unmarking the season
+            meta.watchedEps = [];
+          }
           item.watchedSeasons.sort((a, b) => a - b);
           const sp = getSeasonProgressInfo(item);
           if (sp && sp.isPartial) item.status = 'watching';
@@ -42531,18 +42560,112 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             window.__acIntroPreview(st, snd);
           }
         });
+        let _pinLookupTimer = null;
+        let _pinLookupSeq = 0;
+        const _pinTitleEl = document.getElementById('pinnedTitleInput');
+        const _pinDateEl = document.getElementById('pinnedDateInput');
+        const _pinStatusEl = document.getElementById('pinnedLookupStatus');
+
+        async function autoLookupPinnedDate(rawQuery) {
+          const q = (rawQuery || '').trim();
+          const seq = ++_pinLookupSeq;
+          if (!_pinStatusEl) return;
+          if (q.length < 3) {
+            _pinStatusEl.textContent = 'Type a movie or show name to auto-fetch its release date (or pick a date manually).';
+            _pinStatusEl.className = 'text-[10px] text-zinc-400 min-h-[14px]';
+            return;
+          }
+          if (!state.tmdbKey) {
+            _pinStatusEl.textContent = 'Add a TMDB API key above for auto-dates, or pick a date manually.';
+            _pinStatusEl.className = 'text-[10px] text-amber-300 min-h-[14px]';
+            return;
+          }
+          _pinStatusEl.textContent = 'Looking up release date…';
+          _pinStatusEl.className = 'text-[10px] text-sky-300 min-h-[14px]';
+          try {
+            const url = `https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(q)}&include_adult=false`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('TMDB error');
+            const data = await res.json();
+            if (seq !== _pinLookupSeq) return;
+            const hits = (data.results || []).filter(r => r && (r.media_type === 'movie' || r.media_type === 'tv'));
+            if (!hits.length) {
+              _pinStatusEl.textContent = 'No match found — pick a date manually.';
+              _pinStatusEl.className = 'text-[10px] text-zinc-400 min-h-[14px]';
+              return;
+            }
+            const todayIso = new Date().toISOString().slice(0, 10);
+            const upcomingHit = hits.find(r => (r.release_date || r.first_air_date || '') > todayIso);
+            const best = upcomingHit || hits[0];
+            let foundDate = best.release_date || best.first_air_date || '';
+            let foundLabel = best.title || best.name || q;
+
+            if (best.media_type === 'tv' && (!foundDate || foundDate <= todayIso)) {
+              try {
+                const tvRes = await fetch(`https://api.themoviedb.org/3/tv/${best.id}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                if (tvRes.ok) {
+                  const tv = await tvRes.json();
+                  if (seq !== _pinLookupSeq) return;
+                  if (tv.next_episode_to_air && tv.next_episode_to_air.air_date) {
+                    foundDate = tv.next_episode_to_air.air_date;
+                    foundLabel = `${best.name || q} (S${tv.next_episode_to_air.season_number}E${tv.next_episode_to_air.episode_number})`;
+                  }
+                }
+              } catch (_) {}
+            }
+
+            if (seq !== _pinLookupSeq) return;
+            if (foundDate && /^\d{4}-\d{2}-\d{2}$/.test(foundDate)) {
+              if (_pinDateEl) _pinDateEl.value = foundDate;
+              _pinStatusEl.textContent = `Auto-set: ${foundLabel} — ${foundDate} (editable)`;
+              _pinStatusEl.className = 'text-[10px] text-emerald-400 min-h-[14px]';
+            } else {
+              _pinStatusEl.textContent = `Found "${foundLabel}" — no date yet, set manually.`;
+              _pinStatusEl.className = 'text-[10px] text-amber-300 min-h-[14px]';
+            }
+          } catch (e) {
+            if (seq !== _pinLookupSeq) return;
+            _pinStatusEl.textContent = 'Lookup failed — pick a date manually.';
+            _pinStatusEl.className = 'text-[10px] text-rose-400 min-h-[14px]';
+          }
+        }
+
+        _pinTitleEl?.addEventListener('input', () => {
+          if (_pinLookupTimer) clearTimeout(_pinLookupTimer);
+          _pinLookupTimer = setTimeout(() => autoLookupPinnedDate(_pinTitleEl.value), 550);
+        });
+        _pinDateEl?.addEventListener('input', () => {
+          if (_pinStatusEl && _pinDateEl.value) {
+            _pinStatusEl.textContent = `Manual date set: ${_pinDateEl.value}`;
+            _pinStatusEl.className = 'text-[10px] text-cinema-gold min-h-[14px]';
+          }
+        });
+
         document.getElementById('presetSecretWarsBtn')?.addEventListener('click', () => {
-          const ptInp = document.getElementById('pinnedTitleInput'); if (ptInp) ptInp.value = 'Avengers: Secret Wars';
-          const pdInp = document.getElementById('pinnedDateInput'); if (pdInp) pdInp.value = '2027-12-17';
+          if (_pinLookupTimer) clearTimeout(_pinLookupTimer);
+          if (_pinTitleEl) _pinTitleEl.value = 'Avengers: Secret Wars';
+          if (_pinDateEl) _pinDateEl.value = '2027-12-17';
+          if (_pinStatusEl) {
+            _pinStatusEl.textContent = 'Preset set: Avengers: Secret Wars — 2027-12-17';
+            _pinStatusEl.className = 'text-[10px] text-emerald-400 min-h-[14px]';
+          }
         });
         document.getElementById('clearPinnedCountdownBtn')?.addEventListener('click', () => {
           const ptInp = document.getElementById('pinnedTitleInput'); if (ptInp) ptInp.value = '';
           const pdInp = document.getElementById('pinnedDateInput'); if (pdInp) pdInp.value = '';
+          if (_pinStatusEl) {
+            _pinStatusEl.textContent = 'Type a movie or show name to auto-fetch its release date (or pick a date manually).';
+            _pinStatusEl.className = 'text-[10px] text-zinc-400 min-h-[14px]';
+          }
           savePinnedCountdown(null);
           showToast('Pinned countdown removed');
         });
         document.getElementById('removePinnedCountdownBtn')?.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (_pinStatusEl) {
+            _pinStatusEl.textContent = 'Type a movie or show name to auto-fetch its release date (or pick a date manually).';
+            _pinStatusEl.className = 'text-[10px] text-zinc-400 min-h-[14px]';
+          }
           savePinnedCountdown(null);
           showToast('Pinned countdown removed');
         });
