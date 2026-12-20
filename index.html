@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v194</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v198</div>
         </div>
       </button>
 
@@ -3241,10 +3241,6 @@
             </div>
           </div>
           <div id="detailSeasonPills" class="flex flex-wrap gap-2"></div>
-          <div id="detailSeasonRatingsStrip" class="hidden pt-2 border-t border-white/10 space-y-1.5">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Rate Individual Watched Seasons (Serializd Style)</div>
-            <div id="detailSeasonRatingsList" class="flex flex-wrap gap-2"></div>
-          </div>
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
             <div class="text-xs text-zinc-300 font-semibold">Current Episode Progress:</div>
             <div class="flex items-center gap-2">
@@ -3472,6 +3468,7 @@
             </div>
           </div>
           <div id="addTitleSeasonsPills" class="flex flex-wrap gap-1.5"></div>
+          <div id="addSeasonsEpSummary" class="text-[10.5px] font-bold text-sky-300 hidden pt-0.5"></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div class="space-y-1">
@@ -4270,6 +4267,113 @@
         return false;
       }
 
+      // ==================== VAULT DEDUPE HELPERS (v196) ====================
+      function normVaultTitleV196(s) {
+        return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      }
+      function isTvGroupV196(t) {
+        return t === 'series' || t === 'anime' || t === 'cartoon';
+      }
+      function findExistingVaultItem(title, type, tmdbId) {
+        const targetNorm = normVaultTitleV196(title);
+        return (state.vault || []).find(v => {
+          if (!v || !v.title) return false;
+          if (tmdbId && v.tmdbId && Number(tmdbId) === Number(v.tmdbId) && isTvGroupV196(v.type) === isTvGroupV196(type)) return true;
+          if (normVaultTitleV196(v.title) !== targetNorm) return false;
+          return (isTvGroupV196(v.type) && isTvGroupV196(type)) || v.type === type;
+        }) || null;
+      }
+      function mergeTwoVaultEntriesV196(a, b) {
+        const score = v => {
+          let s = 0;
+          if (v.status === 'watched') s += 40;
+          else if (v.status === 'watching') s += 25;
+          if (Number(v.rating) > 0) s += 15;
+          if (v.verifiedRuntimeLocked) s += 30;
+          if (v.tmdbId) s += 10;
+          if (v.quote) s += 5;
+          if (v.note) s += 5;
+          if (Array.isArray(v.watchedSeasons)) s += v.watchedSeasons.length * 4;
+          if (v.seasonMeta && typeof v.seasonMeta === 'object') {
+            Object.values(v.seasonMeta).forEach(m => {
+              if (Array.isArray(m?.watchedEps)) s += Math.min(20, m.watchedEps.length);
+            });
+          }
+          return s;
+        };
+        const [primary, secondary] = score(a) >= score(b) ? [a, b] : [b, a];
+        const merged = { ...primary };
+        if (!(Number(merged.rating) > 0) && Number(secondary.rating) > 0) merged.rating = secondary.rating;
+        merged.rewatches = Math.max(Number(primary.rewatches) || 0, Number(secondary.rewatches) || 0);
+        if (primary.status === 'watchlist' && (secondary.status === 'watched' || secondary.status === 'watching')) merged.status = secondary.status;
+        if (!merged.tmdbId && secondary.tmdbId) merged.tmdbId = secondary.tmdbId;
+        if (!merged.director && secondary.director) merged.director = secondary.director;
+        if ((!Array.isArray(merged.cast) || !merged.cast.length) && Array.isArray(secondary.cast) && secondary.cast.length) merged.cast = secondary.cast;
+        if (!merged.quote && secondary.quote) merged.quote = secondary.quote;
+        if (!merged.note && secondary.note) merged.note = secondary.note;
+        if (!merged.verdict && secondary.verdict) merged.verdict = secondary.verdict;
+        if (!merged.watchFormat && secondary.watchFormat) merged.watchFormat = secondary.watchFormat;
+        if (!merged.watchedDate && secondary.watchedDate) merged.watchedDate = secondary.watchedDate;
+        if (!merged.verifiedRuntimeLocked && secondary.verifiedRuntimeLocked) {
+          merged.verifiedRuntimeLocked = true;
+          merged.verifiedRuntimeHrs = secondary.verifiedRuntimeHrs;
+        }
+        const wsSet = new Set([
+          ...(Array.isArray(primary.watchedSeasons) ? primary.watchedSeasons : []),
+          ...(Array.isArray(secondary.watchedSeasons) ? secondary.watchedSeasons : [])
+        ].map(Number).filter(n => n > 0));
+        if (wsSet.size) merged.watchedSeasons = [...wsSet].sort((x, y) => x - y);
+        if (primary.seasonMeta || secondary.seasonMeta) {
+          const sm = {};
+          [primary.seasonMeta, secondary.seasonMeta].forEach(srcSm => {
+            if (!srcSm || typeof srcSm !== 'object') return;
+            Object.keys(srcSm).forEach(k => {
+              const cur = sm[k] || { totalEps: 0, watchedEps: [] };
+              const inc = srcSm[k] || {};
+              cur.totalEps = Math.max(Number(cur.totalEps) || 0, Number(inc.totalEps) || 0);
+              const epSet = new Set([
+                ...(Array.isArray(cur.watchedEps) ? cur.watchedEps : []),
+                ...(Array.isArray(inc.watchedEps) ? inc.watchedEps : [])
+              ].map(Number).filter(n => n > 0));
+              cur.watchedEps = [...epSet].sort((x, y) => x - y);
+              sm[k] = cur;
+            });
+          });
+          merged.seasonMeta = sm;
+        }
+        const maxTS = Math.max(Number(primary.totalSeasons) || 0, Number(secondary.totalSeasons) || 0);
+        if (maxTS > 0) merged.totalSeasons = maxTS;
+        const maxTE = Math.max(Number(primary.totalEpisodes) || 0, Number(secondary.totalEpisodes) || 0);
+        if (maxTE > 0) merged.totalEpisodes = maxTE;
+        return merged;
+      }
+      function dedupeVaultArrayV196(arr) {
+        if (!Array.isArray(arr) || !arr.length) return { list: arr || [], removed: 0 };
+        const byKey = new Map();
+        const result = [];
+        let removed = 0;
+        for (const v of arr) {
+          if (!v || !v.title) { result.push(v); continue; }
+          const grp = isTvGroupV196(v.type) ? 'tv' : 'movie';
+          const nKey = `t:${grp}:${normVaultTitleV196(v.title)}`;
+          const tKey = (v.tmdbId && Number(v.tmdbId) > 0) ? `tmdb:${grp}:${Number(v.tmdbId)}` : '';
+          const hitIdx = (tKey && byKey.has(tKey)) ? byKey.get(tKey) : (byKey.has(nKey) ? byKey.get(nKey) : -1);
+          if (hitIdx >= 0) {
+            result[hitIdx] = mergeTwoVaultEntriesV196(result[hitIdx], v);
+            removed++;
+            const m = result[hitIdx];
+            if (m.tmdbId && Number(m.tmdbId) > 0) byKey.set(`tmdb:${grp}:${Number(m.tmdbId)}`, hitIdx);
+            byKey.set(`t:${grp}:${normVaultTitleV196(m.title)}`, hitIdx);
+          } else {
+            const idx = result.length;
+            result.push(v);
+            byKey.set(nKey, idx);
+            if (tKey) byKey.set(tKey, idx);
+          }
+        }
+        return { list: result, removed };
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -4285,6 +4389,14 @@
           if (p.backdropCache && typeof p.backdropCache === 'object') state.backdropCache = p.backdropCache;
           if (Array.isArray(p.vault) && (IS_FRESH_MODE || p.vault.length)) state.vault = p.vault;
           mergeVaultSeedIfNeeded(false, p);
+          const _dedupRes = dedupeVaultArrayV196(state.vault);
+          if (_dedupRes.removed > 0) {
+            state.vault = _dedupRes.list;
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...p, vault: state.vault }));
+            } catch (_) {}
+            window.__acDedupedCount = _dedupRes.removed;
+          }
           // v146 audit fix (3.1): automatic startup watch-time migration disabled to protect user & friend Vaults.
           if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
           if (Array.isArray(p.collections) && p.collections.length) state.collections = p.collections;
@@ -31999,13 +32111,14 @@
       }
 
       function renderWrappedView() {
-        const watched = state.vault.filter(v => v.status === 'watched');
-        const watchingWithEps = state.vault.filter(v => v.status === 'watching' && getItemWatchedHours(v) > 0);
+        const _uniqueVault = (typeof dedupeVaultArrayV196 === 'function') ? dedupeVaultArrayV196(state.vault).list : state.vault;
+        const watched = _uniqueVault.filter(v => v.status === 'watched');
+        const watchingWithEps = _uniqueVault.filter(v => v.status === 'watching' && getItemWatchedHours(v) > 0);
         const movies = watched.filter(v => v.type === 'movie').length;
         const series = watched.filter(v => v.type === 'series').length;
         const anime = watched.filter(v => v.type === 'anime').length;
         const cartoons = watched.filter(v => v.type === 'cartoon').length;
-        const totalHrs = state.vault
+        const totalHrs = _uniqueVault
           .filter(v => v.status === 'watched' || v.status === 'watching')
           .reduce((a, v) => a + getItemWatchedHours(v), 0);
         const rated = watched.filter(v => v.rating > 0);
@@ -32214,7 +32327,7 @@
         const topHrsListEl = document.getElementById('wrapTopHoursList');
         const topHrsSumEl = document.getElementById('wrapTopHoursSumBadge');
         if (topHrsListEl) {
-          const contributors = state.vault
+          const contributors = _uniqueVault
             .filter(v => v.status === 'watched' || v.status === 'watching')
             .map(v => ({ item: v, hrs: getItemWatchedHours(v) }))
             .filter(x => x.hrs > 0)
@@ -35371,6 +35484,11 @@
           elo: 1180,
           palette: Math.floor(Math.random() * POSTER_PALETTES.length)
         };
+        const _dupDisc = findExistingVaultItem(newEntry.title, newEntry.type, newEntry.tmdbId);
+        if (_dupDisc) {
+          showToast(`"${_dupDisc.title}" is already in your Vault!`);
+          return 'exists';
+        }
         state.vault.unshift(newEntry);
         saveState();
         enrichTitleFromTmdb(newEntry);
@@ -38937,6 +39055,12 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             elo: 1160,
             palette: Math.floor(Math.random() * POSTER_PALETTES.length)
           };
+          const _dupColl = findExistingVaultItem(entry.title, entry.type, entry.tmdbId);
+          if (_dupColl) {
+            showToast(`"${_dupColl.title}" is already in your Vault!`);
+            if (typeof openDetailModal === 'function') openDetailModal(_dupColl.id);
+            return;
+          }
           state.vault.unshift(entry);
           saveState();
           renderCollectionsShelf();
@@ -40519,9 +40643,48 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (!item) return;
           ensureSeasonData(item);
           const sNum = Number(pill.getAttribute('data-toggle-season'));
+          const meta = ensureSeasonMeta(item, sNum);
+          const cacheKey = `${(item.title || '').toLowerCase()}__s${sNum}`;
+          const eps = (typeof seasonEpisodesCache !== 'undefined' && Array.isArray(seasonEpisodesCache[cacheKey])) ? seasonEpisodesCache[cacheKey] : [];
           const idx = item.watchedSeasons.indexOf(sNum);
-          if (idx === -1) item.watchedSeasons.push(sNum);
-          else item.watchedSeasons.splice(idx, 1);
+          if (idx === -1) {
+            item.watchedSeasons.push(sNum);
+            // Automatically mark all episodes of this season watched
+            if (eps.length) {
+              meta.watchedEps = eps.map(ep => ep.episode_number);
+              meta.totalEps = eps.length;
+            } else if (Number(meta.totalEps) > 0) {
+              meta.watchedEps = Array.from({ length: Number(meta.totalEps) }, (_, i) => i + 1);
+            } else if (state.tmdbKey) {
+              (async () => {
+                try {
+                  let tid = item.tmdbId || null;
+                  if (!tid) {
+                    const sr = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+                    if (sr.ok) { const sd = await sr.json(); tid = sd.results?.[0]?.id || null; }
+                  }
+                  if (!tid) return;
+                  if (!item.tmdbId) item.tmdbId = tid;
+                  const er = await fetch(`https://api.themoviedb.org/3/tv/${tid}/season/${sNum}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                  if (!er.ok) return;
+                  const ed = await er.json();
+                  if (Array.isArray(ed.episodes) && ed.episodes.length && item.watchedSeasons.includes(sNum)) {
+                    seasonEpisodesCache[cacheKey] = ed.episodes;
+                    meta.totalEps = ed.episodes.length;
+                    meta.watchedEps = ed.episodes.map(ep => ep.episode_number);
+                    saveState();
+                    renderDetailSeasonTrackerUi(item);
+                    renderVaultView();
+                  }
+                } catch (_) {}
+              })();
+            }
+          } else {
+            item.watchedSeasons.splice(idx, 1);
+            // Automatically untick all episodes inside this season
+            meta.watchedEps = [];
+            if (Number(item.currentSeason) === sNum) item.currentEpisode = 0;
+          }
           item.watchedSeasons.sort((a, b) => a - b);
           const sp = getSeasonProgressInfo(item);
           const stSel = document.getElementById('detailStatusSelect');
@@ -40532,7 +40695,9 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             stSel.value = 'watched';
             item.status = 'watched';
           }
+          saveState();
           renderDetailSeasonTrackerUi(item);
+          renderVaultView();
         });
         document.getElementById('detailSeasonTotalPlus')?.addEventListener('click', () => {
           const item = getActiveDetailItem();
@@ -40870,8 +41035,13 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           let item = state.vault.find(v => v.id === activeDetailId);
           const isNew = !item && activePreviewItem && activePreviewItem.id === activeDetailId;
           if (isNew) {
-            item = { ...activePreviewItem, id: 'v_' + Date.now() };
-            state.vault.unshift(item);
+            const _dupPrev = findExistingVaultItem(activePreviewItem.title, activePreviewItem.type, activePreviewItem.tmdbId);
+            if (_dupPrev) {
+              item = _dupPrev;
+            } else {
+              item = { ...activePreviewItem, id: 'v_' + Date.now() };
+              state.vault.unshift(item);
+            }
           }
           if (!item) return;
           item.status = document.getElementById('detailStatusSelect').value;
@@ -40936,6 +41106,12 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const rec = CURATED_RECOMMENDATIONS.find(r => r.id === btn.getAttribute('data-add-rec'));
           if (!rec) return;
           const status = btn.getAttribute('data-rec-status');
+          const _dupRec = findExistingVaultItem(rec.title, rec.type, rec.tmdbId);
+          if (_dupRec) {
+            showToast(`"${_dupRec.title}" is already in your Vault!`);
+            if (typeof openDetailModal === 'function') openDetailModal(_dupRec.id);
+            return;
+          }
           state.vault.unshift({
             ...rec,
             id: 'v_' + Date.now(),
@@ -42233,6 +42409,29 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             const epCnt = pendingAddSeasonEpCounts[s] ? ` · ${pendingAddSeasonEpCounts[s]}e` : '';
             return `<button type="button" data-add-season="${s}" class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold border transition ${active ? 'bg-sky-500 text-obsidian-950 border-sky-400' : 'bg-white/5 text-zinc-300 border-white/15 hover:bg-white/10'}">S${s}${epCnt}</button>`;
           }).join('');
+          const sumEl = document.getElementById('addSeasonsEpSummary');
+          if (sumEl) {
+            const sel = [...pendingAddWatchedSeasons].sort((a, b) => a - b);
+            if (!sel.length) {
+              sumEl.classList.add('hidden');
+            } else {
+              let totalSelEps = 0;
+              let missingMeta = 0;
+              sel.forEach(s => {
+                const c = Number(pendingAddSeasonEpCounts[s]) || 0;
+                if (c > 0) totalSelEps += c;
+                else missingMeta++;
+              });
+              sumEl.classList.remove('hidden');
+              if (totalSelEps > 0 && missingMeta === 0) {
+                sumEl.textContent = `✓ ${sel.length} season${sel.length === 1 ? '' : 's'} selected · ${totalSelEps} episodes will be auto-marked watched`;
+              } else if (totalSelEps > 0) {
+                sumEl.textContent = `✓ ${sel.length} season${sel.length === 1 ? '' : 's'} selected · ${totalSelEps} eps known (remaining auto-fetched on save)`;
+              } else {
+                sumEl.textContent = `✓ ${sel.length} season${sel.length === 1 ? '' : 's'} selected · all episodes will auto-mark from TMDB on save`;
+              }
+            }
+          }
         }
 
         function resetAddSeasons(defaultCount = 0) {
@@ -42549,6 +42748,28 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             }
           } catch (_) {}
           const picked = (pendingAddTmdb && pendingAddTmdb.title.toLowerCase() === title.toLowerCase()) ? pendingAddTmdb : null;
+          // Duplicate check: never allow adding a title already in the Vault (prevents inflated stats!)
+          const _normTitle = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          const _targetNorm = _normTitle(title);
+          const _isTvGroup = t => (t === 'series' || t === 'anime' || t === 'cartoon');
+          const _existing = (state.vault || []).find(v => {
+            if (!v || !v.title) return false;
+            if (picked?.tmdbId && v.tmdbId && Number(picked.tmdbId) === Number(v.tmdbId)) return true;
+            const sameName = _normTitle(v.title) === _targetNorm;
+            if (!sameName) return false;
+            const sameGroup = (_isTvGroup(v.type) && _isTvGroup(type)) || v.type === type;
+            return sameGroup;
+          });
+          if (_existing) {
+            pendingAddTmdb = null;
+            resetAddSeasons(0);
+            hideAddSuggestions();
+            addM?.classList.add('hidden');
+            addM?.classList.remove('flex');
+            showToast(`"${_existing.title}" is already in your Vault — no duplicate added!`);
+            if (typeof openDetailModal === 'function') openDetailModal(_existing.id);
+            return;
+          }
           state.vault.unshift({
             id: 'v_' + Date.now(),
             title,
@@ -42588,8 +42809,61 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             state.posterCache[title.toLowerCase()] = picked.poster;
           }
           const _justAdded = state.vault[0];
-          if (_justAdded && _justAdded.type !== 'movie' && Array.isArray(_justAdded.watchedSeasons) && _justAdded.totalSeasons && _justAdded.watchedSeasons.length > 0 && _justAdded.watchedSeasons.length < _justAdded.totalSeasons) {
-            _justAdded.status = 'watching';
+          if (_justAdded && _justAdded.type !== 'movie' && Array.isArray(_justAdded.watchedSeasons) && _justAdded.watchedSeasons.length > 0) {
+            if (_justAdded.totalSeasons && _justAdded.watchedSeasons.length < _justAdded.totalSeasons) {
+              _justAdded.status = 'watching';
+            }
+            const _maxS = _justAdded.watchedSeasons[_justAdded.watchedSeasons.length - 1];
+            const _maxEps = _justAdded.seasonMeta?.[String(_maxS)]?.watchedEps || [];
+            if (_maxEps.length) {
+              _justAdded.currentSeason = _maxS;
+              _justAdded.currentEpisode = _maxEps[_maxEps.length - 1];
+            }
+            const _missingSeasons = _justAdded.watchedSeasons.filter(s => !(_justAdded.seasonMeta?.[String(s)]?.watchedEps?.length));
+            if (_missingSeasons.length && state.tmdbKey) {
+              (async () => {
+                try {
+                  let tid = _justAdded.tmdbId || null;
+                  if (!tid) {
+                    const sr = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(_justAdded.title)}`);
+                    if (sr.ok) { const sd = await sr.json(); tid = sd.results?.[0]?.id || null; }
+                  }
+                  if (!tid) return;
+                  if (!_justAdded.tmdbId) _justAdded.tmdbId = tid;
+                  const dr = await fetch(`https://api.themoviedb.org/3/tv/${tid}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                  if (!dr.ok) return;
+                  const dd = await dr.json();
+                  if (!_justAdded.totalSeasons && Number(dd.number_of_seasons) > 0) _justAdded.totalSeasons = Number(dd.number_of_seasons);
+                  if (!_justAdded.totalEpisodes && Number(dd.number_of_episodes) > 0) _justAdded.totalEpisodes = Number(dd.number_of_episodes);
+                  if (!_justAdded.seasonMeta || typeof _justAdded.seasonMeta !== 'object') _justAdded.seasonMeta = {};
+                  (Array.isArray(dd.seasons) ? dd.seasons : []).forEach(sn => {
+                    const sNum = Number(sn.season_number);
+                    const epC = Number(sn.episode_count) || 0;
+                    if (sNum > 0 && epC > 0 && _missingSeasons.includes(sNum)) {
+                      _justAdded.seasonMeta[String(sNum)] = {
+                        totalEps: epC,
+                        watchedEps: Array.from({ length: epC }, (_, i) => i + 1)
+                      };
+                    }
+                  });
+                  const lastS = _justAdded.watchedSeasons[_justAdded.watchedSeasons.length - 1];
+                  const lastEps = _justAdded.seasonMeta[String(lastS)]?.watchedEps || [];
+                  if (lastEps.length) {
+                    _justAdded.currentSeason = lastS;
+                    _justAdded.currentEpisode = lastEps[lastEps.length - 1];
+                  }
+                  if (_justAdded.totalSeasons && _justAdded.watchedSeasons.length < _justAdded.totalSeasons) {
+                    _justAdded.status = 'watching';
+                  }
+                  saveState();
+                  if (typeof renderActiveView === 'function') renderActiveView();
+                  if (typeof showToast === 'function') {
+                    const totalAuto = Object.values(_justAdded.seasonMeta).reduce((acc, m) => acc + (m?.watchedEps?.length || 0), 0);
+                    if (totalAuto > 0) showToast(`Auto-marked ${totalAuto} episodes for "${_justAdded.title}"!`);
+                  }
+                } catch (_) {}
+              })();
+            }
           }
           pendingAddTmdb = null;
           resetAddSeasons(0);
@@ -48069,6 +48343,11 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
 
 document.addEventListener('DOMContentLoaded', () => {
         loadState();
+        if (window.__acDedupedCount > 0) {
+          setTimeout(() => {
+            if (typeof showToast === 'function') showToast(`Cleaned up ${window.__acDedupedCount} duplicate Vault ${window.__acDedupedCount === 1 ? 'entry' : 'entries'} — stats restored!`);
+          }, 3200);
+        }
         try {
           const _hPool = state.vault.filter(v => v.status === 'watched');
           const _pool = _hPool.length ? _hPool : state.vault;
