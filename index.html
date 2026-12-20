@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v204</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v205</div>
         </div>
       </button>
 
@@ -34815,6 +34815,12 @@
           meta.watchedEps = episodes.map(ep => ep.episode_number);
           saveState();
         }
+        const _epUpToInp = document.getElementById('seasonEpMarkUpToInput');
+        if (_epUpToInp && total > 0) {
+          _epUpToInp.max = String(total);
+          _epUpToInp.placeholder = `1–${total}`;
+          if (Number(_epUpToInp.value) > total) _epUpToInp.value = String(total);
+        }
         const watchedSet = new Set(meta.watchedEps);
         const doneCount = episodes.filter(ep => watchedSet.has(ep.episode_number)).length;
         if (progEl) progEl.textContent = `${doneCount} / ${total} watched`;
@@ -40601,10 +40607,22 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           renderDetailSeasonsSection(item);
           showToast('Unmarked all episodes in this season');
         });
+        document.getElementById('seasonEpMarkUpToInput')?.addEventListener('input', e => {
+          const _max = Number(e.target.max) || 0;
+          if (_max > 0 && Number(e.target.value) > _max) e.target.value = String(_max);
+          if (e.target.value !== '' && Number(e.target.value) < 1) e.target.value = '1';
+        });
         document.getElementById('seasonEpMarkUpToBtn')?.addEventListener('click', () => {
           const item = getActiveDetailItem();
           if (!item || !activeSeasonPageNum) return;
-          const targetEp = Math.max(1, Number(document.getElementById('seasonEpMarkUpToInput')?.value || 0));
+          const _inpEl = document.getElementById('seasonEpMarkUpToInput');
+          const _maxEp = Number(_inpEl?.max) || 0;
+          let targetEp = Math.max(1, Number(_inpEl?.value || 0));
+          if (_maxEp > 0 && targetEp > _maxEp) {
+            targetEp = _maxEp;
+            if (_inpEl) _inpEl.value = String(_maxEp);
+            showToast(`Season ${activeSeasonPageNum} only has ${_maxEp} episodes!`);
+          }
           if (!targetEp) {
             showToast('Type an episode number first (e.g. 25 or 500)');
             return;
