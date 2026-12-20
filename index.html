@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v201</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v204</div>
         </div>
       </button>
 
@@ -34789,7 +34789,7 @@
         if (!item.seasonMeta || typeof item.seasonMeta !== 'object') item.seasonMeta = {};
         if (!item.seasonMeta[sNum]) {
           item.seasonMeta[sNum] = {
-            rating: (item.seasonRatings && item.seasonRatings[sNum]) || item.rating || 9,
+            rating: (item.seasonRatings && Number(item.seasonRatings[sNum]) > 0) ? Number(item.seasonRatings[sNum]) : 0,
             verdict: '',
             note: '',
             vibeTags: [],
@@ -34809,6 +34809,12 @@
         if (!listEl) return;
         const meta = ensureSeasonMeta(item, sNum);
         const total = episodes.length;
+        if (total > 0 && Array.isArray(item.watchedSeasons) && item.watchedSeasons.includes(sNum) && (!Array.isArray(meta.watchedEps) || meta.watchedEps.length === 0)) {
+          // Season is ticked watched but episodes were empty (seeded/older show) -> auto-tick all episodes
+          meta.totalEps = total;
+          meta.watchedEps = episodes.map(ep => ep.episode_number);
+          saveState();
+        }
         const watchedSet = new Set(meta.watchedEps);
         const doneCount = episodes.filter(ep => watchedSet.has(ep.episode_number)).length;
         if (progEl) progEl.textContent = `${doneCount} / ${total} watched`;
@@ -34969,8 +34975,9 @@
 
         const rSlider = document.getElementById('seasonPageRatingSlider');
         const rVal = document.getElementById('seasonPageRatingVal');
-        if (rSlider) rSlider.value = meta.rating > 0 ? meta.rating : 8;
-        if (rVal) rVal.textContent = meta.rating > 0 ? `${meta.rating} / 10` : 'Not rated';
+        const _curSRate = (item.seasonRatings && Number(item.seasonRatings[sNum]) > 0) ? Number(item.seasonRatings[sNum]) : (Number(meta.rating) > 0 ? Number(meta.rating) : 0);
+        if (rSlider) rSlider.value = _curSRate > 0 ? _curSRate : 8;
+        if (rVal) rVal.textContent = _curSRate > 0 ? `${_curSRate} / 10` : 'Not rated';
         const nInp = document.getElementById('seasonPageNoteInput');
         if (nInp) nInp.value = meta.note || '';
         const swd = document.getElementById('seasonPageWatchDate');
@@ -40410,6 +40417,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const rVal = document.getElementById('seasonPageRatingVal');
           if (rVal) rVal.textContent = `${val} / 10`;
           saveState();
+          renderDetailSeasonTrackerUi(item);
         });
         document.getElementById('seasonPageNoteInput')?.addEventListener('input', e => {
           const item = getActiveDetailItem();
@@ -40579,6 +40587,10 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (!item || !activeSeasonPageNum) return;
           const meta = ensureSeasonMeta(item, activeSeasonPageNum);
           meta.watchedEps = [];
+          if (Array.isArray(item.watchedSeasons)) {
+            const _ui = item.watchedSeasons.indexOf(activeSeasonPageNum);
+            if (_ui !== -1) item.watchedSeasons.splice(_ui, 1);
+          }
           const cacheKey = `${item.title.toLowerCase()}__s${activeSeasonPageNum}`;
           const eps = seasonEpisodesCache[cacheKey] || [];
           if (eps.length >= 50 && eps[0]?.name === 'Episode 1' && !eps[0]?.air_date) {
@@ -40732,11 +40744,53 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           renderDetailSeasonTrackerUi(item);
           renderVaultView();
         });
-        document.getElementById('detailSeasonTotalPlus')?.addEventListener('click', () => {
+        document.getElementById('detailSeasonTotalPlus')?.addEventListener('click', async () => {
           const item = getActiveDetailItem();
           if (!item) return;
           ensureSeasonData(item);
-          item.totalSeasons = Math.min(50, (item.totalSeasons || 1) + 1);
+          // Auto-detect real season count from TMDB before allowing extra seasons
+          let detectedMax = Number(item.tmdbTotalSeasons) || 0;
+          if (!detectedMax && state.tmdbKey && item.title) {
+            try {
+              let tid = item.tmdbId || null;
+              if (!tid) {
+                const sr = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+                if (sr.ok) { const sd = await sr.json(); tid = sd.results?.[0]?.id || null; }
+              }
+              if (tid) {
+                item.tmdbId = tid;
+                const dr = await fetch(`https://api.themoviedb.org/3/tv/${tid}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                if (dr.ok) {
+                  const dd = await dr.json();
+                  if (Number(dd.number_of_seasons) > 0) {
+                    detectedMax = Number(dd.number_of_seasons);
+                    item.tmdbTotalSeasons = detectedMax;
+                    if (!item.seasonMeta || typeof item.seasonMeta !== 'object') item.seasonMeta = {};
+                    (Array.isArray(dd.seasons) ? dd.seasons : []).forEach(sn => {
+                      const sN = Number(sn.season_number);
+                      if (sN > 0 && Number(sn.episode_count) > 0) {
+                        const m = ensureSeasonMeta(item, sN);
+                        m.totalEps = Number(sn.episode_count);
+                      }
+                    });
+                  }
+                }
+              }
+            } catch (_) {}
+          }
+          if (detectedMax > 0) {
+            if ((item.totalSeasons || 1) >= detectedMax) {
+              item.totalSeasons = detectedMax;
+              item.manualTotalSeasons = detectedMax;
+              item.watchedSeasons = (item.watchedSeasons || []).filter(s => s <= detectedMax);
+              saveState();
+              renderDetailSeasonTrackerUi(item);
+              showToast(`"${item.title}" only has ${detectedMax} season${detectedMax === 1 ? '' : 's'}!`);
+              return;
+            }
+          }
+          const cap = detectedMax > 0 ? detectedMax : 50;
+          item.totalSeasons = Math.min(cap, (item.totalSeasons || 1) + 1);
           item.manualTotalSeasons = item.totalSeasons;
           saveState();
           renderDetailSeasonTrackerUi(item);
@@ -40751,12 +40805,53 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           saveState();
           renderDetailSeasonTrackerUi(item);
         });
-        document.getElementById('detailEpPlus')?.addEventListener('click', () => {
+        document.getElementById('detailEpPlus')?.addEventListener('click', async () => {
           const item = getActiveDetailItem();
           if (!item) return;
           ensureSeasonData(item);
-          item.currentEpisode = (item.currentEpisode || 0) + 1;
-          item.currentSeason = Number(document.getElementById('detailCurrSeasonInput')?.value) || 1;
+          const sNum = Math.max(1, Number(document.getElementById('detailCurrSeasonInput')?.value) || 1);
+          const maxS = Number(item.tmdbTotalSeasons) || Number(item.totalSeasons) || 50;
+          const safeS = Math.min(sNum, maxS);
+          const sInp = document.getElementById('detailCurrSeasonInput');
+          if (sInp && safeS !== sNum) sInp.value = String(safeS);
+          const meta = ensureSeasonMeta(item, safeS);
+          const cacheKey = `${(item.title || '').toLowerCase()}__s${safeS}`;
+          let epMax = (typeof seasonEpisodesCache !== 'undefined' && Array.isArray(seasonEpisodesCache[cacheKey]) && seasonEpisodesCache[cacheKey].length)
+            ? seasonEpisodesCache[cacheKey].length
+            : (Number(meta.totalEps) || 0);
+          if (!epMax && state.tmdbKey && item.title) {
+            try {
+              let tid = item.tmdbId || null;
+              if (!tid) {
+                const sr = await fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+                if (sr.ok) { const sd = await sr.json(); tid = sd.results?.[0]?.id || null; }
+              }
+              if (tid) {
+                item.tmdbId = tid;
+                const er = await fetch(`https://api.themoviedb.org/3/tv/${tid}/season/${safeS}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                if (er.ok) {
+                  const ed = await er.json();
+                  if (Array.isArray(ed.episodes) && ed.episodes.length) {
+                    seasonEpisodesCache[cacheKey] = ed.episodes;
+                    epMax = ed.episodes.length;
+                    meta.totalEps = epMax;
+                  }
+                }
+              }
+            } catch (_) {}
+          }
+          const nextEp = (item.currentEpisode || 0) + 1;
+          if (epMax > 0 && nextEp > epMax) {
+            item.currentEpisode = epMax;
+            item.currentSeason = safeS;
+            saveState();
+            renderDetailSeasonTrackerUi(item);
+            showToast(`Season ${safeS} only has ${epMax} episode${epMax === 1 ? '' : 's'}!`);
+            return;
+          }
+          item.currentEpisode = nextEp;
+          item.currentSeason = safeS;
+          saveState();
           renderDetailSeasonTrackerUi(item);
         });
         document.getElementById('detailEpMinus')?.addEventListener('click', () => {
@@ -40764,6 +40859,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (!item) return;
           ensureSeasonData(item);
           item.currentEpisode = Math.max(0, (item.currentEpisode || 0) - 1);
+          saveState();
           renderDetailSeasonTrackerUi(item);
         });
         document.getElementById('detailDateTodayBtn')?.addEventListener('click', () => {
