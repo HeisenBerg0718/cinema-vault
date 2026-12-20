@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v198</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v201</div>
         </div>
       </button>
 
@@ -4396,6 +4396,7 @@
               localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...p, vault: state.vault }));
             } catch (_) {}
             window.__acDedupedCount = _dedupRes.removed;
+            setTimeout(() => { try { if (typeof saveState === 'function') saveState(); } catch (_) {} }, 1800);
           }
           // v146 audit fix (3.1): automatic startup watch-time migration disabled to protect user & friend Vaults.
           if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
@@ -40350,7 +40351,22 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           }
           item.watchedSeasons.sort((a, b) => a - b);
           const sp = getSeasonProgressInfo(item);
-          if (sp && sp.isPartial) item.status = 'watching';
+          if (item.watchedSeasons.length === 0) {
+            item.status = '';
+            item.rating = 0;
+            item.verdict = '';
+            item.rewatches = 0;
+            item.currentEpisode = 0;
+            const stSel = document.getElementById('detailStatusSelect');
+            if (stSel) stSel.value = '';
+            window.__detailRatingCleared = true;
+            const rValEl = document.getElementById('detailRatingValue');
+            if (rValEl) rValEl.textContent = 'Not rated';
+            const rwEl = document.getElementById('detailRewatchCount');
+            if (rwEl) rwEl.textContent = '0';
+            activeDetailVerdict = '';
+            if (typeof renderDetailVerdictUi === 'function') renderDetailVerdictUi(item);
+          } else if (sp && sp.isPartial) item.status = 'watching';
           else if (sp && sp.remaining.length === 0) item.status = 'watched';
           saveState();
           openSeasonPage(item, activeSeasonPageNum);
@@ -40681,14 +40697,31 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             }
           } else {
             item.watchedSeasons.splice(idx, 1);
-            // Automatically untick all episodes inside this season
+            // Automatically untick all episodes inside this season & clear season rating
             meta.watchedEps = [];
+            meta.rating = 0;
+            if (item.seasonRatings) delete item.seasonRatings[sNum];
             if (Number(item.currentSeason) === sNum) item.currentEpisode = 0;
           }
           item.watchedSeasons.sort((a, b) => a - b);
           const sp = getSeasonProgressInfo(item);
           const stSel = document.getElementById('detailStatusSelect');
-          if (sp && sp.isPartial && stSel) {
+          if (item.watchedSeasons.length === 0) {
+            // No seasons watched -> clear status, rating & verdict (do not move to Watchlist)
+            item.status = '';
+            item.rating = 0;
+            item.verdict = '';
+            item.rewatches = 0;
+            item.currentEpisode = 0;
+            if (stSel) stSel.value = '';
+            window.__detailRatingCleared = true;
+            const rValEl = document.getElementById('detailRatingValue');
+            if (rValEl) rValEl.textContent = 'Not rated';
+            const rwEl = document.getElementById('detailRewatchCount');
+            if (rwEl) rwEl.textContent = '0';
+            activeDetailVerdict = '';
+            if (typeof renderDetailVerdictUi === 'function') renderDetailVerdictUi(item);
+          } else if (sp && sp.isPartial && stSel) {
             stSel.value = 'watching';
             item.status = 'watching';
           } else if (sp && sp.remaining.length === 0 && stSel) {
@@ -43365,7 +43398,11 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
               if (Array.isArray(p.deletedSeedTitles)) {
                 localStorage.setItem('ac_deleted_seed_titles', JSON.stringify([...new Set(p.deletedSeedTitles.map(s => String(s || '').trim().toLowerCase()).filter(Boolean))]));
               }
-              if (Array.isArray(p.vault)) state.vault = p.vault;
+              if (Array.isArray(p.vault)) {
+                state.vault = p.vault;
+                const _dImp = dedupeVaultArrayV196(state.vault);
+                if (_dImp.removed > 0) state.vault = _dImp.list;
+              }
               if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
               if (Array.isArray(p.continueWatching)) state.continueWatching = p.continueWatching;
               if (Array.isArray(p.collections)) state.collections = p.collections;
@@ -43447,7 +43484,14 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (typeof p.aiAccurateMode === 'boolean') state.aiAccurateMode = p.aiAccurateMode;
           if (typeof p.cinemaTheme === 'string') { state.cinemaTheme = p.cinemaTheme; applyCinemaTheme(); }
           if (Number.isInteger(p.arcadeBest)) state.arcadeBest = p.arcadeBest;
-          if (Array.isArray(p.vault)) state.vault = p.vault;
+          if (Array.isArray(p.vault)) {
+            state.vault = p.vault;
+            const _dCloud = dedupeVaultArrayV196(state.vault);
+            if (_dCloud.removed > 0) {
+              state.vault = _dCloud.list;
+              try { if (typeof showToast === 'function') showToast(`Merged ${_dCloud.removed} duplicate ${_dCloud.removed === 1 ? 'copy' : 'copies'} from cloud sync!`); } catch (_) {}
+            }
+          }
           mergeVaultSeedIfNeeded(true);
           if (Array.isArray(p.collections)) state.collections = p.collections;
           if (Array.isArray(p.hypeRadar)) state.hypeRadar = p.hypeRadar;
