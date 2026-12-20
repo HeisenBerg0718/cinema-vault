@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v190</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v191</div>
         </div>
       </button>
 
@@ -934,13 +934,14 @@
       <img id="heroBackdropImg" src="./asset-1.jpg" alt="Cinematic Theater Spotlight" class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-all duration-700" />
       <div class="absolute inset-0 hero-vignette"></div>
 
-      <!-- Top-Right Doomsday Countdown Pill -->
-      <div class="absolute top-4 right-4 sm:top-6 sm:right-8 z-10 glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 border border-cinema-gold/30">
-        <div class="w-2 h-2 rounded-full bg-cinema-red animate-pulse"></div>
-        <div class="text-right tabular-nums">
-          <div class="text-[9px] font-bold uppercase tracking-[0.2em] text-cinema-gold">Avengers: Doomsday</div>
+      <!-- Top-Right Pinned Movie Countdown Pill (v191 — Pinnable & Removable) -->
+      <div id="heroPinnedCountdownWrap" class="hidden absolute top-4 right-4 sm:top-6 sm:right-8 z-10 glass-panel rounded-2xl pl-3.5 pr-2 py-2 items-center gap-2.5 border border-cinema-gold/30">
+        <div class="w-2 h-2 rounded-full bg-cinema-red animate-pulse shrink-0"></div>
+        <button id="editPinnedCountdownBtn" type="button" title="Click to change pinned movie countdown" class="text-right tabular-nums hover:opacity-85 transition">
+          <div id="pinnedCountdownTitle" class="text-[9px] font-bold uppercase tracking-[0.2em] text-cinema-gold">Pinned Movie</div>
           <div id="doomsdayCountdown" class="text-xs sm:text-sm font-black text-white mt-0.5">Loading...</div>
-        </div>
+        </button>
+        <button id="removePinnedCountdownBtn" type="button" title="Remove pinned countdown" aria-label="Remove pinned countdown" class="w-6 h-6 rounded-full bg-white/10 hover:bg-cinema-red/80 text-zinc-300 hover:text-white text-xs font-bold inline-flex items-center justify-center transition shrink-0">&times;</button>
       </div>
 
       <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 pt-24">
@@ -3574,6 +3575,17 @@
             <option value="off">Playback: Off</option>
           </select>
         </div>
+        <div class="pt-2 border-t border-white/10 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">📌 Pinned Hero Countdown</span>
+            <button id="clearPinnedCountdownBtn" type="button" class="text-[10px] font-bold text-rose-400 hover:text-rose-300 hover:underline">Remove Pin</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+            <input id="pinnedTitleInput" type="text" placeholder="e.g. Avengers: Secret Wars" class="sm:col-span-3 h-9 px-3 rounded-xl bg-obsidian-950 border border-white/15 text-[11px] text-white" />
+            <input id="pinnedDateInput" type="date" class="sm:col-span-2 h-9 px-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-[11px] text-white" />
+          </div>
+          <button id="presetSecretWarsBtn" type="button" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-cinema-gold/30 text-[10px] font-bold text-cinema-gold transition">+ Quick Pin: Avengers: Secret Wars (Dec 17, 2027)</button>
+        </div>
         <div class="flex gap-2 pt-1">
           <button type="submit" class="flex-1 h-10 rounded-full bg-cinema-gold hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold transition">Save &amp; Sync Posters</button>
           <button id="clearTmdbKeyBtn" type="button" class="h-10 px-4 rounded-full bg-obsidian-900 border border-white/15 text-xs font-bold text-zinc-300">Clear</button>
@@ -4839,16 +4851,53 @@
         </div>`;
       }
 
+      const PINNED_COUNTDOWN_KEY = 'ac_pinned_countdown_v1';
+      function getPinnedCountdown() {
+        try {
+          const raw = localStorage.getItem(PINNED_COUNTDOWN_KEY);
+          if (!raw) return null;
+          const p = JSON.parse(raw);
+          if (!p || !p.title || !p.date) return null;
+          return { title: String(p.title).trim(), date: String(p.date).trim() };
+        } catch (e) { return null; }
+      }
+      function savePinnedCountdown(obj) {
+        try {
+          if (!obj || !obj.title || !obj.date) localStorage.removeItem(PINNED_COUNTDOWN_KEY);
+          else localStorage.setItem(PINNED_COUNTDOWN_KEY, JSON.stringify({ title: String(obj.title).trim(), date: String(obj.date).trim() }));
+        } catch (e) {}
+        updateDoomsdayCountdown();
+      }
       function updateDoomsdayCountdown() {
+        const wrap = document.getElementById('heroPinnedCountdownWrap');
+        const titleEl = document.getElementById('pinnedCountdownTitle');
         const el = document.getElementById('doomsdayCountdown');
-        if (!el) return;
-        const target = new Date('2026-12-18T09:00:00+05:30').getTime();
+        if (!wrap || !el) return;
+        const pinned = getPinnedCountdown();
+        if (!pinned) {
+          wrap.classList.add('hidden');
+          wrap.classList.remove('flex');
+          return;
+        }
+        const target = new Date(pinned.date.includes('T') ? pinned.date : (pinned.date + 'T09:00:00+05:30')).getTime();
+        if (!isFinite(target)) {
+          wrap.classList.add('hidden');
+          wrap.classList.remove('flex');
+          return;
+        }
         const diff = Math.max(0, target - Date.now());
-        const d = Math.floor(diff / 86400000);
-        const h = Math.floor((diff % 86400000) / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        el.textContent = diff <= 0 ? 'OUT NOW IN THEATERS!' : `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+        if (titleEl) titleEl.textContent = pinned.title;
+        if (diff <= 0) {
+          el.textContent = 'OUT NOW IN THEATERS!';
+        } else {
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+          el.textContent = `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
+        }
+        wrap.classList.remove('hidden');
+        wrap.classList.add('flex');
       }
 
       function renderHero() {
@@ -42431,6 +42480,9 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             const ipSel = document.getElementById('introPlaybackSelect'); if (ipSel) ipSel.value = ip.playback || 'always';
             const sndSel = document.getElementById('introSoundSelect'); if (sndSel) sndSel.value = ip.sound ? 'on' : 'off';
           }
+          const pinned = getPinnedCountdown();
+          const ptInp = document.getElementById('pinnedTitleInput'); if (ptInp) ptInp.value = pinned ? pinned.title : '';
+          const pdInp = document.getElementById('pinnedDateInput'); if (pdInp) pdInp.value = pinned ? pinned.date.slice(0, 10) : '';
           apiM?.classList.remove('hidden');
           apiM?.classList.add('flex');
         });
@@ -42454,6 +42506,10 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
               sound: (document.getElementById('introSoundSelect')?.value || 'on') === 'on'
             });
           }
+          const ptVal = (document.getElementById('pinnedTitleInput')?.value || '').trim();
+          const pdVal = (document.getElementById('pinnedDateInput')?.value || '').trim();
+          if (ptVal && pdVal) savePinnedCountdown({ title: ptVal, date: pdVal });
+          else if (!ptVal && !pdVal) savePinnedCountdown(null);
           saveState();
           apiM?.classList.add('hidden');
           apiM?.classList.remove('flex');
@@ -42474,6 +42530,24 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             const snd = (document.getElementById('introSoundSelect')?.value || 'on') === 'on';
             window.__acIntroPreview(st, snd);
           }
+        });
+        document.getElementById('presetSecretWarsBtn')?.addEventListener('click', () => {
+          const ptInp = document.getElementById('pinnedTitleInput'); if (ptInp) ptInp.value = 'Avengers: Secret Wars';
+          const pdInp = document.getElementById('pinnedDateInput'); if (pdInp) pdInp.value = '2027-12-17';
+        });
+        document.getElementById('clearPinnedCountdownBtn')?.addEventListener('click', () => {
+          const ptInp = document.getElementById('pinnedTitleInput'); if (ptInp) ptInp.value = '';
+          const pdInp = document.getElementById('pinnedDateInput'); if (pdInp) pdInp.value = '';
+          savePinnedCountdown(null);
+          showToast('Pinned countdown removed');
+        });
+        document.getElementById('removePinnedCountdownBtn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          savePinnedCountdown(null);
+          showToast('Pinned countdown removed');
+        });
+        document.getElementById('editPinnedCountdownBtn')?.addEventListener('click', () => {
+          document.getElementById('openApiModalBtn')?.click();
         });
         document.getElementById('clearTmdbKeyBtn')?.addEventListener('click', () => {
           state.tmdbKey = '';
