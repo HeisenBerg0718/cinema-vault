@@ -1,10 +1,12 @@
-const CACHE_NAME = 'absolute-cinema-v186';
+const CACHE_NAME = 'absolute-cinema-v187';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './intro-voice.mp3',
+  './asset-1.jpg'
 ];
 
 self.addEventListener('install', event => {
@@ -26,26 +28,33 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Only cache same-origin app files; never intercept or stale-cache third-party live APIs/streams
   if (url.origin !== self.location.origin) return;
 
+  // Stale-while-revalidate for HTML/navigation: instant load from device cache, silent update in background
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
-      fetch(req)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(req).then(cached => cached || caches.match('./index.html')))
+      caches.match(req).then(cached => {
+        const networkFetch = fetch(req)
+          .then(res => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached || caches.match('./index.html'));
+        return cached || networkFetch;
+      })
     );
     return;
   }
 
   event.respondWith(
     caches.match(req).then(cached => cached || fetch(req).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+      }
       return res;
     }))
   );
