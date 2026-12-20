@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v205</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v207</div>
         </div>
       </button>
 
@@ -4066,6 +4066,7 @@
       const DEFAULT_COLLECTIONS = [
         { id: 'col_nolan', name: 'Christopher Nolan', tag: 'Director Mastery (All 13)', titles: ['Following', 'Memento', 'Insomnia', 'Batman Begins', 'The Prestige', 'The Dark Knight', 'Inception', 'The Dark Knight Rises', 'Interstellar', 'Dunkirk', 'Tenet', 'Oppenheimer', 'The Odyssey'] },
         { id: 'col_mcu', name: 'MCU: Road to Doomsday', tag: 'Multiverse Saga', titles: ['Iron Man', 'The Incredible Hulk', 'The Avengers', 'Captain America: The Winter Soldier', 'Guardians of the Galaxy', 'Captain America: Civil War', 'Thor: Ragnarok', 'Avengers: Infinity War', 'Avengers: Endgame', 'Loki', 'Spider-Man: No Way Home', 'Deadpool & Wolverine', 'The Fantastic Four: First Steps', 'Avengers: Doomsday'] },
+        { id: 'col_marvel_multiverse', name: 'The Marvel Multiverse', tag: 'Complete Marvel (All 104)', titles: ['Blade', 'X-Men', 'Blade II', 'Spider-Man', 'Daredevil', 'X2', 'Hulk', 'The Punisher', 'Spider-Man 2', 'Blade: Trinity', 'Elektra', 'Fantastic Four', 'X-Men: The Last Stand', 'Ghost Rider', 'Spider-Man 3', 'Fantastic Four: Rise of the Silver Surfer', 'X-Men Origins: Wolverine', 'X-Men: First Class', 'Ghost Rider: Spirit of Vengeance', 'The Amazing Spider-Man', 'The Wolverine', 'The Amazing Spider-Man 2', 'X-Men: Days of Future Past', 'Fantastic Four (2015)', 'Deadpool', 'X-Men: Apocalypse', 'Logan', 'Deadpool 2', 'Dark Phoenix', 'The New Mutants', 'Venom', 'Spider-Man: Into the Spider-Verse', 'Venom: Let There Be Carnage', 'Morbius', 'Spider-Man: Across the Spider-Verse', 'Madame Web', 'Venom: The Last Dance', 'Kraven the Hunter', 'Iron Man', 'The Incredible Hulk', 'Iron Man 2', 'Thor', 'Captain America: The First Avenger', 'The Avengers', 'Iron Man 3', 'Thor: The Dark World', 'Captain America: The Winter Soldier', 'Guardians of the Galaxy', 'Avengers: Age of Ultron', 'Ant-Man', 'Captain America: Civil War', 'Doctor Strange', 'Guardians of the Galaxy Vol. 2', 'Spider-Man: Homecoming', 'Thor: Ragnarok', 'Black Panther', 'Avengers: Infinity War', 'Ant-Man and the Wasp', 'Captain Marvel', 'Avengers: Endgame', 'Spider-Man: Far From Home', 'Black Widow', 'Shang-Chi and the Legend of the Ten Rings', 'Eternals', 'Spider-Man: No Way Home', 'Doctor Strange in the Multiverse of Madness', 'Thor: Love and Thunder', 'Black Panther: Wakanda Forever', 'Ant-Man and the Wasp: Quantumania', 'Guardians of the Galaxy Vol. 3', 'The Marvels', 'Deadpool & Wolverine', 'Captain America: Brave New World', 'Thunderbolts*', 'The Fantastic Four: First Steps', 'Spider-Man: Brand New Day', 'Avengers: Doomsday', 'WandaVision', 'The Falcon and the Winter Soldier', 'Loki', 'Hawkeye', 'Moon Knight', 'Ms. Marvel', 'She-Hulk: Attorney at Law', 'Secret Invasion', 'Echo', 'Agatha All Along', 'Daredevil: Born Again', 'Ironheart', 'VisionQuest', 'Agents of S.H.I.E.L.D.', 'Agent Carter', 'Daredevil (Series)', 'Jessica Jones', 'Luke Cage', 'Iron Fist', 'The Defenders', 'The Punisher (Series)', 'Legion', 'What If...?', 'X-Men: The Animated Series', 'X-Men \'97', 'The Spectacular Spider-Man', 'Your Friendly Neighborhood Spider-Man'] },
         { id: 'col_bb', name: 'Breaking Bad Universe', tag: 'Crime Drama (All 3)', titles: ['Breaking Bad', 'El Camino: A Breaking Bad Movie'] },
         { id: 'col_madmax', name: 'Mad Max Wasteland', tag: 'High-Octane Sci-Fi (All 5)', titles: ['Mad Max', 'Mad Max 2', 'Mad Max Beyond Thunderdome', 'Mad Max: Fury Road', 'Furiosa: A Mad Max Saga'] }
       ];
@@ -4401,6 +4402,14 @@
           // v146 audit fix (3.1): automatic startup watch-time migration disabled to protect user & friend Vaults.
           if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
           if (Array.isArray(p.collections) && p.collections.length) state.collections = p.collections;
+          if (Array.isArray(state.collections) && !state.collections.some(c => c && c.id === 'col_marvel_multiverse')) {
+            const _mm = DEFAULT_COLLECTIONS.find(c => c.id === 'col_marvel_multiverse');
+            if (_mm) {
+              const _mcuIdx = state.collections.findIndex(c => c && c.id === 'col_mcu');
+              if (_mcuIdx >= 0) state.collections.splice(_mcuIdx + 1, 0, JSON.parse(JSON.stringify(_mm)));
+              else state.collections.push(JSON.parse(JSON.stringify(_mm)));
+            }
+          }
           if (Array.isArray(p.hypeRadar) && p.hypeRadar.length) state.hypeRadar = p.hypeRadar;
           if (Array.isArray(p.moodLists) && p.moodLists.length) state.moodLists = p.moodLists;
           if (typeof p.cinemaTheme === 'string') state.cinemaTheme = p.cinemaTheme;
@@ -42736,12 +42745,24 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                 const typeLabel = isAnime ? 'ANIME' : (isCartoon ? 'CARTOON' : (isTv ? 'TV' : 'MOVIE'));
                 const langTag = (r.original_language || '').toUpperCase();
                 const posterUrl = r.poster_path ? `https://image.tmdb.org/t/p/w92${r.poster_path}` : '';
-                const existing = (state.vault || []).find(v => (v.title || '').trim().toLowerCase() === label.trim().toLowerCase());
+                const _rIsTv = isTv;
+                const existing = (state.vault || []).find(v => {
+                  if (!v || !v.title) return false;
+                  const _vIsTv = (v.type === 'series' || v.type === 'anime' || v.type === 'cartoon');
+                  if (_vIsTv !== _rIsTv) return false;
+                  if (v.tmdbId && Number(v.tmdbId) > 0 && r.id) {
+                    return Number(v.tmdbId) === Number(r.id);
+                  }
+                  const sameTitle = (v.title || '').trim().toLowerCase() === label.trim().toLowerCase();
+                  if (!sameTitle) return false;
+                  if (v.year && yr && yr !== '—' && Number(v.year) !== Number(yr)) return false;
+                  return true;
+                });
                 let vaultBadge = '';
-                if (existing) {
+                if (existing && existing.status) {
                   if (existing.status === 'watched') vaultBadge = `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-extrabold">✓ Watched${existing.rating ? ` • ★ ${existing.rating}` : ''}</span>`;
                   else if (existing.status === 'watching') vaultBadge = `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[9px] font-extrabold">▶ Watching</span>`;
-                  else vaultBadge = `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">⏳ Watchlist</span>`;
+                  else if (existing.status === 'watchlist') vaultBadge = `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[9px] font-extrabold">⏳ Watchlist</span>`;
                 }
                 return `<button type="button" data-add-pick="${i}" class="w-full px-3 py-2 flex items-center gap-3 hover:bg-white/10 text-left border-b border-white/10 last:border-0 transition">
                   ${posterUrl ? `<img src="${posterUrl}" class="w-8 h-12 rounded-md object-cover shrink-0 bg-zinc-900" alt="" />` : `<div class="w-8 h-12 rounded-md bg-zinc-900 shrink-0 flex items-center justify-center text-[10px] text-zinc-500">🎬</div>`}
