@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v227</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v228</div>
         </div>
       </button>
 
@@ -3866,7 +3866,7 @@
 
   <!-- DEDICATED CHARACTER PROFILE MODAL -->
   <div id="characterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6">
-    <div class="glass-panel rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-cinema-gold/40 shadow-2xl relative">
+    <div class="glass-panel rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain border border-cinema-gold/40 shadow-2xl relative" style="-webkit-overflow-scrolling: touch;">
       <button id="closeCharacterModalBtn" type="button" aria-label="Close character profile" class="sticky float-right top-4 right-4 z-40 mr-4 mt-4 -mb-12 w-9 h-9 rounded-full bg-black/80 hover:bg-cinema-red text-white border border-white/25 inline-flex items-center justify-center transition shadow-xl cursor-pointer">
         <span class="text-lg leading-none font-bold pointer-events-none">&times;</span>
       </button>
@@ -31171,15 +31171,15 @@
               <div class="min-w-0 flex-1 space-y-2.5">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-cinema-red text-white">${charObj.category === 'anime' ? 'ANIME / CARTOON CHARACTER' : 'MOVIE / TV CHARACTER'}</span>
-                  ${charObj.franchise ? `<span class="text-xs font-extrabold text-cinema-gold">${escHtml(charObj.franchise)}</span>` : ''}
+                  ${charObj.franchise && !/^(character|movies \/ tv \/ comics|anime \/ cartoon)$/i.test(String(charObj.franchise).trim()) ? `<span class="text-xs font-extrabold text-cinema-gold">${escHtml(charObj.franchise)}</span>` : ''}
                 </div>
                 <h3 class="font-cinema text-4xl sm:text-5xl text-white leading-none">${escHtml(charObj.name)}</h3>
-                <p id="charQuickBioV226" class="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escHtml(charObj.bio || 'Loading full character story...')}</p>
+                <p id="charQuickBioV226" class="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">${escHtml(String(charObj.bio || 'Loading full character story...').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/__([^_]+)__/g, '$1').replace(/~!/g, '').replace(/!~/g, ''))}</p>
                 <div class="flex flex-wrap items-center gap-2 pt-1">
                   <button type="button" id="charFavToggleBtn" class="h-8 px-4 rounded-full text-xs font-black border transition ${
                     fav ? 'bg-cinema-red border-cinema-red text-white' : 'bg-obsidian-950 border-white/20 text-zinc-200 hover:border-cinema-red'
                   }">${fav ? '❤️ Favorited' : '🤍 Add to Favorites'}</button>
-                  ${charObj.actor ? `<button type="button" data-char-open-actor="${escHtml(charObj.actor)}" class="char-open-actor-btn h-8 px-3.5 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-black transition">🎭 Actor: ${escHtml(charObj.actor)} ›</button>` : ''}
+                  ${(() => { const cleanAct = String(charObj.actor || '').replace(/\.[\s\S]*$/, '').replace(/[,;:!?]+$/, '').trim(); return cleanAct ? `<button type="button" data-char-open-actor="${escHtml(cleanAct)}" class="char-open-actor-btn h-8 px-3.5 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-black transition">🎭 Actor: ${escHtml(cleanAct)} ›</button>` : ''; })()}
                   <a id="charWikiLinkV226" href="${wikiUrl}" target="_blank" rel="noopener noreferrer" class="h-8 px-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-zinc-200 text-xs font-extrabold inline-flex items-center transition">Full Lore / Wiki ↗</a>
                 </div>
               </div>
@@ -31189,7 +31189,7 @@
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">📜 Full Character Story (Start to Ending)</div>
                 <span id="charLoreSourceBadgeV226" class="text-[10px] font-bold text-zinc-500">Wikipedia Live</span>
               </div>
-              <div id="charFullLoreBoxV226" class="max-h-[215px] sm:max-h-[245px] overflow-y-auto pr-2 rounded-2xl bg-obsidian-950/75 border border-white/10 p-3.5 space-y-2.5 text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
+              <div id="charFullLoreBoxV226" class="rounded-2xl bg-obsidian-950/75 border border-white/10 p-4 space-y-3 text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
                 <div class="text-cinema-gold/90 animate-pulse text-xs font-bold">Fetching complete origin, story arc &amp; ending from Wikipedia…</div>
               </div>
             </div>
@@ -31326,17 +31326,23 @@
                 let chosenTitle = '';
                 const tryDirectTitle = async (t) => {
                   if (!t) return null;
-                  const u = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(t)}&prop=info&redirects=1&format=json&origin=*`;
+                  const u = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(t)}&prop=info|pageprops|extracts&ppprop=disambiguation&exintro=1&explaintext=1&exchars=220&redirects=1&format=json&origin=*`;
                   const r = await fetch(u);
                   if (!r.ok) return null;
                   const j = await r.json();
                   const p = Object.values(j?.query?.pages || {})[0];
                   if (!p || p.missing !== undefined || !p.title) return null;
+                  if (p.pageprops && p.pageprops.disambiguation !== undefined) return null;
+                  if (/\bmay refer to\b/i.test(p.extract || '')) return null;
                   return isValidCharTitleV227(p.title) ? p.title : null;
                 };
 
-                // Pass 1: Direct exact title lookups (automatically resolves redirects like "Gustavo Fring" -> "Gus Fring"!)
-                for (const cand of candidates) {
+                // Pass 1: Direct exact title lookups — try "(character)" first if plain name might be a disambiguation page!
+                const directCands = [...new Set([
+                  ...candidates.map(c => c.includes('(') ? c : `${c} (character)`),
+                  ...candidates
+                ])];
+                for (const cand of directCands) {
                   const direct = await tryDirectTitle(cand);
                   if (direct) { chosenTitle = direct; break; }
                 }
@@ -31390,7 +31396,7 @@
                 if (!eRes.ok) { renderLoreV226(null); return; }
                 const eJson = await eRes.json();
                 const page = Object.values(eJson?.query?.pages || {})[0];
-                if (!page || !page.extract) { renderLoreV226(null); return; }
+                if (!page || !page.extract || /\bmay refer to\b/i.test(page.extract.slice(0, 260))) { renderLoreV226(null); return; }
                 const parsed = parseExtractV226(page.extract);
                 const payload = {
                   title: page.title || chosenTitle,
@@ -31767,7 +31773,7 @@
                 }
                 const isChar = /fictional character|protagonist|antagonist|superhero|supervillain|portrayed by|voiced by|played by|character in |character from |appears in /i.test(ext + ' ' + title);
                 const isAnim = /\b(?:anime|manga|doraemon|pokémon|pokemon|naruto|one piece|dragon ball|attack on titan|death note|shonen|seinen)\b/i.test(ext + ' ' + title);
-                const actorMatch = ext.match(/(?:portrayed|played|voiced)\s+by\s+([A-Z][a-zA-Z.'-]+(?:\s+[A-Z][a-zA-Z.'-]+){1,2})/);
+                const actorMatch = ext.match(/(?:portrayed|played|voiced)\s+by\s+([A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+){1,2})/);
                 const franMatch = title.match(/\(([^)]+)\)/)?.[1] || ext.match(/(?:television series|TV series|film|movie|anime|manga|sitcom|franchise)\s+([A-Z][A-Za-z0-9:'\s-]{2,35})/)?.[1]?.trim() || 'Movies / TV / Comics';
                 wikiCandidates.push({
                   _score: (isChar ? 100 : 0) + (srcIdx === 0 ? 20 : 0) + (pg.thumbnail?.source ? 10 : 0) - (pg.index || 0),
@@ -40961,7 +40967,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                     const isFilmOrShow = /\b(film|movie|television series|tv series|web series|animated series|anime|sitcom|miniseries|drama series)\b/i.test(ext + ' ' + title);
                     if (isChar) {
                       const cleanName = title.replace(/\s*\([^)]*character[^)]*\)$/i, '');
-                      const actorMatch = ext.match(/(?:portrayed|played|voiced)\s+by\s+([A-Z][a-zA-Z.'-]+(?:\s+[A-Z][a-zA-Z.'-]+){1,2})/);
+                      const actorMatch = ext.match(/(?:portrayed|played|voiced)\s+by\s+([A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+){1,2})/);
                       liveItems.push({
                         kind: 'character',
                         title: cleanName,
