@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v211</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v212</div>
         </div>
       </button>
 
@@ -39659,7 +39659,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'ai-discover') { renderAiDiscoveryView(); if (window.__refreshStudioSelectsV152) window.__refreshStudioSelectsV152(); }
         else if (state.activeView === 'relations') renderRelationsView();
         else if (state.activeView === 'passport') renderPassportView();
-        else if (state.activeView === 'top-genres') { if (typeof window.renderTopGenresView === 'function') window.renderTopGenresView(); }
+        else if (state.activeView === 'top-genres') renderTopGenresView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -51394,37 +51394,6 @@ Return ONLY valid JSON:
         });
       })();
 
-
-
-    })();
-  
-      // --- Scroll Isolation: Lock background app scroll when any modal is open & isolate dropdown wheel scroll ---
-      (function initScrollIsolation() {
-        const syncBodyScrollLock = () => {
-          const anyModalOpen = Array.from(document.querySelectorAll('div.fixed.inset-0')).some(el => {
-            if (el.classList.contains('hidden')) return false;
-            const cs = window.getComputedStyle(el);
-            return cs.display !== 'none' && cs.visibility !== 'hidden';
-          });
-          document.body.classList.toggle('ac-modal-open', anyModalOpen);
-        };
-        const obs = new MutationObserver(syncBodyScrollLock);
-        document.querySelectorAll('div.fixed.inset-0').forEach(el => {
-          obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
-        });
-        syncBodyScrollLock();
-
-        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages', 'wikiSearchDropdown', 'uniSearchSugDropdown'].forEach(id => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.addEventListener('wheel', ev => {
-            const atTop = el.scrollTop <= 0 && ev.deltaY < 0;
-            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && ev.deltaY > 0;
-            if (atTop || atBottom) ev.preventDefault();
-            ev.stopPropagation();
-          }, { passive: false });
-        });
-
         // ==================== TOP CHARTS BY GENRE MODULE (v210) ====================
         const TG_MOVIE_GENRES = [
           { id: '28', name: 'Action', icon: '💥', minVotesRated: 300 },
@@ -51786,6 +51755,36 @@ Return ONLY valid JSON:
           }
         }
         window.renderTopGenresView = renderTopGenresView;
+
+    })();
+  
+      // --- Scroll Isolation: Lock background app scroll when any modal is open & isolate dropdown wheel scroll ---
+      (function initScrollIsolation() {
+        const syncBodyScrollLock = () => {
+          const anyModalOpen = Array.from(document.querySelectorAll('div.fixed.inset-0')).some(el => {
+            if (el.classList.contains('hidden')) return false;
+            const cs = window.getComputedStyle(el);
+            return cs.display !== 'none' && cs.visibility !== 'hidden';
+          });
+          document.body.classList.toggle('ac-modal-open', anyModalOpen);
+        };
+        const obs = new MutationObserver(syncBodyScrollLock);
+        document.querySelectorAll('div.fixed.inset-0').forEach(el => {
+          obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+        syncBodyScrollLock();
+
+        ['cwSearchDropdown', 'compareSearchDropdown', 'globalSearchDropdown', 'cinemaAiMessages', 'wikiSearchDropdown', 'uniSearchSugDropdown'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('wheel', ev => {
+            const atTop = el.scrollTop <= 0 && ev.deltaY < 0;
+            const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 1 && ev.deltaY > 0;
+            if (atTop || atBottom) ev.preventDefault();
+            ev.stopPropagation();
+          }, { passive: false });
+        });
+
 
       })();
 </script>
