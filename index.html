@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v212</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v214</div>
         </div>
       </button>
 
@@ -2875,7 +2875,7 @@
             <div>
               <div class="text-[11px] font-black uppercase tracking-[0.2em] text-cinema-gold">Live TMDB Rankings &amp; Posters</div>
               <h2 class="font-cinema text-3xl sm:text-4xl text-white tracking-wide mt-0.5">TOP CHARTS BY GENRE</h2>
-              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Browse the Top 100 Movies and Top 50 TV Shows in every genre. Tap any poster to view full details, trailers, or add it to your Vault.</p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Curated IMDb, Letterboxd &amp; Rotten Tomatoes consensus rankings with live TMDB posters. Tap any card for details, trailers, or to add to your Vault.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <div class="inline-flex items-center p-1 rounded-full bg-obsidian-900 border border-white/10">
@@ -2883,7 +2883,7 @@
                 <button type="button" id="tgModeTvBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition whitespace-nowrap">📺 TV Shows (Top 50)</button>
               </div>
               <div class="inline-flex items-center p-1 rounded-full bg-obsidian-900 border border-white/10">
-                <button type="button" id="tgSortRatedBtn" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black transition whitespace-nowrap">★ Top Rated</button>
+                <button type="button" id="tgSortRatedBtn" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black transition whitespace-nowrap">★ All-Time Great</button>
                 <button type="button" id="tgSortPopBtn" class="px-3 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition whitespace-nowrap">🔥 Most Popular</button>
               </div>
             </div>
@@ -51394,65 +51394,107 @@ Return ONLY valid JSON:
         });
       })();
 
-        // ==================== TOP CHARTS BY GENRE MODULE (v210) ====================
+        // ==================== TOP CHARTS BY GENRE MODULE (v214 — CURATED CONSENSUS + LIVE TMDB POSTERS) ====================
+        const TG_CURATED_MOVIES = {"28":[["The Dark Knight",2008],["Seven Samurai",1954],["Mad Max: Fury Road",2015],["Terminator 2: Judgment Day",1991],["The Matrix",1999],["Die Hard",1988],["Aliens",1986],["Gladiator",2000],["Inception",2010],["Harakiri",1962],["Raiders of the Lost Ark",1981],["Heat",1995],["Oldboy",2003],["John Wick",2014],["The Raid: Redemption",2011],["Crouching Tiger, Hidden Dragon",2000],["Casino Royale",2006],["The Bourne Ultimatum",2007],["Kill Bill: Vol. 1",2003],["Spider-Man: Into the Spider-Verse",2018],["Mission: Impossible - Fallout",2018],["Léon: The Professional",1994],["The Lord of the Rings: The Return of the King",2003],["Star Wars: Episode V - The Empire Strikes Back",1980],["Top Gun: Maverick",2022],["Logan",2017],["The Raid 2",2014],["John Wick: Chapter 4",2023],["Predator",1987],["RoboCop",1987],["Lethal Weapon",1987],["Speed",1994],["The Fugitive",1993],["Point Break",1991],["Face/Off",1997],["Total Recall",1990],["Edge of Tomorrow",2014],["Skyfall",2012],["Avengers: Infinity War",2018],["Avengers: Endgame",2019],["Captain America: The Winter Soldier",2014],["Spider-Man 2",2004],["Batman Begins",2005],["V for Vendetta",2005],["Dunkirk",2017],["Saving Private Ryan",1998],["Black Hawk Down",2001],["Braveheart",1995],["The Last Samurai",2003],["Ip Man",2008],["Police Story",1985],["Drunken Master II",1994],["Hard Boiled",1992],["The Killer",1989],["Enter the Dragon",1973],["Kung Fu Hustle",2004],["Shaolin Soccer",2001],["Hero",2002],["House of Flying Daggers",2004],["RRR",2022],["The Terminator",1984],["Rambo: First Blood",1982],["First Blood",1982],["True Lies",1994],["Mission: Impossible - Rogue Nation",2015],["Mission: Impossible - Ghost Protocol",2011],["The Bourne Identity",2002],["The Bourne Supremacy",2004],["Taken",2008],["Collateral",2004],["Sicario",2015],["Baby Driver",2017],["Drive",2011],["Dredd",2012],["Furiosa: A Mad Max Saga",2024],["Mad Max 2: The Road Warrior",1981],["The Fifth Element",1997],["District 9",2009],["Minority Report",2002],["Avatar",2009],["Starship Troopers",1997],["Guardians of the Galaxy",2014],["Iron Man",2008],["Thor: Ragnarok",2017],["The Dark Knight Rises",2012],["Watchmen",2009],["Sin City",2005],["300",2006],["Troy",2004],["Master and Commander: The Far Side of the World",2003],["Apocalypto",2006],["The Northman",2022],["The Revenant",2015],["No Country for Old Men",2007],["GoldenEye",1995],["Goldfinger",1964],["From Russia with Love",1963],["The French Connection",1971],["Bullitt",1968],["The Wild Bunch",1969]],"18":[["The Shawshank Redemption",1994],["The Godfather",1972],["The Godfather Part II",1974],["12 Angry Men",1957],["Schindler's List",1993],["Parasite",2019],["Pulp Fiction",1994],["Fight Club",1999],["Forrest Gump",1994],["Goodfellas",1990],["One Flew Over the Cuckoo's Nest",1975],["City of God",2002],["Citizen Kane",1941],["Casablanca",1942],["Taxi Driver",1976],["Apocalypse Now",1979],["Raging Bull",1980],["There Will Be Blood",2007],["No Country for Old Men",2007],["The Green Mile",1999],["The Pianist",2002],["Whiplash",2014],["The Departed",2006],["The Prestige",2006],["American Beauty",1999],["Requiem for a Dream",2000],["Oldboy",2003],["Cinema Paradiso",1988],["Life Is Beautiful",1997],["The Lives of Others",2006],["Grave of the Fireflies",1988],["The Intouchables",2011],["Good Will Hunting",1997],["Dead Poets Society",1989],["A Beautiful Mind",2001],["Gladiator",2000],["Braveheart",1995],["American History X",1998],["Saving Private Ryan",1998],["Full Metal Jacket",1987],["Platoon",1986],["Chinatown",1974],["Network",1976],["All the President's Men",1976],["On the Waterfront",1954],["Sunset Boulevard",1950],["Tokyo Story",1953],["Ikiru",1952],["Rashomon",1950],["Bicycle Thieves",1948],["It's a Wonderful Life",1946],["Lawrence of Arabia",1962],["To Kill a Mockingbird",1962],["The Graduate",1967],["2001: A Space Odyssey",1968],["Barry Lyndon",1975],["Paris, Texas",1984],["Ran",1985],["Amadeus",1984],["Once Upon a Time in America",1984],["Fargo",1996],["L.A. Confidential",1997],["The Truman Show",1998],["Magnolia",1999],["Boogie Nights",1997],["In the Mood for Love",2000],["Mulholland Drive",2001],["Eternal Sunshine of the Spotless Mind",2004],["Lost in Translation",2003],["Brokeback Mountain",2005],["Children of Men",2006],["Pan's Labyrinth",2006],["The Social Network",2010],["Black Swan",2010],["Incendies",2010],["A Separation",2011],["The Hunt",2012],["12 Years a Slave",2013],["Her",2013],["Dallas Buyers Club",2013],["Boyhood",2014],["Room",2015],["Spotlight",2015],["Moonlight",2016],["Manchester by the Sea",2016],["La La Land",2016],["Three Billboards Outside Ebbing, Missouri",2017],["Call Me by Your Name",2017],["Portrait of a Lady on Fire",2019],["Marriage Story",2019],["Sound of Metal",2019],["The Father",2020],["Drive My Car",2021],["Tár",2022],["Aftersun",2022],["The Banshees of Inisherin",2022],["Oppenheimer",2023],["Past Lives",2023],["Anatomy of a Fall",2023],["The Zone of Interest",2023]],"53":[["Se7en",1995],["The Silence of the Lambs",1991],["Parasite",2019],["No Country for Old Men",2007],["Memento",2000],["Rear Window",1954],["Vertigo",1958],["Psycho",1960],["Oldboy",2003],["Zodiac",2007],["Prisoners",2013],["Gone Girl",2014],["Shutter Island",2010],["The Departed",2006],["Heat",1995],["Chinatown",1974],["The Sixth Sense",1999],["The Usual Suspects",1995],["North by Northwest",1959],["Jaws",1975],["The Lives of Others",2006],["L.A. Confidential",1997],["Black Swan",2010],["Sicario",2015],["Nightcrawler",2014],["Memories of Murder",2003],["The Prestige",2006],["Mulholland Drive",2001],["Blue Velvet",1986],["Fargo",1996],["The Third Man",1949],["Dial M for Murder",1954],["Strangers on a Train",1951],["Notorious",1946],["Touch of Evil",1958],["The Conversation",1974],["Blow Out",1981],["Body Heat",1981],["Blood Simple",1984],["Misery",1990],["Cape Fear",1991],["Basic Instinct",1992],["The Fugitive",1993],["The Firm",1993],["Primal Fear",1996],["The Game",1997],["A Simple Plan",1998],["The Talented Mr. Ripley",1999],["Training Day",2001],["Insomnia",2002],["Catch Me If You Can",2002],["Identity",2003],["Mystic River",2003],["Collateral",2004],["The Machinist",2004],["A History of Violence",2005],["Eastern Promises",2007],["Michael Clayton",2007],["The Girl with the Dragon Tattoo",2011],["Drive",2011],["The Chaser",2008],["I Saw the Devil",2010],["The Handmaiden",2016],["Burning",2018],["Decision to Leave",2022],["The Secret in Their Eyes",2009],["Tell No One",2006],["Timecrimes",2007],["Coherence",2013],["Predestination",2014],["Ex Machina",2014],["Argo",2012],["Captain Phillips",2013],["Zero Dark Thirty",2012],["Whiplash",2014],["Green Room",2015],["Hell or High Water",2016],["Wind River",2017],["Get Out",2017],["Nocturnal Animals",2016],["Good Time",2017],["Uncut Gems",2019],["A Quiet Place",2018],["Searching",2018],["Knives Out",2019],["The Invisible Man",2020],["Tenet",2020],["Anatomy of a Fall",2023],["The Killer",2023],["Saltburn",2023],["Longlegs",2024],["Civil War",2024],["Drishyam",2015],["Andhadhun",2018],["Tumbbad",2018],["Ratsasan",2018],["Ugly",2013],["Kahaani",2012],["A Wednesday!",2008],["Talvar",2015]],"878":[["2001: A Space Odyssey",1968],["Blade Runner",1982],["The Matrix",1999],["Interstellar",2014],["Inception",2010],["Alien",1979],["Blade Runner 2049",2017],["Arrival",2016],["Star Wars: Episode V - The Empire Strikes Back",1980],["Terminator 2: Judgment Day",1991],["Aliens",1986],["Back to the Future",1985],["Star Wars: Episode IV - A New Hope",1977],["The Thing",1982],["Eternal Sunshine of the Spotless Mind",2004],["Children of Men",2006],["Stalker",1979],["Solaris",1972],["Metropolis",1927],["Ex Machina",2014],["Dune",2021],["Dune: Part Two",2024],["WALL·E",2008],["Akira",1988],["Ghost in the Shell",1995],["A Clockwork Orange",1971],["Brazil",1985],["12 Monkeys",1995],["The Terminator",1984],["E.T. the Extra-Terrestrial",1982],["Close Encounters of the Third Kind",1977],["Jurassic Park",1993],["District 9",2009],["Moon",2009],["Her",2013],["The Martian",2015],["Gravity",2013],["Edge of Tomorrow",2014],["Minority Report",2002],["Gattaca",1997],["The Truman Show",1998],["Dark City",1998],["Contact",1997],["The Fifth Element",1997],["Total Recall",1990],["RoboCop",1987],["Predator",1987],["The Fly",1986],["Videodrome",1983],["Invasion of the Body Snatchers",1978],["Planet of the Apes",1968],["Forbidden Planet",1956],["The Day the Earth Stood Still",1951],["Star Wars: Episode VI - Return of the Jedi",1983],["Rogue One: A Star Wars Story",2016],["Mad Max: Fury Road",2015],["The Prestige",2006],["Donnie Darko",2001],["Primer",2004],["Coherence",2013],["Predestination",2014],["Looper",2012],["Source Code",2011],["Deja Vu",2006],["Timecrimes",2007],["Annihilation",2018],["Nope",2022],["Everything Everywhere All at Once",2022],["Under the Skin",2013],["Snowpiercer",2013],["The Fountain",2006],["Cloud Atlas",2012],["Mr. Nobody",2009],["Sunshine",2007],["A.I. Artificial Intelligence",2001],["I, Robot",2004],["Avatar",2009],["Avatar: The Way of Water",2022],["Rise of the Planet of the Apes",2011],["Dawn of the Planet of the Apes",2014],["War for the Planet of the Apes",2017],["Kingdom of the Planet of the Apes",2024],["Back to the Future Part II",1989],["Star Trek II: The Wrath of Khan",1982],["Star Trek",2009],["Galaxy Quest",1999],["Men in Black",1997],["Independence Day",1996],["The Iron Giant",1999],["Nausicaä of the Valley of the Wind",1984],["Paprika",2006],["The Wild Robot",2024],["Upgrade",2018],["Tenet",2020],["Poor Things",2023],["Godzilla Minus One",2023],["Frankenstein",1931],["Bride of Frankenstein",1935],["A Trip to the Moon",1902],["The Abyss",1989]],"80":[["The Godfather",1972],["The Godfather Part II",1974],["Goodfellas",1990],["Pulp Fiction",1994],["The Dark Knight",2008],["Heat",1995],["City of God",2002],["Se7en",1995],["The Silence of the Lambs",1991],["The Departed",2006],["Chinatown",1974],["Taxi Driver",1976],["Fargo",1996],["L.A. Confidential",1997],["No Country for Old Men",2007],["The Usual Suspects",1995],["Reservoir Dogs",1992],["Casino",1995],["Scarface",1983],["Once Upon a Time in America",1984],["The Untouchables",1987],["Bonnie and Clyde",1967],["The French Connection",1971],["Dog Day Afternoon",1975],["Serpico",1973],["The Sting",1973],["Mean Streets",1973],["Carlito's Way",1993],["A Bronx Tale",1993],["Donnie Brasco",1997],["Jackie Brown",1997],["Snatch",2000],["Lock, Stock and Two Smoking Barrels",1998],["Training Day",2001],["Catch Me If You Can",2002],["Memories of Murder",2003],["Zodiac",2007],["American Gangster",2007],["Eastern Promises",2007],["A History of Violence",2005],["Collateral",2004],["Mystic River",2003],["Gomorrah",2008],["A Prophet",2009],["The Town",2010],["Prisoners",2013],["The Wolf of Wall Street",2013],["Nightcrawler",2014],["Sicario",2015],["Hell or High Water",2016],["Baby Driver",2017],["Wind River",2017],["The Irishman",2019],["Uncut Gems",2019],["Knives Out",2019],["Joker",2019],["Killers of the Flower Moon",2023],["Drive",2011],["In Bruges",2008],["Seven Psychopaths",2012],["Double Indemnity",1944],["The Maltese Falcon",1941],["Sunset Boulevard",1950],["The Third Man",1949],["Touch of Evil",1958],["Rififi",1955],["Le Samouraï",1967],["The Killing",1956],["White Heat",1949],["The Big Sleep",1946],["In a Lonely Place",1950],["Laura",1944],["Out of the Past",1947],["Anatomy of a Murder",1959],["High and Low",1963],["In Cold Blood",1967],["Point Blank",1967],["The Long Goodbye",1973],["Thief",1981],["Miller's Crossing",1990],["Amores Perros",2000],["Infernal Affairs",2002],["Sympathy for Mr. Vengeance",2002],["Oldboy",2003],["Elite Squad",2007],["Sin Nombre",2009],["Animal Kingdom",2010],["The Drop",2014],["Good Time",2017],["Widows",2018],["The Batman",2022],["Gangs of Wasseypur",2012],["Satya",1998],["Black Friday",2004],["Company",2002],["KGF: Chapter 1",2018],["Vikram Vedha",2017],["Drishyam",2015],["Vada Chennai",2018],["The Gentlemen",2019]],"27":[["The Shining",1980],["The Exorcist",1973],["Alien",1979],["The Thing",1982],["Psycho",1960],["Jaws",1975],["Rosemary's Baby",1968],["Get Out",2017],["The Silence of the Lambs",1991],["Halloween",1978],["Hereditary",2018],["Night of the Living Dead",1968],["The Texas Chain Saw Massacre",1974],["A Nightmare on Elm Street",1984],["Suspiria",1977],["Scream",1996],["The Cabinet of Dr. Caligari",1920],["Nosferatu",1922],["Bride of Frankenstein",1935],["Frankenstein",1931],["Freaks",1932],["Cat People",1942],["The Innocents",1961],["The Haunting",1963],["Eyes Without a Face",1960],["Kwaidan",1964],["Onibaba",1964],["Don't Look Now",1973],["The Wicker Man",1973],["Carrie",1976],["The Omen",1976],["Eraserhead",1977],["Dawn of the Dead",1978],["Invasion of the Body Snatchers",1978],["An American Werewolf in London",1981],["The Evil Dead",1981],["Evil Dead II",1987],["Poltergeist",1982],["Videodrome",1983],["The Fly",1986],["Hellraiser",1987],["Near Dark",1987],["Jacob's Ladder",1990],["Misery",1990],["Candyman",1992],["Bram Stoker's Dracula",1992],["Ringu",1998],["The Blair Witch Project",1999],["The Sixth Sense",1999],["Audition",1999],["The Others",2001],["28 Days Later",2002],["The Ring",2002],["Shaun of the Dead",2004],["Saw",2004],["The Descent",2005],["Pan's Labyrinth",2006],["The Host",2006],["REC",2007],["Let the Right One In",2008],["The Orphanage",2007],["Martyrs",2008],["The Cabin in the Woods",2011],["Sinister",2012],["The Conjuring",2013],["The Babadook",2014],["It Follows",2014],["What We Do in the Shadows",2014],["The Witch",2015],["Green Room",2015],["Train to Busan",2016],["The Wailing",2016],["It",2017],["A Quiet Place",2018],["Midsommar",2019],["The Lighthouse",2019],["Us",2019],["Doctor Sleep",2019],["The Invisible Man",2020],["X",2022],["Pearl",2022],["Barbarian",2022],["Nope",2022],["Talk to Me",2022],["The Substance",2024],["Nosferatu",2024],["Longlegs",2024],["Tumbbad",2018],["Insidious",2010],["The Conjuring 2",2016],["Drag Me to Hell",2009],["Zombieland",2009],["Paranormal Activity",2007],["The Mist",2007],["Final Destination",2000],["Friday the 13th",1980],["Child's Play",1988],["Re-Animator",1985],["They Live",1988],["Day of the Dead",1985]],"35":[["Some Like It Hot",1959],["Dr. Strangelove",1964],["Monty Python and the Holy Grail",1975],["Airplane!",1980],["Groundhog Day",1993],["The Big Lebowski",1998],["The Apartment",1960],["Monty Python's Life of Brian",1979],["Duck Soup",1933],["City Lights",1931],["Modern Times",1936],["His Girl Friday",1940],["Bringing Up Baby",1938],["It Happened One Night",1934],["The Philadelphia Story",1940],["The General",1926],["Sherlock Jr.",1924],["Safety Last!",1923],["Blazing Saddles",1974],["Young Frankenstein",1974],["Annie Hall",1977],["Animal House",1978],["The Jerk",1979],["The Blues Brothers",1980],["Caddyshack",1980],["Tootsie",1982],["Trading Places",1983],["This Is Spinal Tap",1984],["Ghostbusters",1984],["Beverly Hills Cop",1984],["Ferris Bueller's Day Off",1986],["Raising Arizona",1987],["Planes, Trains and Automobiles",1987],["A Fish Called Wanda",1988],["The Naked Gun: From the Files of Police Squad!",1988],["When Harry Met Sally...",1989],["Home Alone",1990],["My Cousin Vinny",1992],["Wayne's World",1992],["Dazed and Confused",1993],["Mrs. Doubtfire",1993],["Dumb and Dumber",1994],["Clerks",1994],["Clueless",1995],["Friday",1995],["Tommy Boy",1995],["Happy Gilmore",1996],["The Birdcage",1996],["Austin Powers: International Man of Mystery",1997],["There's Something About Mary",1998],["Rushmore",1998],["Office Space",1999],["Galaxy Quest",1999],["South Park: Bigger, Longer & Uncut",1999],["Best in Show",2000],["O Brother, Where Art Thou?",2000],["Zoolander",2001],["The Royal Tenenbaums",2001],["School of Rock",2003],["Elf",2003],["Mean Girls",2004],["Shaun of the Dead",2004],["Anchorman: The Legend of Ron Burgundy",2004],["Napoleon Dynamite",2004],["Dodgeball: A True Underdog Story",2004],["Team America: World Police",2004],["The 40-Year-Old Virgin",2005],["Wedding Crashers",2005],["Little Miss Sunshine",2006],["Borat",2006],["Hot Fuzz",2007],["Superbad",2007],["Tropic Thunder",2008],["Step Brothers",2008],["In Bruges",2008],["Pineapple Express",2008],["The Hangover",2009],["In the Loop",2009],["The Other Guys",2010],["Easy A",2010],["Bridesmaids",2011],["21 Jump Street",2012],["This Is the End",2013],["The Wolf of Wall Street",2013],["The Grand Budapest Hotel",2014],["What We Do in the Shadows",2014],["22 Jump Street",2014],["Spy",2015],["The Nice Guys",2016],["Hunt for the Wilderpeople",2016],["The Death of Stalin",2017],["Game Night",2018],["Booksmart",2019],["Jojo Rabbit",2019],["Palm Springs",2020],["The Banshees of Inisherin",2022],["3 Idiots",2009],["Hera Pheri",2000],["Andaz Apna Apna",1994],["Munna Bhai M.B.B.S.",2003]],"14":[["The Lord of the Rings: The Fellowship of the Ring",2001],["The Lord of the Rings: The Two Towers",2002],["The Lord of the Rings: The Return of the King",2003],["Spirited Away",2001],["Pan's Labyrinth",2006],["The Wizard of Oz",1939],["The Princess Bride",1987],["Princess Mononoke",1997],["It's a Wonderful Life",1946],["My Neighbor Totoro",1988],["Howl's Moving Castle",2004],["Harry Potter and the Prisoner of Azkaban",2004],["Harry Potter and the Deathly Hallows: Part 2",2011],["Harry Potter and the Sorcerer's Stone",2001],["Harry Potter and the Goblet of Fire",2005],["Edward Scissorhands",1990],["Big Fish",2003],["Stardust",2007],["The Shape of Water",2017],["Everything Everywhere All at Once",2022],["Monty Python and the Holy Grail",1975],["Labyrinth",1986],["The NeverEnding Story",1984],["The Dark Crystal",1982],["Beauty and the Beast",1991],["Aladdin",1992],["The Lion King",1994],["The Green Mile",1999],["Being John Malkovich",1999],["Groundhog Day",1993],["Midnight in Paris",2011],["Amélie",2001],["The Seventh Seal",1957],["Crouching Tiger, Hidden Dragon",2000],["Hero",2002],["Corpse Bride",2005],["Coraline",2009],["Kubo and the Two Strings",2016],["The Boy and the Heron",2023],["Nausicaä of the Valley of the Wind",1984],["Castle in the Sky",1986],["Kiki's Delivery Service",1989],["Ponyo",2008],["Shrek",2001],["Shrek 2",2004],["Coco",2017],["Soul",2020],["Pirates of the Caribbean: The Curse of the Black Pearl",2003],["The Hobbit: An Unexpected Journey",2012],["The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",2005],["Willow",1988],["Conan the Barbarian",1982],["Excalibur",1981],["The Fall",2006],["The Green Knight",2021],["Dungeons & Dragons: Honor Among Thieves",2023],["Poor Things",2023],["Barbie",2023],["Wicked",2024],["Baahubali: The Beginning",2015],["Baahubali 2: The Conclusion",2017],["Tumbbad",2018],["Pinocchio",1940],["Fantasia",1940],["Mary Poppins",1964],["Hook",1991],["Jumanji",1995],["The Mummy",1999]],"12":[["The Lord of the Rings: The Return of the King",2003],["The Lord of the Rings: The Fellowship of the Ring",2001],["The Lord of the Rings: The Two Towers",2002],["Raiders of the Lost Ark",1981],["Lawrence of Arabia",1962],["Indiana Jones and the Last Crusade",1989],["Jurassic Park",1993],["Star Wars: Episode V - The Empire Strikes Back",1980],["Star Wars: Episode IV - A New Hope",1977],["Back to the Future",1985],["The Good, the Bad and the Ugly",1966],["Mad Max: Fury Road",2015],["Interstellar",2014],["Inception",2010],["Dune: Part Two",2024],["Dune",2021],["Spirited Away",2001],["Princess Mononoke",1997],["The Lion King",1994],["Toy Story",1995],["Toy Story 3",2010],["WALL·E",2008],["Up",2009],["Finding Nemo",2003],["Pirates of the Caribbean: The Curse of the Black Pearl",2003],["Gladiator",2000],["Braveheart",1995],["The Revenant",2015],["Master and Commander: The Far Side of the World",2003],["The Princess Bride",1987],["Stand by Me",1986],["The Goonies",1985],["E.T. the Extra-Terrestrial",1982],["Close Encounters of the Third Kind",1977],["Jaws",1975],["King Kong",1933],["The Treasure of the Sierra Madre",1948],["The African Queen",1951],["The Bridge on the River Kwai",1957],["The Great Escape",1963],["Butch Cassidy and the Sundance Kid",1969],["Deliverance",1972],["Barry Lyndon",1975],["Aguirre, the Wrath of God",1972],["Fitzcarraldo",1982],["Apocalypse Now",1979],["The Wizard of Oz",1939],["Robin Hood",1938],["The Count of Monte Cristo",2002],["The Mask of Zorro",1998],["The Mummy",1999],["Cast Away",2000],["Life of Pi",2012],["Into the Wild",2007],["The Secret Life of Walter Mitty",2013],["Apollo 13",1995],["The Martian",2015],["Gravity",2013],["Avatar",2009],["Spider-Man: Into the Spider-Verse",2018],["Guardians of the Galaxy",2014],["Indiana Jones and the Temple of Doom",1984],["The Jungle Book",1967],["How to Train Your Dragon",2010],["Shrek",2001],["Moana",2016],["Klaus",2019],["The Wild Robot",2024]],"10749":[["Casablanca",1942],["Before Sunrise",1995],["In the Mood for Love",2000],["Eternal Sunshine of the Spotless Mind",2004],["The Apartment",1960],["Roman Holiday",1953],["Singin' in the Rain",1952],["City Lights",1931],["Before Sunset",2004],["Before Midnight",2013],["Pride & Prejudice",2005],["Portrait of a Lady on Fire",2019],["Amélie",2001],["When Harry Met Sally...",1989],["Titanic",1997],["La La Land",2016],["The Princess Bride",1987],["Lost in Translation",2003],["Call Me by Your Name",2017],["Past Lives",2023],["It Happened One Night",1934],["Brief Encounter",1945],["An Affair to Remember",1957],["West Side Story",1961],["Doctor Zhivago",1965],["The Graduate",1967],["Annie Hall",1977],["Moonstruck",1987],["Say Anything...",1989],["Pretty Woman",1990],["Ghost",1990],["Four Weddings and a Funeral",1994],["Sense and Sensibility",1995],["Notting Hill",1999],["10 Things I Hate About You",1999],["Moulin Rouge!",2001],["Love Actually",2003],["The Notebook",2004],["Brokeback Mountain",2005],["Atonement",2007],["Slumdog Millionaire",2008],["500 Days of Summer",2009],["Blue Valentine",2010],["Crazy, Stupid, Love.",2011],["Silver Linings Playbook",2012],["About Time",2013],["Her",2013],["The Fault in Our Stars",2014],["Brooklyn",2015],["Carol",2015],["The Big Sick",2017],["Crazy Rich Asians",2018],["Little Women",2019],["Palm Springs",2020],["The Worst Person in the World",2021],["Your Name.",2016],["Dilwale Dulhania Le Jayenge",1995],["Veer-Zaara",2004],["Jab We Met",2007],["Barfi!",2012],["Tamasha",2015],["96",2018],["Sita Ramam",2022],["The Before Trilogy",2013]],"9648":[["Rear Window",1954],["Vertigo",1958],["Chinatown",1974],["Se7en",1995],["Memento",2000],["Zodiac",2007],["Mulholland Drive",2001],["Shutter Island",2010],["Prisoners",2013],["Knives Out",2019],["The Usual Suspects",1995],["L.A. Confidential",1997],["Oldboy",2003],["Memories of Murder",2003],["The Prestige",2006],["Gone Girl",2014],["The Third Man",1949],["Citizen Kane",1941],["Rashomon",1950],["Laura",1944],["The Maltese Falcon",1941],["The Big Sleep",1946],["North by Northwest",1959],["Dial M for Murder",1954],["Blow-Up",1966],["The Conversation",1974],["Blue Velvet",1986],["The Silence of the Lambs",1991],["The Sixth Sense",1999],["Donnie Darko",2001],["The Others",2001],["Identity",2003],["Mystic River",2003],["The Machinist",2004],["Brick",2005],["Kiss Kiss Bang Bang",2005],["The Secret in Their Eyes",2009],["Incendies",2010],["The Girl with the Dragon Tattoo",2011],["Arrival",2016],["The Nice Guys",2016],["Get Out",2017],["Wind River",2017],["Burning",2018],["Searching",2018],["The Lighthouse",2019],["Glass Onion",2022],["Decision to Leave",2022],["Anatomy of a Fall",2023],["Killers of the Flower Moon",2023],["Coherence",2013],["Timecrimes",2007],["Predestination",2014],["Drishyam",2015],["Andhadhun",2018],["Kahaani",2012],["Murder on the Orient Express",1974],["Death on the Nile",1978],["Witness for the Prosecution",1957],["Anatomy of a Murder",1959],["Cure",1997],["Twin Peaks: Fire Walk with Me",1992],["Eyes Wide Shut",1999],["Lost Highway",1997]],"16":[["Spirited Away",2001],["Grave of the Fireflies",1988],["Spider-Man: Into the Spider-Verse",2018],["WALL·E",2008],["Toy Story",1995],["The Lion King",1994],["Princess Mononoke",1997],["Toy Story 3",2010],["Spider-Man: Across the Spider-Verse",2023],["Up",2009],["Your Name.",2016],["Akira",1988],["Inside Out",2015],["Finding Nemo",2003],["Ratatouille",2007],["Coco",2017],["Howl's Moving Castle",2004],["My Neighbor Totoro",1988],["The Incredibles",2004],["The Iron Giant",1999],["Perfect Blue",1997],["Ghost in the Shell",1995],["A Silent Voice",2016],["Toy Story 2",1999],["Monsters, Inc.",2001],["Beauty and the Beast",1991],["Aladdin",1992],["Snow White and the Seven Dwarfs",1937],["Pinocchio",1940],["Fantasia",1940],["Bambi",1942],["Shrek",2001],["Shrek 2",2004],["How to Train Your Dragon",2010],["Kung Fu Panda",2008],["Zootopia",2016],["Moana",2016],["Frozen",2013],["Tangled",2010],["Big Hero 6",2014],["Soul",2020],["Inside Out 2",2024],["The Wild Robot",2024],["Klaus",2019],["Wolfwalkers",2020],["Song of the Sea",2014],["Coraline",2009],["Kubo and the Two Strings",2016],["Fantastic Mr. Fox",2009],["Isle of Dogs",2018],["Guillermo del Toro's Pinocchio",2022],["The Nightmare Before Christmas",1993],["Puss in Boots: The Last Wish",2022],["The Prince of Egypt",1998],["Nausicaä of the Valley of the Wind",1984],["Castle in the Sky",1986],["Kiki's Delivery Service",1989],["Porco Rosso",1992],["Whisper of the Heart",1995],["The Boy and the Heron",2023],["Paprika",2006],["Millennium Actress",2001],["Tokyo Godfathers",2003],["The Tale of the Princess Kaguya",2013],["Persepolis",2007],["Mary and Max",2009],["Flow",2024],["Wreck-It Ralph",2012]],"99":[["Free Solo",2018],["Hoop Dreams",1994],["Shoah",1985],["The Act of Killing",2012],["Grizzly Man",2005],["Man with a Movie Camera",1929],["Night and Fog",1956],["Harlan County, U.S.A.",1976],["The Thin Blue Line",1988],["Paris Is Burning",1990],["Bowling for Columbine",2002],["Fahrenheit 9/11",2004],["March of the Penguins",2005],["An Inconvenient Truth",2006],["Man on Wire",2008],["Senna",2010],["Exit Through the Gift Shop",2010],["Inside Job",2010],["Searching for Sugar Man",2012],["Blackfish",2013],["Citizenfour",2014],["Amy",2015],["13th",2016],["O.J.: Made in America",2016],["I Am Not Your Negro",2016],["Won't You Be My Neighbor?",2018],["They Shall Not Grow Old",2018],["Apollo 11",2019],["My Octopus Teacher",2020],["Summer of Soul",2021],["Flee",2021],["Fire of Love",2022],["All the Beauty and the Bloodshed",2022],["Navalny",2022],["20 Days in Mariupol",2023],["Stop Making Sense",1984],["Don't Look Back",1967],["Gimme Shelter",1970],["Salesman",1969],["Grey Gardens",1975],["Crumb",1994],["Jiro Dreams of Sushi",2011],["The Cove",2009],["Waltz with Bashir",2008],["Capturing the Friedmans",2003],["Dear Zachary: A Letter to a Son About His Father",2008],["Enron: The Smartest Guys in the Room",2005],["The Fog of War",2003],["Koyaanisqatsi",1982],["Samsara",2011]],"10752|36":[["Schindler's List",1993],["Saving Private Ryan",1998],["Apocalypse Now",1979],["Lawrence of Arabia",1962],["Paths of Glory",1957],["Come and See",1985],["Full Metal Jacket",1987],["Platoon",1986],["The Bridge on the River Kwai",1957],["The Great Escape",1963],["Das Boot",1981],["The Pianist",2002],["1917",2019],["Dunkirk",2017],["Braveheart",1995],["Gladiator",2000],["Oppenheimer",2023],["All Quiet on the Western Front",1930],["All Quiet on the Western Front",2022],["Inglourious Basterds",2009],["Hacksaw Ridge",2016],["Fury",2014],["Black Hawk Down",2001],["The Thin Red Line",1998],["Letters from Iwo Jima",2006],["The Hurt Locker",2008],["Zero Dark Thirty",2012],["Ran",1985],["Seven Samurai",1954],["Harakiri",1962],["Barry Lyndon",1975],["Dr. Strangelove",1964],["Casablanca",1942],["Patton",1970],["The Deer Hunter",1978],["The Longest Day",1962],["Tora! Tora! Tora!",1970],["A Bridge Too Far",1977],["Zulu",1964],["Gandhi",1982],["Amadeus",1984],["Malcolm X",1992],["12 Years a Slave",2013],["Lincoln",2012],["Selma",2014],["Spotlight",2015],["Apollo 13",1995],["The King's Speech",2010],["Darkest Hour",2017],["Jojo Rabbit",2019],["The Imitation Game",2014],["Downfall",2004],["Life Is Beautiful",1997],["Grave of the Fireflies",1988],["The Lives of Others",2006],["The Zone of Interest",2023],["Shōgun",1980],["The Last Emperor",1987],["Hotel Rwanda",2004]]};
+        const TG_CURATED_TV = {"10759":[["Game of Thrones",2011],["Band of Brothers",2001],["Avatar: The Last Airbender",2005],["Attack on Titan",2013],["Shōgun",2024],["The Boys",2019],["Daredevil",2015],["Arcane",2021],["The Last of Us",2023],["Vikings",2013],["The Mandalorian",2019],["Andor",2022],["Stranger Things",2016],["The Expanse",2015],["Battlestar Galactica",2004],["Firefly",2002],["Lost",2004],["24",2001],["Prison Break",2005],["Spartacus",2010],["The Witcher",2019],["House of the Dragon",2022],["The Walking Dead",2010],["Invincible",2021],["One Piece",1999],["Fullmetal Alchemist: Brotherhood",2009],["Cowboy Bebop",1998],["Hunter x Hunter",2011],["Naruto: Shippuden",2007],["Demon Slayer: Kimetsu no Yaiba",2019],["Jujutsu Kaisen",2020],["Vinland Saga",2019],["Samurai Jack",2001],["Batman: The Animated Series",1992],["Justice League Unlimited",2004],["Castlevania",2017],["The Pacific",2010],["Black Sails",2014],["Rome",2005],["Justified",2010],["Banshee",2013],["Warrior",2019],["Reacher",2022],["Jack Ryan",2018],["The Punisher",2017],["Loki",2021],["Fallout",2024],["Cobra Kai",2018],["Alice in Borderland",2020],["Squid Game",2021]],"18":[["Breaking Bad",2008],["The Wire",2002],["The Sopranos",1999],["Band of Brothers",2001],["Chernobyl",2019],["Better Call Saul",2015],["Game of Thrones",2011],["Mad Men",2007],["Succession",2018],["True Detective",2014],["Twin Peaks",1990],["The Shield",2002],["Six Feet Under",2001],["Deadwood",2004],["Fargo",2014],["The Crown",2016],["The West Wing",1999],["The Americans",2013],["The Leftovers",2014],["Peaky Blinders",2013],["Severance",2022],["The Last of Us",2023],["Shōgun",2024],["Andor",2022],["Dark",2017],["Mindhunter",2017],["Ozark",2017],["Narcos",2015],["Mr. Robot",2015],["Boardwalk Empire",2010],["Rome",2005],["Battlestar Galactica",2004],["Friday Night Lights",2006],["The Bear",2022],["BoJack Horseman",2014],["Black Mirror",2011],["Lost",2004],["Dexter",2006],["House",2004],["Sherlock",2010],["Luther",2010],["Broadchurch",2013],["Line of Duty",2012],["The Night Of",2016],["Mare of Easttown",2021],["The Queen's Gambit",2020],["When They See Us",2019],["The Pitt",2025],["House of the Dragon",2022],["Yellowstone",2018]],"10765":[["Game of Thrones",2011],["Stranger Things",2016],["Dark",2017],["The Twilight Zone",1959],["Severance",2022],["Black Mirror",2011],["The Expanse",2015],["Battlestar Galactica",2004],["Westworld",2016],["The Last of Us",2023],["Arcane",2021],["Andor",2022],["The Mandalorian",2019],["Firefly",2002],["Star Trek: The Next Generation",1987],["Doctor Who",2005],["The X-Files",1993],["Lost",2004],["Fringe",2008],["Twin Peaks",1990],["The Leftovers",2014],["Buffy the Vampire Slayer",1997],["Supernatural",2005],["The Boys",2019],["Invincible",2021],["Loki",2021],["WandaVision",2021],["House of the Dragon",2022],["Fallout",2024],["Silo",2023],["From",2022],["Station Eleven",2021],["Foundation",2021],["For All Mankind",2019],["Counterpart",2017],["Person of Interest",2011],["Orphan Black",2013],["12 Monkeys",2015],["Travelers",2016],["Devs",2020],["Love, Death & Robots",2019],["Attack on Titan",2013],["Fullmetal Alchemist: Brotherhood",2009],["Steins;Gate",2011],["Neon Genesis Evangelion",1995],["Death Note",2006],["Cowboy Bebop",1998],["Adventure Time",2010],["Avatar: The Last Airbender",2005],["Watchmen",2019]],"80":[["Breaking Bad",2008],["The Wire",2002],["The Sopranos",1999],["Better Call Saul",2015],["True Detective",2014],["Fargo",2014],["Mindhunter",2017],["The Shield",2002],["Peaky Blinders",2013],["Narcos",2015],["Ozark",2017],["Sherlock",2010],["Dexter",2006],["Boardwalk Empire",2010],["The Night Of",2016],["Mare of Easttown",2021],["Broadchurch",2013],["Line of Duty",2012],["Luther",2010],["The Americans",2013],["Justified",2010],["Hannibal",2013],["The Penguin",2024],["Slow Horses",2022],["Gomorrah",2014],["Suburra",2017],["Narcos: Mexico",2018],["El Chapo",2017],["Snowfall",2017],["Barry",2018],["Mr. Inbetween",2018],["Oz",1997],["Homicide: Life on the Street",1993],["Columbo",1971],["Twin Peaks",1990],["Happy Valley",2014],["Unbelievable",2019],["When They See Us",2019],["Monster",2004],["Death Note",2006],["Money Heist",2017],["Sacred Games",2018],["Mirzapur",2018],["Paatal Lok",2020],["Delhi Crime",2019],["The Family Man",2019],["Prison Break",2005],["Person of Interest",2011],["Bosch",2014],["The Fall",2013]],"9648":[["True Detective",2014],["Dark",2017],["Twin Peaks",1990],["Severance",2022],["Sherlock",2010],["Mindhunter",2017],["The X-Files",1993],["Lost",2004],["Mr. Robot",2015],["Fargo",2014],["Broadchurch",2013],["The Night Of",2016],["Mare of Easttown",2021],["The Twilight Zone",1959],["Black Mirror",2011],["Fringe",2008],["Westworld",2016],["Hannibal",2013],["From",2022],["Silo",2023],["The Outsider",2020],["Sharp Objects",2018],["Big Little Lies",2017],["The Sinner",2017],["Luther",2010],["Line of Duty",2012],["Happy Valley",2014],["The Fall",2013],["The Killing",2011],["The Bridge",2011],["Only Murders in the Building",2021],["Poker Face",2023],["Columbo",1971],["Poirot",1989],["Perry Mason",2020],["Death Note",2006],["Monster",2004],["Erased",2016],["Steins;Gate",2011],["Alice in Borderland",2020],["Squid Game",2021],["Gravity Falls",2012],["The Haunting of Hill House",2018],["Midnight Mass",2021],["Yellowjackets",2021],["Archive 81",2022],["The OA",2016],["Counterpart",2017],["Devs",2020],["The White Lotus",2021]],"35":[["The Office",2005],["Seinfeld",1989],["Arrested Development",2003],["Friends",1994],["The Simpsons",1989],["Curb Your Enthusiasm",2000],["It's Always Sunny in Philadelphia",2005],["Parks and Recreation",2009],["Brooklyn Nine-Nine",2013],["Atlanta",2016],["Fleabag",2016],["The Office",2001],["Fawlty Towers",1975],["Monty Python's Flying Circus",1969],["South Park",1997],["Futurama",1999],["Rick and Morty",2013],["BoJack Horseman",2014],["Community",2009],["30 Rock",2006],["Veep",2012],["Silicon Valley",2014],["Ted Lasso",2020],["The Good Place",2016],["Schitt's Creek",2015],["What We Do in the Shadows",2019],["Modern Family",2009],["How I Met Your Mother",2005],["Scrubs",2001],["Malcolm in the Middle",2000],["Frasier",1993],["Cheers",1982],["The Fresh Prince of Bel-Air",1990],["That '70s Show",1998],["The IT Crowd",2006],["Peep Show",2003],["Blackadder",1983],["Mr. Bean",1990],["The Marvelous Mrs. Maisel",2017],["Barry",2018],["The Bear",2022],["The White Lotus",2021],["Succession",2018],["Louie",2010],["Master of None",2015],["Derry Girls",2018],["Abbott Elementary",2021],["Hacks",2021],["Panchayat",2020],["Gullak",2019]],"16":[["Avatar: The Last Airbender",2005],["Fullmetal Alchemist: Brotherhood",2009],["Attack on Titan",2013],["Arcane",2021],["BoJack Horseman",2014],["Batman: The Animated Series",1992],["The Simpsons",1989],["Rick and Morty",2013],["Death Note",2006],["Cowboy Bebop",1998],["Hunter x Hunter",2011],["One Piece",1999],["Steins;Gate",2011],["Neon Genesis Evangelion",1995],["Vinland Saga",2019],["Monster",2004],["Gravity Falls",2012],["Adventure Time",2010],["Over the Garden Wall",2014],["South Park",1997],["Futurama",1999],["Invincible",2021],["Samurai Jack",2001],["Justice League Unlimited",2004],["The Legend of Korra",2012],["Regular Show",2010],["SpongeBob SquarePants",1999],["Archer",2009],["Bob's Burgers",2011],["Family Guy",1999],["King of the Hill",1997],["Castlevania",2017],["Love, Death & Robots",2019],["Blue Eye Samurai",2023],["Primal",2019],["X-Men '97",2024],["Dragon Ball Z",1989],["Naruto: Shippuden",2007],["Bleach",2004],["Demon Slayer: Kimetsu no Yaiba",2019],["Jujutsu Kaisen",2020],["Mob Psycho 100",2016],["One-Punch Man",2015],["Code Geass",2006],["Haikyu!!",2014],["Chainsaw Man",2022],["Spy x Family",2022],["Frieren: Beyond Journey's End",2023],["Dandadan",2024],["Solo Leveling",2024]],"99":[["Planet Earth",2006],["Planet Earth II",2016],["Blue Planet II",2017],["Our Planet",2019],["Cosmos: A Personal Voyage",1980],["Cosmos: A Spacetime Odyssey",2014],["The World at War",1973],["The Civil War",1990],["The Vietnam War",2017],["The Last Dance",2020],["Making a Murderer",2015],["The Jinx",2015],["Wild Wild Country",2018],["Tiger King",2020],["Drive to Survive",2019],["Chef's Table",2015],["Anthony Bourdain: Parts Unknown",2013],["Life",2009],["The Blue Planet",2001],["Frozen Planet",2011],["Prehistoric Planet",2022],["Don't F**k with Cats",2019],["The Staircase",2004],["The Keepers",2017],["Icarus",2017],["Welcome to Wrexham",2022],["All or Nothing: Manchester City",2018],["Sunderland 'Til I Die",2018],["The Defiant Ones",2017],["The Beatles: Get Back",2021],["Hip-Hop Evolution",2016],["Explained",2018],["Abstract: The Art of Design",2017],["The Imagineering Story",2019],["Scam 1992",2020]],"10768":[["Band of Brothers",2001],["The Pacific",2010],["Chernobyl",2019],["The West Wing",1999],["Game of Thrones",2011],["House of the Dragon",2022],["The Crown",2016],["The Americans",2013],["Homeland",2011],["House of Cards",2013],["Andor",2022],["Shōgun",2024],["Succession",2018],["Veep",2012],["Yes Minister",1980],["The Thick of It",2005],["Rome",2005],["Vikings",2013],["The Last Kingdom",2015],["Generation Kill",2008],["M*A*S*H",1972],["Masters of the Air",2024],["Catch-22",2019],["Fauda",2015],["Babylon Berlin",2017],["The Diplomat",2023],["Borgen",2010],["Occupied",2015],["The Man in the High Castle",2015],["Jack Ryan",2018],["Bodyguard",2018],["The Sympathizer",2024],["ZeroZeroZero",2019],["I, Claudius",1976],["Peaky Blinders",2013]]};
+
         const TG_MOVIE_GENRES = [
-          { id: '28', name: 'Action', icon: '💥', minVotesRated: 300 },
-          { id: '18', name: 'Drama', icon: '🎭', minVotesRated: 300 },
-          { id: '53', name: 'Thriller', icon: '🔪', minVotesRated: 300 },
-          { id: '878', name: 'Sci-Fi', icon: '🚀', minVotesRated: 300 },
-          { id: '80', name: 'Crime', icon: '🕵️', minVotesRated: 250 },
-          { id: '27', name: 'Horror', icon: '👻', minVotesRated: 250 },
-          { id: '35', name: 'Comedy', icon: '😂', minVotesRated: 300 },
-          { id: '14', name: 'Fantasy', icon: '🧙', minVotesRated: 250 },
-          { id: '12', name: 'Adventure', icon: '🧭', minVotesRated: 300 },
-          { id: '10749', name: 'Romance', icon: '❤️', minVotesRated: 250 },
-          { id: '9648', name: 'Mystery', icon: '🧩', minVotesRated: 200 },
-          { id: '16', name: 'Animation', icon: '🎨', minVotesRated: 200 },
-          { id: '99', name: 'Documentary', icon: '🎞️', minVotesRated: 80 },
-          { id: '10752|36', name: 'War & History', icon: '⚔️', minVotesRated: 150 }
+          { id: '28', name: 'Action', icon: '💥' },
+          { id: '18', name: 'Drama', icon: '🎭' },
+          { id: '53', name: 'Thriller', icon: '🔪' },
+          { id: '878', name: 'Sci-Fi', icon: '🚀' },
+          { id: '80', name: 'Crime', icon: '🕵️' },
+          { id: '27', name: 'Horror', icon: '👻' },
+          { id: '35', name: 'Comedy', icon: '😂' },
+          { id: '14', name: 'Fantasy', icon: '🧙' },
+          { id: '12', name: 'Adventure', icon: '🧭' },
+          { id: '10749', name: 'Romance', icon: '❤️' },
+          { id: '9648', name: 'Mystery', icon: '🧩' },
+          { id: '16', name: 'Animation', icon: '🎨' },
+          { id: '99', name: 'Documentary', icon: '🎞️' },
+          { id: '10752|36', name: 'War & History', icon: '⚔️' }
         ];
 
         const TG_TV_GENRES = [
-          { id: '10759', name: 'Action & Adventure', icon: '💥', minVotesRated: 100 },
-          { id: '18', name: 'Drama', icon: '🎭', minVotesRated: 120 },
-          { id: '10765', name: 'Sci-Fi & Fantasy', icon: '🚀', minVotesRated: 100 },
-          { id: '80', name: 'Crime', icon: '🕵️', minVotesRated: 100 },
-          { id: '9648', name: 'Mystery', icon: '🧩', minVotesRated: 80 },
-          { id: '35', name: 'Comedy', icon: '😂', minVotesRated: 100 },
-          { id: '16', name: 'Animation', icon: '🎨', minVotesRated: 100 },
-          { id: '99', name: 'Documentary', icon: '🎞️', minVotesRated: 40 },
-          { id: '10768', name: 'War & Politics', icon: '⚔️', minVotesRated: 40 },
-          { id: '10751', name: 'Family', icon: '🏠', minVotesRated: 50 },
-          { id: '37', name: 'Western', icon: '🤠', minVotesRated: 30 },
-          { id: '10762', name: 'Kids', icon: '✨', minVotesRated: 30 },
-          { id: '10764', name: 'Reality', icon: '🎤', minVotesRated: 25 }
+          { id: '10759', name: 'Action & Adventure', icon: '💥' },
+          { id: '18', name: 'Drama', icon: '🎭' },
+          { id: '10765', name: 'Sci-Fi & Fantasy', icon: '🚀' },
+          { id: '80', name: 'Crime', icon: '🕵️' },
+          { id: '9648', name: 'Mystery', icon: '🧩' },
+          { id: '35', name: 'Comedy', icon: '😂' },
+          { id: '16', name: 'Animation', icon: '🎨' },
+          { id: '99', name: 'Documentary', icon: '🎞️' },
+          { id: '10768', name: 'War & Politics', icon: '⚔️' },
+          { id: '10751', name: 'Family', icon: '🏠' },
+          { id: '37', name: 'Western', icon: '🤠' },
+          { id: '10762', name: 'Kids', icon: '✨' },
+          { id: '10764', name: 'Reality', icon: '🎤' }
         ];
 
+        const TG_POSTER_LS_KEY = 'ac_tg_meta_cache_v214';
+        let tgMetaCache = {};
+        try {
+          tgMetaCache = JSON.parse(localStorage.getItem(TG_POSTER_LS_KEY) || '{}') || {};
+        } catch (_) { tgMetaCache = {}; }
+
+        let tgSaveTimer = null;
+        function tgScheduleSaveMeta() {
+          if (tgSaveTimer) return;
+          tgSaveTimer = setTimeout(() => {
+            tgSaveTimer = null;
+            try { localStorage.setItem(TG_POSTER_LS_KEY, JSON.stringify(tgMetaCache)); } catch (_) {}
+          }, 600);
+        }
+
         const tgState = {
-          mode: 'movie', // 'movie' | 'tv'
-          sort: 'vote_average.desc', // 'vote_average.desc' | 'popularity.desc'
+          mode: 'movie',
+          sort: 'vote_average.desc', // 'vote_average.desc' (All-Time Great) | 'popularity.desc' (Most Popular)
           genreId: '28',
           query: '',
-          cache: {}, // key -> { items: [], maxPageLoaded: 0, loading: false, error: '' }
-          bound: false
+          visibleCount: 40,
+          popCache: {},
+          inflight: new Set(),
+          bound: false,
+          hydrateToken: 0
         };
 
         function tgGetGenresList() {
           return tgState.mode === 'tv' ? TG_TV_GENRES : TG_MOVIE_GENRES;
         }
-        function tgGetLimit() {
-          return tgState.mode === 'tv' ? 50 : 100;
-        }
-        function tgGetCacheKey(mode = tgState.mode, genreId = tgState.genreId, sort = tgState.sort) {
-          return `${mode}|${genreId}|${sort}`;
+        function tgGetCuratedList(mode = tgState.mode, genreId = tgState.genreId) {
+          const bank = mode === 'tv' ? TG_CURATED_TV : TG_CURATED_MOVIES;
+          const rows = bank[genreId];
+          if (!rows || !rows.length) return null;
+          const gName = ((mode === 'tv' ? TG_TV_GENRES : TG_MOVIE_GENRES).find(g => g.id === genreId) || {}).name || 'Cinema';
+          return rows.map(([title, year]) => {
+            const mk = `${mode}|${title.toLowerCase()}|${year}`;
+            const meta = tgMetaCache[mk] || null;
+            return {
+              key: mk,
+              tmdbId: meta?.tmdbId || 0,
+              mediaType: mode,
+              title,
+              year,
+              rating: meta?.rating || 0,
+              poster: meta?.poster || '',
+              backdrop: meta?.backdrop || '',
+              overview: meta?.overview || '',
+              genreName: gName
+            };
+          });
         }
         function tgFindVaultMatch(entry) {
           const isTv = entry.mediaType === 'tv';
           const wantId = Number(entry.tmdbId || 0);
+          const wantNorm = (entry.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
           return (state.vault || []).find(v => {
             if (!v || !v.title) return false;
             const vIsTv = typeof isTvGroupV196 === 'function' ? isTvGroupV196(v.type) : (v.type === 'series' || v.type === 'anime' || v.type === 'cartoon');
             if (wantId && v.tmdbId && Number(v.tmdbId) === wantId && vIsTv === isTv) return true;
+            if (vIsTv === isTv) {
+              const vNorm = v.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+              if (vNorm && vNorm === wantNorm) return true;
+            }
             return false;
           }) || null;
         }
@@ -51489,75 +51531,136 @@ Return ONLY valid JSON:
           }
         }
 
-        function tgNormalizeTmdbItem(row, mediaType, genreName) {
-          const title = (mediaType === 'tv' ? (row.name || row.original_name) : (row.title || row.original_title)) || 'Untitled';
-          const dateStr = (mediaType === 'tv' ? row.first_air_date : row.release_date) || '';
-          const year = dateStr ? Number(dateStr.slice(0, 4)) || 2025 : 2025;
-          const poster = row.poster_path ? `https://image.tmdb.org/t/p/w342${row.poster_path}` : '';
-          const backdrop = row.backdrop_path ? `https://image.tmdb.org/t/p/w780${row.backdrop_path}` : '';
-          return {
-            tmdbId: Number(row.id),
-            mediaType,
-            title,
-            year,
-            rating: Number(row.vote_average || 0),
-            votes: Number(row.vote_count || 0),
-            poster,
-            backdrop,
-            overview: row.overview || '',
-            genreName
-          };
+        async function tgFetchOneMeta(item) {
+          const key = state.tmdbKey;
+          if (!key || !item?.key) return null;
+          if (tgMetaCache[item.key]?.poster) return tgMetaCache[item.key];
+          if (tgState.inflight.has(item.key)) return null;
+          tgState.inflight.add(item.key);
+          try {
+            const ep = item.mediaType === 'tv' ? 'search/tv' : 'search/movie';
+            const yp = item.mediaType === 'tv' ? 'first_air_date_year' : 'year';
+            const q = encodeURIComponent(item.title);
+            let url = `https://api.themoviedb.org/3/${ep}?api_key=${encodeURIComponent(key)}&query=${q}&include_adult=false&${yp}=${item.year}`;
+            let res = await fetch(url);
+            let data = res.ok ? await res.json() : { results: [] };
+            let hit = (data.results || []).find(r => r.poster_path) || (data.results || [])[0];
+            if (!hit) {
+              url = `https://api.themoviedb.org/3/${ep}?api_key=${encodeURIComponent(key)}&query=${q}&include_adult=false`;
+              res = await fetch(url);
+              data = res.ok ? await res.json() : { results: [] };
+              hit = (data.results || []).find(r => r.poster_path) || (data.results || [])[0];
+            }
+            if (hit) {
+              const meta = {
+                tmdbId: Number(hit.id),
+                poster: hit.poster_path ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : '',
+                backdrop: hit.backdrop_path ? `https://image.tmdb.org/t/p/w780${hit.backdrop_path}` : '',
+                rating: Number(hit.vote_average || 0),
+                overview: hit.overview || ''
+              };
+              tgMetaCache[item.key] = meta;
+              if (meta.poster) state.posterCache[item.title.toLowerCase()] = meta.poster;
+              tgScheduleSaveMeta();
+              return meta;
+            }
+          } catch (_) {} finally {
+            tgState.inflight.delete(item.key);
+          }
+          return null;
         }
 
-        async function tgFetchPages(startPage, endPage) {
+        function tgApplyMetaToCard(item, meta) {
+          if (!meta) return;
+          const imgWrap = document.querySelector(`[data-tg-card-key="${CSS.escape(item.key)}"]`);
+          if (!imgWrap) return;
+          if (meta.poster) {
+            const holder = imgWrap.querySelector('.tg-poster-slot');
+            if (holder && !holder.querySelector('img')) {
+              holder.innerHTML = `<img src="${escHtml(meta.poster)}" alt="${escHtml(item.title)}" loading="lazy" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />`;
+            }
+          }
+          const ratingEl = imgWrap.querySelector('.tg-rating-val');
+          if (ratingEl && meta.rating) {
+            ratingEl.textContent = `★ ${meta.rating.toFixed(1)}`;
+          }
+        }
+
+        async function tgHydrateVisible(items) {
+          if (!state.tmdbKey) return;
+          const myToken = ++tgState.hydrateToken;
+          const missing = items.filter(it => !tgMetaCache[it.key]?.poster);
+          if (!missing.length) return;
+          const batchSize = 8;
+          for (let i = 0; i < missing.length; i += batchSize) {
+            if (myToken !== tgState.hydrateToken) return;
+            const batch = missing.slice(i, i + batchSize);
+            await Promise.all(batch.map(async it => {
+              const meta = await tgFetchOneMeta(it);
+              if (myToken === tgState.hydrateToken && meta) tgApplyMetaToCard(it, meta);
+            }));
+          }
+        }
+
+        async function tgFetchPopularOrFallback(mode, genreId) {
           const key = state.tmdbKey;
           if (!key) return;
-          const mode = tgState.mode;
-          const genreId = tgState.genreId;
-          const sort = tgState.sort;
-          const cacheKey = tgGetCacheKey(mode, genreId, sort);
-          const genreMeta = tgGetGenresList().find(g => g.id === genreId) || tgGetGenresList()[0];
-          const limit = mode === 'tv' ? 50 : 100;
-          const minVotes = sort === 'vote_average.desc'
-            ? (genreMeta.minVotesRated || (mode === 'tv' ? 80 : 250))
-            : (mode === 'tv' ? 20 : 50);
-
-          if (!tgState.cache[cacheKey]) {
-            tgState.cache[cacheKey] = { items: [], maxPageLoaded: 0, loading: false, error: '' };
-          }
-          const bucket = tgState.cache[cacheKey];
-          if (bucket.loading) return;
-          bucket.loading = true;
-          bucket.error = '';
+          const ck = `${mode}|${genreId}|${tgState.sort}`;
+          if (tgState.popCache[ck]?.loading) return;
+          tgState.popCache[ck] = { items: [], loading: true, error: '' };
           tgRenderGrid();
-
           try {
-            const pages = [];
-            for (let p = startPage; p <= endPage; p++) pages.push(p);
-            const responses = await Promise.all(pages.map(async p => {
-              const ep = mode === 'tv' ? 'discover/tv' : 'discover/movie';
-              const url = `https://api.themoviedb.org/3/${ep}?api_key=${encodeURIComponent(key)}&with_genres=${encodeURIComponent(genreId)}&sort_by=${encodeURIComponent(sort)}&vote_count.gte=${minVotes}&include_adult=false&page=${p}`;
-              const res = await fetch(url);
-              if (!res.ok) throw new Error(`TMDB HTTP ${res.status}`);
-              return res.json();
+            const ep = mode === 'tv' ? 'discover/tv' : 'discover/movie';
+            const gName = ((mode === 'tv' ? TG_TV_GENRES : TG_MOVIE_GENRES).find(g => g.id === genreId) || {}).name || 'Cinema';
+            const tmdbSort = tgState.sort === 'popularity.desc' ? 'popularity.desc' : 'vote_average.desc';
+            const minVotes = tgState.sort === 'popularity.desc' ? (mode === 'tv' ? 30 : 100) : (mode === 'tv' ? 300 : 1000);
+            const pages = mode === 'tv' ? [1, 2, 3] : [1, 2, 3, 4, 5];
+            const resList = await Promise.all(pages.map(async p => {
+              const url = `https://api.themoviedb.org/3/${ep}?api_key=${encodeURIComponent(key)}&with_genres=${encodeURIComponent(genreId)}&sort_by=${tmdbSort}&vote_count.gte=${minVotes}&include_adult=false&page=${p}`;
+              const r = await fetch(url);
+              if (!r.ok) throw new Error(`TMDB HTTP ${r.status}`);
+              return r.json();
             }));
-
-            const seen = new Set(bucket.items.map(x => x.tmdbId));
-            responses.forEach(data => {
-              (data?.results || []).forEach(r => {
-                if (!r || !r.id || seen.has(Number(r.id))) return;
-                seen.add(Number(r.id));
-                bucket.items.push(tgNormalizeTmdbItem(r, mode, genreMeta.name));
+            const seen = new Set();
+            const items = [];
+            const limit = mode === 'tv' ? 50 : 100;
+            resList.forEach(d => {
+              (d?.results || []).forEach(row => {
+                if (!row || !row.id || seen.has(Number(row.id)) || !row.poster_path) return;
+                seen.add(Number(row.id));
+                const title = (mode === 'tv' ? (row.name || row.original_name) : (row.title || row.original_title)) || 'Untitled';
+                const ds = (mode === 'tv' ? row.first_air_date : row.release_date) || '';
+                items.push({
+                  key: `${mode}|id|${row.id}`,
+                  tmdbId: Number(row.id),
+                  mediaType: mode,
+                  title,
+                  year: ds ? Number(ds.slice(0, 4)) || 2025 : 2025,
+                  rating: Number(row.vote_average || 0),
+                  poster: `https://image.tmdb.org/t/p/w342${row.poster_path}`,
+                  backdrop: row.backdrop_path ? `https://image.tmdb.org/t/p/w780${row.backdrop_path}` : '',
+                  overview: row.overview || '',
+                  genreName: gName
+                });
               });
             });
-            if (bucket.items.length > limit) bucket.items = bucket.items.slice(0, limit);
-            bucket.maxPageLoaded = Math.max(bucket.maxPageLoaded, endPage);
+            tgState.popCache[ck] = { items: items.slice(0, limit), loading: false, error: '' };
           } catch (err) {
-            bucket.error = err?.message || 'Could not load TMDB charts.';
-          } finally {
-            bucket.loading = false;
-            if (cacheKey === tgGetCacheKey()) tgRenderGrid();
+            tgState.popCache[ck] = { items: [], loading: false, error: err?.message || 'Could not load TMDB charts.' };
           }
+          if (ck === `${tgState.mode}|${tgState.genreId}|${tgState.sort}`) tgRenderGrid();
+        }
+
+        function tgGetActiveDataset() {
+          const isCuratedMode = tgState.sort === 'vote_average.desc';
+          if (isCuratedMode) {
+            const curated = tgGetCuratedList(tgState.mode, tgState.genreId);
+            if (curated && curated.length) return { items: curated, source: 'curated', loading: false, error: '' };
+          }
+          const ck = `${tgState.mode}|${tgState.genreId}|${tgState.sort}`;
+          const pop = tgState.popCache[ck];
+          if (!pop) return { items: [], source: 'tmdb', loading: !!state.tmdbKey, error: '', needsFetch: true };
+          return { items: pop.items, source: 'tmdb', loading: pop.loading, error: pop.error };
         }
 
         function tgRenderGrid() {
@@ -51568,55 +51671,47 @@ Return ONLY valid JSON:
           const moreBtn = document.getElementById('tgLoadMoreBtn');
           if (!grid) return;
 
-          if (!state.tmdbKey) {
-            keyBanner?.classList.remove('hidden');
-            moreWrap?.classList.add('hidden');
-            if (statusEl) statusEl.textContent = '';
-            grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-sm text-zinc-400 border border-white/10">Connect your TMDB API key in Settings to browse live Top 100 Movies &amp; Top 50 TV Shows with posters.</div>`;
-            return;
-          }
-          keyBanner?.classList.add('hidden');
+          if (!state.tmdbKey) keyBanner?.classList.remove('hidden');
+          else keyBanner?.classList.add('hidden');
 
           const genreMeta = tgGetGenresList().find(g => g.id === tgState.genreId) || tgGetGenresList()[0];
-          const limit = tgGetLimit();
           const labelKind = tgState.mode === 'tv' ? 'shows' : 'movies';
-          const bucket = tgState.cache[tgGetCacheKey()];
+          const ds = tgGetActiveDataset();
 
-          if (!bucket || (bucket.loading && !bucket.items.length)) {
+          if (ds.needsFetch && state.tmdbKey) {
+            tgFetchPopularOrFallback(tgState.mode, tgState.genreId);
+            return;
+          }
+          if (ds.loading && !ds.items.length) {
             if (statusEl) statusEl.textContent = `Loading ${genreMeta.name} ${labelKind}...`;
             moreWrap?.classList.add('hidden');
             grid.innerHTML = Array.from({ length: 10 }).map(() => `
               <div class="rounded-2xl overflow-hidden border border-white/10 bg-obsidian-900/70 animate-pulse">
                 <div class="aspect-[2/3] bg-zinc-800/60"></div>
-                <div class="p-2.5 space-y-1.5">
-                  <div class="h-3 bg-zinc-800 rounded w-4/5"></div>
-                  <div class="h-2.5 bg-zinc-800/70 rounded w-1/2"></div>
-                </div>
               </div>`).join('');
             return;
           }
-
-          if (bucket.error && !bucket.items.length) {
-            if (statusEl) statusEl.textContent = '';
+          if (ds.error && !ds.items.length) {
             moreWrap?.classList.add('hidden');
-            grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-sm text-red-300 border border-red-500/30">${escHtml(bucket.error)}</div>`;
+            grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-sm text-red-300 border border-red-500/30">${escHtml(ds.error)}</div>`;
             return;
           }
 
           const q = tgState.query.trim().toLowerCase();
-          const ranked = bucket.items.map((item, idx) => ({ item, rank: idx + 1 }));
+          const ranked = ds.items.map((item, idx) => ({ item, rank: idx + 1 }));
           const visible = q
             ? ranked.filter(({ item }) => item.title.toLowerCase().includes(q) || String(item.year).includes(q))
-            : ranked;
+            : ranked.slice(0, tgState.visibleCount);
 
           if (statusEl) {
+            const badge = ds.source === 'curated' ? 'IMDb/RT/Letterboxd Consensus' : 'Live TMDB';
             statusEl.textContent = q
-              ? `${visible.length} match${visible.length === 1 ? '' : 'es'} in ${bucket.items.length} loaded ${genreMeta.name} ${labelKind}`
-              : `Showing #1–#${bucket.items.length} of Top ${limit} ${genreMeta.name} ${labelKind}`;
+              ? `${visible.length} match${visible.length === 1 ? '' : 'es'} • ${badge}`
+              : `Showing #1–#${visible.length} of ${ds.items.length} ${genreMeta.name} ${labelKind} • ${badge}`;
           }
 
           if (!visible.length) {
-            grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-sm text-zinc-400 border border-white/10">No loaded ${labelKind} match "${escHtml(tgState.query)}".</div>`;
+            grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-sm text-zinc-400 border border-white/10">No ${labelKind} match "${escHtml(tgState.query)}".</div>`;
           } else {
             grid.innerHTML = visible.map(({ item, rank }) => {
               const vaultMatch = tgFindVaultMatch(item);
@@ -51633,33 +51728,31 @@ Return ONLY valid JSON:
                 ? `<img src="${escHtml(item.poster)}" alt="${escHtml(item.title)}" loading="lazy" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />`
                 : `<div class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-zinc-900 to-obsidian-950"><span class="text-2xl mb-1">${item.mediaType === 'tv' ? '📺' : '🎬'}</span><span class="text-xs font-bold text-zinc-300 line-clamp-3">${escHtml(item.title)}</span></div>`;
               return `
-                <button type="button" data-tg-idx="${rank - 1}" class="tg-poster-card group relative rounded-2xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-cinema-gold/70 shadow-lg text-left transition flex flex-col focus:outline-none focus:ring-2 focus:ring-cinema-gold">
+                <button type="button" data-tg-idx="${rank - 1}" data-tg-card-key="${escHtml(item.key)}" class="tg-poster-card group relative rounded-2xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-cinema-gold/70 shadow-lg text-left transition flex flex-col focus:outline-none focus:ring-2 focus:ring-cinema-gold">
                   <div class="relative aspect-[2/3] w-full overflow-hidden bg-obsidian-950">
-                    ${posterHtml}
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
+                    <div class="tg-poster-slot w-full h-full">${posterHtml}</div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent pointer-events-none"></div>
                     <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-black border tabular-nums shadow ${rankClass}">#${rank}</div>
                     ${vaultBadge ? `<div class="absolute top-2 right-2">${vaultBadge}</div>` : ''}
                     <div class="absolute bottom-2 left-2.5 right-2.5">
                       <div class="text-xs sm:text-[13px] font-extrabold text-white leading-tight line-clamp-2 drop-shadow">${escHtml(item.title)}</div>
                       <div class="flex items-center justify-between gap-1 mt-1 text-[10px] font-bold text-zinc-300 tabular-nums">
                         <span>${item.year || ''}</span>
-                        <span class="text-cinema-gold">★ ${item.rating ? item.rating.toFixed(1) : 'NR'}</span>
+                        <span class="tg-rating-val text-cinema-gold">${item.rating ? '★ ' + item.rating.toFixed(1) : ''}</span>
                       </div>
                     </div>
                   </div>
                 </button>`;
             }).join('');
+            if (ds.source === 'curated') tgHydrateVisible(visible.map(v => v.item));
           }
 
-          const targetPages = tgState.mode === 'tv' ? 3 : 5;
-          const canLoadMore = bucket.maxPageLoaded < targetPages && bucket.items.length < limit;
+          const hasMore = !q && tgState.visibleCount < ds.items.length;
           if (moreWrap && moreBtn) {
-            if (canLoadMore) {
+            if (hasMore) {
               moreWrap.classList.remove('hidden');
-              moreBtn.disabled = !!bucket.loading;
-              moreBtn.textContent = bucket.loading
-                ? 'Loading...'
-                : `Load More (up to Top ${limit})`;
+              moreBtn.disabled = false;
+              moreBtn.textContent = `Show All ${ds.items.length}`;
             } else {
               moreWrap.classList.add('hidden');
             }
@@ -51673,6 +51766,7 @@ Return ONLY valid JSON:
           document.getElementById('tgModeMovieBtn')?.addEventListener('click', () => {
             if (tgState.mode === 'movie') return;
             tgState.mode = 'movie';
+            tgState.visibleCount = 40;
             const list = tgGetGenresList();
             if (!list.some(g => g.id === tgState.genreId)) tgState.genreId = list[0].id;
             renderTopGenresView();
@@ -51680,6 +51774,7 @@ Return ONLY valid JSON:
           document.getElementById('tgModeTvBtn')?.addEventListener('click', () => {
             if (tgState.mode === 'tv') return;
             tgState.mode = 'tv';
+            tgState.visibleCount = 40;
             const list = tgGetGenresList();
             if (!list.some(g => g.id === tgState.genreId)) tgState.genreId = list[0].id;
             renderTopGenresView();
@@ -51687,11 +51782,13 @@ Return ONLY valid JSON:
           document.getElementById('tgSortRatedBtn')?.addEventListener('click', () => {
             if (tgState.sort === 'vote_average.desc') return;
             tgState.sort = 'vote_average.desc';
+            tgState.visibleCount = 40;
             renderTopGenresView();
           });
           document.getElementById('tgSortPopBtn')?.addEventListener('click', () => {
             if (tgState.sort === 'popularity.desc') return;
             tgState.sort = 'popularity.desc';
+            tgState.visibleCount = 40;
             renderTopGenresView();
           });
           document.getElementById('tgGenrePills')?.addEventListener('click', e => {
@@ -51700,6 +51797,7 @@ Return ONLY valid JSON:
             const gId = btn.getAttribute('data-tg-genre');
             if (!gId || gId === tgState.genreId) return;
             tgState.genreId = gId;
+            tgState.visibleCount = 40;
             renderTopGenresView();
           });
           document.getElementById('tgSearchInput')?.addEventListener('input', e => {
@@ -51707,39 +51805,39 @@ Return ONLY valid JSON:
             tgRenderGrid();
           });
           document.getElementById('tgLoadMoreBtn')?.addEventListener('click', () => {
-            const bucket = tgState.cache[tgGetCacheKey()];
-            if (!bucket || bucket.loading) return;
-            if (tgState.mode === 'tv') {
-              tgFetchPages(bucket.maxPageLoaded + 1, 3);
-            } else {
-              tgFetchPages(bucket.maxPageLoaded + 1, 5);
-            }
+            const ds = tgGetActiveDataset();
+            tgState.visibleCount = ds.items.length || 100;
+            tgRenderGrid();
           });
           document.getElementById('tgOpenSettingsBtn')?.addEventListener('click', () => {
             document.getElementById('openApiModalBtn')?.click();
           });
-          document.getElementById('tgPosterGrid')?.addEventListener('click', e => {
+          document.getElementById('tgPosterGrid')?.addEventListener('click', async e => {
             const card = e.target.closest('.tg-poster-card');
             if (!card) return;
             const idx = Number(card.getAttribute('data-tg-idx'));
-            const bucket = tgState.cache[tgGetCacheKey()];
-            const item = bucket?.items?.[idx];
+            const ds = tgGetActiveDataset();
+            const item = ds?.items?.[idx];
             if (!item) return;
             const vaultMatch = tgFindVaultMatch(item);
             if (vaultMatch) {
               openDetailModal(vaultMatch.id);
               return;
             }
+            let meta = tgMetaCache[item.key] || null;
+            if (!meta?.tmdbId && state.tmdbKey && ds.source === 'curated') {
+              meta = await tgFetchOneMeta(item);
+            }
             openExternalPreviewModal({
-              tmdbId: item.tmdbId,
+              tmdbId: meta?.tmdbId || item.tmdbId || null,
               tmdbMediaType: item.mediaType,
               title: item.title,
               type: item.mediaType === 'tv' ? 'series' : 'movie',
               year: item.year,
               genres: [item.genreName],
-              poster: item.poster,
-              backdrop: item.backdrop,
-              synopsis: item.overview || 'Fetching details from TMDB...'
+              poster: meta?.poster || item.poster || '',
+              backdrop: meta?.backdrop || item.backdrop || '',
+              synopsis: meta?.overview || item.overview || 'Fetching details from TMDB...'
             });
           });
         }
@@ -51747,12 +51845,7 @@ Return ONLY valid JSON:
         function renderTopGenresView() {
           bindTopGenresEvents();
           tgUpdateControlsUI();
-          const bucket = tgState.cache[tgGetCacheKey()];
-          if (state.tmdbKey && !bucket) {
-            tgFetchPages(1, 2);
-          } else {
-            tgRenderGrid();
-          }
+          tgRenderGrid();
         }
         window.renderTopGenresView = renderTopGenresView;
 
