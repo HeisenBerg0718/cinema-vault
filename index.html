@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v216</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v218</div>
         </div>
       </button>
 
@@ -4196,7 +4196,38 @@
             favoriteCharacters: Array.isArray(state.favoriteCharacters) ? state.favoriteCharacters : [],
             tmkocWatchedArcs: Array.isArray(state.tmkocWatchedArcs) ? state.tmkocWatchedArcs : []
           }));
-        } catch (e) {}
+        } catch (e) {
+          try {
+            localStorage.removeItem('ac_tg_meta_cache_v214');
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+              tmdbKey: state.tmdbKey,
+              ytApiKey: state.ytApiKey || '',
+              geminiApiKey: state.geminiApiKey || '',
+              posterWorkerUrl: state.posterWorkerUrl || '',
+              posterWorkerBackupUrl: typeof state.posterWorkerBackupUrl === 'string' ? state.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev',
+              aiAccurateMode: state.aiAccurateMode !== false,
+              posterCache: state.posterCache,
+              backdropCache: state.backdropCache,
+              cinemaTheme: state.cinemaTheme,
+              ottCache: state.ottCache,
+              arcadeBest: state.arcadeBest,
+              vault: state.vault,
+              collections: state.collections,
+              hypeRadar: state.hypeRadar,
+              moodLists: state.moodLists,
+              extraQuotes: state.extraQuotes,
+              continueWatching: Array.isArray(state.continueWatching) ? state.continueWatching : [],
+              favoriteSongs: Array.isArray(state.favoriteSongs) ? state.favoriteSongs : [],
+              songRatings: state.songRatings && typeof state.songRatings === 'object' ? state.songRatings : {},
+              pinnedSongVideos: state.pinnedSongVideos && typeof state.pinnedSongVideos === 'object' ? state.pinnedSongVideos : {},
+              audioEq: state.audioEq && typeof state.audioEq === 'object' ? state.audioEq : undefined,
+              favoriteCharacters: Array.isArray(state.favoriteCharacters) ? state.favoriteCharacters : [],
+              tmkocWatchedArcs: Array.isArray(state.tmkocWatchedArcs) ? state.tmkocWatchedArcs : []
+            }));
+          } catch (e2) {
+            if (typeof showToast === 'function') showToast('Storage almost full — export a backup to stay safe!');
+          }
+        }
         if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
       }
 
@@ -32124,14 +32155,17 @@
       }
 
       async function fetchSaavnSongsRaw(query, limit = 15) {
+        const customBase = (state.saavnApiBase || '').trim().replace(/\/+$/, '');
         const urls = [
+          ...(customBase ? [`${customBase}/search/songs?limit=${limit}&query=${encodeURIComponent(query)}`, `${customBase}/api/search/songs?limit=${limit}&query=${encodeURIComponent(query)}`] : []),
           `https://jiosaavn-api-privatecvc2.vercel.app/search/songs?limit=${limit}&query=${encodeURIComponent(query)}`,
           `https://saavn.sumit.co/api/search/songs?limit=${limit}&query=${encodeURIComponent(query)}`,
-          `https://saavn.dev/api/search/songs?limit=${limit}&query=${encodeURIComponent(query)}`
+          `https://saavn.dev/api/search/songs?limit=${limit}&query=${encodeURIComponent(query)}`,
+          `https://saavn.me/search/songs?limit=${limit}&query=${encodeURIComponent(query)}`
         ];
         const tryOne = async (u) => {
           const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 6000);
+          const t = setTimeout(() => ctrl.abort(), 9000);
           try {
             const res = await fetch(u, { signal: ctrl.signal });
             if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -32266,7 +32300,7 @@
         if (statusEl) {
           statusEl.textContent = fullCount > 0
             ? `Found ${musicResults.length} songs (${fullCount} FULL 320kbps ✓) for “${q}”`
-            : `Found ${musicResults.length} songs (30s Preview — full stream unavailable for this query)`;
+            : `Found ${musicResults.length} songs (30s Preview — JioSaavn mirrors busy/blocked on this network)`;
         }
         renderMusicResultsList();
         if (autoPlayFirst && musicResults.length) playMusicResultAt(0);
@@ -35257,7 +35291,8 @@
         const bases = [
           'https://jiosaavn-api-privatecvc2.vercel.app',
           'https://saavn.sumit.co/api',
-          'https://saavn.dev/api'
+          'https://saavn.dev/api',
+          'https://saavn.me'
         ];
         for (const base of bases) {
           const ctrl = new AbortController();
@@ -42234,7 +42269,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
               const bases = [
                 `https://saavn.sumit.co/api/search/songs?limit=${songLimit}&query=`,
                 `https://jiosaavn-api-privatecvc2.vercel.app/search/songs?limit=${songLimit}&query=`,
-                `https://saavn.dev/api/search/songs?limit=${songLimit}&query=`
+                `https://saavn.dev/api/search/songs?limit=${songLimit}&query=`,
+                `https://saavn.me/search/songs?limit=${songLimit}&query=`
               ];
               for (const base of bases) {
                 const ctrl = new AbortController();
@@ -44390,8 +44426,21 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
       function scheduleCloudPush() {
         if (!fbDb || !fbUser || suppressCloudPush) return;
         if (cloudPushTimer) clearTimeout(cloudPushTimer);
-        cloudPushTimer = setTimeout(() => pushStateToCloud(false), 900);
+        cloudPushTimer = setTimeout(() => {
+          cloudPushTimer = null;
+          pushStateToCloud(false);
+        }, 250);
       }
+      function flushPendingCloudPushV217() {
+        if (!cloudPushTimer || !fbDb || !fbUser || suppressCloudPush) return;
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = null;
+        try { pushStateToCloud(false); } catch (_) {}
+      }
+      window.addEventListener('pagehide', flushPendingCloudPushV217);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushPendingCloudPushV217();
+      });
 
       function startCloudListener(user) {
         if (fbUnsub) { try { fbUnsub(); } catch (e) {} fbUnsub = null; }
@@ -51444,7 +51493,15 @@ Return ONLY valid JSON:
           if (tgSaveTimer) return;
           tgSaveTimer = setTimeout(() => {
             tgSaveTimer = null;
-            try { localStorage.setItem(TG_POSTER_LS_KEY, JSON.stringify(tgMetaCache)); } catch (_) {}
+            try {
+              const slim = {};
+              const keys = Object.keys(tgMetaCache).slice(-350);
+              for (const k of keys) {
+                const m = tgMetaCache[k];
+                if (m) slim[k] = { tmdbId: m.tmdbId, poster: m.poster, rating: m.rating };
+              }
+              localStorage.setItem(TG_POSTER_LS_KEY, JSON.stringify(slim));
+            } catch (_) {}
           }, 600);
         }
 
