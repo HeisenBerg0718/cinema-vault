@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v218</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v219</div>
         </div>
       </button>
 
@@ -32293,8 +32293,48 @@
 
         await Promise.all([saavnPromise, itunesPromise]);
         if (seq !== musicSearchSeq) return;
-        // Sort full 320kbps songs ahead of 30s iTunes previews
-        collected.sort((a, b) => (b.fullAudioUrl ? 1 : 0) - (a.fullAudioUrl ? 1 : 0));
+        // Score by title + artist relevance first; FULL 320kbps only breaks ties among real matches
+        const normQ = (s) => String(s || '').toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        const stopW = new Set(['the','of','by','ft','feat','from','and','a','an','in','to','for','on','song','songs','music','ost','audio','full']);
+        const qNorm = normQ(q);
+        const qTokens = [...new Set(qNorm.split(' ').filter(t => t.length >= 2 && !stopW.has(t)))];
+        const scoreTrackV219 = (tr) => {
+          const tNorm = normQ(tr.name);
+          const aNorm = normQ(tr.artist);
+          const alNorm = normQ(tr.album);
+          const fullText = `${tNorm} ${aNorm} ${alNorm}`.trim();
+          const tWords = new Set(tNorm.split(' ').filter(Boolean));
+          const aWords = new Set(aNorm.split(' ').filter(Boolean));
+          const fullWords = new Set(fullText.split(' ').filter(Boolean));
+          let sc = 0;
+          if (tNorm === qNorm) sc += 140;
+          else if (tNorm && qNorm && qNorm.includes(tNorm) && tNorm.length >= 4) sc += 45;
+          else if (tNorm && qNorm && tNorm.includes(qNorm)) sc += 60;
+          let titleHits = 0, artistHits = 0, totalHits = 0;
+          for (const tk of qTokens) {
+            const inT = tWords.has(tk) || (tk.length >= 4 && tNorm.includes(tk));
+            const inA = aWords.has(tk) || (tk.length >= 4 && aNorm.includes(tk));
+            const inAll = inT || inA || fullWords.has(tk) || (tk.length >= 4 && fullText.includes(tk));
+            if (inT) titleHits++;
+            if (inA) artistHits++;
+            if (inAll) totalHits++;
+          }
+          const coverage = qTokens.length ? (totalHits / qTokens.length) : 0;
+          sc += titleHits * 35 + artistHits * 30 + coverage * 55;
+          // Penalize cover/tribute mismatches slightly
+          if (/\b(orchestra|symphonic|karaoke|instrumental|tribute|cover|lullaby|ringtone|8d|slowed|reverb|mashup)\b/i.test(`${tr.name} ${tr.artist}`) && !/\b(orchestra|symphonic|karaoke|instrumental|cover|slowed|reverb|mashup)\b/i.test(q)) {
+            sc -= 50;
+          }
+          // Only give FULL bonus when the track genuinely matches the query
+          if (tr.fullAudioUrl && (coverage >= 0.75 || tNorm === qNorm)) sc += 20;
+          else if (tr.fullAudioUrl && coverage >= 0.5) sc += 5;
+          return sc;
+        };
+        collected.sort((a, b) => {
+          const d = scoreTrackV219(b) - scoreTrackV219(a);
+          if (Math.abs(d) > 0.01) return d;
+          return (b.fullAudioUrl ? 1 : 0) - (a.fullAudioUrl ? 1 : 0);
+        });
         musicResults = collected;
         musicActiveIdx = -1;
         if (statusEl) {
@@ -35087,29 +35127,95 @@
       async function resolveJioSaavnFullAudio(track, movieTitle) {
         if (!track || track._saavnChecked) return track?.fullAudioUrl || '';
         track._saavnChecked = true;
-        const cleanSong = (track.name || '')
+        const normMusicV219 = (s) => String(s || '')
+          .replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#039;/g, "'")
+          .replace(/\s*\([^)]*\)/g, ' ')
+          .replace(/\s*\[[^\]]*\]/g, ' ')
+          .replace(/\s*-\s*from\s+.*/i, ' ')
+          .toLowerCase()
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const stopMusicV219 = new Set(['the','of','and','a','an','in','to','for','on','ft','feat','from','with','original','motion','picture','soundtrack','ost','score','deluxe','edition','album','songs','single','version','remastered']);
+        const sigTokensV219 = (s) => [...new Set(normMusicV219(s).split(' ').filter(t => t.length >= 2 && !stopMusicV219.has(t)))];
+
+        const cleanSong = String(track.name || '')
           .replace(/\s*\([^)]*\)/g, '')
           .replace(/\s*\[[^\]]*\]/g, '')
           .replace(/\s*-\s*from\s+.*/i, '')
           .trim();
-        const cleanMovie = (movieTitle || '')
-          .replace(/\s*\([^)]*\)/g, '')
-          .replace(/\b(original|motion|picture|soundtrack|ost|score|deluxe|edition|album|songs)\b/ig, '')
+        const cleanArtist = String(track.artist || '')
+          .split(/,|&|\bfeat\.?\b|\bft\.?\b/i)[0]
+          .replace(/[^a-zA-Z0-9\s]/g, ' ')
           .replace(/\s+/g, ' ')
           .trim();
+        const cleanMovie = String(movieTitle || '')
+          .replace(/\s*\([^)]*\)/g, '')
+          .replace(/\b(original|motion|picture|soundtrack|ost|score|deluxe|edition|album|songs|single)\b/ig, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        const targetSongNorm = normMusicV219(cleanSong);
+        const targetSongToks = sigTokensV219(cleanSong);
+        const targetArtistToks = sigTokensV219(track.artist || '');
+        const targetMovieNorm = normMusicV219(cleanMovie);
+        const targetMovieToks = sigTokensV219(cleanMovie);
+        if (!targetSongNorm) return '';
+
+        const isStrictMatchV219 = (r) => {
+          const rn = normMusicV219(r?.name || r?.title || '');
+          if (!rn) return false;
+          const rToks = sigTokensV219(rn);
+          // 1. Strict title match (never accept random unrelated tracks or 8-char prefixes!)
+          let titleOk = (rn === targetSongNorm);
+          if (!titleOk && targetSongToks.length && rToks.length) {
+            const targetInR = targetSongToks.filter(t => rToks.includes(t)).length;
+            const rInTarget = rToks.filter(t => targetSongToks.includes(t)).length;
+            const covTarget = targetInR / targetSongToks.length;
+            const covR = rInTarget / rToks.length;
+            if (covTarget >= 0.85 && covR >= 0.65) titleOk = true;
+          }
+          if (!titleOk) return false;
+
+          // 2. Reject parody/karaoke/cover unless user's track itself is one
+          const rawMeta = `${r?.name || r?.title || ''} ${r?.album?.name || r?.album || ''}`;
+          if (/\b(karaoke|instrumental|tribute|cover|lullaby|ringtone|parody|spoof|dj mix|8d|slowed|reverb)\b/i.test(rawMeta)
+            && !/\b(karaoke|instrumental|tribute|cover|lullaby|ringtone|parody|spoof|slowed|reverb)\b/i.test(track.name || '')) {
+            return false;
+          }
+
+          // 3. Require artist match OR movie/album match (if either is known)
+          const primaryList = Array.isArray(r?.artists?.primary)
+            ? r.artists.primary.map(x => x?.name).filter(Boolean).join(' ')
+            : '';
+          const allArtists = Array.isArray(r?.artists?.all)
+            ? r.artists.all.map(x => x?.name).filter(Boolean).join(' ')
+            : '';
+          const rArtistNorm = normMusicV219(`${primaryList} ${allArtists} ${r?.primaryArtists || ''} ${r?.singers || ''}`);
+          const rAlbumNorm = normMusicV219(typeof r?.album === 'string' ? r.album : (r?.album?.name || ''));
+
+          const artistOk = targetArtistToks.length > 0 && targetArtistToks.some(t => t.length >= 3 && rArtistNorm.includes(t));
+          const albumOk = targetMovieToks.length > 0 && (
+            (targetMovieNorm.length >= 4 && rAlbumNorm.includes(targetMovieNorm)) ||
+            (targetMovieToks.filter(t => rAlbumNorm.includes(t)).length / targetMovieToks.length >= 0.75)
+          );
+          if (targetArtistToks.length > 0 || targetMovieToks.length > 0) {
+            return artistOk || albumOk;
+          }
+          return true;
+        };
+
         const queries = [
+          `${cleanSong} ${cleanArtist}`.trim(),
           `${cleanSong} ${cleanMovie}`.trim(),
           cleanSong
         ].filter((v, i, arr) => v && arr.indexOf(v) === i);
-        const songKey = cleanSong.toLowerCase().slice(0, 8);
+
         for (const q of queries) {
-          const results = await fetchSaavnSongsRaw(q, 5);
+          const results = await fetchSaavnSongsRaw(q, 10);
           if (!results.length) continue;
-          const match = results.find(r => {
-            const rn = String(r?.name || r?.title || '').toLowerCase();
-            const al = String(typeof r?.album === 'string' ? r.album : (r?.album?.name || '')).toLowerCase();
-            return rn.includes(songKey) && (!cleanMovie || al.includes(cleanMovie.toLowerCase().slice(0, 6)));
-          }) || results.find(r => String(r?.name || r?.title || '').toLowerCase().includes(songKey)) || results[0];
+          const match = results.find(isStrictMatchV219);
+          if (!match) continue;
           const parsed = parseSaavnSongRow(match, 'res_0');
           if (parsed?.fullAudioUrl) {
             track.fullAudioUrl = parsed.fullAudioUrl;
