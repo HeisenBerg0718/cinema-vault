@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v226</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v227</div>
         </div>
       </button>
 
@@ -31189,7 +31189,7 @@
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">📜 Full Character Story (Start to Ending)</div>
                 <span id="charLoreSourceBadgeV226" class="text-[10px] font-bold text-zinc-500">Wikipedia Live</span>
               </div>
-              <div id="charFullLoreBoxV226" class="max-h-[340px] overflow-y-auto pr-2 rounded-2xl bg-obsidian-950/75 border border-white/10 p-4 space-y-3 text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
+              <div id="charFullLoreBoxV226" class="max-h-[215px] sm:max-h-[245px] overflow-y-auto pr-2 rounded-2xl bg-obsidian-950/75 border border-white/10 p-3.5 space-y-2.5 text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
                 <div class="text-cinema-gold/90 animate-pulse text-xs font-bold">Fetching complete origin, story arc &amp; ending from Wikipedia…</div>
               </div>
             </div>
@@ -31295,39 +31295,89 @@
                   return { intro, sections: cleanedSections };
                 };
 
+                // Ignore generic category labels like "Movies / TV / Comics"
+                const rawFrLow = franchise.toLowerCase().trim();
+                const isGenericFr = !rawFrLow || /\/|^(movies|tv|comics|anime|cartoon|series|film|screen|various|cinema|character)$/i.test(rawFrLow);
+                const realFranchise = !isGenericFr
+                  ? franchise
+                  : ((mediaArr[0]?.title || '').trim());
+                const frLow = realFranchise.toLowerCase().split(':')[0].trim();
+
+                const badTitleRe = /^list of |\((franchise|tv series|film|movie|video game|disambiguation|soundtrack|album|season|miniseries|media franchise|comics series)\)$/i;
+                const nameTokens = [...new Set(
+                  nameParts.join(' ').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/)
+                    .filter(w => w.length >= 3 && !/^(the|and|for|with|from|jr|sr|ii|iii|mr|mrs|ms|dr)$/.test(w))
+                )];
+                const isValidCharTitleV227 = (title) => {
+                  const t = String(title || '').trim();
+                  if (!t) return false;
+                  const tLow = t.toLowerCase();
+                  if (badTitleRe.test(t)) return false;
+                  if (frLow && tLow === frLow) return false;
+                  if (tLow.includes('disambiguation')) return false;
+                  const tClean = tLow.replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+                  // Require at least one exact character alias or distinctive name token (e.g. "fring", "butcher", "storm", "invisible")
+                  if (candidates.some(c => tClean === c.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').trim())) return true;
+                  const lastTok = nameParts[0] ? nameParts[0].toLowerCase().replace(/[^a-z0-9\s]/g, ' ').trim().split(/\s+/).pop() : '';
+                  if (lastTok && lastTok.length >= 3 && tClean.includes(lastTok)) return true;
+                  return nameTokens.filter(tk => tk.length >= 4 && tClean.includes(tk)).length >= 1;
+                };
+
                 let chosenTitle = '';
-                const trySearch = async (q) => {
-                  const u = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=5&format=json&origin=*`;
+                const tryDirectTitle = async (t) => {
+                  if (!t) return null;
+                  const u = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(t)}&prop=info&redirects=1&format=json&origin=*`;
                   const r = await fetch(u);
                   if (!r.ok) return null;
                   const j = await r.json();
-                  const hits = j?.query?.search || [];
-                  const cLow = candidates.map(c => c.toLowerCase());
-                  const scored = hits.map(h => {
-                    const tLow = String(h.title || '').toLowerCase();
-                    const snLow = String(h.snippet || '').toLowerCase();
-                    let sc = 0;
-                    if (cLow.some(c => tLow === c)) sc += 100;
-                    else if (cLow.some(c => tLow.includes(c))) sc += 60;
-                    if (franchise && (tLow.includes(franchise.toLowerCase().split(':')[0].trim()) || snLow.includes(franchise.toLowerCase().split(':')[0].trim()))) sc += 25;
-                    if (/\(character\)|\(comics\)|\(marvel\)|\(dc\)|breaking bad/i.test(tLow + ' ' + snLow)) sc += 15;
-                    if (/disambiguation|list of /i.test(tLow)) sc -= 80;
-                    return { title: h.title, sc };
-                  }).sort((a, b) => b.sc - a.sc);
-                  return scored[0]?.sc >= 40 ? scored[0].title : (hits[0]?.title || null);
+                  const p = Object.values(j?.query?.pages || {})[0];
+                  if (!p || p.missing !== undefined || !p.title) return null;
+                  return isValidCharTitleV227(p.title) ? p.title : null;
                 };
 
-                // Try exact character wikiTitle first, then name + franchise, then split aliases
-                const queries = [];
-                if (charObj.wikiTitle) queries.push(charObj.wikiTitle);
-                if (nameParts[0] && franchise) queries.push(`${nameParts[0]} ${franchise} character`);
-                if (nameParts[1] && franchise) queries.push(`${nameParts[1]} character`);
-                if (nameParts[0]) queries.push(`${nameParts[0]} character`);
-                if (nameParts[1]) queries.push(nameParts[1]);
+                // Pass 1: Direct exact title lookups (automatically resolves redirects like "Gustavo Fring" -> "Gus Fring"!)
+                for (const cand of candidates) {
+                  const direct = await tryDirectTitle(cand);
+                  if (direct) { chosenTitle = direct; break; }
+                }
 
-                for (const q of [...new Set(queries)]) {
-                  const found = await trySearch(q);
-                  if (found) { chosenTitle = found; break; }
+                // Pass 2: Strict scored search (NO blind hits[0] fallback!)
+                if (!chosenTitle) {
+                  const trySearch = async (q) => {
+                    const u = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=8&format=json&origin=*`;
+                    const r = await fetch(u);
+                    if (!r.ok) return null;
+                    const j = await r.json();
+                    const hits = j?.query?.search || [];
+                    const scored = hits
+                      .filter(h => isValidCharTitleV227(h.title))
+                      .map(h => {
+                        const tLow = String(h.title || '').toLowerCase();
+                        const snLow = String(h.snippet || '').toLowerCase();
+                        let sc = 0;
+                        if (candidates.some(c => tLow === c.toLowerCase())) sc += 120;
+                        else if (candidates.some(c => tLow.includes(c.toLowerCase()))) sc += 75;
+                        const lastTok = nameParts[0] ? nameParts[0].toLowerCase().trim().split(/\s+/).pop() : '';
+                        if (lastTok && lastTok.length >= 3 && tLow.includes(lastTok)) sc += 55;
+                        if (frLow && (snLow.includes(frLow) || tLow.includes(frLow))) sc += 30;
+                        if (/\(character\)|\(comics\)|\(marvel\)|\(dc\)|fictional character/i.test(tLow + ' ' + snLow)) sc += 25;
+                        return { title: h.title, sc };
+                      })
+                      .sort((a, b) => b.sc - a.sc);
+                    return scored[0]?.sc >= 50 ? scored[0].title : null;
+                  };
+
+                  const queries = [
+                    nameParts[0] && realFranchise ? `${nameParts[0]} ${realFranchise}` : '',
+                    nameParts[1] && realFranchise ? `${nameParts[1]} ${realFranchise}` : '',
+                    nameParts[0] || '',
+                    nameParts[1] || ''
+                  ].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+
+                  for (const q of queries) {
+                    const found = await trySearch(q);
+                    if (found) { chosenTitle = found; break; }
+                  }
                 }
 
                 if (!chosenTitle) {
