@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v228</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v230</div>
         </div>
       </button>
 
@@ -31534,11 +31534,14 @@
       async function bridgeShowsToTmdbCharacters(rawQuery, showTitles) {
         if (!state.tmdbKey || !showTitles.length) return [];
         const qLow = rawQuery.trim().toLowerCase();
-        const words = qLow.split(/\s+/).filter(w => w.length >= 3);
+        const stopW230 = new Set(['the','and','for','with','from','that','this','his','her','who','mrs','sir','character','show','movie','tv']);
+        const words = qLow.split(/\s+/).filter(w => w.length >= 3 && !stopW230.has(w));
+        const escB230 = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const qWordRe230 = new RegExp('\\b' + escB230(qLow) + '\\b', 'i');
         const out = [];
         const seenIds = new Set();
 
-        await Promise.all(showTitles.slice(0, 3).map(async showTitle => {
+        await Promise.all(showTitles.slice(0, 6).map(async showTitle => {
           try {
             const sRes = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(showTitle)}`);
             if (!sRes.ok) return;
@@ -31557,10 +31560,11 @@
                 ? (person.roles || []).map(r => r.character).filter(Boolean)
                 : (person.character ? [person.character] : []);
               const matchedRole = roles.find(r => {
-                const rl = r.toLowerCase();
-                if (rl.includes(qLow)) return true;
-                if (words.length >= 2 && words.every(w => rl.includes(w))) return true;
-                if (words.length >= 2 && rl.includes(words[0]) && words[0].length >= 4) return true;
+                const rl = r.toLowerCase().trim();
+                if (!rl || /^self\b/i.test(rl)) return false;
+                if (rl === qLow || qWordRe230.test(rl)) return true;
+                if (words.length >= 2 && words.every(w => new RegExp('\\b' + escB230(w) + '\\b', 'i').test(rl))) return true;
+                if (words.length === 1 && words[0].length >= 4 && new RegExp('\\b' + escB230(words[0]) + '\\b', 'i').test(rl)) return true;
                 return false;
               });
               if (!matchedRole) return;
@@ -31741,10 +31745,12 @@
 
         const wikiPromise = (async () => {
           try {
-            const commonProps = 'prop=pageimages|extracts&pilicense=any&redirects=1&pithumbsize=420&exintro=1&explaintext=1&exsentences=4&format=json&origin=*';
+            const commonProps = 'prop=pageimages|extracts|pageprops&ppprop=disambiguation&pilicense=any&redirects=1&pithumbsize=420&exintro=1&explaintext=1&exsentences=4&format=json&origin=*';
             const urls = [
               `https://en.wikipedia.org/w/api.php?action=query&generator=prefixsearch&gpssearch=${encodeURIComponent(q)}&gpslimit=6&${commonProps}`,
-              `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=8&${commonProps}`
+              `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=8&${commonProps}`,
+              `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q + ' character')}&gsrlimit=8&${commonProps}`,
+              `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q + ' fictional character')}&gsrlimit=6&${commonProps}`
             ];
             const resps = await Promise.all(urls.map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
             const wikiCandidates = [];
@@ -31755,6 +31761,7 @@
                 if (!pg?.pageid || seenPageIds.has(pg.pageid)) return;
                 seenPageIds.add(pg.pageid);
                 const title = (pg.title || '').trim();
+                if ((pg.pageprops && pg.pageprops.disambiguation !== undefined) || /\bmay refer to\b/i.test((pg.extract || '').slice(0, 180))) return;
                 if (!title || /disambiguation|\bin other media\b|\bfilmography\b|\bdiscography\b|\bsoundtrack\b|\bepisodes\b|\bseason \d+\b/i.test(title)) return;
                 // Extract show name from "List of <Show> characters" so TMDB Cast Bridge finds supporting characters!
                 if (/^list of .+ characters$/i.test(title)) {
@@ -31766,17 +31773,21 @@
                 if (seen.has(cleanName.toLowerCase()) || seen.has(title.toLowerCase())) return;
                 const ext = (pg.extract || '').trim();
                 const intro260 = ext.slice(0, 260);
+                // v229: Always keep explicit character/superhero pages (e.g. "Namor is a fictional character... in the MCU franchise")!
+                const isExplicitCharIntro = /\bis (?:a|an|the) (?:fictional )?(?:superhero|supervillain|antihero|anti-hero|character|protagonist|antagonist)\b/i.test(intro260);
                 // If Wikipedia matched a TV series/film/novel page (e.g. "conrad fisher" -> "The Summer I Turned Pretty"), send it to the TMDB Cast Bridge!
-                if (/\bis an? (?:upcoming |\d{4} )?(?:american|british|indian|japanese|canadian|australian|south korean|french|german|superhero|action|drama|comedy|horror|thriller|animated|science fiction|fantasy|coming-of-age|romantic)?[\w\s-]{0,35}(?:film|movie|television series|tv series|sitcom|miniseries|video game|comic book series|manga series|anime series|novel|trilogy|franchise)\b/i.test(intro260)) {
+                if (!isExplicitCharIntro && /\bis an? (?:upcoming |\d{4} )?(?:american|british|indian|japanese|canadian|australian|south korean|french|german|superhero|action|drama|comedy|horror|thriller|animated|science fiction|fantasy|coming-of-age|romantic)?[\w\s-]{0,35}(?:film|movie|television series|tv series|sitcom|miniseries|video game|comic book series|manga series|anime series|novel|trilogy|franchise)\b/i.test(intro260)) {
                   addBridgeShow(title);
                   return;
                 }
                 const isChar = /fictional character|protagonist|antagonist|superhero|supervillain|portrayed by|voiced by|played by|character in |character from |appears in /i.test(ext + ' ' + title);
                 const isAnim = /\b(?:anime|manga|doraemon|pokémon|pokemon|naruto|one piece|dragon ball|attack on titan|death note|shonen|seinen)\b/i.test(ext + ' ' + title);
                 const actorMatch = ext.match(/(?:portrayed|played|voiced)\s+by\s+([A-Z][a-zA-Z'-]+(?:\s+[A-Z][a-zA-Z'-]+){1,2})/);
-                const franMatch = title.match(/\(([^)]+)\)/)?.[1] || ext.match(/(?:television series|TV series|film|movie|anime|manga|sitcom|franchise)\s+([A-Z][A-Za-z0-9:'\s-]{2,35})/)?.[1]?.trim() || 'Movies / TV / Comics';
+                const rawParen = (title.match(/\(([^)]+)\)/)?.[1] || '').trim();
+                const cleanParen = /^(character|fictional character|comics|comic book)$/i.test(rawParen) ? '' : rawParen;
+                const franMatch = cleanParen || ext.match(/(?:television series|TV series|film|movie|anime|manga|sitcom|franchise)\s+([A-Z][A-Za-z0-9:'\s-]{2,35})/)?.[1]?.trim() || 'Movies / TV / Comics';
                 wikiCandidates.push({
-                  _score: (isChar ? 100 : 0) + (srcIdx === 0 ? 20 : 0) + (pg.thumbnail?.source ? 10 : 0) - (pg.index || 0),
+                  _score: (isChar ? 100 : 0) + (cleanName.toLowerCase() === qLow ? 80 : (cleanName.toLowerCase().startsWith(qLow) ? 35 : 0)) + (srcIdx === 0 ? 20 : 0) + (pg.thumbnail?.source ? 10 : 0) - (pg.index || 0),
                   _wikiIdx: pg.index || 99,
                   _isPrefix: srcIdx === 0,
                   id: 'wiki_ch_' + pg.pageid,
@@ -31793,7 +31804,7 @@
             });
             wikiCandidates.sort((a, b) => b._score - a._score);
             // Strictly keep verified fictional character pages (never random football clubs, places, or legal cases!)
-            const charOnly = wikiCandidates.filter(c => c._score >= 100).slice(0, 10);
+            const charOnly = wikiCandidates.filter(c => c._score >= 100).slice(0, 14);
             charOnly.forEach(item => {
               if (seen.has(item.name.toLowerCase())) return;
               seen.add(item.name.toLowerCase());
