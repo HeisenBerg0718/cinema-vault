@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v208</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v210</div>
         </div>
       </button>
 
@@ -800,6 +800,7 @@
             <button type="button" data-nav-view="ai-discover" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">✨ AI Discovery</button>
             <button type="button" data-nav-view="galaxy" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🌌 Cinema Galaxy</button>
             <button type="button" data-nav-view="passport" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🛂 Cinema Passport</button>
+            <button type="button" data-nav-view="top-genres" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🏆 Top Charts by Genre</button>
           </div>
         </div>
 
@@ -900,6 +901,7 @@
           <button type="button" data-nav-view="ai-discover" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">✨ AI Discovery</button>
           <button type="button" data-nav-view="galaxy" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🌌 Cinema Galaxy</button>
           <button type="button" data-nav-view="passport" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🛂 Passport</button>
+          <button type="button" data-nav-view="top-genres" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🏆 Top Charts</button>
         </div>
         <div data-mob-panel="entertainment" class="flex flex-wrap items-center justify-center gap-1.5">
           <button type="button" data-nav-view="vault" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Vault</button>
@@ -2865,6 +2867,52 @@
       </main>
     </div>
 
+    <!-- ==================== TOP CHARTS BY GENRE VIEW (v210) ==================== -->
+    <div id="view-top-genres" class="app-view hidden overflow-visible">
+      <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 space-y-5">
+        <section class="glass-panel rounded-3xl p-5 sm:p-7 border border-cinema-gold/30 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-[0.2em] text-cinema-gold">Live TMDB Rankings &amp; Posters</div>
+              <h2 class="font-cinema text-3xl sm:text-4xl text-white tracking-wide mt-0.5">TOP CHARTS BY GENRE</h2>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Browse the Top 100 Movies and Top 50 TV Shows in every genre. Tap any poster to view full details, trailers, or add it to your Vault.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div class="inline-flex items-center p-1 rounded-full bg-obsidian-900 border border-white/10">
+                <button type="button" id="tgModeMovieBtn" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cinema-red text-white shadow transition whitespace-nowrap">🎬 Movies (Top 100)</button>
+                <button type="button" id="tgModeTvBtn" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition whitespace-nowrap">📺 TV Shows (Top 50)</button>
+              </div>
+              <div class="inline-flex items-center p-1 rounded-full bg-obsidian-900 border border-white/10">
+                <button type="button" id="tgSortRatedBtn" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black transition whitespace-nowrap">★ Top Rated</button>
+                <button type="button" id="tgSortPopBtn" class="px-3 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition whitespace-nowrap">🔥 Most Popular</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="relative flex-1">
+              <input id="tgSearchInput" type="search" placeholder="Filter inside this genre by title or year..." class="w-full px-4 py-2.5 rounded-2xl bg-obsidian-950/90 border border-white/10 focus:border-cinema-gold/60 outline-none text-xs sm:text-sm text-white placeholder-zinc-500 transition" />
+            </div>
+            <div id="tgStatusText" class="text-[11px] font-bold text-zinc-400 whitespace-nowrap tabular-nums"></div>
+          </div>
+
+          <div id="tgGenrePills" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
+
+          <div id="tgKeyBanner" class="hidden rounded-2xl p-3.5 bg-amber-500/10 border border-amber-400/35 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
+            <span>Add your TMDB API key in Settings to load live Top 100 Movie &amp; Top 50 TV Show posters.</span>
+            <button type="button" id="tgOpenSettingsBtn" class="px-3 py-1 rounded-full bg-cinema-gold text-black text-[11px] font-extrabold hover:brightness-110 transition">Open Settings</button>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <div id="tgPosterGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+          <div id="tgLoadMoreWrap" class="hidden flex justify-center pt-2">
+            <button type="button" id="tgLoadMoreBtn" class="px-6 py-2.5 rounded-full bg-obsidian-900 border border-cinema-gold/50 text-xs sm:text-sm font-extrabold text-cinema-gold hover:bg-cinema-gold hover:text-black transition shadow-lg">Load More</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
 <!-- APPLE TV+ STYLE FULL DETAIL MODAL -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6">
     <div class="glass-panel rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto border border-white/15 shadow-2xl relative">
@@ -4375,6 +4423,16 @@
         return { list: result, removed };
       }
 
+      function ensureMarvelMultiverseColV209() {
+        if (!Array.isArray(state.collections)) return;
+        if (state.collections.some(c => c && c.id === 'col_marvel_multiverse')) return;
+        const _mm = DEFAULT_COLLECTIONS.find(c => c.id === 'col_marvel_multiverse');
+        if (!_mm) return;
+        const _mcuIdx = state.collections.findIndex(c => c && c.id === 'col_mcu');
+        if (_mcuIdx >= 0) state.collections.splice(_mcuIdx + 1, 0, JSON.parse(JSON.stringify(_mm)));
+        else state.collections.push(JSON.parse(JSON.stringify(_mm)));
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -4402,14 +4460,7 @@
           // v146 audit fix (3.1): automatic startup watch-time migration disabled to protect user & friend Vaults.
           if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
           if (Array.isArray(p.collections) && p.collections.length) state.collections = p.collections;
-          if (Array.isArray(state.collections) && !state.collections.some(c => c && c.id === 'col_marvel_multiverse')) {
-            const _mm = DEFAULT_COLLECTIONS.find(c => c.id === 'col_marvel_multiverse');
-            if (_mm) {
-              const _mcuIdx = state.collections.findIndex(c => c && c.id === 'col_mcu');
-              if (_mcuIdx >= 0) state.collections.splice(_mcuIdx + 1, 0, JSON.parse(JSON.stringify(_mm)));
-              else state.collections.push(JSON.parse(JSON.stringify(_mm)));
-            }
-          }
+          ensureMarvelMultiverseColV209();
           if (Array.isArray(p.hypeRadar) && p.hypeRadar.length) state.hypeRadar = p.hypeRadar;
           if (Array.isArray(p.moodLists) && p.moodLists.length) state.moodLists = p.moodLists;
           if (typeof p.cinemaTheme === 'string') state.cinemaTheme = p.cinemaTheme;
@@ -39608,6 +39659,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'ai-discover') { renderAiDiscoveryView(); if (window.__refreshStudioSelectsV152) window.__refreshStudioSelectsV152(); }
         else if (state.activeView === 'relations') renderRelationsView();
         else if (state.activeView === 'passport') renderPassportView();
+        else if (state.activeView === 'top-genres') renderTopGenresView();
         if (state.activeView === 'arena' && typeof initPhase1ArenaLab === 'function') initPhase1ArenaLab();
 
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -44189,7 +44241,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
               }
               if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
               if (Array.isArray(p.continueWatching)) state.continueWatching = p.continueWatching;
-              if (Array.isArray(p.collections)) state.collections = p.collections;
+              if (Array.isArray(p.collections)) { state.collections = p.collections; ensureMarvelMultiverseColV209(); }
               if (Array.isArray(p.hypeRadar)) state.hypeRadar = p.hypeRadar;
               if (Array.isArray(p.moodLists)) state.moodLists = p.moodLists;
               if (Array.isArray(p.favoriteSongs)) state.favoriteSongs = p.favoriteSongs;
@@ -44277,7 +44329,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             }
           }
           mergeVaultSeedIfNeeded(true);
-          if (Array.isArray(p.collections)) state.collections = p.collections;
+          if (Array.isArray(p.collections)) { state.collections = p.collections; ensureMarvelMultiverseColV209(); }
           if (Array.isArray(p.hypeRadar)) state.hypeRadar = p.hypeRadar;
           if (Array.isArray(p.moodLists)) state.moodLists = p.moodLists;
           if (Array.isArray(p.extraQuotes)) state.extraQuotes = p.extraQuotes;
@@ -46773,7 +46825,7 @@ JSON SCHEMA:
 
       // ==================== PHASE 2: GROUPED NAVIGATION ENGINE (v114) ====================
       const VIEW_TO_NAV_GROUP = {
-        search: 'discover', 'ai-discover': 'discover', galaxy: 'discover', passport: 'discover',
+        search: 'discover', 'ai-discover': 'discover', galaxy: 'discover', passport: 'discover', 'top-genres': 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
         universes: 'worlds', timelines: 'worlds', characters: 'worlds', relations: 'worlds', actors: 'worlds', decoder: 'worlds',
         wiki: 'knowledge',
@@ -51373,9 +51425,367 @@ Return ONLY valid JSON:
           }, { passive: false });
         });
 
+        // ==================== TOP CHARTS BY GENRE MODULE (v210) ====================
+        const TG_MOVIE_GENRES = [
+          { id: '28', name: 'Action', icon: '💥', minVotesRated: 300 },
+          { id: '18', name: 'Drama', icon: '🎭', minVotesRated: 300 },
+          { id: '53', name: 'Thriller', icon: '🔪', minVotesRated: 300 },
+          { id: '878', name: 'Sci-Fi', icon: '🚀', minVotesRated: 300 },
+          { id: '80', name: 'Crime', icon: '🕵️', minVotesRated: 250 },
+          { id: '27', name: 'Horror', icon: '👻', minVotesRated: 250 },
+          { id: '35', name: 'Comedy', icon: '😂', minVotesRated: 300 },
+          { id: '14', name: 'Fantasy', icon: '🧙', minVotesRated: 250 },
+          { id: '12', name: 'Adventure', icon: '🧭', minVotesRated: 300 },
+          { id: '10749', name: 'Romance', icon: '❤️', minVotesRated: 250 },
+          { id: '9648', name: 'Mystery', icon: '🧩', minVotesRated: 200 },
+          { id: '16', name: 'Animation', icon: '🎨', minVotesRated: 200 },
+          { id: '99', name: 'Documentary', icon: '🎞️', minVotesRated: 80 },
+          { id: '10752|36', name: 'War & History', icon: '⚔️', minVotesRated: 150 }
+        ];
 
+        const TG_TV_GENRES = [
+          { id: '10759', name: 'Action & Adventure', icon: '💥', minVotesRated: 100 },
+          { id: '18', name: 'Drama', icon: '🎭', minVotesRated: 120 },
+          { id: '10765', name: 'Sci-Fi & Fantasy', icon: '🚀', minVotesRated: 100 },
+          { id: '80', name: 'Crime', icon: '🕵️', minVotesRated: 100 },
+          { id: '9648', name: 'Mystery', icon: '🧩', minVotesRated: 80 },
+          { id: '35', name: 'Comedy', icon: '😂', minVotesRated: 100 },
+          { id: '16', name: 'Animation', icon: '🎨', minVotesRated: 100 },
+          { id: '99', name: 'Documentary', icon: '🎞️', minVotesRated: 40 },
+          { id: '10768', name: 'War & Politics', icon: '⚔️', minVotesRated: 40 },
+          { id: '10751', name: 'Family', icon: '🏠', minVotesRated: 50 },
+          { id: '37', name: 'Western', icon: '🤠', minVotesRated: 30 },
+          { id: '10762', name: 'Kids', icon: '✨', minVotesRated: 30 },
+          { id: '10764', name: 'Reality', icon: '🎤', minVotesRated: 25 }
+        ];
 
+        const tgState = {
+          mode: 'movie', // 'movie' | 'tv'
+          sort: 'vote_average.desc', // 'vote_average.desc' | 'popularity.desc'
+          genreId: '28',
+          query: '',
+          cache: {}, // key -> { items: [], maxPageLoaded: 0, loading: false, error: '' }
+          bound: false
+        };
 
+        function tgGetGenresList() {
+          return tgState.mode === 'tv' ? TG_TV_GENRES : TG_MOVIE_GENRES;
+        }
+        function tgGetLimit() {
+          return tgState.mode === 'tv' ? 50 : 100;
+        }
+        function tgGetCacheKey(mode = tgState.mode, genreId = tgState.genreId, sort = tgState.sort) {
+          return `${mode}|${genreId}|${sort}`;
+        }
+        function tgFindVaultMatch(entry) {
+          const isTv = entry.mediaType === 'tv';
+          const wantId = Number(entry.tmdbId || 0);
+          return (state.vault || []).find(v => {
+            if (!v || !v.title) return false;
+            const vIsTv = typeof isTvGroupV196 === 'function' ? isTvGroupV196(v.type) : (v.type === 'series' || v.type === 'anime' || v.type === 'cartoon');
+            if (wantId && v.tmdbId && Number(v.tmdbId) === wantId && vIsTv === isTv) return true;
+            return false;
+          }) || null;
+        }
+
+        function tgUpdateControlsUI() {
+          const mBtn = document.getElementById('tgModeMovieBtn');
+          const tBtn = document.getElementById('tgModeTvBtn');
+          const rBtn = document.getElementById('tgSortRatedBtn');
+          const pBtn = document.getElementById('tgSortPopBtn');
+          if (mBtn && tBtn) {
+            mBtn.className = tgState.mode === 'movie'
+              ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cinema-red text-white shadow transition whitespace-nowrap'
+              : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition whitespace-nowrap';
+            tBtn.className = tgState.mode === 'tv'
+              ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-cinema-red text-white shadow transition whitespace-nowrap'
+              : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-zinc-300 hover:text-white transition whitespace-nowrap';
+          }
+          if (rBtn && pBtn) {
+            rBtn.className = tgState.sort === 'vote_average.desc'
+              ? 'px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black transition whitespace-nowrap'
+              : 'px-3 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition whitespace-nowrap';
+            pBtn.className = tgState.sort === 'popularity.desc'
+              ? 'px-3 py-1.5 rounded-full text-[11px] font-extrabold bg-cinema-gold text-black transition whitespace-nowrap'
+              : 'px-3 py-1.5 rounded-full text-[11px] font-bold text-zinc-300 hover:text-white transition whitespace-nowrap';
+          }
+          const pills = document.getElementById('tgGenrePills');
+          if (pills) {
+            const list = tgGetGenresList();
+            if (!list.some(g => g.id === tgState.genreId)) tgState.genreId = list[0].id;
+            pills.innerHTML = list.map(g => {
+              const active = g.id === tgState.genreId;
+              return `<button type="button" data-tg-genre="${g.id}" class="tg-genre-pill px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition ${active ? 'bg-cinema-gold text-black border-cinema-gold shadow' : 'bg-obsidian-900/90 text-zinc-300 border-white/10 hover:border-cinema-gold/45 hover:text-white'}">${g.icon} ${escHtml(g.name)}</button>`;
+            }).join('');
+          }
+        }
+
+        function tgNormalizeTmdbItem(row, mediaType, genreName) {
+          const title = (mediaType === 'tv' ? (row.name || row.original_name) : (row.title || row.original_title)) || 'Untitled';
+          const dateStr = (mediaType === 'tv' ? row.first_air_date : row.release_date) || '';
+          const year = dateStr ? Number(dateStr.slice(0, 4)) || 2025 : 2025;
+          const poster = row.poster_path ? `https://image.tmdb.org/t/p/w342${row.poster_path}` : '';
+          const backdrop = row.backdrop_path ? `https://image.tmdb.org/t/p/w780${row.backdrop_path}` : '';
+          return {
+            tmdbId: Number(row.id),
+            mediaType,
+            title,
+            year,
+            rating: Number(row.vote_average || 0),
+            votes: Number(row.vote_count || 0),
+            poster,
+            backdrop,
+            overview: row.overview || '',
+            genreName
+          };
+        }
+
+        async function tgFetchPages(startPage, endPage) {
+          const key = state.tmdbKey;
+          if (!key) return;
+          const mode = tgState.mode;
+          const genreId = tgState.genreId;
+          const sort = tgState.sort;
+          const cacheKey = tgGetCacheKey(mode, genreId, sort);
+          const genreMeta = tgGetGenresList().find(g => g.id === genreId) || tgGetGenresList()[0];
+          const limit = mode === 'tv' ? 50 : 100;
+          const minVotes = sort === 'vote_average.desc'
+            ? (genreMeta.minVotesRated || (mode === 'tv' ? 80 : 250))
+            : (mode === 'tv' ? 20 : 50);
+
+          if (!tgState.cache[cacheKey]) {
+            tgState.cache[cacheKey] = { items: [], maxPageLoaded: 0, loading: false, error: '' };
+          }
+          const bucket = tgState.cache[cacheKey];
+          if (bucket.loading) return;
+          bucket.loading = true;
+          bucket.error = '';
+          tgRenderGrid();
+
+          try {
+            const pages = [];
+            for (let p = startPage; p <= endPage; p++) pages.push(p);
+            const responses = await Promise.all(pages.map(async p => {
+              const ep = mode === 'tv' ? 'discover/tv' : 'discover/movie';
+              const url = `https://api.themoviedb.org/3/${ep}?api_key=${encodeURIComponent(key)}&with_genres=${encodeURIComponent(genreId)}&sort_by=${encodeURIComponent(sort)}&vote_count.gte=${minVotes}&include_adult=false&page=${p}`;
+              const res = await fetch(url);
+              if (!res.ok) throw new Error(`TMDB HTTP ${res.status}`);
+              return res.json();
+            }));
+
+            const seen = new Set(bucket.items.map(x => x.tmdbId));
+            responses.forEach(data => {
+              (data?.results || []).forEach(r => {
+                if (!r || !r.id || seen.has(Number(r.id))) return;
+                seen.add(Number(r.id));
+                bucket.items.push(tgNormalizeTmdbItem(r, mode, genreMeta.name));
+              });
+            });
+            if (bucket.items.length > limit) bucket.items = bucket.items.slice(0, limit);
+            bucket.maxPageLoaded = Math.max(bucket.maxPageLoaded, endPage);
+          } catch (err) {
+            bucket.error = err?.message || 'Could not load TMDB charts.';
+          } finally {
+            bucket.loading = false;
+            if (cacheKey === tgGetCacheKey()) tgRenderGrid();
+          }
+        }
+
+        function tgRenderGrid() {
+          const grid = document.getElementById('tgPosterGrid');
+          const statusEl = document.getElementById('tgStatusText');
+          const keyBanner = document.getElementById('tgKeyBanner');
+          const moreWrap = document.getElementById('tgLoadMoreWrap');
+          const moreBtn = document.getElementById('tgLoadMoreBtn');
+          if (!grid) return;
+
+          if (!state.tmdbKey) {
+            keyBanner?.classList.remove('hidden');
+            moreWrap?.classList.add('hidden');
+            if (statusEl) statusEl.textContent = '';
+            grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-sm text-zinc-400 border border-white/10">Connect your TMDB API key in Settings to browse live Top 100 Movies &amp; Top 50 TV Shows with posters.</div>`;
+            return;
+          }
+          keyBanner?.classList.add('hidden');
+
+          const genreMeta = tgGetGenresList().find(g => g.id === tgState.genreId) || tgGetGenresList()[0];
+          const limit = tgGetLimit();
+          const labelKind = tgState.mode === 'tv' ? 'shows' : 'movies';
+          const bucket = tgState.cache[tgGetCacheKey()];
+
+          if (!bucket || (bucket.loading && !bucket.items.length)) {
+            if (statusEl) statusEl.textContent = `Loading ${genreMeta.name} ${labelKind}...`;
+            moreWrap?.classList.add('hidden');
+            grid.innerHTML = Array.from({ length: 10 }).map(() => `
+              <div class="rounded-2xl overflow-hidden border border-white/10 bg-obsidian-900/70 animate-pulse">
+                <div class="aspect-[2/3] bg-zinc-800/60"></div>
+                <div class="p-2.5 space-y-1.5">
+                  <div class="h-3 bg-zinc-800 rounded w-4/5"></div>
+                  <div class="h-2.5 bg-zinc-800/70 rounded w-1/2"></div>
+                </div>
+              </div>`).join('');
+            return;
+          }
+
+          if (bucket.error && !bucket.items.length) {
+            if (statusEl) statusEl.textContent = '';
+            moreWrap?.classList.add('hidden');
+            grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-sm text-red-300 border border-red-500/30">${escHtml(bucket.error)}</div>`;
+            return;
+          }
+
+          const q = tgState.query.trim().toLowerCase();
+          const ranked = bucket.items.map((item, idx) => ({ item, rank: idx + 1 }));
+          const visible = q
+            ? ranked.filter(({ item }) => item.title.toLowerCase().includes(q) || String(item.year).includes(q))
+            : ranked;
+
+          if (statusEl) {
+            statusEl.textContent = q
+              ? `${visible.length} match${visible.length === 1 ? '' : 'es'} in ${bucket.items.length} loaded ${genreMeta.name} ${labelKind}`
+              : `Showing #1–#${bucket.items.length} of Top ${limit} ${genreMeta.name} ${labelKind}`;
+          }
+
+          if (!visible.length) {
+            grid.innerHTML = `<div class="col-span-full glass-panel rounded-2xl p-6 text-center text-sm text-zinc-400 border border-white/10">No loaded ${labelKind} match "${escHtml(tgState.query)}".</div>`;
+          } else {
+            grid.innerHTML = visible.map(({ item, rank }) => {
+              const vaultMatch = tgFindVaultMatch(item);
+              let vaultBadge = '';
+              if (vaultMatch) {
+                if (vaultMatch.status === 'watched') vaultBadge = '<span class="px-2 py-0.5 rounded-full bg-emerald-500/90 text-black text-[10px] font-black shadow">✓ Watched</span>';
+                else if (vaultMatch.status === 'watching') vaultBadge = '<span class="px-2 py-0.5 rounded-full bg-sky-500/90 text-black text-[10px] font-black shadow">Watching</span>';
+                else if (vaultMatch.status === 'watchlist') vaultBadge = '<span class="px-2 py-0.5 rounded-full bg-amber-400/90 text-black text-[10px] font-black shadow">Watchlist</span>';
+              }
+              const rankClass = rank <= 3
+                ? 'bg-cinema-gold text-black border-cinema-gold'
+                : 'bg-black/80 text-white border-white/20';
+              const posterHtml = item.poster
+                ? `<img src="${escHtml(item.poster)}" alt="${escHtml(item.title)}" loading="lazy" class="w-full h-full object-cover transition duration-300 group-hover:scale-105" />`
+                : `<div class="w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-zinc-900 to-obsidian-950"><span class="text-2xl mb-1">${item.mediaType === 'tv' ? '📺' : '🎬'}</span><span class="text-xs font-bold text-zinc-300 line-clamp-3">${escHtml(item.title)}</span></div>`;
+              return `
+                <button type="button" data-tg-idx="${rank - 1}" class="tg-poster-card group relative rounded-2xl overflow-hidden bg-obsidian-900 border border-white/10 hover:border-cinema-gold/70 shadow-lg text-left transition flex flex-col focus:outline-none focus:ring-2 focus:ring-cinema-gold">
+                  <div class="relative aspect-[2/3] w-full overflow-hidden bg-obsidian-950">
+                    ${posterHtml}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent pointer-events-none"></div>
+                    <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-black border tabular-nums shadow ${rankClass}">#${rank}</div>
+                    ${vaultBadge ? `<div class="absolute top-2 right-2">${vaultBadge}</div>` : ''}
+                    <div class="absolute bottom-2 left-2.5 right-2.5">
+                      <div class="text-xs sm:text-[13px] font-extrabold text-white leading-tight line-clamp-2 drop-shadow">${escHtml(item.title)}</div>
+                      <div class="flex items-center justify-between gap-1 mt-1 text-[10px] font-bold text-zinc-300 tabular-nums">
+                        <span>${item.year || ''}</span>
+                        <span class="text-cinema-gold">★ ${item.rating ? item.rating.toFixed(1) : 'NR'}</span>
+                      </div>
+                    </div>
+                  </div>
+                </button>`;
+            }).join('');
+          }
+
+          const targetPages = tgState.mode === 'tv' ? 3 : 5;
+          const canLoadMore = bucket.maxPageLoaded < targetPages && bucket.items.length < limit;
+          if (moreWrap && moreBtn) {
+            if (canLoadMore) {
+              moreWrap.classList.remove('hidden');
+              moreBtn.disabled = !!bucket.loading;
+              moreBtn.textContent = bucket.loading
+                ? 'Loading...'
+                : `Load More (up to Top ${limit})`;
+            } else {
+              moreWrap.classList.add('hidden');
+            }
+          }
+        }
+
+        function bindTopGenresEvents() {
+          if (tgState.bound) return;
+          tgState.bound = true;
+
+          document.getElementById('tgModeMovieBtn')?.addEventListener('click', () => {
+            if (tgState.mode === 'movie') return;
+            tgState.mode = 'movie';
+            const list = tgGetGenresList();
+            if (!list.some(g => g.id === tgState.genreId)) tgState.genreId = list[0].id;
+            renderTopGenresView();
+          });
+          document.getElementById('tgModeTvBtn')?.addEventListener('click', () => {
+            if (tgState.mode === 'tv') return;
+            tgState.mode = 'tv';
+            const list = tgGetGenresList();
+            if (!list.some(g => g.id === tgState.genreId)) tgState.genreId = list[0].id;
+            renderTopGenresView();
+          });
+          document.getElementById('tgSortRatedBtn')?.addEventListener('click', () => {
+            if (tgState.sort === 'vote_average.desc') return;
+            tgState.sort = 'vote_average.desc';
+            renderTopGenresView();
+          });
+          document.getElementById('tgSortPopBtn')?.addEventListener('click', () => {
+            if (tgState.sort === 'popularity.desc') return;
+            tgState.sort = 'popularity.desc';
+            renderTopGenresView();
+          });
+          document.getElementById('tgGenrePills')?.addEventListener('click', e => {
+            const btn = e.target.closest('.tg-genre-pill');
+            if (!btn) return;
+            const gId = btn.getAttribute('data-tg-genre');
+            if (!gId || gId === tgState.genreId) return;
+            tgState.genreId = gId;
+            renderTopGenresView();
+          });
+          document.getElementById('tgSearchInput')?.addEventListener('input', e => {
+            tgState.query = e.target.value || '';
+            tgRenderGrid();
+          });
+          document.getElementById('tgLoadMoreBtn')?.addEventListener('click', () => {
+            const bucket = tgState.cache[tgGetCacheKey()];
+            if (!bucket || bucket.loading) return;
+            if (tgState.mode === 'tv') {
+              tgFetchPages(bucket.maxPageLoaded + 1, 3);
+            } else {
+              tgFetchPages(bucket.maxPageLoaded + 1, 5);
+            }
+          });
+          document.getElementById('tgOpenSettingsBtn')?.addEventListener('click', () => {
+            document.getElementById('openApiModalBtn')?.click();
+          });
+          document.getElementById('tgPosterGrid')?.addEventListener('click', e => {
+            const card = e.target.closest('.tg-poster-card');
+            if (!card) return;
+            const idx = Number(card.getAttribute('data-tg-idx'));
+            const bucket = tgState.cache[tgGetCacheKey()];
+            const item = bucket?.items?.[idx];
+            if (!item) return;
+            const vaultMatch = tgFindVaultMatch(item);
+            if (vaultMatch) {
+              openDetailModal(vaultMatch.id);
+              return;
+            }
+            openExternalPreviewModal({
+              tmdbId: item.tmdbId,
+              tmdbMediaType: item.mediaType,
+              title: item.title,
+              type: item.mediaType === 'tv' ? 'series' : 'movie',
+              year: item.year,
+              genres: [item.genreName],
+              poster: item.poster,
+              backdrop: item.backdrop,
+              synopsis: item.overview || 'Fetching details from TMDB...'
+            });
+          });
+        }
+
+        function renderTopGenresView() {
+          bindTopGenresEvents();
+          tgUpdateControlsUI();
+          const bucket = tgState.cache[tgGetCacheKey()];
+          if (state.tmdbKey && !bucket) {
+            tgFetchPages(1, 2);
+          } else {
+            tgRenderGrid();
+          }
+        }
+        window.renderTopGenresView = renderTopGenresView;
 
       })();
 </script>
