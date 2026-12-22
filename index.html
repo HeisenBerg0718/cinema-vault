@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v230</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v231</div>
         </div>
       </button>
 
@@ -31324,9 +31324,33 @@
                 };
 
                 let chosenTitle = '';
+                const cleanActLow = String(charObj.actor || '').replace(/\.[\s\S]*$/, '').replace(/[,;:!?]+$/, '').trim().toLowerCase();
+                const frTokensV231 = frLow.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 2 && !/^(the|of|and|chapter|part|season|vol|volume|movie|series|film)$/.test(w));
+                const frCompactV231 = frLow.replace(/[^a-z0-9]/g, '');
+                const matchesCharContextV231 = (title, extract) => {
+                  const full = `${title || ''} ${extract || ''}`.toLowerCase();
+                  const fullCompact = full.replace(/[^a-z0-9]/g, '');
+                  // Reject pure film/TV/sports/album/book pages (e.g. 1976 "Rocky" sports drama film!)
+                  const intro320 = String(extract || '').slice(0, 320);
+                  if (/\bis an? (?:upcoming |\d{4} )?(?:american|indian|british|japanese|canadian|australian|south korean|french|german|hindi|tamil|telugu|malayalam|kannada|marathi|bengali|superhero|action|drama|comedy|horror|thriller|sports|animated|science fiction|fantasy|romantic)?[\w\s-]{0,40}(?:film|movie|television series|tv series|sitcom|miniseries|video game|novel|album|song|franchise)\b/i.test(intro320)
+                    && !/\bis (?:a|an|the) (?:fictional )?(?:superhero|supervillain|antihero|anti-hero|character|protagonist|antagonist)\b/i.test(intro320)) {
+                    return false;
+                  }
+                  // If we know the franchise/movie OR actor (like K.G.F / Yash), require the page text to actually mention one of them!
+                  if (cleanActLow.length >= 3 || frTokensV231.length > 0) {
+                    const actOk = cleanActLow.length >= 3 && full.includes(cleanActLow);
+                    const frOk = (frCompactV231.length >= 3 && fullCompact.includes(frCompactV231))
+                      || (frTokensV231.length > 0 && frTokensV231.every(tk => tk.length >= 3 ? full.includes(tk) : new RegExp('\\b' + tk + '\\b').test(full)));
+                    const secondAlias = nameParts[1] ? nameParts[1].toLowerCase().trim() : '';
+                    const aliasOk = secondAlias.length >= 5 && full.includes(secondAlias);
+                    if (!actOk && !frOk && !aliasOk) return false;
+                  }
+                  return true;
+                };
+
                 const tryDirectTitle = async (t) => {
                   if (!t) return null;
-                  const u = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(t)}&prop=info|pageprops|extracts&ppprop=disambiguation&exintro=1&explaintext=1&exchars=220&redirects=1&format=json&origin=*`;
+                  const u = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(t)}&prop=info|pageprops|extracts&ppprop=disambiguation&exintro=1&explaintext=1&exchars=900&redirects=1&format=json&origin=*`;
                   const r = await fetch(u);
                   if (!r.ok) return null;
                   const j = await r.json();
@@ -31334,15 +31358,19 @@
                   if (!p || p.missing !== undefined || !p.title) return null;
                   if (p.pageprops && p.pageprops.disambiguation !== undefined) return null;
                   if (/\bmay refer to\b/i.test(p.extract || '')) return null;
-                  return isValidCharTitleV227(p.title) ? p.title : null;
+                  if (!isValidCharTitleV227(p.title)) return null;
+                  if (!matchesCharContextV231(p.title, p.extract)) return null;
+                  return p.title;
                 };
 
-                // Pass 1: Direct exact title lookups — try "(character)" first if plain name might be a disambiguation page!
-                const directCands = [...new Set([
+                // Pass 1: Direct exact title lookups — check "(character)" and specific multi-word alias BEFORE bare single words like "Rocky"!
+                const orderedCands = [...new Set([
+                  ...candidates.filter(c => /\s/.test(c)).map(c => c.includes('(') ? c : `${c} (character)`),
                   ...candidates.map(c => c.includes('(') ? c : `${c} (character)`),
+                  ...candidates.filter(c => /\s/.test(c)),
                   ...candidates
                 ])];
-                for (const cand of directCands) {
+                for (const cand of orderedCands) {
                   const direct = await tryDirectTitle(cand);
                   if (direct) { chosenTitle = direct; break; }
                 }
@@ -31396,7 +31424,7 @@
                 if (!eRes.ok) { renderLoreV226(null); return; }
                 const eJson = await eRes.json();
                 const page = Object.values(eJson?.query?.pages || {})[0];
-                if (!page || !page.extract || /\bmay refer to\b/i.test(page.extract.slice(0, 260))) { renderLoreV226(null); return; }
+                if (!page || !page.extract || /\bmay refer to\b/i.test(page.extract.slice(0, 260)) || !matchesCharContextV231(page.title, page.extract)) { renderLoreV226(null); return; }
                 const parsed = parseExtractV226(page.extract);
                 const payload = {
                   title: page.title || chosenTitle,
