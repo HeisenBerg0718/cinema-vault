@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v236</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v237</div>
         </div>
       </button>
 
@@ -31226,7 +31226,7 @@
             }
             if (wLinkEl && data.url) wLinkEl.href = data.url;
             if (badgeEl) badgeEl.textContent = data.sourceLabel || (data.title ? `Source: ${data.sourceName || 'Wikipedia'} • ${data.title}` : 'Verified Source');
-            if (quickEl && data.intro && data.sourceName !== 'Movie/Show Plot' && data.sourceName !== 'TMDB' && /is a character in /i.test(quickEl.textContent || '')) {
+            if (quickEl && data.intro && data.sourceName !== 'Movie/Show Plot' && data.sourceName !== 'TMDB' && data.sourceName !== 'TVMaze' && data.sourceName !== 'Wikidata' && /is a character in /i.test(quickEl.textContent || '')) {
               const firstPara = data.intro.split(/\n+/).find(Boolean) || '';
               if (firstPara) quickEl.textContent = firstPara.length > 360 ? firstPara.slice(0, 360).trim() + '…' : firstPara;
             }
@@ -31589,18 +31589,21 @@
                   // 4b: Try TMDB overview from local media cache / API
                   try {
                     const med0 = mediaArr[0] || {};
-                    if (typeof tmdbFetch === 'function' && med0.id) {
+                    if (state.tmdbKey && med0.id) {
                       const tType = /tv|series|show/i.test(String(med0.type || '')) ? 'tv' : 'movie';
-                      const det = await tmdbFetch(`/${tType}/${med0.id}`);
-                      if (det && det.overview) {
-                        return {
-                          title: det.title || det.name || titleTarget,
-                          sourceName: 'TMDB',
-                          sourceLabel: `Source: TMDB • ${det.title || det.name || titleTarget} (Story)`,
-                          url: `https://www.themoviedb.org/${tType}/${med0.id}`,
-                          intro: det.overview,
-                          sections: []
-                        };
+                      const tRes = await fetchWithTimeoutV232(`https://api.themoviedb.org/3/${tType}/${med0.id}?api_key=${encodeURIComponent(state.tmdbKey)}`, 4500);
+                      if (tRes.ok) {
+                        const det = await tRes.json();
+                        if (det && det.overview) {
+                          return {
+                            title: det.title || det.name || titleTarget,
+                            sourceName: 'TMDB',
+                            sourceLabel: `Source: TMDB • ${det.title || det.name || titleTarget} (Story)`,
+                            url: `https://www.themoviedb.org/${tType}/${med0.id}`,
+                            intro: det.overview,
+                            sections: []
+                          };
+                        }
                       }
                     }
                   } catch (_) {}
@@ -31649,7 +31652,7 @@
                         if (crRes.ok) {
                           const credits = await crRes.json();
                           const shows = (credits || []).map(c => c?._embedded?.show).filter(Boolean);
-                          const targetShow = shows.find(s => frLow && String(s.name || '').toLowerCase().includes(frLow)) || shows[0];
+                          const targetShow = frLow ? shows.find(s => String(s.name || '').toLowerCase() === frLow || (frLow.length >= 4 && String(s.name || '').toLowerCase().includes(frLow))) : null;
                           if (targetShow && targetShow.summary) {
                             const cleanSum = String(targetShow.summary).replace(/<[^>]+>/g, '').trim();
                             if (cleanSum) {
@@ -31873,14 +31876,19 @@
         return out;
       }
 
-      async function loadCastCharactersForTitle(titleQuery) {
+      async function loadCastCharactersForTitle(titleQuery, forcedPick = null) {
         const rawT = (titleQuery || '').trim();
         if (!rawT) return;
-        const expanded = SHOW_SHORTCUTS[rawT.toLowerCase()] || rawT;
+        // Parse optional 4-digit release year (e.g. "wanted 2009", "radhe 2021")
+        const yrMatch = rawT.match(/^(.*?)\s+((?:19|20)\d{2})$/);
+        const targetYear = forcedPick?.year || (yrMatch ? yrMatch[2] : '');
+        const cleanRawTitle = forcedPick?.title || (yrMatch ? yrMatch[1].trim() : rawT);
+        const expanded = SHOW_SHORTCUTS[cleanRawTitle.toLowerCase()] || cleanRawTitle;
+
         const statusEl = document.getElementById('charResultStatus');
         const grid = document.getElementById('charResultsGrid');
         const inp = document.getElementById('charCastTitleInput');
-        if (inp) inp.value = rawT;
+        if (inp && !forcedPick) inp.value = rawT;
         if (charFilterMode === 'favorites') charFilterMode = 'all';
 
         if (!state.tmdbKey) {
@@ -31888,20 +31896,54 @@
           return;
         }
         const seq = ++charSearchSeq;
-        if (statusEl) statusEl.textContent = `Loading full TMDB cast for “${expanded}”...`;
+        if (statusEl) statusEl.textContent = `Loading full TMDB cast for “${expanded}${targetYear ? ' (' + targetYear + ')' : ''}”...`;
         if (grid) grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-cinema-gold animate-pulse">Loading every character &amp; actor portrait from “${escHtml(expanded)}”...</div>`;
 
         try {
-          const sRes = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(expanded)}`);
-          if (!sRes.ok) throw new Error('Search failed');
-          const sJson = await sRes.json();
-          const med = (sJson?.results || []).find(r => r.media_type === 'tv' || r.media_type === 'movie');
+          let candidates = [];
+          if (forcedPick && forcedPick.id) {
+            candidates = [forcedPick];
+          } else {
+            const reqs = [
+              fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(expanded)}`).then(r => r.ok ? r.json() : { results: [] }).catch(() => ({ results: [] }))
+            ];
+            if (targetYear) {
+              reqs.push(fetch(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(expanded)}&year=${encodeURIComponent(targetYear)}`).then(r => r.ok ? r.json() : { results: [] }).catch(() => ({ results: [] })));
+              reqs.push(fetch(`https://api.themoviedb.org/3/search/tv?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(expanded)}&first_air_date_year=${encodeURIComponent(targetYear)}`).then(r => r.ok ? r.json() : { results: [] }).catch(() => ({ results: [] })));
+            }
+            const [mJson, mvJson, tvJson] = await Promise.all(reqs);
+            const pool = [
+              ...((mvJson?.results || []).map(x => ({ ...x, media_type: 'movie' }))),
+              ...((tvJson?.results || []).map(x => ({ ...x, media_type: 'tv' }))),
+              ...((mJson?.results || []).filter(r => r.media_type === 'tv' || r.media_type === 'movie'))
+            ];
+            const seen = new Set();
+            const qLow = expanded.toLowerCase().trim();
+            candidates = pool.filter(r => {
+              const k = `${r.media_type}_${r.id}`;
+              if (!r.id || seen.has(k)) return false;
+              seen.add(k);
+              return true;
+            }).map(r => {
+              const t = r.title || r.name || '';
+              const yr = String(r.release_date || r.first_air_date || '').slice(0, 4);
+              const tLow = t.toLowerCase().trim();
+              let score = Number(r.popularity || 0);
+              if (tLow === qLow) score += 10000;
+              else if (tLow.startsWith(qLow)) score += 2500;
+              if (targetYear && yr === targetYear) score += 25000;
+              return { ...r, _title: t, _year: yr, _score: score };
+            }).sort((a, b) => b._score - a._score);
+          }
+
+          const med = candidates[0];
           if (!med) {
             if (seq !== charSearchSeq) return;
-            if (statusEl) statusEl.textContent = `Could not find “${expanded}” on TMDB.`;
+            if (statusEl) statusEl.textContent = `Could not find “${expanded}${targetYear ? ' (' + targetYear + ')' : ''}” on TMDB.`;
             renderCharacterCards([]);
             return;
           }
+
           const ep = med.media_type === 'tv'
             ? `https://api.themoviedb.org/3/tv/${med.id}/aggregate_credits?api_key=${encodeURIComponent(state.tmdbKey)}`
             : `https://api.themoviedb.org/3/movie/${med.id}/credits?api_key=${encodeURIComponent(state.tmdbKey)}`;
@@ -31910,26 +31952,54 @@
           const cJson = await cRes.json();
           if (seq !== charSearchSeq) return;
 
-          const showTitle = med.name || med.title || expanded;
+          const showTitle = med.name || med.title || med._title || expanded;
+          const showYr = med._year || String(med.release_date || med.first_air_date || '').slice(0, 4);
           const castList = (cJson?.cast || []).slice(0, 45).map(person => {
             const roleName = med.media_type === 'tv'
               ? ((person.roles || []).map(r => r.character).filter(Boolean)[0] || '')
               : (person.character || '');
-            if (!roleName || /^self/i.test(roleName.trim())) return null;
+            if (!roleName || /^self\b/i.test(roleName.trim())) return null;
             return {
               id: `tmdb_cast_${med.id}_${person.id}`,
               name: roleName.trim(),
               category: 'screen',
               franchise: showTitle,
               actor: person.name || '',
-              media: [{ title: showTitle, type: med.media_type === 'tv' ? 'series' : 'movie' }],
-              bio: `${roleName.trim()} is a character in ${showTitle}, portrayed by ${person.name || 'cast member'}.`,
+              media: [{ id: med.id, title: showTitle, type: med.media_type === 'tv' ? 'series' : 'movie' }],
+              bio: `${roleName.trim()} is a character in ${showTitle}${showYr ? ' (' + showYr + ')' : ''}, portrayed by ${person.name || 'cast member'}.`,
               image: person.profile_path ? `https://image.tmdb.org/t/p/w342${person.profile_path}` : (med.poster_path ? `https://image.tmdb.org/t/p/w342${med.poster_path}` : ''),
               wikiUrl: `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(roleName.trim() + ' ' + showTitle)}`
             };
           }).filter(Boolean);
 
-          if (statusEl) statusEl.textContent = `Showing ${castList.length} verified characters from “${showTitle}” (TMDB Cast)`;
+          // Render clickable alternate title/year switcher chips above the grid
+          const oldBar = document.getElementById('charCastMatchesBarV237');
+          if (oldBar) oldBar.remove();
+          const altPool = forcedPick ? (window._acLastCastCandsV237 || []) : candidates.slice(0, 6);
+          window._acLastCastCandsV237 = altPool;
+          if (altPool.length > 1 && grid && grid.parentElement) {
+            const bar = document.createElement('div');
+            bar.id = 'charCastMatchesBarV237';
+            bar.className = 'flex flex-wrap items-center gap-1.5 mb-3 text-[11px]';
+            const lbl = document.createElement('span');
+            lbl.className = 'text-zinc-400 font-bold uppercase tracking-wider mr-1';
+            lbl.textContent = 'Other matches:';
+            bar.appendChild(lbl);
+            altPool.forEach(opt => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              const isActive = opt.id === med.id && opt.media_type === med.media_type;
+              btn.className = isActive
+                ? 'px-2.5 py-1 rounded-full bg-cinema-gold text-black font-black border border-cinema-gold'
+                : 'px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 text-zinc-200 font-bold border border-white/15 transition';
+              btn.textContent = `${opt._title || opt.title || opt.name}${opt._year ? ' (' + opt._year + ')' : ''} • ${opt.media_type === 'tv' ? 'TV' : 'Film'}`;
+              btn.addEventListener('click', () => loadCastCharactersForTitle(rawT, opt));
+              bar.appendChild(btn);
+            });
+            grid.parentElement.insertBefore(bar, grid);
+          }
+
+          if (statusEl) statusEl.textContent = `Showing ${castList.length} verified characters from “${showTitle}${showYr ? ' (' + showYr + ')' : ''}” (TMDB Cast)`;
           renderCharacterCards(castList);
         } catch (e) {
           if (seq !== charSearchSeq) return;
