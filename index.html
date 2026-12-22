@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v240</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v242</div>
         </div>
       </button>
 
@@ -1646,6 +1646,47 @@
               <option value="anime">⛩️ Japanese / Anime</option>
               <option value="global">🌏 Korean &amp; Global</option>
             </select>
+            <select id="compareGenreFilterSelect" class="h-8 px-3 rounded-full bg-obsidian-950 border border-cinema-gold/40 text-xs font-bold text-white" title="Filter by Genre or Traditional Filter">
+              <option value="all">🎬 Genre / Filter: All</option>
+              <optgroup label="🎬 All Genres">
+                <option value="genre:action">💥 Action</option>
+                <option value="genre:action_adventure">🗺️ Action &amp; Adventure</option>
+                <option value="genre:adventure">🧭 Adventure</option>
+                <option value="genre:animation">🎨 Animation</option>
+                <option value="genre:comedy">😂 Comedy</option>
+                <option value="genre:crime">🕵️ Crime</option>
+                <option value="genre:documentary">🎞️ Documentary</option>
+                <option value="genre:drama">🎭 Drama</option>
+                <option value="genre:erotic">🔥 Erotic</option>
+                <option value="genre:family">🏠 Family</option>
+                <option value="genre:fantasy">🧙 Fantasy</option>
+                <option value="genre:history">🏛️ History</option>
+                <option value="genre:horror">👻 Horror</option>
+                <option value="genre:kids">✨ Kids</option>
+                <option value="genre:mystery">🧩 Mystery</option>
+                <option value="genre:reality">🎤 Reality</option>
+                <option value="genre:romance">❤️ Romance</option>
+                <option value="genre:scifi">🚀 Sci-Fi</option>
+                <option value="genre:sports">🏆 Sports</option>
+                <option value="genre:superhero">🦸 Superhero</option>
+                <option value="genre:thriller">🔪 Thriller</option>
+                <option value="genre:war">⚔️ War &amp; Politics</option>
+                <option value="genre:western">🤠 Western</option>
+              </optgroup>
+              <optgroup label="⚡ Traditional Filters">
+                <option value="filter:unwatched">⏳ Unwatched / Watchlist Only</option>
+                <option value="filter:watched">✅ Already Watched (Rewatch)</option>
+                <option value="filter:top_rated">⭐ Top Rated (8.5+)</option>
+                <option value="filter:masterpiece">👑 Hall of Fame (9.0+)</option>
+                <option value="filter:recent">🆕 Recent Releases (2020+)</option>
+                <option value="filter:classics">📽️ Classics (Before 2005)</option>
+                <option value="filter:bollywood">🇮🇳 Bollywood / Hindi</option>
+                <option value="filter:south">🔥 South Indian</option>
+                <option value="filter:hollywood">🇺🇸 Hollywood</option>
+                <option value="filter:korean">🇰🇷 Korean / K-Drama</option>
+                <option value="filter:japanese">🇯🇵 Japanese / Anime</option>
+              </optgroup>
+            </select>
             <button id="compareAutoFillBtn" type="button" class="h-8 px-3.5 rounded-full bg-obsidian-900 hover:bg-cinema-gold/15 border border-cinema-gold/40 text-cinema-gold text-xs font-extrabold transition">🎲 Pick 3</button>
             <button id="compareClearBtn" type="button" class="h-8 px-3 rounded-full bg-obsidian-900 hover:bg-white/10 border border-white/15 text-zinc-300 text-xs font-bold transition">Clear</button>
           </div>
@@ -1893,6 +1934,51 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div id="blendSelectedBadges" class="flex flex-wrap items-center gap-2 text-xs text-zinc-400">Select two titles to blend.</div>
             <button id="runBlendBtn" type="button" class="h-9 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition shadow-lg shadow-emerald-500/25">🔀 Blend These Two</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="blendGenreFilterSelect" class="text-[10px] font-bold uppercase tracking-wider text-emerald-300/90 shrink-0">Filter Blend:</label>
+            <select id="blendGenreFilterSelect" class="flex-1 min-w-[200px] h-9 px-3 rounded-full bg-obsidian-950 border border-emerald-400/35 text-xs font-bold text-white focus:border-emerald-400 outline-none">
+              <option value="all">All Genres &amp; Filters</option>
+              <optgroup label="🎬 All Genres">
+                <option value="genre:action">💥 Action</option>
+                <option value="genre:action_adventure">🗺️ Action &amp; Adventure</option>
+                <option value="genre:adventure">🧭 Adventure</option>
+                <option value="genre:animation">🎨 Animation</option>
+                <option value="genre:comedy">😂 Comedy</option>
+                <option value="genre:crime">🕵️ Crime</option>
+                <option value="genre:documentary">🎞️ Documentary</option>
+                <option value="genre:drama">🎭 Drama</option>
+                <option value="genre:erotic">🔥 Erotic</option>
+                <option value="genre:family">🏠 Family</option>
+                <option value="genre:fantasy">🧙 Fantasy</option>
+                <option value="genre:history">🏛️ History</option>
+                <option value="genre:horror">👻 Horror</option>
+                <option value="genre:kids">✨ Kids</option>
+                <option value="genre:mystery">🧩 Mystery</option>
+                <option value="genre:reality">🎤 Reality</option>
+                <option value="genre:romance">❤️ Romance</option>
+                <option value="genre:scifi">🚀 Sci-Fi</option>
+                <option value="genre:sports">🏆 Sports</option>
+                <option value="genre:superhero">🦸 Superhero</option>
+                <option value="genre:thriller">🔪 Thriller</option>
+                <option value="genre:war">⚔️ War &amp; Politics</option>
+                <option value="genre:western">🤠 Western</option>
+              </optgroup>
+              <optgroup label="⚡ Traditional Filters">
+                <option value="filter:unwatched">⏳ Unwatched / Watchlist Only</option>
+                <option value="filter:watched">✅ Already Watched (Rewatch)</option>
+                <option value="filter:top_rated">⭐ Top Rated (8.5+)</option>
+                <option value="filter:masterpiece">👑 Hall of Fame (9.0+)</option>
+                <option value="filter:recent">🆕 Recent Releases (2020+)</option>
+                <option value="filter:classics">📽️ Classics (Before 2005)</option>
+                <option value="filter:bollywood">🇮🇳 Bollywood / Hindi</option>
+                <option value="filter:south">🔥 South Indian</option>
+                <option value="filter:hollywood">🇺🇸 Hollywood</option>
+                <option value="filter:korean">🇰🇷 Korean / K-Drama</option>
+                <option value="filter:japanese">🇯🇵 Japanese / Anime</option>
+              </optgroup>
+            </select>
           </div>
 
           <div id="blendAnimStage" class="hidden flex-wrap rounded-2xl p-4 bg-gradient-to-r from-emerald-950/50 via-obsidian-950 to-amber-950/40 border border-emerald-400/30 items-center justify-center gap-3 sm:gap-7 overflow-hidden"></div>
@@ -34626,7 +34712,7 @@
         if (compareList.length >= 2) runWatchCompareVerdict();
       });
 
-      ['compareTypeSelect', 'compareScopeSelect', 'compareMoodFilterSelect', 'compareIndustrySelect'].forEach(selId => {
+      ['compareTypeSelect', 'compareScopeSelect', 'compareMoodFilterSelect', 'compareIndustrySelect', 'compareGenreFilterSelect'].forEach(selId => {
         document.getElementById(selId)?.addEventListener('change', () => {
           if (selId === 'compareMoodFilterSelect') {
             const mf = document.getElementById('compareMoodFilterSelect')?.value;
@@ -34715,6 +34801,17 @@
         }
 
         let pool = Array.from(map.values());
+        const gfCmp = document.getElementById('compareGenreFilterSelect')?.value || 'all';
+        if (gfCmp !== 'all' && typeof applyGenreOrTraditionalFilterV241 === 'function') {
+          const allowCurated = (typeF === 'all' || typeF === 'movie') && scopeF !== 'watched' && scopeF !== 'watchlist';
+          let gfPool = applyGenreOrTraditionalFilterV241(pool, gfCmp, allowCurated);
+          if (gfCmp.startsWith('genre:') && allowCurated && gfPool.length < 3) {
+            const extra = applyGenreOrTraditionalFilterV241([], gfCmp, true);
+            const seen = new Set(gfPool.map(x => (x.title || '').toLowerCase()));
+            extra.forEach(x => { if (!seen.has((x.title || '').toLowerCase())) { seen.add((x.title || '').toLowerCase()); gfPool.push(x); } });
+          }
+          if (gfPool.length >= 2) pool = gfPool;
+        }
         if (pool.length < 2) {
           showToast('Need at least 2 matching titles for that filter! ⚖️');
           return;
@@ -45831,6 +45928,84 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         box.innerHTML = `${tag(blendSlotA, 'A')} ${tag(blendSlotB, 'B')}`;
       }
 
+      function applyGenreOrTraditionalFilterV241(basePool, gfVal, allowCuratedMovies) {
+        if (!gfVal || gfVal === 'all') return basePool;
+        const genreSpec = {
+          action: { re: /\baction\b/i, tg: '28', name: 'Action' },
+          action_adventure: { re: /action|adventure/i, tg: '12', name: 'Action & Adventure' },
+          adventure: { re: /adventure/i, tg: '12', name: 'Adventure' },
+          animation: { re: /animation|anime|cartoon/i, tg: '16', name: 'Animation' },
+          comedy: { re: /comedy/i, tg: '35', name: 'Comedy' },
+          crime: { re: /crime|gangster|noir|heist/i, tg: '80', name: 'Crime' },
+          documentary: { re: /doc|nat geo|discovery|biography/i, tg: '99', name: 'Documentary' },
+          drama: { re: /drama/i, tg: '18', name: 'Drama' },
+          erotic: { re: /erotic|sensual|adult/i, tg: 'erotic', name: 'Erotic' },
+          family: { re: /family/i, tg: '10751', name: 'Family' },
+          fantasy: { re: /fantasy|magic|myth/i, tg: '14', name: 'Fantasy' },
+          history: { re: /history|historical|period|epic/i, tg: '10752|36', name: 'History' },
+          horror: { re: /horror|ghost|supernatural|slasher/i, tg: '27', name: 'Horror' },
+          kids: { re: /kids|family|cartoon|animation/i, tg: '10762', name: 'Kids' },
+          mystery: { re: /mystery|detective|whodunit/i, tg: '9648', name: 'Mystery' },
+          reality: { re: /reality|show|doc/i, tg: '10764', name: 'Reality' },
+          romance: { re: /romance|romantic|love/i, tg: '10749', name: 'Romance' },
+          scifi: { re: /sci-fi|science fiction|space|cyberpunk|time travel/i, tg: '878', name: 'Sci-Fi' },
+          sports: { re: /sport|boxing|cricket|football|soccer|basketball|racing|olympic|wrestling|baseball|hockey|tennis/i, tg: 'sports', name: 'Sports' },
+          superhero: { re: /superhero|marvel|dc|comic|batman|spider-man|avengers/i, tg: 'superhero', name: 'Superhero' },
+          thriller: { re: /thriller|suspense|psych/i, tg: '53', name: 'Thriller' },
+          war: { re: /war|politic|military|soldier/i, tg: '10752|36', name: 'War & Politics' },
+          western: { re: /western|cowboy/i, tg: '37', name: 'Western' }
+        };
+        const vaultMap = new Map();
+        (state.vault || []).forEach(v => {
+          const k = (v.title || '').trim().toLowerCase();
+          if (k) vaultMap.set(k, v);
+        });
+
+        if (gfVal.startsWith('genre:')) {
+          const gKey = gfVal.slice(6);
+          const spec = genreSpec[gKey];
+          if (!spec) return basePool;
+          const out = basePool.filter(it =>
+            (it.genres || []).some(g => spec.re.test(g)) ||
+            (it.synopsis && spec.re.test(it.synopsis))
+          );
+          if (allowCuratedMovies && spec.tg) {
+            const seen = new Set(out.map(x => (x.title || '').trim().toLowerCase()));
+            const sources = [];
+            if (typeof TG_CURATED_MOVIES !== 'undefined' && Array.isArray(TG_CURATED_MOVIES[spec.tg])) sources.push(...TG_CURATED_MOVIES[spec.tg]);
+            if (typeof TG_CURATED_MOVIES_IN !== 'undefined' && Array.isArray(TG_CURATED_MOVIES_IN[spec.tg])) sources.push(...TG_CURATED_MOVIES_IN[spec.tg]);
+            sources.forEach(entry => {
+              const t = Array.isArray(entry) ? entry[0] : (entry && entry.title);
+              const y = Array.isArray(entry) ? entry[1] : (entry && entry.year);
+              const k = (t || '').trim().toLowerCase();
+              if (!t || seen.has(k)) return;
+              seen.add(k);
+              out.push({ title: t, type: 'movie', galaxyCat: 'movie', year: y || '', rating: 8.2, genres: [spec.name], synopsis: `Top-ranked ${spec.name} pick from your curated vault.` });
+            });
+          }
+          return out;
+        }
+        if (gfVal.startsWith('filter:')) {
+          const fKey = gfVal.slice(7);
+          if (fKey === 'watched') {
+            return (state.vault || []).filter(v => v.status === 'watched').map(v => ({
+              id: v.id, title: v.title, type: v.type || 'movie', galaxyCat: v.type || 'movie',
+              year: v.year || '', rating: v.rating || 8.5, genres: v.genres || ['Cinema'],
+              synopsis: v.synopsis || '', poster: v.poster || ''
+            }));
+          }
+          if (fKey === 'unwatched') return basePool.filter(it => { const v = vaultMap.get((it.title || '').trim().toLowerCase()); return !v || v.status !== 'watched'; });
+          if (fKey === 'top_rated') return basePool.filter(it => parseFloat(it.rating || 0) >= 8.5);
+          if (fKey === 'masterpiece') return basePool.filter(it => parseFloat(it.rating || 0) >= 9.0);
+          if (fKey === 'recent') return basePool.filter(it => parseInt(it.year || 0, 10) >= 2020);
+          if (fKey === 'classics') return basePool.filter(it => { const yr = parseInt(it.year || 0, 10); return yr > 0 && yr < 2005; });
+          if (['bollywood', 'south', 'hollywood', 'korean', 'japanese'].includes(fKey)) {
+            return basePool.filter(it => { try { return inferGalaxyIndustry(it) === fKey; } catch { return false; } });
+          }
+        }
+        return basePool;
+      }
+
       function runTwoMovieBlend() {
         const grid = document.getElementById('blendResultsGrid');
         if (!grid) return;
@@ -45841,10 +46016,15 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         const genresA = new Set((blendSlotA.genres || []).map(g => g.toLowerCase()));
         const genresB = new Set((blendSlotB.genres || []).map(g => g.toLowerCase()));
         const exclude = new Set([blendSlotA.title.toLowerCase(), blendSlotB.title.toLowerCase()]);
+        const gfVal = document.getElementById('blendGenreFilterSelect')?.value || 'all';
 
         const neitherAnime = blendSlotA.type !== 'anime' && blendSlotB.type !== 'anime';
-        const results = getUnifiedDiscoveryPool()
-          .filter(it => !exclude.has(it.title.toLowerCase()))
+        let rawPool = getUnifiedDiscoveryPool().filter(it => !exclude.has(it.title.toLowerCase()));
+        if (gfVal !== 'all') {
+          const filtered = applyGenreOrTraditionalFilterV241(rawPool, gfVal, true).filter(it => !exclude.has((it.title || '').toLowerCase()));
+          if (filtered.length) rawPool = filtered;
+        }
+        const results = rawPool
           .map(it => {
             const gSet = (it.genres || []).map(g => g.toLowerCase());
             const hitA = gSet.filter(g => genresA.has(g));
@@ -46275,6 +46455,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
       });
 
       document.getElementById('runBlendBtn')?.addEventListener('click', runTwoMovieBlend);
+      document.getElementById('blendGenreFilterSelect')?.addEventListener('change', () => { if (blendSlotA && blendSlotB) runTwoMovieBlend(); });
+      document.getElementById('mmGenreFilterSelect')?.addEventListener('change', () => { runMoodMatcherPick(); });
       document.getElementById('blendAnimStage')?.addEventListener('click', e => {
         const b = e.target.closest('[data-blend-open]');
         if (!b) return;
