@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v231</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v232</div>
         </div>
       </button>
 
@@ -31187,10 +31187,10 @@
             <div class="pt-3 border-t border-white/10 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-cinema-gold">📜 Full Character Story (Start to Ending)</div>
-                <span id="charLoreSourceBadgeV226" class="text-[10px] font-bold text-zinc-500">Wikipedia Live</span>
+                <span id="charLoreSourceBadgeV226" class="text-[10px] font-bold text-zinc-500">Multi-Source Live</span>
               </div>
               <div id="charFullLoreBoxV226" class="rounded-2xl bg-obsidian-950/75 border border-white/10 p-4 space-y-3 text-xs sm:text-[13px] text-zinc-300 leading-relaxed">
-                <div class="text-cinema-gold/90 animate-pulse text-xs font-bold">Fetching complete origin, story arc &amp; ending from Wikipedia…</div>
+                <div class="text-cinema-gold/90 animate-pulse text-xs font-bold">Fetching complete story arc from Fan Wikis, MyAnimeList &amp; Movie/Show DB…</div>
               </div>
             </div>
             ${mediaArr.length ? `
@@ -31217,12 +31217,12 @@
             const quickEl = document.getElementById('charQuickBioV226');
             if (!loreEl) return;
             if (!data || (!data.intro && !(data.sections || []).length)) {
-              loreEl.innerHTML = `<div class="text-zinc-400 text-xs">No full Wikipedia character page found yet for <strong class="text-white">${escHtml(rawName)}</strong>. Tap <strong class="text-cinema-gold">Full Lore / Wiki ↗</strong> above to search directly.</div>`;
+              loreEl.innerHTML = `<div class="text-zinc-400 text-xs">No full character story found yet for <strong class="text-white">${escHtml(rawName)}</strong>. Tap <strong class="text-cinema-gold">Full Lore / Wiki ↗</strong> above to search directly.</div>`;
               if (badgeEl) badgeEl.textContent = 'Not found';
               return;
             }
             if (wLinkEl && data.url) wLinkEl.href = data.url;
-            if (badgeEl) badgeEl.textContent = data.title ? `Source: Wikipedia • ${data.title}` : 'Wikipedia';
+            if (badgeEl) badgeEl.textContent = data.sourceLabel || (data.title ? `Source: ${data.sourceName || 'Wikipedia'} • ${data.title}` : 'Verified Source');
             if (quickEl && data.intro && /is a character in /i.test(quickEl.textContent || '')) {
               const firstPara = data.intro.split(/\n+/).find(Boolean) || '';
               if (firstPara) quickEl.textContent = firstPara.length > 360 ? firstPara.slice(0, 360).trim() + '…' : firstPara;
@@ -31251,189 +31251,321 @@
           } else {
             (async () => {
               try {
-                const nameParts = rawName.split(/\s*\/\s*|\s*\(|\)/).map(s => s.trim()).filter(s => s.length >= 2);
+                const fetchWithTimeoutV232 = async (url, ms = 5500) => {
+                  const ctrl = new AbortController();
+                  const tid = setTimeout(() => ctrl.abort(), ms);
+                  try {
+                    const res = await fetch(url, { signal: ctrl.signal });
+                    return res;
+                  } finally {
+                    clearTimeout(tid);
+                  }
+                };
+
+                const nameParts = rawName.split(/\s*\/\s*|\s*\(|\)/).map(s => s.trim()).filter(Boolean);
                 const candidates = [...new Set([
                   charObj.wikiTitle || '',
+                  rawName,
                   nameParts[0] || rawName,
-                  nameParts[1] || '',
-                  rawName
+                  nameParts[1] || ''
                 ].filter(Boolean))];
+                const firstShortTok = (nameParts[0] || rawName).trim();
 
-                const skipHead = /^(references|external links|see also|notes|further reading|sources|bibliography|citations|gallery|footnotes|awards and nominations)$/i;
+                const skipHead = /^(references|external links|see also|notes|further reading|sources|bibliography|citations|gallery|footnotes|awards and nominations|navigation|site navigation)$/i;
                 const parseExtractV226 = (rawTxt) => {
                   const txt = String(rawTxt || '').trim();
                   if (!txt) return { intro: '', sections: [] };
-                  const lines = txt.split(/\n/);
-                  let introLines = [];
+                  const rawSections = txt.split(/\n(?=={2,3}\s*[^=\n]+\s*={2,3}\s*(?:\n|$))/);
+                  let intro = '';
                   const sections = [];
-                  let cur = null;
-                  for (const ln of lines) {
-                    const m = ln.match(/^(=+)\s*(.+?)\s*\1\s*$/);
-                    if (m) {
-                      const heading = m[2].trim();
-                      if (skipHead.test(heading)) { cur = { skip: true }; continue; }
-                      if (m[1].length <= 3) {
-                        cur = { heading, lines: [], skip: false };
-                        sections.push(cur);
-                      } else if (cur && !cur.skip) {
-                        cur.lines.push(`• ${heading}`);
-                      }
-                      continue;
+                  rawSections.forEach((chunk, idx) => {
+                    const c = chunk.trim();
+                    if (!c) return;
+                    const hm = c.match(/^={2,3}\s*([^=\n]+?)\s*={2,3}\s*\n?([\s\S]*)$/);
+                    if (hm && idx > 0) {
+                      const heading = hm[1].trim();
+                      const body = hm[2].trim();
+                      if (!body || skipHead.test(heading)) return;
+                      sections.push({ heading, body: body.slice(0, 6500) });
+                    } else if (idx === 0) {
+                      intro = c.slice(0, 3500);
                     }
-                    if (!cur) {
-                      if (ln.trim()) introLines.push(ln.trim());
-                    } else if (!cur.skip && ln.trim()) {
-                      cur.lines.push(ln.trim());
-                    }
+                  });
+                  if (!intro && sections.length) intro = sections.shift().body;
+                  return { intro, sections: sections.slice(0, 12) };
+                };
+
+                const cleanFranchiseV232 = /^movies\s*\/\s*tv/i.test(franchise) || /^comics?$/i.test(franchise) || /^character$/i.test(franchise) ? '' : franchise;
+                const frLow = cleanFranchiseV232.toLowerCase();
+                const isAnimeHint = /anime|manga|cartoon/i.test(String(charObj.category || charObj.kind || '')) || /death note|attack on titan|naruto|one piece|dragon ball|bleach|jujutsu|demon slayer|doraemon|pokemon|hunter x hunter|fullmetal|tokyo ghoul|my hero|chainsaw|vinland|berserk|code geass|steins/i.test(frLow);
+
+                // STEP 1: Fan Wikis (Fandom MediaWiki API — zero key, CORS origin=*)
+                const FANDOM_SLUGS_V232 = {
+                  'death note': 'deathnote',
+                  'the boys': 'theboys',
+                  'breaking bad': 'breakingbad',
+                  'better call saul': 'breakingbad',
+                  'game of thrones': 'gameofthrones',
+                  'house of the dragon': 'gameofthrones',
+                  'a song of ice and fire': 'awoiaf',
+                  'marvel': 'marvel',
+                  'mcu': 'marvelcinematicuniverse',
+                  'marvel cinematic universe': 'marvelcinematicuniverse',
+                  'black panther': 'marvelcinematicuniverse',
+                  'avengers': 'marvelcinematicuniverse',
+                  'dc': 'dc',
+                  'batman': 'batman',
+                  'the dark knight': 'batman',
+                  'attack on titan': 'attackontitan',
+                  'shingeki no kyojin': 'attackontitan',
+                  'naruto': 'naruto',
+                  'one piece': 'onepiece',
+                  'dragon ball': 'dragonball',
+                  'doraemon': 'doraemon',
+                  'harry potter': 'harrypotter',
+                  'star wars': 'starwars',
+                  'stranger things': 'strangerthings',
+                  'peaky blinders': 'peaky-blinders',
+                  'dexter': 'dexter',
+                  'fight club': 'fightclub',
+                  'prison break': 'prisonbreak',
+                  'k.g.f': 'kgf',
+                  'kgf': 'kgf',
+                  'k.g.f: chapter 1': 'kgf',
+                  'k.g.f: chapter 2': 'kgf',
+                  'mirzapur': 'mirzapur',
+                  'money heist': 'money-heist',
+                  'jujutsu kaisen': 'jujutsu-kaisen',
+                  'demon slayer': 'kimetsu-no-yaiba',
+                  'bleach': 'bleach',
+                  'tokyo revengers': 'tokyorevengers',
+                  'solo leveling': 'solo-leveling'
+                };
+                const getFandomSlug = (fr) => {
+                  const k = String(fr || '').toLowerCase().trim();
+                  if (!k) return '';
+                  if (FANDOM_SLUGS_V232[k]) return FANDOM_SLUGS_V232[k];
+                  for (const key in FANDOM_SLUGS_V232) {
+                    if (k.includes(key)) return FANDOM_SLUGS_V232[key];
                   }
-                  const intro = introLines.join('\n\n').trim();
-                  const cleanedSections = sections
-                    .filter(s => !s.skip && s.lines.length)
-                    .map(s => ({ heading: s.heading, body: s.lines.join('\n\n').trim() }))
-                    .filter(s => s.body.length >= 40)
-                    .slice(0, 12);
-                  return { intro, sections: cleanedSections };
+                  const stripped = k.split(/[:–-]/)[0].replace(/[^a-z0-9]/g, '');
+                  return stripped.length >= 3 && stripped.length <= 26 ? stripped : '';
                 };
 
-                // Ignore generic category labels like "Movies / TV / Comics"
-                const rawFrLow = franchise.toLowerCase().trim();
-                const isGenericFr = !rawFrLow || /\/|^(movies|tv|comics|anime|cartoon|series|film|screen|various|cinema|character)$/i.test(rawFrLow);
-                const realFranchise = !isGenericFr
-                  ? franchise
-                  : ((mediaArr[0]?.title || '').trim());
-                const frLow = realFranchise.toLowerCase().split(':')[0].trim();
-
-                const badTitleRe = /^list of |\((franchise|tv series|film|movie|video game|disambiguation|soundtrack|album|season|miniseries|media franchise|comics series)\)$/i;
-                const nameTokens = [...new Set(
-                  nameParts.join(' ').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/)
-                    .filter(w => w.length >= 3 && !/^(the|and|for|with|from|jr|sr|ii|iii|mr|mrs|ms|dr)$/.test(w))
-                )];
-                const isValidCharTitleV227 = (title) => {
-                  const t = String(title || '').trim();
-                  if (!t) return false;
-                  const tLow = t.toLowerCase();
-                  if (badTitleRe.test(t)) return false;
-                  if (frLow && tLow === frLow) return false;
-                  if (tLow.includes('disambiguation')) return false;
-                  const tClean = tLow.replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-                  // Require at least one exact character alias or distinctive name token (e.g. "fring", "butcher", "storm", "invisible")
-                  if (candidates.some(c => tClean === c.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').trim())) return true;
-                  const lastTok = nameParts[0] ? nameParts[0].toLowerCase().replace(/[^a-z0-9\s]/g, ' ').trim().split(/\s+/).pop() : '';
-                  if (lastTok && lastTok.length >= 3 && tClean.includes(lastTok)) return true;
-                  return nameTokens.filter(tk => tk.length >= 4 && tClean.includes(tk)).length >= 1;
-                };
-
-                let chosenTitle = '';
-                const cleanActLow = String(charObj.actor || '').replace(/\.[\s\S]*$/, '').replace(/[,;:!?]+$/, '').trim().toLowerCase();
-                const frTokensV231 = frLow.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 2 && !/^(the|of|and|chapter|part|season|vol|volume|movie|series|film)$/.test(w));
-                const frCompactV231 = frLow.replace(/[^a-z0-9]/g, '');
-                const matchesCharContextV231 = (title, extract) => {
-                  const full = `${title || ''} ${extract || ''}`.toLowerCase();
-                  const fullCompact = full.replace(/[^a-z0-9]/g, '');
-                  // Reject pure film/TV/sports/album/book pages (e.g. 1976 "Rocky" sports drama film!)
-                  const intro320 = String(extract || '').slice(0, 320);
-                  if (/\bis an? (?:upcoming |\d{4} )?(?:american|indian|british|japanese|canadian|australian|south korean|french|german|hindi|tamil|telugu|malayalam|kannada|marathi|bengali|superhero|action|drama|comedy|horror|thriller|sports|animated|science fiction|fantasy|romantic)?[\w\s-]{0,40}(?:film|movie|television series|tv series|sitcom|miniseries|video game|novel|album|song|franchise)\b/i.test(intro320)
-                    && !/\bis (?:a|an|the) (?:fictional )?(?:superhero|supervillain|antihero|anti-hero|character|protagonist|antagonist)\b/i.test(intro320)) {
-                    return false;
+                const tryFandomLoreV232 = async () => {
+                  const slug = getFandomSlug(cleanFranchiseV232);
+                  if (!slug) return null;
+                  const baseApi = `https://${slug}.fandom.com/api.php`;
+                  const qList = [...new Set([nameParts[0] || rawName, nameParts[1] || '', rawName].filter(Boolean))];
+                  for (const q of qList.slice(0, 2)) {
+                    try {
+                      const sRes = await fetchWithTimeoutV232(`${baseApi}?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=5&format=json&origin=*`, 4500);
+                      if (!sRes.ok) continue;
+                      const sJson = await sRes.json();
+                      const hits = (sJson?.query?.search || []).filter(h => {
+                        const tl = String(h.title || '').toLowerCase();
+                        return tl && !/gallery|episode|chapter|quotes|category:|list of|disambiguation|minor characters|season \d+/i.test(tl);
+                      });
+                      const qLow = q.toLowerCase();
+                      const picked = hits.find(h => String(h.title).toLowerCase() === qLow)
+                        || hits.find(h => String(h.title).toLowerCase().includes(qLow) || qLow.includes(String(h.title).toLowerCase()))
+                        || (hits[0] && String(hits[0].title).length <= 40 ? hits[0] : null);
+                      if (!picked) continue;
+                      const pRes = await fetchWithTimeoutV232(`${baseApi}?action=query&titles=${encodeURIComponent(picked.title)}&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&origin=*`, 5000);
+                      if (!pRes.ok) continue;
+                      const pJson = await pRes.json();
+                      const pg = Object.values(pJson?.query?.pages || {})[0];
+                      if (!pg || pg.missing !== undefined || !pg.extract || pg.extract.length < 180) continue;
+                      const parsed = parseExtractV226(pg.extract);
+                      if (!parsed.intro && !parsed.sections.length) continue;
+                      return {
+                        title: pg.title || picked.title,
+                        sourceName: `${cleanFranchiseV232} Fan Wiki`,
+                        sourceLabel: `Source: ${cleanFranchiseV232.split(':')[0].trim()} Fan Wiki • ${pg.title || picked.title}`,
+                        url: pg.fullurl || `https://${slug}.fandom.com/wiki/${encodeURIComponent(String(pg.title || picked.title).replace(/ /g, '_'))}`,
+                        intro: parsed.intro,
+                        sections: parsed.sections
+                      };
+                    } catch (_) {}
                   }
-                  // If we know the franchise/movie OR actor (like K.G.F / Yash), require the page text to actually mention one of them!
-                  if (cleanActLow.length >= 3 || frTokensV231.length > 0) {
-                    const actOk = cleanActLow.length >= 3 && full.includes(cleanActLow);
-                    const frOk = (frCompactV231.length >= 3 && fullCompact.includes(frCompactV231))
-                      || (frTokensV231.length > 0 && frTokensV231.every(tk => tk.length >= 3 ? full.includes(tk) : new RegExp('\\b' + tk + '\\b').test(full)));
-                    const secondAlias = nameParts[1] ? nameParts[1].toLowerCase().trim() : '';
-                    const aliasOk = secondAlias.length >= 5 && full.includes(secondAlias);
-                    if (!actOk && !frOk && !aliasOk) return false;
+                  return null;
+                };
+
+                // STEP 2: MyAnimeList (Jikan API v4 — zero key, CORS enabled)
+                const tryJikanLoreV232 = async () => {
+                  const q = (nameParts[0] || rawName).replace(/\(.*?\)/g, '').trim();
+                  if (!q) return null;
+                  try {
+                    const res = await fetchWithTimeoutV232(`https://api.jikan.moe/v4/characters?q=${encodeURIComponent(q)}&limit=6`, 5000);
+                    if (!res.ok) return null;
+                    const json = await res.json();
+                    const list = Array.isArray(json?.data) ? json.data : [];
+                    const qLow = q.toLowerCase();
+                    const picked = list.find(c => String(c.name || '').toLowerCase() === qLow || String(c.name || '').toLowerCase().includes(qLow))
+                      || list.find(c => (c.nicknames || []).some(n => String(n).toLowerCase() === qLow))
+                      || list[0];
+                    if (!picked || !picked.about || picked.about.trim().length < 60) return null;
+                    const cleanedAbout = String(picked.about).replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+                    const paras = cleanedAbout.split(/\n{2,}/).filter(Boolean);
+                    const intro = paras[0] || cleanedAbout.slice(0, 900);
+                    const rest = paras.slice(1).join('\n\n');
+                    return {
+                      title: picked.name || q,
+                      sourceName: 'MyAnimeList',
+                      sourceLabel: `Source: MyAnimeList • ${picked.name || q}`,
+                      url: picked.url || `https://myanimelist.net/character.php?q=${encodeURIComponent(q)}`,
+                      intro,
+                      sections: rest ? [{ heading: 'Character Profile & Story', body: rest.slice(0, 6000) }] : []
+                    };
+                  } catch (_) {
+                    return null;
                   }
-                  return true;
                 };
 
-                const tryDirectTitle = async (t) => {
-                  if (!t) return null;
-                  const u = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(t)}&prop=info|pageprops|extracts&ppprop=disambiguation&exintro=1&explaintext=1&exchars=900&redirects=1&format=json&origin=*`;
-                  const r = await fetch(u);
-                  if (!r.ok) return null;
-                  const j = await r.json();
-                  const p = Object.values(j?.query?.pages || {})[0];
-                  if (!p || p.missing !== undefined || !p.title) return null;
-                  if (p.pageprops && p.pageprops.disambiguation !== undefined) return null;
-                  if (/\bmay refer to\b/i.test(p.extract || '')) return null;
-                  if (!isValidCharTitleV227(p.title)) return null;
-                  if (!matchesCharContextV231(p.title, p.extract)) return null;
-                  return p.title;
-                };
-
-                // Pass 1: Direct exact title lookups — check "(character)" and specific multi-word alias BEFORE bare single words like "Rocky"!
-                const orderedCands = [...new Set([
-                  ...candidates.filter(c => /\s/.test(c)).map(c => c.includes('(') ? c : `${c} (character)`),
-                  ...candidates.map(c => c.includes('(') ? c : `${c} (character)`),
-                  ...candidates.filter(c => /\s/.test(c)),
-                  ...candidates
-                ])];
-                for (const cand of orderedCands) {
-                  const direct = await tryDirectTitle(cand);
-                  if (direct) { chosenTitle = direct; break; }
-                }
-
-                // Pass 2: Strict scored search (NO blind hits[0] fallback!)
-                if (!chosenTitle) {
-                  const trySearch = async (q) => {
-                    const u = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=8&format=json&origin=*`;
-                    const r = await fetch(u);
-                    if (!r.ok) return null;
-                    const j = await r.json();
-                    const hits = j?.query?.search || [];
-                    const scored = hits
-                      .filter(h => isValidCharTitleV227(h.title))
-                      .map(h => {
-                        const tLow = String(h.title || '').toLowerCase();
-                        const snLow = String(h.snippet || '').toLowerCase();
-                        let sc = 0;
-                        if (candidates.some(c => tLow === c.toLowerCase())) sc += 120;
-                        else if (candidates.some(c => tLow.includes(c.toLowerCase()))) sc += 75;
-                        const lastTok = nameParts[0] ? nameParts[0].toLowerCase().trim().split(/\s+/).pop() : '';
-                        if (lastTok && lastTok.length >= 3 && tLow.includes(lastTok)) sc += 55;
-                        if (frLow && (snLow.includes(frLow) || tLow.includes(frLow))) sc += 30;
-                        if (/\(character\)|\(comics\)|\(marvel\)|\(dc\)|fictional character/i.test(tLow + ' ' + snLow)) sc += 25;
-                        return { title: h.title, sc };
-                      })
-                      .sort((a, b) => b.sc - a.sc);
-                    return scored[0]?.sc >= 50 ? scored[0].title : null;
+                // STEP 3: Exact Wikipedia Character Match (fixes L (Death Note)!)
+                const tryWikipediaCharV232 = async () => {
+                  const nameTokens = [...new Set(candidates.join(' ').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 3))];
+                  const isValidCharTitleV232 = (t) => {
+                    const tLow = String(t || '').toLowerCase().trim();
+                    if (!tLow) return false;
+                    if (tLow.startsWith('list of ')) return false;
+                    if (/\((?:tv series|television series|film|movie|franchise|novel|miniseries|video game|album|song|band|disambiguation)\)/i.test(tLow)) return false;
+                    if (tLow.includes('disambiguation')) return false;
+                    // Exact raw match WITH parentheses (fixes "L (Death Note)"!)
+                    if (candidates.some(c => tLow === c.toLowerCase().trim())) return true;
+                    // Match short/mononym character + franchise in parentheses (e.g., "L (Death Note)")
+                    if (frLow && tLow.includes(`(${frLow})`) && (tLow.startsWith(firstShortTok.toLowerCase() + ' ') || tLow.startsWith(firstShortTok.toLowerCase() + '('))) return true;
+                    if (frLow && tLow === frLow) return false;
+                    const tClean = tLow.replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+                    if (candidates.some(c => tClean === c.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9\s]/g, ' ').trim())) return true;
+                    const lastTok = nameParts[0] ? nameParts[0].toLowerCase().replace(/[^a-z0-9\s]/g, ' ').trim().split(/\s+/).pop() : '';
+                    if (lastTok && lastTok.length >= 3 && tClean.includes(lastTok)) return true;
+                    return nameTokens.filter(tk => tk.length >= 4 && tClean.includes(tk)).length >= 1;
                   };
 
-                  const queries = [
-                    nameParts[0] && realFranchise ? `${nameParts[0]} ${realFranchise}` : '',
-                    nameParts[1] && realFranchise ? `${nameParts[1]} ${realFranchise}` : '',
-                    nameParts[0] || '',
-                    nameParts[1] || ''
-                  ].filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+                  const cleanActLow = String(charObj.actor || '').replace(/\.[\s\S]*$/, '').replace(/[,;:!?]+$/, '').trim().toLowerCase();
+                  const frTokens = frLow.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 2 && !/^(the|of|and|chapter|part|season|vol|volume|movie|series|film)$/.test(w));
+                  const frCompact = frLow.replace(/[^a-z0-9]/g, '');
+                  const matchesContext = (title, extract) => {
+                    const full = `${title || ''} ${extract || ''}`.toLowerCase();
+                    const fullCompact = full.replace(/[^a-z0-9]/g, '');
+                    const intro320 = String(extract || '').slice(0, 320);
+                    if (/\bis an? (?:upcoming |\d{4} )?(?:american|indian|british|japanese|canadian|australian|south korean|french|german|hindi|tamil|telugu|malayalam|kannada|marathi|bengali|superhero|action|drama|comedy|horror|thriller|sports|animated|science fiction|fantasy|romantic)?[\w\s-]{0,40}(?:film|movie|television series|tv series|sitcom|miniseries|video game|novel|album|song|franchise)\b/i.test(intro320)
+                      && !/\bis (?:a|an|the) (?:fictional )?(?:superhero|supervillain|antihero|anti-hero|character|protagonist|antagonist)\b/i.test(intro320)) {
+                      return false;
+                    }
+                    if (cleanActLow.length >= 3 || frTokens.length > 0) {
+                      const actOk = cleanActLow.length >= 3 && full.includes(cleanActLow);
+                      const frOk = (frCompact.length >= 3 && fullCompact.includes(frCompact))
+                        || (frTokens.length > 0 && frTokens.every(tk => tk.length >= 3 ? full.includes(tk) : new RegExp('\\b' + tk + '\\b').test(full)));
+                      const secondAlias = nameParts[1] ? nameParts[1].toLowerCase().trim() : '';
+                      const aliasOk = secondAlias.length >= 5 && full.includes(secondAlias);
+                      if (!actOk && !frOk && !aliasOk) return false;
+                    }
+                    return true;
+                  };
 
-                  for (const q of queries) {
-                    const found = await trySearch(q);
-                    if (found) { chosenTitle = found; break; }
+                  const orderedCands = [...new Set([
+                    cleanFranchiseV232 ? `${firstShortTok} (${cleanFranchiseV232})` : '',
+                    rawName.includes('(') ? rawName : '',
+                    ...candidates.filter(c => /\s/.test(c)).map(c => c.includes('(') ? c : `${c} (character)`),
+                    ...candidates.map(c => c.includes('(') ? c : `${c} (character)`),
+                    ...candidates
+                  ].filter(Boolean))];
+
+                  let chosenTitle = '';
+                  for (const cand of orderedCands) {
+                    try {
+                      const r = await fetchWithTimeoutV232(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(cand)}&prop=info|pageprops|extracts&ppprop=disambiguation&exintro=1&explaintext=1&exchars=900&redirects=1&format=json&origin=*`, 4500);
+                      if (!r.ok) continue;
+                      const j = await r.json();
+                      const p = Object.values(j?.query?.pages || {})[0];
+                      if (!p || p.missing !== undefined || !p.title) continue;
+                      if (p.pageprops && p.pageprops.disambiguation !== undefined) continue;
+                      if (/\bmay refer to\b/i.test(p.extract || '')) continue;
+                      if (!isValidCharTitleV232(p.title)) continue;
+                      if (!matchesContext(p.title, p.extract)) continue;
+                      chosenTitle = p.title;
+                      break;
+                    } catch (_) {}
                   }
-                }
+                  if (!chosenTitle) return null;
+                  const eRes = await fetchWithTimeoutV232(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(chosenTitle)}&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&origin=*`, 5000);
+                  if (!eRes.ok) return null;
+                  const eJson = await eRes.json();
+                  const page = Object.values(eJson?.query?.pages || {})[0];
+                  if (!page || !page.extract || !matchesContext(page.title, page.extract)) return null;
+                  const parsed = parseExtractV226(page.extract);
+                  return {
+                    title: page.title || chosenTitle,
+                    sourceName: 'Wikipedia',
+                    sourceLabel: `Source: Wikipedia • ${page.title || chosenTitle}`,
+                    url: page.fullurl || `https://en.wikipedia.org/wiki/${encodeURIComponent(chosenTitle.replace(/ /g, '_'))}`,
+                    intro: parsed.intro,
+                    sections: parsed.sections
+                  };
+                };
 
-                if (!chosenTitle) {
+                // STEP 4: Movie/Show Story Fallback (Wikipedia Plot + TMDB Overview)
+                const tryMovieShowStoryV232 = async () => {
+                  const titleTarget = cleanFranchiseV232 || (mediaArr[0] && mediaArr[0].title ? String(mediaArr[0].title).trim() : '');
+                  if (!titleTarget) return null;
+                  // 4a: Try Wikipedia movie/show Plot section
+                  try {
+                    const wRes = await fetchWithTimeoutV232(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titleTarget)}&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&origin=*`, 4500);
+                    if (wRes.ok) {
+                      const wJson = await wRes.json();
+                      const pg = Object.values(wJson?.query?.pages || {})[0];
+                      if (pg && pg.extract && !/\bmay refer to\b/i.test(pg.extract.slice(0, 220))) {
+                        const parsed = parseExtractV226(pg.extract);
+                        const plotSecs = (parsed.sections || []).filter(s => /^(plot|synopsis|story|premise|storyline|summary|characters)$/i.test(s.heading.trim()));
+                        if (plotSecs.length > 0) {
+                          return {
+                            title: pg.title || titleTarget,
+                            sourceName: 'Movie/Show Plot',
+                            sourceLabel: `Source: ${pg.title || titleTarget} (Story & Plot)`,
+                            url: pg.fullurl || `https://en.wikipedia.org/wiki/${encodeURIComponent(titleTarget.replace(/ /g, '_'))}`,
+                            intro: parsed.intro,
+                            sections: plotSecs.slice(0, 3)
+                          };
+                        }
+                      }
+                    }
+                  } catch (_) {}
+                  // 4b: Try TMDB overview from local media cache / API
+                  try {
+                    const med0 = mediaArr[0] || {};
+                    if (typeof tmdbFetch === 'function' && med0.id) {
+                      const tType = /tv|series|show/i.test(String(med0.type || '')) ? 'tv' : 'movie';
+                      const det = await tmdbFetch(`/${tType}/${med0.id}`);
+                      if (det && det.overview) {
+                        return {
+                          title: det.title || det.name || titleTarget,
+                          sourceName: 'TMDB',
+                          sourceLabel: `Source: TMDB • ${det.title || det.name || titleTarget} (Story)`,
+                          url: `https://www.themoviedb.org/${tType}/${med0.id}`,
+                          intro: det.overview,
+                          sections: []
+                        };
+                      }
+                    }
+                  } catch (_) {}
+                  return null;
+                };
+
+                // Execute clean 3-step fallback chain
+                let result = await tryFandomLoreV232();
+                if (!result && isAnimeHint) result = await tryJikanLoreV232();
+                if (!result) result = await tryWikipediaCharV232();
+                if (!result && !isAnimeHint) result = await tryJikanLoreV232();
+                if (!result) result = await tryMovieShowStoryV232();
+
+                if (!result) {
                   renderLoreV226(null);
                   return;
                 }
-
-                const eUrl = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(chosenTitle)}&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&origin=*`;
-                const eRes = await fetch(eUrl);
-                if (!eRes.ok) { renderLoreV226(null); return; }
-                const eJson = await eRes.json();
-                const page = Object.values(eJson?.query?.pages || {})[0];
-                if (!page || !page.extract || /\bmay refer to\b/i.test(page.extract.slice(0, 260)) || !matchesCharContextV231(page.title, page.extract)) { renderLoreV226(null); return; }
-                const parsed = parseExtractV226(page.extract);
-                const payload = {
-                  title: page.title || chosenTitle,
-                  url: page.fullurl || `https://en.wikipedia.org/wiki/${encodeURIComponent(chosenTitle.replace(/ /g, '_'))}`,
-                  intro: parsed.intro,
-                  sections: parsed.sections
-                };
-                loreCache[cacheKey] = payload;
-                renderLoreV226(payload);
+                loreCache[cacheKey] = result;
+                renderLoreV226(result);
               } catch (_) {
                 renderLoreV226(null);
               }
