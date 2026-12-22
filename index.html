@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v232</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v236</div>
         </div>
       </button>
 
@@ -31181,6 +31181,9 @@
                   }">${fav ? '❤️ Favorited' : '🤍 Add to Favorites'}</button>
                   ${(() => { const cleanAct = String(charObj.actor || '').replace(/\.[\s\S]*$/, '').replace(/[,;:!?]+$/, '').trim(); return cleanAct ? `<button type="button" data-char-open-actor="${escHtml(cleanAct)}" class="char-open-actor-btn h-8 px-3.5 rounded-full bg-cinema-gold hover:bg-amber-400 text-black text-xs font-black transition">🎭 Actor: ${escHtml(cleanAct)} ›</button>` : ''; })()}
                   <a id="charWikiLinkV226" href="${wikiUrl}" target="_blank" rel="noopener noreferrer" class="h-8 px-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-zinc-200 text-xs font-extrabold inline-flex items-center transition">Full Lore / Wiki ↗</a>
+                  <a href="https://www.imdb.com/find/?q=${encodeURIComponent(charObj.name + ' ' + (charObj.franchise && !/^movies\s*\/\s*tv/i.test(charObj.franchise) ? charObj.franchise : ''))}" target="_blank" rel="noopener noreferrer" class="h-8 px-2.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-[11px] font-extrabold inline-flex items-center transition">IMDb ↗</a>
+                  <a href="https://www.fandom.com/?s=${encodeURIComponent(charObj.name + ' ' + (charObj.franchise && !/^movies\s*\/\s*tv/i.test(charObj.franchise) ? charObj.franchise : ''))}" target="_blank" rel="noopener noreferrer" class="h-8 px-2.5 rounded-full bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-400/30 text-fuchsia-200 text-[11px] font-extrabold inline-flex items-center transition">Fandom ↗</a>
+                  <a href="https://www.google.com/search?q=${encodeURIComponent(charObj.name + ' ' + (charObj.franchise && !/^movies\s*\/\s*tv/i.test(charObj.franchise) ? charObj.franchise : '') + ' character story')}" target="_blank" rel="noopener noreferrer" class="h-8 px-2.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-200 text-[11px] font-extrabold inline-flex items-center transition">Google ↗</a>
                 </div>
               </div>
             </div>
@@ -31223,7 +31226,7 @@
             }
             if (wLinkEl && data.url) wLinkEl.href = data.url;
             if (badgeEl) badgeEl.textContent = data.sourceLabel || (data.title ? `Source: ${data.sourceName || 'Wikipedia'} • ${data.title}` : 'Verified Source');
-            if (quickEl && data.intro && /is a character in /i.test(quickEl.textContent || '')) {
+            if (quickEl && data.intro && data.sourceName !== 'Movie/Show Plot' && data.sourceName !== 'TMDB' && /is a character in /i.test(quickEl.textContent || '')) {
               const firstPara = data.intro.split(/\n+/).find(Boolean) || '';
               if (firstPara) quickEl.textContent = firstPara.length > 360 ? firstPara.slice(0, 360).trim() + '…' : firstPara;
             }
@@ -31342,7 +31345,7 @@
                   'solo leveling': 'solo-leveling'
                 };
                 const getFandomSlug = (fr) => {
-                  const k = String(fr || '').toLowerCase().trim();
+                  const k = String(fr || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
                   if (!k) return '';
                   if (FANDOM_SLUGS_V232[k]) return FANDOM_SLUGS_V232[k];
                   for (const key in FANDOM_SLUGS_V232) {
@@ -31371,12 +31374,46 @@
                         || hits.find(h => String(h.title).toLowerCase().includes(qLow) || qLow.includes(String(h.title).toLowerCase()))
                         || (hits[0] && String(hits[0].title).length <= 40 ? hits[0] : null);
                       if (!picked) continue;
-                      const pRes = await fetchWithTimeoutV232(`${baseApi}?action=query&titles=${encodeURIComponent(picked.title)}&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&origin=*`, 5000);
-                      if (!pRes.ok) continue;
-                      const pJson = await pRes.json();
-                      const pg = Object.values(pJson?.query?.pages || {})[0];
-                      if (!pg || pg.missing !== undefined || !pg.extract || pg.extract.length < 180) continue;
-                      const parsed = parseExtractV226(pg.extract);
+                      let pgTitle = picked.title;
+                      let pgUrl = `https://${slug}.fandom.com/wiki/${encodeURIComponent(String(picked.title).replace(/ /g, '_'))}`;
+                      let rawExtract = '';
+                      const pRes = await fetchWithTimeoutV232(`${baseApi}?action=query&titles=${encodeURIComponent(picked.title)}&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&origin=*`, 4500);
+                      if (pRes.ok) {
+                        const pJson = await pRes.json();
+                        const pg = Object.values(pJson?.query?.pages || {})[0];
+                        if (pg && pg.missing === undefined) {
+                          pgTitle = pg.title || pgTitle;
+                          if (pg.fullurl) pgUrl = pg.fullurl;
+                          if (pg.extract && pg.extract.length >= 180) rawExtract = pg.extract;
+                        }
+                      }
+                      // Fallback for Fandom wikis without TextExtracts extension installed
+                      if (!rawExtract) {
+                        try {
+                          const paRes = await fetchWithTimeoutV232(`${baseApi}?action=parse&page=${encodeURIComponent(pgTitle)}&prop=text&redirects=1&format=json&origin=*`, 5500);
+                          if (paRes.ok) {
+                            const paJson = await paRes.json();
+                            const html = paJson?.parse?.text?.['*'] || '';
+                            if (html) {
+                              const tmp = document.createElement('div');
+                              tmp.innerHTML = html;
+                              tmp.querySelectorAll('aside, table, style, script, .portable-infobox, .toc, .navbox, .mw-editsection, sup, .reference, figure').forEach(el => el.remove());
+                              const outLines = [];
+                              tmp.querySelectorAll('h2, h3, p').forEach(el => {
+                                const tx = (el.textContent || '').replace(/\s+/g, ' ').trim();
+                                if (!tx || tx.length < 3) return;
+                                if (el.tagName === 'H2' || el.tagName === 'H3') outLines.push('\n== ' + tx + ' ==');
+                                else if (tx.length >= 35) outLines.push(tx);
+                              });
+                              rawExtract = outLines.join('\n').trim();
+                              if (paJson?.parse?.title) pgTitle = paJson.parse.title;
+                            }
+                          }
+                        } catch (_) {}
+                      }
+                      if (!rawExtract || rawExtract.length < 180) continue;
+                      const parsed = parseExtractV226(rawExtract);
+                      const pg = { title: pgTitle, fullurl: pgUrl };
                       if (!parsed.intro && !parsed.sections.length) continue;
                       return {
                         title: pg.title || picked.title,
@@ -31451,7 +31488,7 @@
                     const fullCompact = full.replace(/[^a-z0-9]/g, '');
                     const intro320 = String(extract || '').slice(0, 320);
                     if (/\bis an? (?:upcoming |\d{4} )?(?:american|indian|british|japanese|canadian|australian|south korean|french|german|hindi|tamil|telugu|malayalam|kannada|marathi|bengali|superhero|action|drama|comedy|horror|thriller|sports|animated|science fiction|fantasy|romantic)?[\w\s-]{0,40}(?:film|movie|television series|tv series|sitcom|miniseries|video game|novel|album|song|franchise)\b/i.test(intro320)
-                      && !/\bis (?:a|an|the) (?:fictional )?(?:superhero|supervillain|antihero|anti-hero|character|protagonist|antagonist)\b/i.test(intro320)) {
+                      && !/\bis (?:a|an|the) (?:(?:fictional|main|major|minor|central|lead|leading|titular|recurring|supporting|primary|prominent|secondary|popular|comic book|manga|anime|video game|title|tragic|villainous)\s+){0,4}(?:superhero|supervillain|antihero|anti-hero|character|protagonist|antagonist|deuteragonist|tritagonist|villain|hero|antiheroine)\b/i.test(intro320)) {
                       return false;
                     }
                     if (cleanActLow.length >= 3 || frTokens.length > 0) {
@@ -31508,27 +31545,44 @@
 
                 // STEP 4: Movie/Show Story Fallback (Wikipedia Plot + TMDB Overview)
                 const tryMovieShowStoryV232 = async () => {
-                  const titleTarget = cleanFranchiseV232 || (mediaArr[0] && mediaArr[0].title ? String(mediaArr[0].title).trim() : '');
+                  const rawTitleTarget = cleanFranchiseV232 || (mediaArr[0] && mediaArr[0].title ? String(mediaArr[0].title).trim() : '');
+                  const titleTarget = String(rawTitleTarget || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
                   if (!titleTarget) return null;
-                  // 4a: Try Wikipedia movie/show Plot section
+                  // 4a: Try Wikipedia movie/show Plot section (exact title, then search fallback)
                   try {
-                    const wRes = await fetchWithTimeoutV232(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titleTarget)}&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&origin=*`, 4500);
-                    if (wRes.ok) {
+                    let chosenMovieTitle = titleTarget;
+                    const tryPlotPg = async (t) => {
+                      const wRes = await fetchWithTimeoutV232(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(t)}&prop=extracts|info&inprop=url&explaintext=1&redirects=1&format=json&origin=*`, 4500);
+                      if (!wRes.ok) return null;
                       const wJson = await wRes.json();
                       const pg = Object.values(wJson?.query?.pages || {})[0];
-                      if (pg && pg.extract && !/\bmay refer to\b/i.test(pg.extract.slice(0, 220))) {
-                        const parsed = parseExtractV226(pg.extract);
-                        const plotSecs = (parsed.sections || []).filter(s => /^(plot|synopsis|story|premise|storyline|summary|characters)$/i.test(s.heading.trim()));
-                        if (plotSecs.length > 0) {
-                          return {
-                            title: pg.title || titleTarget,
-                            sourceName: 'Movie/Show Plot',
-                            sourceLabel: `Source: ${pg.title || titleTarget} (Story & Plot)`,
-                            url: pg.fullurl || `https://en.wikipedia.org/wiki/${encodeURIComponent(titleTarget.replace(/ /g, '_'))}`,
-                            intro: parsed.intro,
-                            sections: plotSecs.slice(0, 3)
-                          };
+                      if (!pg || pg.missing !== undefined || !pg.extract || /\bmay refer to\b/i.test(pg.extract.slice(0, 220))) return null;
+                      return pg;
+                    };
+                    let pg = await tryPlotPg(chosenMovieTitle);
+                    if (!pg) {
+                      const sRes = await fetchWithTimeoutV232(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(titleTarget + ' film OR series')}&srlimit=3&format=json&origin=*`, 4000);
+                      if (sRes.ok) {
+                        const sJson = await sRes.json();
+                        const hit = (sJson?.query?.search || [])[0];
+                        if (hit && hit.title) {
+                          chosenMovieTitle = hit.title;
+                          pg = await tryPlotPg(chosenMovieTitle);
                         }
+                      }
+                    }
+                    if (pg) {
+                      const parsed = parseExtractV226(pg.extract);
+                      const plotSecs = (parsed.sections || []).filter(s => /^(plot|synopsis|story|premise|storyline|summary|characters)$/i.test(s.heading.trim()));
+                      if (plotSecs.length > 0) {
+                        return {
+                          title: pg.title || chosenMovieTitle,
+                          sourceName: 'Movie/Show Plot',
+                          sourceLabel: `Source: ${pg.title || chosenMovieTitle} (Story & Plot)`,
+                          url: pg.fullurl || `https://en.wikipedia.org/wiki/${encodeURIComponent(chosenMovieTitle.replace(/ /g, '_'))}`,
+                          intro: parsed.intro,
+                          sections: plotSecs.slice(0, 3)
+                        };
                       }
                     }
                   } catch (_) {}
@@ -31560,6 +31614,61 @@
                 if (!result && !isAnimeHint) result = await tryJikanLoreV232();
                 if (!result) result = await tryMovieShowStoryV232();
 
+                // STEP 5: Wikidata structured entity fallback (free, no key, CORS origin=*)
+                if (!result) {
+                  try {
+                    const wdRes = await fetchWithTimeoutV232(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(nameParts[0] || rawName)}&language=en&format=json&limit=5&origin=*`, 4000);
+                    if (wdRes.ok) {
+                      const wdJson = await wdRes.json();
+                      const hits = wdJson?.search || [];
+                      const charHit = hits.find(h => /character|protagonist|antagonist|villain|hero|superhero|role|played by/i.test(String(h.description || '')));
+                      if (charHit && charHit.description) {
+                        result = {
+                          title: charHit.label || rawName,
+                          sourceName: 'Wikidata',
+                          sourceLabel: `Source: Wikidata • ${charHit.label || rawName}`,
+                          url: charHit.concepturi || `https://www.wikidata.org/wiki/${charHit.id}`,
+                          intro: `${charHit.label || rawName}: ${charHit.description}.`,
+                          sections: []
+                        };
+                      }
+                    }
+                  } catch (_) {}
+                }
+
+                // STEP 6: TVMaze actor/character credit fallback (free, no key, CORS enabled)
+                if (!result && charObj.actor) {
+                  try {
+                    const actQ = String(charObj.actor).replace(/\.[\s\S]*$/, '').trim();
+                    const tvRes = await fetchWithTimeoutV232(`https://api.tvmaze.com/search/people?q=${encodeURIComponent(actQ)}`, 4000);
+                    if (tvRes.ok) {
+                      const tvJson = await tvRes.json();
+                      const person = tvJson?.[0]?.person;
+                      if (person?.id) {
+                        const crRes = await fetchWithTimeoutV232(`https://api.tvmaze.com/people/${person.id}/castcredits?embed=show`, 4000);
+                        if (crRes.ok) {
+                          const credits = await crRes.json();
+                          const shows = (credits || []).map(c => c?._embedded?.show).filter(Boolean);
+                          const targetShow = shows.find(s => frLow && String(s.name || '').toLowerCase().includes(frLow)) || shows[0];
+                          if (targetShow && targetShow.summary) {
+                            const cleanSum = String(targetShow.summary).replace(/<[^>]+>/g, '').trim();
+                            if (cleanSum) {
+                              result = {
+                                title: targetShow.name,
+                                sourceName: 'TVMaze',
+                                sourceLabel: `Source: TVMaze • ${targetShow.name}`,
+                                url: targetShow.url || `https://www.tvmaze.com/shows/${targetShow.id}`,
+                                intro: cleanSum,
+                                sections: []
+                              };
+                            }
+                          }
+                        }
+                      }
+                    }
+                  } catch (_) {}
+                }
+
                 if (!result) {
                   renderLoreV226(null);
                   return;
@@ -31575,6 +31684,11 @@
       }
 
       const CHAR_QUERY_ALIASES = {
+        'munna bhaiya': 'Munna Tripathi',
+        'guddu bhaiya': 'Guddu Pandit',
+        'kaleen bhaiya': 'Akhandanand Tripathi',
+        'babloo bhaiya': 'Bablu Pandit',
+        'rocky bhai': 'Rocky KGF',
         'sunio': 'Suneo Honekawa',
         'suneo': 'Suneo Honekawa',
         'gian': 'Takeshi Goda',
@@ -31693,7 +31807,8 @@
 
       async function bridgeShowsToTmdbCharacters(rawQuery, showTitles) {
         if (!state.tmdbKey || !showTitles.length) return [];
-        const qLow = rawQuery.trim().toLowerCase();
+        const normInd235 = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/aa/g, 'a').replace(/ee/g, 'i').replace(/oo/g, 'u').replace(/\s+/g, ' ').trim();
+        const qLow = normInd235(rawQuery);
         const stopW230 = new Set(['the','and','for','with','from','that','this','his','her','who','mrs','sir','character','show','movie','tv']);
         const words = qLow.split(/\s+/).filter(w => w.length >= 3 && !stopW230.has(w));
         const escB230 = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -31701,13 +31816,22 @@
         const out = [];
         const seenIds = new Set();
 
-        await Promise.all(showTitles.slice(0, 6).map(async showTitle => {
+        const EXTRA_MULTI_MOVIE_SHOWS_V236 = {
+          'radhe': ['Tere Naam', 'Wanted', 'Radhe'],
+          'kabir': ['Kabir Singh', 'War', 'Yeh Jawaani Hai Deewani'],
+          'vijay': ['Agneepath', 'Deewaar', 'Zanjeer'],
+          'raj': ['Dilwale Dulhania Le Jayenge', 'Mohabbatein'],
+          'rocky': ['K.G.F: Chapter 1', 'K.G.F: Chapter 2']
+        };
+        const mergedTitlesV236 = [...new Set([...(EXTRA_MULTI_MOVIE_SHOWS_V236[qLow] || []), ...showTitles])];
+        await Promise.all(mergedTitlesV236.slice(0, 7).map(async showTitle => {
           try {
             const sRes = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(showTitle)}`);
             if (!sRes.ok) return;
             const sJson = await sRes.json();
-            const med = (sJson?.results || []).find(r => r.media_type === 'tv' || r.media_type === 'movie');
-            if (!med) return;
+            const meds = (sJson?.results || []).filter(r => r.media_type === 'tv' || r.media_type === 'movie').slice(0, 2);
+            if (!meds.length) return;
+            for (const med of meds) {
             const ep = med.media_type === 'tv'
               ? `https://api.themoviedb.org/3/tv/${med.id}/aggregate_credits?api_key=${encodeURIComponent(state.tmdbKey)}`
               : `https://api.themoviedb.org/3/movie/${med.id}/credits?api_key=${encodeURIComponent(state.tmdbKey)}`;
@@ -31720,7 +31844,7 @@
                 ? (person.roles || []).map(r => r.character).filter(Boolean)
                 : (person.character ? [person.character] : []);
               const matchedRole = roles.find(r => {
-                const rl = r.toLowerCase().trim();
+                const rl = normInd235(r);
                 if (!rl || /^self\b/i.test(rl)) return false;
                 if (rl === qLow || qWordRe230.test(rl)) return true;
                 if (words.length >= 2 && words.every(w => new RegExp('\\b' + escB230(w) + '\\b', 'i').test(rl))) return true;
@@ -31737,12 +31861,13 @@
                 category: 'screen',
                 franchise: title,
                 actor: person.name || '',
-                media: [{ title, type: med.media_type === 'tv' ? 'series' : 'movie' }],
+                media: [{ id: med.id, title, type: med.media_type === 'tv' ? 'series' : 'movie' }],
                 bio: `${matchedRole.trim()} is a character in ${title}, portrayed by ${person.name || 'cast member'}.`,
                 image: person.profile_path ? `https://image.tmdb.org/t/p/w342${person.profile_path}` : (med.poster_path ? `https://image.tmdb.org/t/p/w342${med.poster_path}` : ''),
                 wikiUrl: `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(matchedRole.trim() + ' ' + title)}`
               });
             });
+            }
           } catch (e) {}
         }));
         return out;
@@ -52508,6 +52633,182 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     .then(reg => { try { reg.update(); } catch (e) {} })
     .catch(() => {});
 }
+</script>
+
+
+<style id="ac-universal-clear-v233-style">
+  .ac-clear-wrap-v233 {
+    position: relative !important;
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .ac-clear-wrap-v233 > input {
+    padding-right: 2.15rem !important;
+  }
+  .ac-clear-wrap-v233 > input::-webkit-search-cancel-button,
+  .ac-clear-wrap-v233 > input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+  .ac-clear-btn-v233 {
+    position: absolute;
+    right: 0.45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(24, 24, 27, 0.92);
+    color: #d4d4d8;
+    font-size: 0.85rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease, background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    z-index: 6;
+    padding: 0;
+  }
+  .ac-clear-btn-v233.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ac-clear-btn-v233:hover {
+    background: rgba(229, 9, 20, 0.88);
+    border-color: rgba(229, 9, 20, 0.95);
+    color: #fff;
+  }
+</style>
+<script id="ac-universal-clear-v233">
+(function () {
+  if (window.__acUniversalClearV233) return;
+  window.__acUniversalClearV233 = true;
+
+  const SEARCH_RE = /search|find|filter|cast/i;
+  const SKIP_TYPES = new Set(['checkbox', 'radio', 'range', 'file', 'hidden', 'number', 'password', 'color', 'date', 'time', 'datetime-local', 'email', 'url']);
+
+  function isTargetInput(el) {
+    if (!el || el.tagName !== 'INPUT') return false;
+    if (el.dataset.acClearReady === '1') return false;
+    const t = String(el.getAttribute('type') || 'text').toLowerCase();
+    if (SKIP_TYPES.has(t)) return false;
+    if (el.readOnly || el.disabled) return false;
+    if (t === 'search') return true;
+    const meta = [
+      el.id || '',
+      el.name || '',
+      el.getAttribute('placeholder') || '',
+      el.getAttribute('aria-label') || ''
+    ].join(' ');
+    return SEARCH_RE.test(meta);
+  }
+
+  function hasExistingClearButton(el) {
+    const parent = el.parentElement;
+    if (!parent) return false;
+    // Check if parent already has a small dedicated clear button inside the same wrapper
+    const btns = parent.querySelectorAll('button[id*="clear" i], button[aria-label*="clear" i], button[title*="clear" i]');
+    return btns.length > 0 && btns[0].parentElement === parent;
+  }
+
+  function attachClear(el) {
+    if (!isTargetInput(el)) return;
+    if (hasExistingClearButton(el)) {
+      el.dataset.acClearReady = '1';
+      return;
+    }
+    const parent = el.parentElement;
+    if (!parent) return;
+
+    const wrap = document.createElement('span');
+    wrap.className = 'ac-clear-wrap-v233';
+    // Preserve sizing behavior of the input in flex/grid containers
+    const cls = String(el.className || '');
+    if (/\bflex-1\b/.test(cls)) wrap.style.flex = '1 1 0%';
+    if (/\bflex-auto\b/.test(cls)) wrap.style.flex = '1 1 auto';
+    if (/\bw-full\b/.test(cls)) wrap.style.width = '100%';
+    if (/\bmin-w-0\b/.test(cls)) wrap.style.minWidth = '0';
+    if (/\bsm:w-/.test(cls)) {
+      // Keep responsive width smoothly without overflowing
+      wrap.style.maxWidth = '100%';
+    }
+    if (parent.children.length === 1) {
+      wrap.style.width = '100%';
+    }
+
+    parent.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    // Ensure input stretches cleanly inside wrapper
+    if (!/\bw-full\b/.test(cls)) el.style.width = '100%';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ac-clear-btn-v233';
+    btn.setAttribute('aria-label', 'Clear search');
+    btn.setAttribute('title', 'Clear');
+    btn.textContent = '×';
+    wrap.appendChild(btn);
+
+    const sync = () => {
+      if (String(el.value || '').length > 0) btn.classList.add('is-visible');
+      else btn.classList.remove('is-visible');
+    };
+
+    btn.addEventListener('mousedown', (e) => e.preventDefault());
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      el.value = '';
+      sync();
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+      el.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true, key: 'Escape' }));
+      try { el.focus(); } catch (_) {}
+    });
+
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+    el.dataset.acClearReady = '1';
+    el.__acClearSyncV233 = sync;
+    sync();
+  }
+
+  function scanAll(root) {
+    if (!root || !root.querySelectorAll) return;
+    if (root.tagName === 'INPUT') attachClear(root);
+    root.querySelectorAll('input').forEach(attachClear);
+  }
+
+  // Initial scan
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => scanAll(document));
+  } else {
+    scanAll(document);
+  }
+
+  // Watch dynamically injected modals/views (like actor filmography or article search)
+  try {
+    const mo = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        m.addedNodes.forEach((node) => {
+          if (node && node.nodeType === 1) scanAll(node);
+        });
+      }
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+  } catch (_) {}
+
+  // Keep button visibility accurate if JS sets input.value directly
+  document.addEventListener('focusin', (e) => {
+    if (e.target && typeof e.target.__acClearSyncV233 === 'function') e.target.__acClearSyncV233();
+  });
+})();
 </script>
 
 </body>
