@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v249</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v251</div>
         </div>
       </button>
 
@@ -53610,7 +53610,36 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   };
 
   function getTmdbKey() {
-    try { return (typeof state !== 'undefined' && state && state.tmdbKey) ? state.tmdbKey : ''; } catch (_) { return ''; }
+    try { return (function () {
+    try { if (typeof state !== 'undefined' && state && state.tmdbKey && String(state.tmdbKey).trim()) return String(state.tmdbKey).trim(); } catch (_) {}
+    try { var inp = document.getElementById('tmdbKeyInput'); if (inp && inp.value && inp.value.trim()) return inp.value.trim(); } catch (_) {}
+    try {
+      var ks = ['absolute_cinema_vault_v1', 'absolute_cinema_vault_fresh_v1'];
+      for (var i = 0; i < ks.length; i++) {
+        var raw = localStorage.getItem(ks[i]);
+        if (!raw) continue;
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.tmdbKey && String(parsed.tmdbKey).trim()) return String(parsed.tmdbKey).trim();
+      }
+      // Also check any other localStorage key storing a 32-char tmdbKey field
+      for (var j = 0; j < localStorage.length; j++) {
+        var lk = localStorage.key(j);
+        if (!lk) continue;
+        if (/tmdb/i.test(lk)) {
+          var v = (localStorage.getItem(lk) || '').trim();
+          if (v && v.length >= 20 && v.length <= 60 && /^[a-z0-9._-]+$/i.test(v)) return v;
+        }
+        var raw2 = localStorage.getItem(lk);
+        if (raw2 && raw2.indexOf('tmdbKey') !== -1) {
+          try {
+            var p2 = JSON.parse(raw2);
+            if (p2 && p2.tmdbKey && String(p2.tmdbKey).trim()) return String(p2.tmdbKey).trim();
+          } catch (_) {}
+        }
+      }
+    } catch (_) {}
+    return '';
+  })(); } catch (_) { return ''; }
   }
 
   function normKey(genreKey, regionKey, typeF) {
@@ -53875,7 +53904,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v249</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v251</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -54110,7 +54139,36 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   var TMDB_IMG = 'https://image.tmdb.org/t/p/w342';
   var TMDB_LOGO = 'https://image.tmdb.org/t/p/w92';
-  function tmdbKey() { try { return (typeof state !== 'undefined' && state && state.tmdbKey) ? state.tmdbKey : ''; } catch (_) { return ''; } }
+  function tmdbKey() { try { return (function () {
+    try { if (typeof state !== 'undefined' && state && state.tmdbKey && String(state.tmdbKey).trim()) return String(state.tmdbKey).trim(); } catch (_) {}
+    try { var inp = document.getElementById('tmdbKeyInput'); if (inp && inp.value && inp.value.trim()) return inp.value.trim(); } catch (_) {}
+    try {
+      var ks = ['absolute_cinema_vault_v1', 'absolute_cinema_vault_fresh_v1'];
+      for (var i = 0; i < ks.length; i++) {
+        var raw = localStorage.getItem(ks[i]);
+        if (!raw) continue;
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.tmdbKey && String(parsed.tmdbKey).trim()) return String(parsed.tmdbKey).trim();
+      }
+      // Also check any other localStorage key storing a 32-char tmdbKey field
+      for (var j = 0; j < localStorage.length; j++) {
+        var lk = localStorage.key(j);
+        if (!lk) continue;
+        if (/tmdb/i.test(lk)) {
+          var v = (localStorage.getItem(lk) || '').trim();
+          if (v && v.length >= 20 && v.length <= 60 && /^[a-z0-9._-]+$/i.test(v)) return v;
+        }
+        var raw2 = localStorage.getItem(lk);
+        if (raw2 && raw2.indexOf('tmdbKey') !== -1) {
+          try {
+            var p2 = JSON.parse(raw2);
+            if (p2 && p2.tmdbKey && String(p2.tmdbKey).trim()) return String(p2.tmdbKey).trim();
+          } catch (_) {}
+        }
+      }
+    } catch (_) {}
+    return '';
+  })(); } catch (_) { return ''; } }
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]; }); }
   function toast(msg) { try { if (typeof showToast === 'function') showToast(msg); } catch (_) {} }
   function vaultList() {
@@ -54894,7 +54952,36 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     });
   }
   function toast(msg) { try { if (typeof showToast === 'function') showToast(msg); } catch (_) {} }
-  function tmdbKey() { try { return (typeof state !== 'undefined' && state && state.tmdbKey) ? state.tmdbKey : ''; } catch (_) { return ''; } }
+  function tmdbKey() { try { return (function () {
+    try { if (typeof state !== 'undefined' && state && state.tmdbKey && String(state.tmdbKey).trim()) return String(state.tmdbKey).trim(); } catch (_) {}
+    try { var inp = document.getElementById('tmdbKeyInput'); if (inp && inp.value && inp.value.trim()) return inp.value.trim(); } catch (_) {}
+    try {
+      var ks = ['absolute_cinema_vault_v1', 'absolute_cinema_vault_fresh_v1'];
+      for (var i = 0; i < ks.length; i++) {
+        var raw = localStorage.getItem(ks[i]);
+        if (!raw) continue;
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.tmdbKey && String(parsed.tmdbKey).trim()) return String(parsed.tmdbKey).trim();
+      }
+      // Also check any other localStorage key storing a 32-char tmdbKey field
+      for (var j = 0; j < localStorage.length; j++) {
+        var lk = localStorage.key(j);
+        if (!lk) continue;
+        if (/tmdb/i.test(lk)) {
+          var v = (localStorage.getItem(lk) || '').trim();
+          if (v && v.length >= 20 && v.length <= 60 && /^[a-z0-9._-]+$/i.test(v)) return v;
+        }
+        var raw2 = localStorage.getItem(lk);
+        if (raw2 && raw2.indexOf('tmdbKey') !== -1) {
+          try {
+            var p2 = JSON.parse(raw2);
+            if (p2 && p2.tmdbKey && String(p2.tmdbKey).trim()) return String(p2.tmdbKey).trim();
+          } catch (_) {}
+        }
+      }
+    } catch (_) {}
+    return '';
+  })(); } catch (_) { return ''; } }
 
   function loadCustom() {
     try {
@@ -55190,6 +55277,39 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     return 'Released';
   }
 
+  function parseWikiUsdMillionsV250(raw) {
+    if (!raw) return 0;
+    var s = String(raw).replace(/\{\{[^}]*\}\}/g, ' ').replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, ' ').replace(/<ref[^>]*\/>/gi, ' ').replace(/&nbsp;/gi, ' ').replace(/,/g, '').replace(/–|—/g, '-').toLowerCase();
+    // Handle US$ / $ followed by optional range (take first clear figure)
+    var m = s.match(/(?:us\s*)?\$\s*([\d.]+)(?:\s*-\s*[\d.]+)?\s*(billion|million|bn|m|b)?/);
+    if (!m) return 0;
+    var val = parseFloat(m[1]);
+    if (isNaN(val) || val <= 0) return 0;
+    var unit = (m[2] || '').trim();
+    if (unit === 'billion' || unit === 'bn' || unit === 'b') return +(val * 1000).toFixed(2);
+    if (unit === 'million' || unit === 'm') return +val.toFixed(2);
+    return val > 100000 ? +(val / 1e6).toFixed(2) : +val.toFixed(2);
+  }
+
+  function parseWikiInrCroreV250(raw) {
+    if (!raw) return 0;
+    var s = String(raw).replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, ' ').replace(/<ref[^>]*\/>/gi, ' ').replace(/&nbsp;/gi, ' ').replace(/,/g, '').replace(/–|—/g, '-').toLowerCase();
+    var m = s.match(/(?:₹|rs\.?|inr)\s*([\d.]+)(?:\s*-\s*[\d.]+)?\s*(?:crore|crores|cr)/);
+    return m ? +parseFloat(m[1]).toFixed(2) : 0;
+  }
+
+  function parseWikiYearV250(raw) {
+    if (!raw) return null;
+    var m = String(raw).match(/\b(19\d\d|20\d\d)\b/);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
+  function parseWikiRuntimeV250(raw) {
+    if (!raw) return '';
+    var m = String(raw).match(/(\d{2,3})\s*(?:minutes|mins|min)/i);
+    return m ? (m[1] + ' min') : '';
+  }
+
   async function fetchWikiSummaryV248(q, hint) {
     try {
       var searchQ = hint ? (q + ' ' + hint) : q;
@@ -55202,8 +55322,36 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         hits = (d && d.query && d.query.search) || [];
       }
       if (!hits.length) return null;
-      var r2 = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(hits[0].title.replace(/ /g, '_')));
-      return await r2.json();
+      var wikiTitle = hits[0].title;
+      var sumRes = fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(wikiTitle.replace(/ /g, '_'))).then(function (x) { return x.json(); }).catch(function () { return null; });
+      var revRes = fetch('https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&titles=' + encodeURIComponent(wikiTitle) + '&redirects=1&format=json&origin=*').then(function (x) { return x.json(); }).catch(function () { return null; });
+      var both = await Promise.all([sumRes, revRes]);
+      var summary = both[0] || {};
+      var revData = both[1];
+      var info = { budgetUsd: 0, budgetInrCr: 0, wwUsd: 0, wwInrCr: 0, year: null, runtime: '', isFilm: false, isTv: false };
+      if (revData && revData.query && revData.query.pages) {
+        var pk = Object.keys(revData.query.pages)[0];
+        var pg = revData.query.pages[pk];
+        var wt = (pg && pg.revisions && pg.revisions[0] && pg.revisions[0].slots && pg.revisions[0].slots.main && pg.revisions[0].slots.main['*']) || '';
+        if (/infobox film/i.test(wt)) info.isFilm = true;
+        if (/infobox television/i.test(wt) || /infobox animanga/i.test(wt)) info.isTv = true;
+        var gM = wt.match(/\|\s*gross\s*=\s*([^\n]+)/i);
+        var bM = wt.match(/\|\s*budget\s*=\s*([^\n]+)/i);
+        var rM = wt.match(/\|\s*(?:released|release_date)\s*=\s*([^\n]+)/i);
+        var tM = wt.match(/\|\s*runtime\s*=\s*([^\n]+)/i);
+        if (gM) {
+          info.wwUsd = parseWikiUsdMillionsV250(gM[1]);
+          info.wwInrCr = parseWikiInrCroreV250(gM[1]);
+        }
+        if (bM) {
+          info.budgetUsd = parseWikiUsdMillionsV250(bM[1]);
+          info.budgetInrCr = parseWikiInrCroreV250(bM[1]);
+        }
+        if (rM) info.year = parseWikiYearV250(rM[1]);
+        if (tM) info.runtime = parseWikiRuntimeV250(tM[1]);
+      }
+      summary.__infoV250 = info;
+      return summary;
     } catch (_) { return null; }
   }
 
@@ -55256,8 +55404,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var year = rawDate ? parseInt(rawDate.slice(0, 4), 10) : null;
     var fmt = details ? classifyFormatV248(mediaType, details) : classifyFormatV248(mediaType || 'movie', null);
 
-    var wikiHint = (mediaType === 'tv') ? (fmt.key === 'anime' ? 'anime' : 'TV series') : 'film';
-    var shouldFetchJikan = (fmt.key === 'anime' || fmt.key === 'anime_movie' || !details);
+    var wikiHint = (mediaType === 'tv') ? (fmt.key === 'anime' ? 'anime' : 'TV series') : (details ? 'film' : '');
+    var shouldFetchJikan = (fmt.key === 'anime' || fmt.key === 'anime_movie');
 
     var parallel = await Promise.all([
       fetchWikiSummaryV248(resolvedTitle, wikiHint),
@@ -55265,12 +55413,38 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     ]);
     var wikiData = parallel[0];
     var jikan = parallel[1];
+    var wi = (wikiData && wikiData.__infoV250) || {};
+    var wikiDesc = ((wikiData && (wikiData.description || '') + ' ' + (wikiData.extract || '')) || '').toLowerCase();
 
-    // If TMDB had no hit, check if Jikan found an anime!
-    if (!details && jikan && normTitleV248(jikan.title_english || jikan.title).indexOf(normTitleV248(q).split(' ')[0]) !== -1) {
-      fmt = { key: 'anime', label: '🇯🇵 Anime', bg: 'rgba(236,72,153,0.2)', color: '#f472b6', border: 'rgba(236,72,153,0.45)' };
-      resolvedTitle = jikan.title_english || jikan.title || resolvedTitle;
-      if (!year && jikan.year) year = jikan.year;
+    // Smart format detection from Wikipedia when TMDB key isn't set
+    if (!details && wikiData) {
+      if (wikiData.title) resolvedTitle = wikiData.title.replace(/\s*\((?:\d{4}\s*)?(?:film|movie|tv series|television series|anime)\)\s*$/i, '').trim() || resolvedTitle;
+      if (!year && wi.year) year = wi.year;
+      if (!year) {
+        var ym = wikiDesc.match(/(19\d\d|20\d\d)/);
+        if (ym) year = parseInt(ym[1], 10);
+      }
+      if (wi.isTv || /(television series|tv series|animated television|sitcom|miniseries|manga series|anime television)/.test(wikiDesc)) {
+        if (/anime|manga/.test(wikiDesc)) {
+          fmt = { key: 'anime', label: '🇯🇵 Anime', bg: 'rgba(236,72,153,0.2)', color: '#f472b6', border: 'rgba(236,72,153,0.45)' };
+          jikan = await fetchJikanAnimeV248(resolvedTitle);
+        } else if (/animated/.test(wikiDesc)) {
+          fmt = { key: 'cartoon', label: '🎨 Cartoon', bg: 'rgba(56,189,248,0.2)', color: '#38bdf8', border: 'rgba(56,189,248,0.45)' };
+        } else {
+          fmt = { key: 'series', label: '📺 Series', bg: 'rgba(168,85,247,0.2)', color: '#c084fc', border: 'rgba(168,85,247,0.45)' };
+        }
+      } else if (wi.isFilm || /(film|movie|motion picture|box office)/.test(wikiDesc)) {
+        if (/japanese animated|anime film/.test(wikiDesc)) {
+          fmt = { key: 'anime_movie', label: '🇯🇵 Anime Film', bg: 'rgba(236,72,153,0.2)', color: '#f472b6', border: 'rgba(236,72,153,0.45)' };
+        } else {
+          fmt = { key: 'movie', label: '🎬 Movie', bg: 'rgba(251,191,36,0.2)', color: '#fbbf24', border: 'rgba(251,191,36,0.45)' };
+        }
+      }
+    }
+
+    // Fallback to Jikan only if Wikipedia didn't identify a film
+    if (!details && !jikan && !wi.isFilm && fmt.key === 'anime') {
+      jikan = await fetchJikanAnimeV248(resolvedTitle);
     }
 
     var local = findLocalMatchV248(resolvedTitle, year) || findLocalMatchV248(q, year);
@@ -55280,31 +55454,47 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       return;
     }
 
-    var isMovie = (mediaType === 'movie') || (!mediaType && (!jikan || jikan.type === 'Movie') && !!local);
+    // FIXED v250: Treat as movie whenever TMDB says movie, OR local DB match exists, OR Wikipedia infobox/extract says film!
+    var isMovie = (mediaType === 'movie')
+      || (!!local)
+      || (fmt.key === 'movie' || fmt.key === 'anime_movie' || fmt.key === 'anim_movie')
+      || (wi.isFilm && !wi.isTv)
+      || (wi.wwUsd > 0 || wi.wwInrCr > 0);
+
     var poster = (details && details.poster_path)
       ? ('https://image.tmdb.org/t/p/w185' + details.poster_path)
+      : (wikiData && wikiData.thumbnail && wikiData.thumbnail.source)
+      ? wikiData.thumbnail.source
       : (jikan && jikan.images && jikan.images.jpg && jikan.images.jpg.image_url) || '';
 
     var origLang = (details && details.original_language) || (local && local.lang) || '';
     var region = (local && local.region) ||
-      ((origLang === 'hi' || origLang === 'te' || origLang === 'ta' || origLang === 'kn' || origLang === 'ml') ? 'indian'
-      : (origLang === 'ko') ? 'korean'
-      : (origLang === 'ja' || fmt.key === 'anime' || fmt.key === 'anime_movie') ? 'japanese' : 'hollywood');
+      ((origLang === 'hi' || origLang === 'te' || origLang === 'ta' || origLang === 'kn' || origLang === 'ml' || /indian\s+(?:hindi|telugu|tamil|kannada|malayalam|.*?)film|bollywood/.test(wikiDesc) || wi.wwInrCr > 0) ? 'indian'
+      : (origLang === 'ko' || /south korean/.test(wikiDesc)) ? 'korean'
+      : (origLang === 'ja' || fmt.key === 'anime' || fmt.key === 'anime_movie' || /japanese/.test(wikiDesc)) ? 'japanese' : 'hollywood');
 
-    // Merge verified local figures with live TMDB figures
-    var budgetUsd = (local && getBudgetUsd(local) > 0) ? getBudgetUsd(local) : ((details && details.budget > 0) ? details.budget / 1e6 : 0);
-    var wwUsd = (local && getWwUsd(local) > 0) ? getWwUsd(local) : ((details && details.revenue > 0) ? details.revenue / 1e6 : 0);
+    // Merge: Verified Local DB -> TMDB -> Wikipedia Infobox (works even with NO API key!)
+    var budgetInrCr = (local && local.budgetInrCr) || (wi.budgetInrCr > 0 ? wi.budgetInrCr : null);
+    var wwInrCr = (local && local.wwInrCr) || (wi.wwInrCr > 0 ? wi.wwInrCr : null);
+    var budgetUsd = (local && getBudgetUsd(local) > 0) ? getBudgetUsd(local)
+      : ((details && details.budget > 0) ? details.budget / 1e6
+      : (wi.budgetUsd > 0 ? wi.budgetUsd
+      : (budgetInrCr ? budgetInrCr / (FX.INR_PER_USD / 10) : 0)));
+    var wwUsd = (local && getWwUsd(local) > 0) ? getWwUsd(local)
+      : ((details && details.revenue > 0) ? details.revenue / 1e6
+      : (wi.wwUsd > 0 ? wi.wwUsd
+      : (wwInrCr ? wwInrCr / (FX.INR_PER_USD / 10) : 0)));
     var domUsd = (local && getDomUsd(local) > 0) ? getDomUsd(local) : 0;
 
     var fakeObj = {
       budgetUsd: budgetUsd || null,
-      budgetInrCr: local ? local.budgetInrCr : null,
+      budgetInrCr: budgetInrCr,
       domUsd: domUsd || null,
       domInrCr: local ? local.domInrCr : null,
       domJpyB: local ? local.domJpyB : null,
       domKrwB: local ? local.domKrwB : null,
       wwUsd: wwUsd || null,
-      wwInrCr: local ? local.wwInrCr : null
+      wwInrCr: wwInrCr
     };
 
     var roiVal = (budgetUsd > 0 && wwUsd > 0) ? (wwUsd / budgetUsd) : 0;
@@ -55312,7 +55502,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     var rating = (details && details.vote_average > 0) ? details.vote_average.toFixed(1)
                : (jikan && jikan.score > 0) ? jikan.score.toFixed(2) : '';
-    var runtimeStr = (isMovie && details && details.runtime > 0) ? (details.runtime + ' min') : '';
+    var runtimeStr = (isMovie && details && details.runtime > 0) ? (details.runtime + ' min') : (wi.runtime || '');
     var seasons = (!isMovie && details && details.number_of_seasons) ? details.number_of_seasons : 0;
     var episodes = (!isMovie && details && details.number_of_episodes) ? details.number_of_episodes : ((jikan && jikan.episodes) ? jikan.episodes : 0);
     var statusStr = (details && details.status) || (jikan && jikan.status) || '';
