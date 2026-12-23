@@ -784,7 +784,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v251</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v252</div>
         </div>
       </button>
 
@@ -53904,7 +53904,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v251</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v252</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -54172,11 +54172,25 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]; }); }
   function toast(msg) { try { if (typeof showToast === 'function') showToast(msg); } catch (_) {} }
   function vaultList() {
+    var list = [];
     try {
-      return (typeof state !== 'undefined' && Array.isArray(state.vault))
-        ? state.vault.filter(function (v) { return (v.title || '').toLowerCase() !== 'better call saul'; })
-        : [];
-    } catch (_) { return []; }
+      if (typeof state !== 'undefined' && state && Array.isArray(state.vault) && state.vault.length) {
+        list = state.vault;
+      }
+    } catch (_) {}
+    if (!list.length) {
+      try {
+        var ks = ['absolute_cinema_vault_v1', 'absolute_cinema_vault_fresh_v1'];
+        for (var i = 0; i < ks.length; i++) {
+          var raw = localStorage.getItem(ks[i]);
+          if (!raw) continue;
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.vault) && parsed.vault.length) { list = parsed.vault; break; }
+          if (Array.isArray(parsed) && parsed.length) { list = parsed; break; }
+        }
+      } catch (_) {}
+    }
+    return list.filter(function (v) { return v && String(v.title || '').trim().toLowerCase() !== 'better call saul'; });
   }
   function isWatched(title) {
     var k = (title || '').trim().toLowerCase();
