@@ -834,7 +834,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v288</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v291</div>
         </div>
       </button>
 
@@ -53973,7 +53973,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v288</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v291</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -54366,9 +54366,27 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   function openSuite(tab) {
     modal.classList.add('open');
+    modal.style.display = 'flex';
+    try { document.body.style.overflow = 'hidden'; } catch (_) {}
     if (tab) switchTab(tab);
   }
-  function closeSuite() { modal.classList.remove('open'); }
+  function closeSuite() {
+    if (modal) {
+      modal.classList.remove('open');
+      modal.style.display = 'none';
+    }
+    try { document.body.style.overflow = ''; } catch (_) {}
+  }
+  window.closeStudioSuite = closeSuite;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && (modal.classList.contains('open') || modal.style.display === 'flex')) {
+      var topOpen = ['detailModal','actorProfileModal','externalPreviewModal','trailerModal'].some(function (id) {
+        var el = document.getElementById(id);
+        return el && (el.classList.contains('open') || el.style.display === 'flex' || (el.classList.contains('flex') && !el.classList.contains('hidden')));
+      });
+      if (!topOpen) closeSuite();
+    }
+  });
   fab && fab.addEventListener('click', function () { openSuite('filmography'); });
   closeBtn && closeBtn.addEventListener('click', closeSuite);
   modal && modal.addEventListener('click', function (e) { if (e.target === modal) closeSuite(); });
@@ -55238,35 +55256,201 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   }
 
   function renderBadgesAndTimeline() {
-    var watched = vaultList().filter(function (v) { return v.status === 'watched'; });
+    var watched = vaultList().filter(function (v) {
+      return v.status === 'watched' && !/\bbetter call saul\b/i.test(v.title || '');
+    });
     var movies = watched.filter(function (v) { return (v.type || 'movie') === 'movie'; });
     var series = watched.filter(function (v) { return v.type === 'series'; });
     var anime = watched.filter(function (v) { return v.type === 'anime'; });
     var hof = watched.filter(function (v) { return Number(v.rating || 0) >= 9.5; });
-    var scifi = watched.filter(function (v) { return /sci-fi|science fiction|space|future/i.test((v.genres||[]).join(' ')); });
+    var perfect10 = watched.filter(function (v) { return Number(v.rating || 0) >= 10; });
+
+    function hasGenre(v, re) { return re.test((v.genres || []).join(' ')); }
+    function hasMeta(v, re) {
+      return re.test([v.title || '', v.director || '', (v.cast || []).join(' '), (v.genres || []).join(' '), v.universe || '', v.industry || '', v.region || ''].join(' '));
+    }
+
+    var scifi = watched.filter(function (v) { return hasGenre(v, /sci-fi|science fiction|space|future/i); });
     var sports = watched.filter(function (v) { return /sport|boxing|cricket|football|racing|f1|wrestling/i.test((v.genres||[]).join(' ') + ' ' + (v.title||'')); });
     var indian = watched.filter(isIndianVaultItemV288);
+    var action = watched.filter(function (v) { return hasGenre(v, /\baction\b/i); });
+    var crimeThriller = watched.filter(function (v) { return hasGenre(v, /\bcrime\b|\bthriller\b/i); });
+    var drama = watched.filter(function (v) { return hasGenre(v, /\bdrama\b/i); });
+    var horror = watched.filter(function (v) { return hasGenre(v, /\bhorror\b/i); });
+    var mystery = watched.filter(function (v) { return hasGenre(v, /\bmystery\b|mind.?bend|psychological/i); });
+    var comedy = watched.filter(function (v) { return hasGenre(v, /\bcomedy\b/i); });
+    var historyWar = watched.filter(function (v) { return hasGenre(v, /\bhistory\b|\bhistorical\b|\bwar\b/i); });
+    var animation = watched.filter(function (v) { return v.type === 'anime' || hasGenre(v, /animation|animated/i); });
+
     var dkTitles = ['batman begins', 'the dark knight', 'the dark knight rises'];
     var dkItems = watched.filter(function (w) { return dkTitles.indexOf((w.title || '').toLowerCase()) >= 0; });
+    var nolan = watched.filter(function (v) { return /christopher nolan/i.test(v.director || ''); });
+    var bale = watched.filter(function (v) { return /christian bale/i.test((v.cast || []).join(' ')); });
+    var pitt = watched.filter(function (v) { return /brad pitt/i.test((v.cast || []).join(' ')); });
+    var southEpic = watched.filter(function (v) {
+      return /rajamouli|rishab shetty|prashanth neel|sukumar|nag ashwin|lokesh kanagaraj|kantara|pushpa|\brrr\b|kgf|k\.g\.f|baahubali|bahubali|salaar|kalki|vikram|leo|jailer|devara|kaithi|master|eega|magadheera/i.test((v.title||'') + ' ' + (v.director||'') + ' ' + (v.industry||''));
+    });
+
+    var mcu = watched.filter(function (v) {
+      return /\bmcu\b|marvel|avengers|iron man|captain america|thor|spider-man|guardians of the galaxy|doctor strange|black panther|ant-man|loki|wandavision|deadpool|wolverine/i.test((v.title||'') + ' ' + (v.universe||''));
+    });
+    var dc = watched.filter(function (v) {
+      return /\bdc\b|dceu|batman|superman|joker|dark knight|justice league|wonder woman|aquaman|flash|peacemaker|penguin/i.test((v.title||'') + ' ' + (v.universe||''));
+    });
+
+    var classics = watched.filter(function (v) { var y = parseInt(v.year || 0, 10); return y > 0 && y < 2000; });
+    var recent = watched.filter(function (v) { var y = parseInt(v.year || 0, 10); return y >= 2024 && y <= 2026; });
+    var decadeMap = {};
+    watched.forEach(function (v) {
+      var y = parseInt(v.year || 0, 10);
+      if (y > 0) decadeMap[Math.floor(y / 10) * 10] = true;
+    });
+    var decadeCount = Object.keys(decadeMap).length;
 
     var badges = [
+      // Core Milestones
       { id: 'first', icon: '🎬', name: 'First Frame', desc: 'Log your first watched title', cur: watched.length, goal: 1, items: watched },
       { id: 'movies25', icon: '🍿', name: 'Movie Buff', desc: 'Watch 25 movies', cur: movies.length, goal: 25, items: movies },
       { id: 'movies50', icon: '🎥', name: 'Century Club', desc: 'Watch 50+ movies', cur: movies.length, goal: 50, items: movies },
       { id: 'vault100', icon: '🏛️', name: 'Vault Legend', desc: 'Reach 100 watched titles', cur: watched.length, goal: 100, items: watched },
-      { id: 'hof', icon: '👑', name: 'Hall of Fame Curator', desc: 'Rate 10 titles 9.5+', cur: hof.length, goal: 10, items: hof },
-      { id: 'dk', icon: '🦇', name: 'Dark Knight Trilogy', desc: 'Finish all 3 Nolan Batman films', cur: dkItems.length, goal: 3, items: dkItems },
+      { id: 'vault150', icon: '👑', name: 'Vault Grandmaster', desc: 'Reach 150 watched titles', cur: watched.length, goal: 150, items: watched },
       { id: 'series', icon: '📺', name: 'Series Binger', desc: 'Complete 10 TV series', cur: series.length, goal: 10, items: series },
       { id: 'anime', icon: '⛩️', name: 'Anime Veteran', desc: 'Complete 10 anime titles', cur: anime.length, goal: 10, items: anime },
+      { id: 'hof', icon: '⭐', name: 'Hall of Fame Curator', desc: 'Rate 10 titles 9.5+', cur: hof.length, goal: 10, items: hof },
+      { id: 'perf10', icon: '💎', name: 'Perfect 10 Club', desc: 'Rate 3 titles 10/10', cur: perfect10.length, goal: 3, items: perfect10 },
+
+      // Genres
       { id: 'scifi', icon: '🚀', name: 'Sci-Fi Explorer', desc: 'Watch 10 Sci-Fi titles', cur: scifi.length, goal: 10, items: scifi },
+      { id: 'action', icon: '💥', name: 'Action Junkie', desc: 'Watch 15 Action titles', cur: action.length, goal: 15, items: action },
+      { id: 'crime', icon: '🕵️', name: 'Crime & Thriller', desc: 'Watch 10 Crime/Thriller titles', cur: crimeThriller.length, goal: 10, items: crimeThriller },
+      { id: 'drama', icon: '🎭', name: 'Drama Connoisseur', desc: 'Watch 15 Drama titles', cur: drama.length, goal: 15, items: drama },
+      { id: 'horror', icon: '👻', name: 'Horror Survivor', desc: 'Watch 5 Horror titles', cur: horror.length, goal: 5, items: horror },
+      { id: 'mystery', icon: '🧠', name: 'Mind-Bender', desc: 'Watch 10 Mystery titles', cur: mystery.length, goal: 10, items: mystery },
+      { id: 'comedy', icon: '😂', name: 'Comedy Fan', desc: 'Watch 5 Comedy titles', cur: comedy.length, goal: 5, items: comedy },
+      { id: 'histwar', icon: '⚔️', name: 'History & War Buff', desc: 'Watch 5 History/War titles', cur: historyWar.length, goal: 5, items: historyWar },
+      { id: 'sports', icon: '🏆', name: 'Sports Fan', desc: 'Watch 5 Sports titles', cur: sports.length, goal: 5, items: sports },
+      { id: 'anim', icon: '🎨', name: 'Animation Explorer', desc: 'Watch 10 animated/anime titles', cur: animation.length, goal: 10, items: animation },
+
+      // Regional & Directors / Stars
       { id: 'indian', icon: '🇮🇳', name: 'Indian Cinema Buff', desc: 'Watch 10 Indian titles', cur: indian.length, goal: 10, items: indian },
-      { id: 'sports', icon: '🏆', name: 'Sports Fan', desc: 'Watch 5 Sports titles', cur: sports.length, goal: 5, items: sports }
+      { id: 'south', icon: '🔥', name: 'South Epic Fan', desc: 'Watch 5 South Indian blockbusters', cur: southEpic.length, goal: 5, items: southEpic },
+      { id: 'nolan', icon: '⏳', name: 'Nolan Club', desc: 'Watch 5 Christopher Nolan films', cur: nolan.length, goal: 5, items: nolan },
+      { id: 'bale', icon: '🦇', name: 'Christian Bale Fan', desc: 'Watch 3 Christian Bale titles', cur: bale.length, goal: 3, items: bale },
+      { id: 'pitt', icon: '🕶️', name: 'Brad Pitt Fan', desc: 'Watch 3 Brad Pitt titles', cur: pitt.length, goal: 3, items: pitt },
+
+      // Universes & Eras
+      { id: 'dk', icon: '🌃', name: 'Dark Knight Trilogy', desc: 'Finish all 3 Nolan Batman films', cur: dkItems.length, goal: 3, items: dkItems },
+      { id: 'mcu', icon: '🛡️', name: 'MCU Veteran', desc: 'Watch 10 Marvel / MCU titles', cur: mcu.length, goal: 10, items: mcu },
+      { id: 'dc', icon: '⚡', name: 'DC / Batman Universe', desc: 'Watch 5 DC / Batman titles', cur: dc.length, goal: 5, items: dc },
+      { id: 'decades', icon: '🕰️', name: 'Time Traveler', desc: 'Watch titles from 4+ decades', cur: decadeCount, goal: 4, items: watched },
+      { id: 'classic', icon: '🎞️', name: 'Classic Collector', desc: 'Watch 3 pre-2000 titles', cur: classics.length, goal: 3, items: classics },
+      { id: 'recent', icon: '🆕', name: 'Fresh Releases', desc: 'Watch 5 titles from 2024–2026', cur: recent.length, goal: 5, items: recent }
     ];
 
+    // v290: 🤖 Auto-Generated Badges (Directors 3+, Stars 3+, Franchises 2+, Next Tiers)
+    var autoBadges = [];
+    var existingNames = {};
+    badges.forEach(function (b) { existingNames[b.name.toLowerCase()] = true; });
+
+    // A) Dynamic Next Tiers
+    if (movies.length >= 50) {
+      var nextMovieGoal = Math.ceil((movies.length + 1) / 25) * 25;
+      autoBadges.push({
+        id: 'auto-movies-' + nextMovieGoal, icon: '🎬', name: 'Movie Master ' + nextMovieGoal,
+        desc: 'Watch ' + nextMovieGoal + ' movies (next tier)', cur: movies.length, goal: nextMovieGoal, items: movies, isAuto: true
+      });
+    }
+    if (watched.length >= 150) {
+      var nextVaultGoal = Math.ceil((watched.length + 1) / 50) * 50;
+      autoBadges.push({
+        id: 'auto-vault-' + nextVaultGoal, icon: '🌌', name: 'Vault Mythic ' + nextVaultGoal,
+        desc: 'Reach ' + nextVaultGoal + ' watched titles (next tier)', cur: watched.length, goal: nextVaultGoal, items: watched, isAuto: true
+      });
+    }
+
+    // B) Auto Director Badges (3+ watched, skip Nolan since already hardcoded)
+    var dirMap = {};
+    watched.forEach(function (v) {
+      var raw = String(v.director || '').trim();
+      if (!raw) return;
+      raw.split(/,|&|\band\b/i).forEach(function (d) {
+        var nm = d.trim();
+        if (nm.length < 3 || /christopher nolan/i.test(nm) || /^unknown$/i.test(nm)) return;
+        var key = nm.toLowerCase();
+        if (!dirMap[key]) dirMap[key] = { name: nm, items: [] };
+        if (!dirMap[key].items.some(function (x) { return x.title === v.title; })) dirMap[key].items.push(v);
+      });
+    });
+    Object.keys(dirMap).forEach(function (k) {
+      var entry = dirMap[k];
+      if (entry.items.length >= 3) {
+        autoBadges.push({
+          id: 'auto-dir-' + k.replace(/[^a-z0-9]+/g, '-'),
+          icon: '🎥',
+          name: entry.name,
+          desc: 'Director streak • 3+ watched',
+          cur: entry.items.length, goal: 3, items: entry.items, isAuto: true
+        });
+      }
+    });
+
+    // C) Auto Star Badges (3+ watched, skip Bale & Pitt since already hardcoded)
+    var starMap = {};
+    watched.forEach(function (v) {
+      if (!Array.isArray(v.cast)) return;
+      v.cast.forEach(function (c) {
+        var nm = String(c || '').trim();
+        if (nm.length < 3 || /christian bale|brad pitt/i.test(nm)) return;
+        var key = nm.toLowerCase();
+        if (!starMap[key]) starMap[key] = { name: nm, items: [] };
+        if (!starMap[key].items.some(function (x) { return x.title === v.title; })) starMap[key].items.push(v);
+      });
+    });
+    Object.keys(starMap).map(function (k) { return starMap[k]; })
+      .filter(function (e) { return e.items.length >= 3; })
+      .sort(function (a, b) { return b.items.length - a.items.length; })
+      .slice(0, 12)
+      .forEach(function (entry) {
+        autoBadges.push({
+          id: 'auto-star-' + entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          icon: '🌟',
+          name: entry.name,
+          desc: 'Recurring star • 3+ watched',
+          cur: entry.items.length, goal: 3, items: entry.items, isAuto: true
+        });
+      });
+
+    // D) Auto Franchise / Series Prefix Badges (2+ watched)
+    var franMap = {};
+    watched.forEach(function (v) {
+      var t = String(v.title || '').trim();
+      if (!t) return;
+      var base = t.split(/\s*[:\-–—]\s*|\s+(?:Part|Chapter|Vol\.?|Episode)\s+/i)[0]
+                  .replace(/\s+(?:II|III|IV|V|VI|\d+)$/i, '').trim();
+      if (base.length < 3 || /^(the|a|an|my|in|on|of|mr|dr|dark knight|batman)$/i.test(base)) return;
+      var key = base.toLowerCase();
+      if (!franMap[key]) franMap[key] = { name: base, items: [] };
+      if (!franMap[key].items.some(function (x) { return x.title === v.title; })) franMap[key].items.push(v);
+    });
+    Object.keys(franMap).map(function (k) { return franMap[k]; })
+      .filter(function (e) { return e.items.length >= 2; })
+      .sort(function (a, b) { return b.items.length - a.items.length; })
+      .slice(0, 12)
+      .forEach(function (entry) {
+        autoBadges.push({
+          id: 'auto-fran-' + entry.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+          icon: '🧩',
+          name: entry.name + ' Franchise',
+          desc: 'Series collection • 2+ watched',
+          cur: entry.items.length, goal: 2, items: entry.items, isAuto: true
+        });
+      });
+
+    badges = badges.concat(autoBadges);
     window.__v288BadgesCache = badges;
 
     var unlockedCount = badges.filter(function (b) { return b.cur >= b.goal; }).length;
-    document.getElementById('v246BadgeSummary').textContent = unlockedCount + ' / ' + badges.length + ' badges unlocked • ' + watched.length + ' watched titles tracked • Click any badge to inspect';
+    document.getElementById('v246BadgeSummary').textContent = unlockedCount + ' / ' + badges.length + ' badges unlocked (' + autoBadges.length + ' auto-generated) • ' + watched.length + ' watched • Click any badge to inspect';
 
     var grid = document.getElementById('v246BadgesGrid');
     var activeBadgeId = window.__v288ActiveBadgeId || '';
@@ -55278,7 +55462,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
           '<span style="font-size:22px;">' + b.icon + '</span>' +
           '<div>' +
-            '<div style="font-size:12px;font-weight:900;color:' + (done ? '#fbbf24' : '#e4e4e7') + ';">' + esc(b.name) + '</div>' +
+            '<div style="font-size:12px;font-weight:900;color:' + (done ? '#fbbf24' : '#e4e4e7') + ';display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' + esc(b.name) + (b.isAuto ? '<span style="font-size:8px;font-weight:900;letter-spacing:0.08em;padding:1px 5px;border-radius:9999px;background:rgba(56,189,248,0.16);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);">AUTO</span>' : '') + '</div>' +
             '<div style="font-size:10px;color:#a1a1aa;">' + esc(b.desc) + '</div>' +
           '</div>' +
         '</div>' +
