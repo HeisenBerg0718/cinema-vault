@@ -834,7 +834,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v284</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v288</div>
         </div>
       </button>
 
@@ -4764,6 +4764,8 @@
       function getPosterUrl(title) {
         return state.posterCache[title.toLowerCase()] || '';
       }
+      window.getPosterUrl = getPosterUrl;
+      try { window.getBackdropUrl = getBackdropUrl; } catch (_) {}
 
       function getBackdropUrl(title) {
         return state.backdropCache[title.toLowerCase()] || '';
@@ -53971,7 +53973,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v284</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v288</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -53989,7 +53991,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <!-- TAB 1: ACTOR & DIRECTOR COMPLETIONIST TRACKER -->
       <div id="v246Pane-filmography" class="v246-pane" style="display:block;">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
-          <input id="v246PersonInput" type="text" placeholder="Search any Actor or Director (e.g. Christopher Nolan, Christian Bale)..." style="flex:1;min-width:220px;height:40px;padding:0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:12.5px;outline:none;" />
+          <div style="position:relative;flex:1;min-width:220px;max-width:360px;">
+            <input id="v246PersonInput" type="text" placeholder="Search actor, actress or director..." style="width:100%;box-sizing:border-box;height:40px;padding:0 36px 0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:12.5px;outline:none;" />
+            <button id="v285PersonClearBtn" type="button" title="Clear search" style="display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:9999px;border:none;background:rgba(255,255,255,0.12);color:#e5e7eb;font-size:14px;line-height:1;cursor:pointer;align-items:center;justify-content:center;">×</button>
+          </div>
           <button id="v246PersonSearchBtn" type="button" style="height:40px;padding:0 18px;border-radius:9999px;background:#fbbf24;color:#09090b;font-weight:900;font-size:12px;border:none;cursor:pointer;">Search</button>
           <button id="v246PersonSpinBtn" type="button" style="height:40px;padding:0 16px;border-radius:9999px;background:#ef4444;color:#fff;font-weight:900;font-size:12px;border:none;cursor:pointer;">🎲 Spin Unwatched</button>
         </div>
@@ -54054,8 +54059,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         <div style="margin-bottom:18px;">
           <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#fbbf24;font-weight:900;margin-bottom:6px;">🇮🇳 Where to Watch in India (Live TMDB)</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <div id="v280OttSearchWrap" style="position:relative;flex:1;min-width:220px;">
-              <input id="v246OttInput" type="text" autocomplete="off" placeholder="Search any movie, series or anime to check Indian OTT platforms..." style="width:100%;box-sizing:border-box;height:40px;padding:0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:12.5px;outline:none;" />
+            <div id="v280OttSearchWrap" style="position:relative;flex:1;min-width:240px;">
+              <input id="v246OttInput" type="text" autocomplete="off" placeholder="Search any movie, series or anime to check Indian OTT platforms..." style="width:100%;box-sizing:border-box;height:40px;padding:0 36px 0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:12.5px;outline:none;" />
+              <button id="v285OttClearBtn" type="button" title="Clear search" style="display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:9999px;border:none;background:rgba(255,255,255,0.12);color:#e5e7eb;font-size:14px;line-height:1;cursor:pointer;align-items:center;justify-content:center;">×</button>
               <div id="v280OttSuggestBox" style="display:none;position:absolute;top:46px;left:0;right:0;z-index:999;background:#0f111a;border:1px solid rgba(251,191,36,0.35);border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,0.65);overflow:hidden;max-height:340px;overflow-y:auto;"></div>
             </div>
             <input id="v280OttYear" type="number" min="1900" max="2035" placeholder="Year" title="Optional release year" style="width:76px;height:40px;padding:0 10px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#cbd5e1;font-size:12px;outline:none;text-align:center;" />
@@ -54706,22 +54712,77 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var f = document.getElementById('v246SwipeFormat')?.value || 'movie';
     stage.innerHTML = '<div style="padding:36px;color:#fbbf24;font-weight:800;">Building your Watch Night deck…</div>';
 
+    var key = tmdbKey();
     var items = [];
-    try {
-      if (typeof window.expandFullCatalogV245 === 'function') {
-        var live = await window.expandFullCatalogV245(g, r, f);
-        if (Array.isArray(live)) items = live.slice();
-      }
-    } catch (_) {}
-
-    if (items.length < 10) {
+    if (key) {
       try {
-        var fallbackPool = (typeof getUnifiedDiscoveryPool === 'function') ? getUnifiedDiscoveryPool() : vaultList();
-        if (typeof applyGenreOrTraditionalFilterV241 === 'function' && g !== 'all') {
-          fallbackPool = applyGenreOrTraditionalFilterV241(fallbackPool, 'genre:' + g, true);
+        var isTv = (f === 'series' || f === 'anime');
+        var endpoint = isTv ? 'tv' : 'movie';
+        var genreMapMovie = {
+          action: '28', comedy: '35', crime: '80', drama: '18', horror: '27',
+          mystery: '9648', romance: '10749', scifi: '878', thriller: '53',
+          fantasy: '14', adventure: '12', animation: '16', documentary: '99', war: '10752'
+        };
+        var genreMapTv = {
+          action: '10759', comedy: '35', crime: '80', drama: '18', horror: '9648',
+          mystery: '9648', romance: '10749', scifi: '10765', thriller: '9648',
+          fantasy: '10765', adventure: '10759', animation: '16', documentary: '99', war: '10768'
+        };
+        var qp = ['api_key=' + encodeURIComponent(key), 'include_adult=false', 'sort_by=popularity.desc', 'vote_count.gte=15'];
+
+        if (f === 'anime') {
+          qp.push('with_genres=16');
+          qp.push('with_original_language=ja');
+        } else if (g === 'sports') {
+          // Verified TMDB keywords for sports/athletes/cricket/boxing/football/racing
+          qp.push('with_keywords=6075|180547|2708|1565|10224|1491|1965|1848|1849|207142|163053');
+        } else if (g === 'superhero') {
+          qp.push('with_keywords=9715');
+        } else if (g !== 'all') {
+          var gid = isTv ? genreMapTv[g] : genreMapMovie[g];
+          if (gid) qp.push('with_genres=' + gid);
         }
-        items = items.concat(fallbackPool);
+
+        if (r === 'hollywood') { qp.push('with_origin_country=US'); qp.push('with_original_language=en'); }
+        else if (r === 'bollywood') { qp.push('with_origin_country=IN'); qp.push('with_original_language=hi'); }
+        else if (r === 'south') { qp.push('with_origin_country=IN'); qp.push('with_original_language=te|ta|kn|ml'); }
+        else if (r === 'korean') { qp.push('with_original_language=ko'); }
+        else if (r === 'japanese') { qp.push('with_original_language=ja'); }
+
+        var p1 = await fetch('https://api.themoviedb.org/3/discover/' + endpoint + '?' + qp.join('&') + '&page=1').then(function (res) { return res.json(); }).catch(function () { return null; });
+        var p2 = await fetch('https://api.themoviedb.org/3/discover/' + endpoint + '?' + qp.join('&') + '&page=2').then(function (res) { return res.json(); }).catch(function () { return null; });
+        var raw = []
+          .concat((p1 && Array.isArray(p1.results)) ? p1.results : [])
+          .concat((p2 && Array.isArray(p2.results)) ? p2.results : []);
+
+        items = raw.filter(function (x) { return x && x.poster_path; }).map(function (x) {
+          return {
+            tmdbId: x.id,
+            tmdbMediaType: endpoint,
+            title: x.title || x.name || 'Untitled',
+            type: f === 'anime' ? 'anime' : (isTv ? 'series' : 'movie'),
+            year: (x.release_date || x.first_air_date || '').slice(0, 4),
+            rating: x.vote_average ? Number(x.vote_average.toFixed(1)) : 0,
+            poster: TMDB_IMG + x.poster_path,
+            synopsis: x.overview || ''
+          };
+        });
       } catch (_) {}
+    }
+
+    // Strict fallback ONLY if offline / no TMDB key (and only matching items WITH real posters!)
+    if (!items.length && !key) {
+      var gp = (typeof window.getPosterUrl === 'function') ? window.getPosterUrl : null;
+      items = vaultList().filter(function (v) {
+        var poster = v.poster || (gp ? gp(v.title) : '');
+        if (!poster) return false;
+        if (f !== 'all' && (v.type || 'movie') !== f) return false;
+        if (g === 'sports' && !/sport|boxing|cricket|football|racing|f1|wrestling|dangal|bhaag|chak de|sultan|ms dhoni/i.test((v.genres||[]).join(' ') + ' ' + (v.title||''))) return false;
+        if (g !== 'all' && g !== 'sports' && !new RegExp(g, 'i').test((v.genres||[]).join(' '))) return false;
+        return true;
+      }).map(function (v) {
+        return Object.assign({}, v, { poster: v.poster || (gp ? gp(v.title) : '') });
+      });
     }
 
     var seen = {};
@@ -54738,7 +54799,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     swipeLiked = [];
     swipeSupers = [];
     if (!swipeDeck.length) {
-      stage.innerHTML = 'No titles found for that combo — try widening your filters!';
+      stage.innerHTML = '<div style="padding:28px;color:#fbbf24;font-weight:700;font-size:13px;">No poster-verified matches for that exact filter combo — try switching Region to <strong>All Regions</strong> or broadening Genre!</div>';
       return;
     }
     renderSwipeCard();
@@ -55155,38 +55216,65 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   // =========================================================================
   // 4. ACHIEVEMENT BADGES & DECADE TIMELINE
   // =========================================================================
+  function isIndianVaultItemV288(v) {
+    if (!v) return false;
+    var metaStr = [
+      (v.genres || []).join(' '),
+      v.region || '', v.industry || '', v.country || '', v.language || '',
+      v.origLang || '', v.universe || '', v.category || ''
+    ].join(' ');
+    if (/\b(india|indian|bollywood|tollywood|kollywood|sandalwood|mollywood|hindi|telugu|tamil|malayalam|kannada|marathi|punjabi|bengali|gujarati|south)\b/i.test(metaStr)) return true;
+
+    var t = String(v.title || '').toLowerCase();
+    var people = [v.director || '', (v.cast || []).join(' ')].join(' ').toLowerCase();
+
+    var indianTitleRe = /\b(kantara|pushpa|rrr|k\.?g\.?f|kgf|baahubali|bahubali|mulshi pattern|sairat|railway men|half ca|gutar gu|sui dhaaga|tumbbad|drishyam|dangal|3 idiots|pk|sholay|lagaan|salaar|kalki|animal|jawan|pathaan|chhaava|stree|krrish|wasseypur|mirzapur|panchayat|scam 1992|sacred games|paatal lok|bhool bhulaiyaa|vikram|leo|jailer|master|kaithi|devara|hanuman|munjya|dhurandhar|chhichhore|bhaag milkha|ms dhoni|12th fail|lakshya|swades|taare zameen|bajrangi|sultan|sanju|war|dhoom|special ops|family man|aspirants|kota factory|farzi|gadar|kabir singh|padmaavat|tanhaji|tiger|saaho|adipurush|ponniyin|coolie|saiyaara|border|maharaja|manjummel|avesham|aavesham|premam|kumbalangi|lucifer|asuran|vada chennai|ratsasan|super deluxe|96|andhadhun|haider|swades|rang de|dil chahta|zindagi na|rockstar|tamasha|barfi|queen|udaan|masaan|lunchbox|article 15|pink|uri|shershaah|raazi|sardar udham|sam bahadur|munna bhai|hera pheri|golmaal|dj|radhe shyam|eega|magadheera|mahanati|jersey|sita ramam|hi nanna|bhediya|kill|lapataa|laapataa|jolly llb|omg|bhoot|bhola|bholaa|ramayana)\b/i;
+    if (indianTitleRe.test(t)) return true;
+
+    var indianPeopleRe = /\b(rajamouli|rishab shetty|prashanth neel|sukumar|sandeep reddy vanga|rajkumar hirani|anurag kashyap|sanjay leela bhansali|lokesh kanagaraj|nag ashwin|vetrimaaran|shiv rawail|pratish mehta|ss rajamouli|yash|allu arjun|prabhas|ram charan|jr ntr|ntr|shah rukh|salman khan|aamir khan|hrithik|ranbir|ranveer|ajay devgn|akshay kumar|amitabh|vicky kaushal|pankaj tripathi|manoj bajpayee|nawazuddin|kay kay menon|madhavan|divyenndu|babil khan|irrfan|rajkummar rao|ayushmann|kartik aaryan|varun dhawan|anushka sharma|deepika|alia bhatt|priyanka|kareena|vidya balan|dhanush|vijay|ajith|rajinikanth|kamal haasan|suriya|mahesh babu|nani|fahadh|dulquer|mohanlal|mammootty|prithviraj|nana patekar|prawin tarde|praveen tarde|ahsaas channa|gyanendra tripathi|prit kamani|jitendra kumar|rasika dugal|jaideep ahlawat|sharad kelkar|saif ali)\b/i;
+    if (indianPeopleRe.test(people)) return true;
+
+    return false;
+  }
+
   function renderBadgesAndTimeline() {
     var watched = vaultList().filter(function (v) { return v.status === 'watched'; });
     var movies = watched.filter(function (v) { return (v.type || 'movie') === 'movie'; });
     var series = watched.filter(function (v) { return v.type === 'series'; });
     var anime = watched.filter(function (v) { return v.type === 'anime'; });
     var hof = watched.filter(function (v) { return Number(v.rating || 0) >= 9.5; });
-    var scifi = watched.filter(function (v) { return /sci-fi|space|future/i.test((v.genres||[]).join(' ')); });
+    var scifi = watched.filter(function (v) { return /sci-fi|science fiction|space|future/i.test((v.genres||[]).join(' ')); });
     var sports = watched.filter(function (v) { return /sport|boxing|cricket|football|racing|f1|wrestling/i.test((v.genres||[]).join(' ') + ' ' + (v.title||'')); });
-    var indian = watched.filter(function (v) { return /bollywood|hindi|indian|south|telugu|tamil|malayalam|kannada/i.test((v.genres||[]).join(' ')); });
-    var hasDK = ['batman begins', 'the dark knight', 'the dark knight rises'].every(function (t) { return watched.some(function (w) { return (w.title||'').toLowerCase() === t; }); });
+    var indian = watched.filter(isIndianVaultItemV288);
+    var dkTitles = ['batman begins', 'the dark knight', 'the dark knight rises'];
+    var dkItems = watched.filter(function (w) { return dkTitles.indexOf((w.title || '').toLowerCase()) >= 0; });
 
     var badges = [
-      { icon: '🎬', name: 'First Frame', desc: 'Log your first watched title', cur: watched.length, goal: 1 },
-      { icon: '🍿', name: 'Movie Buff', desc: 'Watch 25 movies', cur: movies.length, goal: 25 },
-      { icon: '🎥', name: 'Century Club', desc: 'Watch 50+ movies', cur: movies.length, goal: 50 },
-      { icon: '🏛️', name: 'Vault Legend', desc: 'Reach 100 watched titles', cur: watched.length, goal: 100 },
-      { icon: '👑', name: 'Hall of Fame Curator', desc: 'Rate 10 titles 9.5+', cur: hof.length, goal: 10 },
-      { icon: '🦇', name: 'Dark Knight Trilogy', desc: 'Finish all 3 Nolan Batman films', cur: hasDK ? 3 : 0, goal: 3 },
-      { icon: '📺', name: 'Series Binger', desc: 'Complete 10 TV series', cur: series.length, goal: 10 },
-      { icon: '⛩️', name: 'Anime Veteran', desc: 'Complete 10 anime titles', cur: anime.length, goal: 10 },
-      { icon: '🚀', name: 'Sci-Fi Explorer', desc: 'Watch 10 Sci-Fi titles', cur: scifi.length, goal: 10 },
-      { icon: '🇮🇳', name: 'Indian Cinema Buff', desc: 'Watch 10 Indian titles', cur: indian.length, goal: 10 },
-      { icon: '🏆', name: 'Sports Fan', desc: 'Watch 5 Sports titles', cur: sports.length, goal: 5 }
+      { id: 'first', icon: '🎬', name: 'First Frame', desc: 'Log your first watched title', cur: watched.length, goal: 1, items: watched },
+      { id: 'movies25', icon: '🍿', name: 'Movie Buff', desc: 'Watch 25 movies', cur: movies.length, goal: 25, items: movies },
+      { id: 'movies50', icon: '🎥', name: 'Century Club', desc: 'Watch 50+ movies', cur: movies.length, goal: 50, items: movies },
+      { id: 'vault100', icon: '🏛️', name: 'Vault Legend', desc: 'Reach 100 watched titles', cur: watched.length, goal: 100, items: watched },
+      { id: 'hof', icon: '👑', name: 'Hall of Fame Curator', desc: 'Rate 10 titles 9.5+', cur: hof.length, goal: 10, items: hof },
+      { id: 'dk', icon: '🦇', name: 'Dark Knight Trilogy', desc: 'Finish all 3 Nolan Batman films', cur: dkItems.length, goal: 3, items: dkItems },
+      { id: 'series', icon: '📺', name: 'Series Binger', desc: 'Complete 10 TV series', cur: series.length, goal: 10, items: series },
+      { id: 'anime', icon: '⛩️', name: 'Anime Veteran', desc: 'Complete 10 anime titles', cur: anime.length, goal: 10, items: anime },
+      { id: 'scifi', icon: '🚀', name: 'Sci-Fi Explorer', desc: 'Watch 10 Sci-Fi titles', cur: scifi.length, goal: 10, items: scifi },
+      { id: 'indian', icon: '🇮🇳', name: 'Indian Cinema Buff', desc: 'Watch 10 Indian titles', cur: indian.length, goal: 10, items: indian },
+      { id: 'sports', icon: '🏆', name: 'Sports Fan', desc: 'Watch 5 Sports titles', cur: sports.length, goal: 5, items: sports }
     ];
 
-    var unlockedCount = badges.filter(function (b) { return b.cur >= b.goal; }).length;
-    document.getElementById('v246BadgeSummary').textContent = unlockedCount + ' / ' + badges.length + ' badges unlocked • ' + watched.length + ' watched titles tracked';
+    window.__v288BadgesCache = badges;
 
-    document.getElementById('v246BadgesGrid').innerHTML = badges.map(function (b) {
+    var unlockedCount = badges.filter(function (b) { return b.cur >= b.goal; }).length;
+    document.getElementById('v246BadgeSummary').textContent = unlockedCount + ' / ' + badges.length + ' badges unlocked • ' + watched.length + ' watched titles tracked • Click any badge to inspect';
+
+    var grid = document.getElementById('v246BadgesGrid');
+    var activeBadgeId = window.__v288ActiveBadgeId || '';
+    grid.innerHTML = badges.map(function (b) {
       var done = b.cur >= b.goal;
       var pct = Math.min(100, Math.round((b.cur / b.goal) * 100));
-      return '<div class="v246-badge-card ' + (done ? 'unlocked' : '') + '">' +
+      var isSel = activeBadgeId === b.id;
+      return '<div class="v246-badge-card ' + (done ? 'unlocked' : '') + '" data-v288-badge="' + esc(b.id) + '" style="cursor:pointer;transition:transform 0.14s ease,border-color 0.14s ease;' + (isSel ? 'border-color:#fbbf24 !important;box-shadow:0 0 0 1px rgba(251,191,36,0.45);' : '') + '">' +
         '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">' +
           '<span style="font-size:22px;">' + b.icon + '</span>' +
           '<div>' +
@@ -55195,9 +55283,84 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           '</div>' +
         '</div>' +
         '<div style="height:6px;border-radius:9999px;background:#1c1c28;overflow:hidden;"><div style="width:' + pct + '%;height:100%;background:' + (done ? '#fbbf24' : '#52525b') + ';"></div></div>' +
-        '<div style="font-size:9.5px;font-weight:800;color:' + (done ? '#34d399' : '#71717a') + ';margin-top:4px;">' + (done ? '✓ UNLOCKED' : (Math.min(b.cur, b.goal) + ' / ' + b.goal)) + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:800;color:' + (done ? '#34d399' : '#71717a') + ';margin-top:4px;">' +
+          '<span>' + (done ? ('✓ UNLOCKED (' + b.cur + ')') : (Math.min(b.cur, b.goal) + ' / ' + b.goal)) + '</span>' +
+          '<span style="color:#94a3b8;font-weight:700;">View ›</span>' +
+        '</div>' +
       '</div>';
     }).join('');
+
+    var panel = document.getElementById('v288BadgeDetailPanel');
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.id = 'v288BadgeDetailPanel';
+      panel.style.display = 'none';
+      panel.style.marginTop = '12px';
+      grid.parentNode.insertBefore(panel, grid.nextSibling);
+    }
+
+    function renderBadgeDetailV288(badgeId) {
+      var b = (window.__v288BadgesCache || []).find(function (x) { return x.id === badgeId; });
+      if (!b) {
+        panel.style.display = 'none';
+        panel.innerHTML = '';
+        return;
+      }
+      var list = (b.items || []).slice().sort(function (a, c) { return (parseInt(c.year || 0, 10) - parseInt(a.year || 0, 10)) || ((Number(c.rating || 0)) - (Number(a.rating || 0))); });
+      var cardsHtml = list.length
+        ? list.map(function (v) {
+            var p = '';
+            try { var _gp = (typeof window.getPosterUrl === 'function') ? window.getPosterUrl : (typeof getPosterUrl === 'function' ? getPosterUrl : null); p = v.poster || (_gp ? _gp(v.title) : ''); } catch (_) {}
+            return '<div data-v286-tlopen="' + esc(v.title) + '" title="Open ' + esc(v.title) + '" style="width:94px;flex-shrink:0;cursor:pointer;">' +
+              (p ? '<img src="' + p + '" loading="lazy" style="width:94px;height:140px;border-radius:10px;object-fit:cover;background:#161622;border:1px solid rgba(255,255,255,0.08);" />' : '<div style="width:94px;height:140px;border-radius:10px;background:#161622;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:10px;color:#52525b;">No Poster</div>') +
+              '<div style="font-size:10px;font-weight:800;color:#fff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(v.title) + '</div>' +
+              '<div style="font-size:9px;color:#94a3b8;">' + esc(v.year || '') + (v.rating ? ' • ★ ' + v.rating : '') + '</div>' +
+            '</div>';
+          }).join('')
+        : '<div style="font-size:12px;color:#94a3b8;padding:8px 0;">No watched titles match this badge yet.</div>';
+
+      panel.style.display = 'block';
+      panel.innerHTML = '<div style="padding:13px 14px;border-radius:16px;background:linear-gradient(145deg,rgba(251,191,36,0.09),rgba(15,23,42,0.94));border:1px solid rgba(251,191,36,0.38);">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+          '<div style="display:flex;align-items:center;gap:8px;">' +
+            '<span style="font-size:20px;">' + b.icon + '</span>' +
+            '<div>' +
+              '<div style="font-size:14px;font-weight:900;color:#fbbf24;">' + esc(b.name) + ' <span style="font-size:11px;color:#cbd5e1;font-weight:700;">• ' + list.length + ' watched</span></div>' +
+              '<div style="font-size:10.5px;color:#94a3b8;">' + esc(b.desc) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" id="v288CloseBadgeBtn" style="height:26px;padding:0 11px;border-radius:9999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:10.5px;font-weight:800;cursor:pointer;">Close ×</button>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;max-height:360px;overflow-y:auto;padding-bottom:4px;">' + cardsHtml + '</div>' +
+      '</div>';
+    }
+
+    if (activeBadgeId) renderBadgeDetailV288(activeBadgeId);
+
+    if (!window.__v288BadgeClickBound) {
+      window.__v288BadgeClickBound = true;
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('#v288CloseBadgeBtn')) {
+          window.__v288ActiveBadgeId = '';
+          var p = document.getElementById('v288BadgeDetailPanel');
+          if (p) { p.style.display = 'none'; p.innerHTML = ''; }
+          document.querySelectorAll('[data-v288-badge]').forEach(function (el) { el.style.borderColor = ''; el.style.boxShadow = ''; });
+          return;
+        }
+        var card = e.target && e.target.closest && e.target.closest('[data-v288-badge]');
+        if (card) {
+          var bid = card.getAttribute('data-v288-badge');
+          if (window.__v288ActiveBadgeId === bid) {
+            window.__v288ActiveBadgeId = '';
+          } else {
+            window.__v288ActiveBadgeId = bid;
+          }
+          renderBadgesAndTimeline();
+          var p2 = document.getElementById('v288BadgeDetailPanel');
+          if (p2 && window.__v288ActiveBadgeId) p2.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
 
     // Decade-by-decade timeline
     var eras = [
@@ -55220,8 +55383,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;">' +
           list.map(function (v) {
             var p = '';
-            try { p = v.poster || (typeof getPosterUrl === 'function' ? getPosterUrl(v.title, v.type || 'movie', '') : ''); } catch (_) {}
-            return '<div style="min-width:92px;max-width:92px;flex-shrink:0;">' +
+            try { var _gp = (typeof window.getPosterUrl === 'function') ? window.getPosterUrl : (typeof getPosterUrl === 'function' ? getPosterUrl : null); p = v.poster || (_gp ? _gp(v.title) : ''); } catch (_) {}
+            return '<div data-v286-tlopen="' + esc(v.title) + '" title="Open ' + esc(v.title) + '" style="min-width:92px;max-width:92px;flex-shrink:0;cursor:pointer;">' +
               (p ? '<img src="' + p + '" loading="lazy" style="width:92px;height:138px;border-radius:10px;object-fit:cover;background:#161622;" />' : '<div style="width:92px;height:138px;border-radius:10px;background:#161622;"></div>') +
               '<div style="font-size:10px;font-weight:800;color:#fff;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(v.title) + '</div>' +
               '<div style="font-size:9px;color:#71717a;">' + esc(v.year || '') + (v.rating ? ' • ★ ' + v.rating : '') + '</div>' +
@@ -55381,9 +55544,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     // HOLLYWOOD — Wikipedia / Box Office Mojo / Rotten Tomatoes
     { id:'hw-avatar', title:'Avatar', year:2009, region:'hollywood', lang:'English', budgetUsd:237, domUsd:785.2, wwUsd:2924, day1:'$77M (Dom OW)', verdict:'All-Time Blockbuster', source:'Box Office Mojo / Wikipedia' },
-    { id:'hw-endgame', title:'Avengers: Endgame', year:2019, region:'hollywood', lang:'English', budgetUsd:356, domUsd:858.4, wwUsd:2799, day1:'$357.1M (Dom OW)', verdict:'All-Time Blockbuster', source:'Box Office Mojo / Wikipedia' },
-    { id:'hw-sm-bnd', title:'Spider-Man: Brand New Day', year:2026, region:'hollywood', lang:'English', budgetUsd:null, domUsd:null, wwUsd:2540.7, day1:'In Run', verdict:'All-Time Blockbuster', source:'Wikipedia (Dec 2026)' },
-    { id:'hw-avatar2', title:'Avatar: The Way of Water', year:2022, region:'hollywood', lang:'English', budgetUsd:350, domUsd:684.1, wwUsd:2334.5, day1:'$134.1M (Dom OW)', verdict:'All-Time Blockbuster', source:'Box Office Mojo / Wikipedia' },
+    { id:'hw-endgame', title:'Avengers: Endgame', year:2019, region:'hollywood', lang:'English', budgetUsd:356, domUsd:858.4, wwUsd:2799, indiaGrossCr:442.30, day1:'$357.1M (Dom OW)', verdict:'All-Time Blockbuster', source:'Box Office Mojo / Wikipedia' },
+    { id:'hw-sm-bnd', title:'Spider-Man: Brand New Day', year:2026, region:'hollywood', lang:'English', budgetUsd:null, domUsd:null, wwUsd:2540.7, indiaNetCr:501.03, indiaGrossCr:599.29, day1:'India Net: ₹60.60 Cr Day 1 • ₹501.03 Cr Lifetime', verdict:'All-Time Blockbuster', source:'Wikipedia / Sacnilk (Dec 2026)' },
+    { id:'hw-avatar2', title:'Avatar: The Way of Water', year:2022, region:'hollywood', lang:'English', budgetUsd:350, domUsd:684.1, wwUsd:2334.5, indiaGrossCr:484.36, day1:'$134.1M (Dom OW)', verdict:'All-Time Blockbuster', source:'Box Office Mojo / Wikipedia' },
     { id:'hw-tfa', title:'Star Wars: The Force Awakens', year:2015, region:'hollywood', lang:'English', budgetUsd:447, domUsd:936.7, wwUsd:2068.2, day1:'$248M (Dom OW)', verdict:'All-Time Blockbuster', source:'Box Office Mojo / Wikipedia' },
     { id:'hw-nwh', title:'Spider-Man: No Way Home', year:2021, region:'hollywood', lang:'English', budgetUsd:200, domUsd:814.1, wwUsd:1922.6, day1:'$260.1M (Dom OW)', verdict:'All-Time Blockbuster', source:'Box Office Mojo / Wikipedia' },
     { id:'hw-avatar3', title:'Avatar: Fire and Ash', year:2025, region:'hollywood', lang:'English', budgetUsd:null, domUsd:null, wwUsd:1486.0, day1:'Global Run', verdict:'Blockbuster', source:'Wikipedia (Dec 2026)' },
@@ -55474,7 +55637,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (_) {}
   }
 
-  var liveSyncedItems = [{"id": "live-avengers-doomsday", "title": "Avengers: Doomsday", "wiki_title": "Avengers: Doomsday", "tmdb_id": 1003596, "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": 400, "domUsd": 412.5, "domInrCr": 476.6, "wwUsd": 1080.2, "day1": "India Day 1: ₹126.5 Cr Net • $365.3M Dom OW", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 126.5, "note": "India Net Opening (Sacnilk)"}, {"day": 6, "label": "Day 6", "date": "2026-12-23", "daily_inr_cr": 399.7, "note": "India Net Cumulative (Sacnilk)"}]}, {"id": "live-dune-part-three", "title": "Dune: Part Three", "wiki_title": "Dune: Part Three", "year": 2026, "release_date": "2026-12-18", "region": "hollywood", "lang": "English", "budgetUsd": 250, "domUsd": 88.3, "wwUsd": 203.7, "indiaNetCr": 30.49, "indiaGrossCr": 36.15, "day1": "US OW: $78.0M • India Net: ₹30.49 Cr (Day 6)", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 5.85, "note": "India Net (Sacnilk)"}, {"day": 2, "label": "Day 2", "date": "2026-12-19", "daily_inr_cr": 6.65, "note": "India Net (Sacnilk)"}, {"day": 3, "label": "Day 3", "date": "2026-12-20", "daily_inr_cr": 6.4, "note": "India Net (Sacnilk)"}, {"day": 4, "label": "Day 4", "date": "2026-12-21", "daily_inr_cr": 2.3, "note": "India Net (Sacnilk)"}, {"day": 5, "label": "Day 5", "date": "2026-12-22", "daily_inr_cr": 2.55, "note": "India Net (Sacnilk)"}, {"day": 6, "label": "Total", "date": "2026-12-23", "daily_inr_cr": 30.49, "note": "India Net Cumulative (Sacnilk)"}]}];
+  var liveSyncedItems = [{"id": "live-avengers-doomsday", "title": "Avengers: Doomsday", "wiki_title": "Avengers: Doomsday", "tmdb_id": 1003596, "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": 400, "domUsd": 412.5, "domInrCr": 476.6, "wwUsd": 1080.2, "day1": "India Day 1: ₹126.5 Cr Net • $365.3M Dom OW", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 126.5, "note": "India Net Opening (Sacnilk)"}, {"day": 6, "label": "Day 6", "date": "2026-12-23", "daily_inr_cr": 399.7, "note": "India Net Cumulative (Sacnilk)"}], "indiaGrossCr": 427.45}, {"id": "live-dune-part-three", "title": "Dune: Part Three", "wiki_title": "Dune: Part Three", "year": 2026, "release_date": "2026-12-18", "region": "hollywood", "lang": "English", "budgetUsd": 250, "domUsd": 88.3, "wwUsd": 203.7, "indiaNetCr": 30.49, "indiaGrossCr": 36.15, "day1": "US OW: $78.0M • India Net: ₹30.49 Cr (Day 6)", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 5.85, "note": "India Net (Sacnilk)"}, {"day": 2, "label": "Day 2", "date": "2026-12-19", "daily_inr_cr": 6.65, "note": "India Net (Sacnilk)"}, {"day": 3, "label": "Day 3", "date": "2026-12-20", "daily_inr_cr": 6.4, "note": "India Net (Sacnilk)"}, {"day": 4, "label": "Day 4", "date": "2026-12-21", "daily_inr_cr": 2.3, "note": "India Net (Sacnilk)"}, {"day": 5, "label": "Day 5", "date": "2026-12-22", "daily_inr_cr": 2.55, "note": "India Net (Sacnilk)"}, {"day": 6, "label": "Total", "date": "2026-12-23", "daily_inr_cr": 30.49, "note": "India Net Cumulative (Sacnilk)"}]}];
 
   function getAllItems() {
     var custom = loadCustom();
@@ -55611,6 +55774,13 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var opts = '<option value="">— None —</option>' + sortedAll.map(function (it) {
       return '<option value="' + esc(it.id) + '">' + esc(regionFlag(it.region) + ' ' + it.title + ' (' + (it.year || '') + ')') + '</option>';
     }).join('');
+    wrap.querySelectorAll('[data-v286-tlopen]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var title = el.getAttribute('data-v286-tlopen') || '';
+        var item = vaultList().find(function (x) { return (x.title || '') === title; });
+        if (item) openPreview(item);
+      });
+    });
     selA.innerHTML = opts; selA.value = cmpA;
     selB.innerHTML = opts; selB.value = cmpB;
     if (!cmpA || !cmpB) {
@@ -56194,9 +56364,49 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             '<div style="font-size:13px;font-weight:900;color:#e5e7eb;">' + esc(fmtMoney(fakeObj, 'budget')) + '</div>' +
           '</div>' +
           ((domUsd > 0 || fakeObj.domInrCr) ? ('<div style="padding:7px 9px;border-radius:9px;background:rgba(0,0,0,0.35);border:1px solid rgba(56,189,248,0.25);">' +
-            '<div style="font-size:9px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Dom / IN</div>' +
+            '<div style="font-size:9px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Home Country</div>' +
             '<div style="font-size:13px;font-weight:900;color:#38bdf8;">' + esc(fmtMoney(fakeObj, 'dom')) + '</div>' +
           '</div>') : '') +
+          (function () {
+            var inNet = (local && local.indiaNetCr) ? Number(local.indiaNetCr) : null;
+            var inGross = (local && local.indiaGrossCr) ? Number(local.indiaGrossCr) : null;
+            var inDom = (local && local.domInrCr) ? Number(local.domInrCr) : null;
+            var wikiIn = '';
+            if (!inNet && !inGross && !inDom && wikiData && wikiData.extract) {
+              var wm = wikiData.extract.match(/(?:India|Indian)[^.]{0,60}?(?:₹|Rs\.?\s*)([\d,]+(?:\.\d+)?)\s*(?:crore|Cr)/i)
+                    || wikiData.extract.match(/(?:₹|Rs\.?\s*)([\d,]+(?:\.\d+)?)\s*(?:crore|Cr)[^.]{0,40}?India/i);
+              if (wm && wm[1]) wikiIn = '₹' + wm[1] + ' Cr';
+            }
+            var mainTxt = '—', subTxt = '';
+            if (inNet && inGross) {
+              mainTxt = '₹' + inNet.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr';
+              subTxt = 'Net • Gross ₹' + inGross.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr';
+            } else if (inGross) {
+              mainTxt = '₹' + inGross.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr';
+              subTxt = 'Gross (India)';
+            } else if (inNet) {
+              mainTxt = '₹' + inNet.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr';
+              subTxt = 'Net (India)';
+            } else if (inDom) {
+              mainTxt = '₹' + inDom.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr';
+              subTxt = 'India Net';
+            } else if (wikiIn) {
+              mainTxt = wikiIn;
+              subTxt = 'Wikipedia';
+            } else if (region !== 'indian') {
+              return '<div style="padding:7px 9px;border-radius:9px;background:rgba(249,115,22,0.06);border:1px dashed rgba(249,115,22,0.32);">' +
+                '<div style="font-size:9px;color:#fb923c;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">🇮🇳 India (₹ Cr)</div>' +
+                '<div style="font-size:11px;font-weight:800;color:#fdba74;"><a href="' + esc(sacUrl) + '" target="_blank" rel="noopener" style="color:#fdba74;text-decoration:underline;">Check Sacnilk ↗</a></div>' +
+              '</div>';
+            } else {
+              return '';
+            }
+            return '<div style="padding:7px 9px;border-radius:9px;background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.38);">' +
+              '<div style="font-size:9px;color:#fb923c;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">🇮🇳 India (₹ Cr)</div>' +
+              '<div style="font-size:13px;font-weight:900;color:#fed7aa;">' + esc(mainTxt) + '</div>' +
+              (subTxt ? '<div style="font-size:9px;color:#fdba74;font-weight:700;margin-top:1px;">' + esc(subTxt) + '</div>' : '') +
+            '</div>';
+          })() +
           '<div style="padding:7px 9px;border-radius:9px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.4);">' +
             '<div style="font-size:9px;color:#fbbf24;text-transform:uppercase;letter-spacing:0.1em;font-weight:900;">Worldwide</div>' +
             '<div style="font-size:13.5px;font-weight:900;color:#fbbf24;">' + esc(fmtMoney(fakeObj, 'ww')) + '</div>' +
@@ -56308,7 +56518,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           (isMovie ? '<button type="button" id="boV256CompareLiveBtn" style="height:29px;padding:0 11px;border-radius:9999px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);color:#38bdf8;font-size:11px;font-weight:900;cursor:pointer;">⚔️ Compare</button>' : '') +
           (isMovie ? '<a href="' + esc(bomUrl) + '" target="_blank" rel="noopener" style="height:27px;padding:0 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.05);color:#e5e7eb;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">BO Mojo ↗</a>' : '') +
           (isMovie ? '<a href="' + esc(numsUrl) + '" target="_blank" rel="noopener" style="height:27px;padding:0 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.05);color:#e5e7eb;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">The Numbers ↗</a>' : '') +
-          (isMovie && region === 'indian' ? '<a href="' + esc(sacUrl) + '" target="_blank" rel="noopener" style="height:27px;padding:0 10px;border-radius:9999px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.1);color:#f87171;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">Sacnilk ↗</a>' : '') +
+          (isMovie ? '<a href="' + esc(sacUrl) + '" target="_blank" rel="noopener" style="height:27px;padding:0 10px;border-radius:9999px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.1);color:#f87171;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">Sacnilk ↗</a>' : '') +
           (malUrl ? '<a href="' + esc(malUrl) + '" target="_blank" rel="noopener" style="height:27px;padding:0 10px;border-radius:9999px;border:1px solid rgba(236,72,153,0.4);background:rgba(236,72,153,0.1);color:#f472b6;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">MAL ↗</a>' : '') +
           '<button type="button" id="boV247CloseLiveBtn" style="height:27px;padding:0 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.16);background:transparent;color:#9ca3af;font-size:10.5px;font-weight:800;cursor:pointer;">Dismiss</button>' +
         '</div>' +
@@ -56330,6 +56540,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           budgetInrCr: (local && local.budgetInrCr) || budgetInrCr || null,
           domUsd: domUsd || null,
           domInrCr: local ? local.domInrCr : null,
+          indiaNetCr: (local && local.indiaNetCr) || null,
+          indiaGrossCr: (local && local.indiaGrossCr) || null,
           wwUsd: wwUsd || null,
           wwInrCr: (local && local.wwInrCr) || wwInrCr || null,
           day1: (local && local.day1) || '',
@@ -57063,37 +57275,104 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     }
   };
 
-  // v270: 📌 Pinned Movie Box Office Spotlight (persistent via localStorage)
+  // v287: 📌 Multi-Pin Movie Box Office Spotlight (persistent via localStorage)
   var PIN_ID_KEY = 'ac_bo_pinned_v270';
   var PIN_DATA_KEY = 'ac_bo_pinned_data_v270';
+  var PIN_LIST_KEY = 'ac_bo_pinned_list_v287';
+  var PIN_ACTIVE_KEY = 'ac_bo_pinned_active_v287';
+
+  function loadPinnedListV287() {
+    var list = null;
+    try {
+      var raw = localStorage.getItem(PIN_LIST_KEY);
+      if (raw !== null) list = JSON.parse(raw);
+    } catch (_) {}
+    if (Array.isArray(list)) return list;
+    // Migrate legacy single pin (v270) once
+    var migrated = [];
+    try {
+      var oldId = localStorage.getItem(PIN_ID_KEY);
+      if (oldId === '__none__') {
+        savePinnedListV287([], '__none__');
+        return [];
+      }
+      if (oldId) {
+        var oldData = null;
+        try { oldData = JSON.parse(localStorage.getItem(PIN_DATA_KEY) || 'null'); } catch (_) {}
+        migrated.push({ id: oldId, data: oldData && oldData.id === oldId ? oldData : null });
+      }
+    } catch (_) {}
+    if (!migrated.length) {
+      migrated.push({ id: 'live-avengers-doomsday', data: null });
+    }
+    savePinnedListV287(migrated, migrated[0].id);
+    return migrated;
+  }
+
+  function savePinnedListV287(list, activeId) {
+    try {
+      localStorage.setItem(PIN_LIST_KEY, JSON.stringify(list));
+      if (activeId !== undefined) localStorage.setItem(PIN_ACTIVE_KEY, activeId);
+    } catch (_) {}
+  }
+
+  function resolvePinnedEntryV287(entry, all) {
+    if (!entry || !entry.id) return null;
+    var found = all.find(function (x) { return x.id === entry.id; });
+    if (found) return found;
+    if (entry.data && entry.data.id === entry.id) return entry.data;
+    return null;
+  }
 
   function getPinnedItemV270() {
-    var pid = '';
-    try { pid = localStorage.getItem(PIN_ID_KEY); } catch (_) {}
-    if (pid === '__none__') return null;
+    var list = loadPinnedListV287();
+    if (!list.length) return null;
     var all = getAllItems();
-    if (pid) {
-      var found = all.find(function (x) { return x.id === pid; });
-      if (found) return found;
-      try {
-        var raw = localStorage.getItem(PIN_DATA_KEY);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && parsed.id === pid) return parsed;
-        }
-      } catch (_) {}
+    var actId = '';
+    try { actId = localStorage.getItem(PIN_ACTIVE_KEY) || ''; } catch (_) {}
+    var activeEntry = list.find(function (x) { return x.id === actId; }) || list[0];
+    return resolvePinnedEntryV287(activeEntry, all);
+  }
+
+  function formatIndiaBoV287(it) {
+    var inNet = it && it.indiaNetCr ? Number(it.indiaNetCr) : null;
+    var inGross = it && it.indiaGrossCr ? Number(it.indiaGrossCr) : null;
+    if (inNet && inGross) {
+      return { main: '₹' + inNet.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr', sub: 'Net • Gross ₹' + inGross.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr' };
     }
-    return all.find(function (x) { return x.id === 'live-avengers-doomsday'; }) || null;
+    if (inGross) {
+      return { main: '₹' + inGross.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr', sub: 'Gross (India)' };
+    }
+    if (inNet) {
+      return { main: '₹' + inNet.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr', sub: 'Net (India)' };
+    }
+    if (it && it.domInrCr) {
+      return { main: '₹' + Number(it.domInrCr).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr', sub: 'India Net' };
+    }
+    if (it && it.region === 'indian' && it.wwInrCr) {
+      return { main: '₹' + Number(it.wwInrCr).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr', sub: 'WW (IN film)' };
+    }
+    return { main: '—', sub: '' };
   }
 
   function renderPinnedCardV270() {
     var box = document.getElementById('boV270PinnedCard');
     if (!box) return;
-    var it = getPinnedItemV270();
-    if (!it) {
+    var list = loadPinnedListV287();
+    var all = getAllItems();
+    var resolvedList = [];
+    list.forEach(function (entry) {
+      var r = resolvePinnedEntryV287(entry, all);
+      if (r) resolvedList.push(r);
+    });
+    if (!resolvedList.length) {
       box.innerHTML = '';
       return;
     }
+    var actId = '';
+    try { actId = localStorage.getItem(PIN_ACTIVE_KEY) || ''; } catch (_) {}
+    var it = resolvedList.find(function (x) { return x.id === actId; }) || resolvedList[0];
+
     var bUsd = getBudgetUsd(it);
     var wUsd = getWwUsd(it);
     var roiVal = (bUsd > 0 && wUsd > 0) ? (wUsd / bUsd) : 0;
@@ -57101,13 +57380,23 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var marginStr = marginUsd != null
       ? ((marginUsd >= 0 ? '+' : '-') + fmtMoney({ wwUsd: Math.abs(marginUsd) }, 'ww'))
       : '—';
-    var indiaStr = it.domInrCr ? ('₹' + Number(it.domInrCr).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr')
-      : (it.region === 'indian' && it.wwInrCr ? ('₹' + Number(it.wwInrCr).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr') : '—');
+    var indBo = formatIndiaBoV287(it);
     var qEnc = encodeURIComponent(it.title + (it.year ? ' ' + it.year : ''));
     var imdbUrl = 'https://www.imdb.com/find/?q=' + encodeURIComponent(it.title);
     var bomUrl = 'https://www.boxofficemojo.com/search/?q=' + qEnc;
     var numsUrl = 'https://www.the-numbers.com/custom-search?searchterm=' + qEnc;
-    var sacUrl = 'https://www.sacnilk.com/search?q=' + qEnc;
+    var sacUrl = 'https://www.google.com/search?q=' + encodeURIComponent(it.title + (it.year ? ' ' + it.year : '') + ' sacnilk box office collection');
+
+    var chipsHtml = '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid rgba(251,191,36,0.18);">' +
+      '<span style="font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:#fbbf24;font-weight:900;">📌 Pinned (' + resolvedList.length + '):</span>' +
+      resolvedList.map(function (p) {
+        var isAct = p.id === it.id;
+        return '<span style="display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 5px 0 9px;border-radius:9999px;font-size:10.5px;font-weight:800;border:1px solid ' + (isAct ? '#fbbf24' : 'rgba(255,255,255,0.16)') + ';background:' + (isAct ? 'rgba(251,191,36,0.22)' : 'rgba(0,0,0,0.35)') + ';color:' + (isAct ? '#fde68a' : '#cbd5e1') + ';">' +
+          '<button type="button" data-bo-pin-switch="' + esc(p.id) + '" style="background:none;border:none;color:inherit;font-size:10.5px;font-weight:800;cursor:pointer;padding:0;white-space:nowrap;">' + esc(p.title) + '</button>' +
+          '<button type="button" data-bo-pin-rm="' + esc(p.id) + '" title="Unpin ' + esc(p.title) + '" style="background:rgba(255,255,255,0.08);border:none;color:#94a3b8;width:16px;height:16px;border-radius:9999px;font-size:11px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;">×</button>' +
+        '</span>';
+      }).join('') +
+    '</div>';
 
     var dh = Array.isArray(it.daily_history) ? it.daily_history : [];
     var histHtml = '';
@@ -57133,6 +57422,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     box.innerHTML =
       '<div style="padding:14px;border-radius:16px;background:linear-gradient(145deg,rgba(251,191,36,0.11),rgba(15,23,42,0.92));border:1px solid rgba(251,191,36,0.42);">' +
+        chipsHtml +
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
           '<div>' +
             '<div style="font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:#fbbf24;font-weight:900;">📌 Pinned Spotlight' + (it.isLiveSynced ? ' • <span style="color:#34d399;">● Live</span>' : '') + '</div>' +
@@ -57149,9 +57439,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             '<div style="font-size:9px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Home Country</div>' +
             '<div style="font-size:13px;font-weight:900;color:#38bdf8;">' + esc(fmtMoney(it, 'dom')) + '</div>' +
           '</div>' +
-          '<div style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(249,115,22,0.28);">' +
-            '<div style="font-size:9px;color:#fb923c;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">India (₹ Cr)</div>' +
-            '<div style="font-size:13px;font-weight:900;color:#fed7aa;">' + esc(indiaStr) + '</div>' +
+          '<div style="padding:8px 10px;border-radius:10px;background:rgba(249,115,22,0.09);border:1px solid rgba(249,115,22,0.35);">' +
+            '<div style="font-size:9px;color:#fb923c;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">🇮🇳 India (₹ Cr)</div>' +
+            '<div style="font-size:13px;font-weight:900;color:#fed7aa;">' + esc(indBo.main) + '</div>' +
+            (indBo.sub ? '<div style="font-size:9px;color:#fdba74;font-weight:700;margin-top:1px;">' + esc(indBo.sub) + '</div>' : '') +
           '</div>' +
           '<div style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1);">' +
             '<div style="font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Budget</div>' +
@@ -57180,17 +57471,40 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   window.__boV270PinItem = function (item) {
     if (!item || !item.id) return;
-    try {
-      localStorage.setItem(PIN_ID_KEY, item.id);
-      localStorage.setItem(PIN_DATA_KEY, JSON.stringify(item));
-    } catch (_) {}
+    var list = loadPinnedListV287();
+    var existingIdx = list.findIndex(function (x) { return x.id === item.id; });
+    if (existingIdx >= 0) {
+      list[existingIdx].data = item;
+    } else {
+      list.push({ id: item.id, data: item });
+    }
+    savePinnedListV287(list, item.id);
     renderPinnedCardV270();
     var card = document.getElementById('boV270PinnedCard');
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    toast('📌 Pinned “' + item.title + '” to Spotlight!');
+    toast('📌 Pinned “' + item.title + '” (' + list.length + ' pinned)');
   };
 
   document.addEventListener('click', function (e) {
+    var swBtn = e.target && e.target.closest && e.target.closest('[data-bo-pin-switch]');
+    if (swBtn) {
+      var sid = swBtn.getAttribute('data-bo-pin-switch');
+      savePinnedListV287(loadPinnedListV287(), sid);
+      renderPinnedCardV270();
+      return;
+    }
+    var rmBtn = e.target && e.target.closest && e.target.closest('[data-bo-pin-rm]');
+    if (rmBtn) {
+      var rid = rmBtn.getAttribute('data-bo-pin-rm');
+      var list = loadPinnedListV287().filter(function (x) { return x.id !== rid; });
+      var actId = '';
+      try { actId = localStorage.getItem(PIN_ACTIVE_KEY) || ''; } catch (_) {}
+      if (actId === rid) actId = list.length ? list[0].id : '__none__';
+      savePinnedListV287(list, actId);
+      renderPinnedCardV270();
+      toast('Removed from Pinned');
+      return;
+    }
     var pinBtn = e.target && e.target.closest && e.target.closest('[data-bo-pin]');
     if (pinBtn) {
       var pid = pinBtn.getAttribute('data-bo-pin');
@@ -57199,9 +57513,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       return;
     }
     if (e.target && e.target.closest && e.target.closest('#boV270UnpinBtn')) {
-      try { localStorage.setItem(PIN_ID_KEY, '__none__'); } catch (_) {}
+      var cur = getPinnedItemV270();
+      var list2 = cur ? loadPinnedListV287().filter(function (x) { return x.id !== cur.id; }) : [];
+      var nextAct = list2.length ? list2[0].id : '__none__';
+      savePinnedListV287(list2, nextAct);
       renderPinnedCardV270();
-      toast('Unpinned Spotlight');
+      toast(cur ? ('Unpinned “' + cur.title + '”') : 'Unpinned Spotlight');
       return;
     }
     if (e.target && e.target.closest && e.target.closest('#boV270CmpPinBtn')) {
@@ -57501,6 +57818,78 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var row = e.target && e.target.closest ? e.target.closest('.ott-v280-sug-item') : null;
     if (row) row.style.background = 'transparent';
   });
+})();
+</script>
+
+
+<script id="ac-v285-clear-js">
+(function () {
+  var DEFAULT_PERSON_MSG = 'Search an actor or director above to track your watched completion progress.';
+  var DEFAULT_OTT_MSG = 'Search any title — streaming badges also auto-appear inside every Title Details modal.';
+
+  function syncClearBtn(inpId, btnId) {
+    var inp = document.getElementById(inpId);
+    var btn = document.getElementById(btnId);
+    if (!inp || !btn) return;
+    btn.style.display = inp.value ? 'inline-flex' : 'none';
+  }
+
+  function clearPerson() {
+    var inp = document.getElementById('v246PersonInput');
+    var body = document.getElementById('v246PersonBody');
+    if (inp) { inp.value = ''; inp.focus(); }
+    if (body) body.innerHTML = DEFAULT_PERSON_MSG;
+    syncClearBtn('v246PersonInput', 'v285PersonClearBtn');
+  }
+
+  function clearOtt() {
+    var inp = document.getElementById('v246OttInput');
+    var yr = document.getElementById('v280OttYear');
+    var res = document.getElementById('v246OttResult');
+    var sug = document.getElementById('v280OttSuggestBox');
+    if (inp) { inp.value = ''; inp.focus(); }
+    if (yr) yr.value = '';
+    if (sug) { sug.style.display = 'none'; sug.innerHTML = ''; }
+    if (res) res.innerHTML = DEFAULT_OTT_MSG;
+    syncClearBtn('v246OttInput', 'v285OttClearBtn');
+  }
+
+  document.addEventListener('input', function (e) {
+    if (!e.target) return;
+    if (e.target.id === 'v246PersonInput') {
+      syncClearBtn('v246PersonInput', 'v285PersonClearBtn');
+      if (!e.target.value.trim()) {
+        var body = document.getElementById('v246PersonBody');
+        if (body) body.innerHTML = DEFAULT_PERSON_MSG;
+      }
+    }
+    if (e.target.id === 'v246OttInput') {
+      syncClearBtn('v246OttInput', 'v285OttClearBtn');
+      if (!e.target.value.trim()) {
+        var yr = document.getElementById('v280OttYear');
+        var res = document.getElementById('v246OttResult');
+        var sug = document.getElementById('v280OttSuggestBox');
+        if (yr) yr.value = '';
+        if (sug) { sug.style.display = 'none'; sug.innerHTML = ''; }
+        if (res) res.innerHTML = DEFAULT_OTT_MSG;
+      }
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === 'v285PersonClearBtn') { e.preventDefault(); clearPerson(); return; }
+    if (t.id === 'v285OttClearBtn') { e.preventDefault(); clearOtt(); return; }
+    // Keep X synced after clicking Try:, Pinned:, or suggestion items
+    setTimeout(function () {
+      syncClearBtn('v246PersonInput', 'v285PersonClearBtn');
+      syncClearBtn('v246OttInput', 'v285OttClearBtn');
+    }, 60);
+  });
+
+  syncClearBtn('v246PersonInput', 'v285PersonClearBtn');
+  syncClearBtn('v246OttInput', 'v285OttClearBtn');
 })();
 </script>
 
