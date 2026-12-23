@@ -830,7 +830,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v266</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v270</div>
         </div>
       </button>
 
@@ -53965,7 +53965,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v266</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v270</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -54102,6 +54102,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
         <!-- Live Lookup Result Area -->
         <div id="boV247LiveResult" style="display:none;margin-bottom:12px;"></div>
+        <div id="boV270PinnedCard" style="margin-top:12px;"></div>
 
         <!-- Quick Manual Add / Edit Form -->
         <div id="boV247AddForm" style="display:none;margin-bottom:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,0.035);border:1px solid rgba(251,191,36,0.28);">
@@ -54171,7 +54172,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         </div>
 
         <!-- KPI Summary Strip -->
-        <div id="boV247KpiStrip" class="bo-v247-kpi-grid"></div>
+        <details id="boV270KpiDetails" style="margin-bottom:12px;">
+          <summary style="cursor:pointer;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;font-weight:800;padding:4px 2px;user-select:none;">▸ All-Time List Summary</summary>
+          <div id="boV247KpiStrip" class="bo-v247-kpi-grid"></div>
+        </details>
 
         <!-- Head-to-Head Comparison Drawer -->
         <div id="boV247ComparePanel" style="margin-bottom:14px;padding:12px 14px;border-radius:14px;background:rgba(15,23,42,0.55);border:1px solid rgba(56,189,248,0.28);">
@@ -54191,7 +54195,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             <span style="font-size:10px;color:#94a3b8;font-weight:900;">VS</span>
             <input id="boV260CmpInputB" type="text" placeholder="Movie B (e.g. Dune)" autocomplete="off" style="flex:1 1 120px;height:30px;padding:0 10px;border-radius:8px;background:#0a0a10;border:1px solid rgba(56,189,248,0.32);color:#fff;font-size:11.5px;outline:none;" />
             <input id="boV261CmpYearB" type="number" min="1900" max="2035" placeholder="Year" title="Optional release year for Movie B" style="width:66px;height:30px;padding:0 7px;border-radius:8px;background:#0a0a10;border:1px solid rgba(56,189,248,0.25);color:#cbd5e1;font-size:11px;outline:none;" />
-            <button type="button" id="boV260CmpGoBtn" style="height:30px;padding:0 12px;border-radius:9999px;border:1px solid rgba(56,189,248,0.55);background:rgba(56,189,248,0.16);color:#38bdf8;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;">⚔️ Compare</button>
+            <button type="button" id="boV260CmpGoBtn" onclick="window.__boV269RunCmp && window.__boV269RunCmp();" style="touch-action:manipulation;height:30px;padding:0 12px;border-radius:9999px;border:1px solid rgba(56,189,248,0.55);background:rgba(56,189,248,0.16);color:#38bdf8;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;">⚔️ Compare</button>
           </div>
           <div id="boV260CmpMsg" style="font-size:11px;color:#94a3b8;margin-bottom:4px;min-height:14px;"></div>
           <div id="boV247CompareBars"></div>
@@ -55132,7 +55136,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (_) {}
   }
 
-  var liveSyncedItems = [];
+  var liveSyncedItems = [{"id": "live-avengers-doomsday", "title": "Avengers: Doomsday", "wiki_title": "Avengers: Doomsday", "tmdb_id": 1003596, "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": 400, "domUsd": 412.5, "domInrCr": 476.6, "wwUsd": 1080.2, "day1": "India Day 1: ₹126.5 Cr Net • $365.3M Dom OW", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 126.5, "note": "India Net Opening (Sacnilk)"}, {"day": 6, "label": "Day 6", "date": "2026-12-23", "daily_inr_cr": 399.7, "note": "India Net Cumulative (Sacnilk)"}]}, {"id": "live-dune-part-three", "title": "Dune: Part Three", "wiki_title": "Dune: Part Three", "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": null, "domInrCr": 34.4, "domUsd": 4.05, "wwUsd": 4.05, "day1": "India Net: ₹29.0 Cr (Day 6 Live)", "verdict": "In Run", "source": "Sacnilk (India) / Wikipedia", "daily_history": [{"day": 5, "label": "Day 5", "date": "2026-12-22", "daily_inr_cr": 2.55, "note": "India Net (Sacnilk)"}, {"day": 6, "label": "Total", "date": "2026-12-23", "daily_inr_cr": 29.0, "note": "India Net Cumulative (Sacnilk)"}]}];
 
   function getAllItems() {
     var custom = loadCustom();
@@ -55366,7 +55370,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             '<div style="font-size:11.5px;font-weight:900;color:#34d399;">' + roiStr + '</div>' +
           '</div>' +
           '<div style="display:flex;flex-direction:column;gap:3px;">' +
-            '<button type="button" data-bo-edit="' + esc(it.id) + '" style="padding:2px 7px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#e5e7eb;font-size:9.5px;font-weight:800;cursor:pointer;">Edit</button>' +
+            '<button type="button" data-bo-pin="' + esc(it.id) + '" title="Pin movie to Spotlight" style="padding:2px 7px;border-radius:6px;border:1px solid rgba(251,191,36,0.4);background:rgba(251,191,36,0.12);color:#fbbf24;font-size:9.5px;font-weight:800;cursor:pointer;">📌 Pin</button><button type="button" data-bo-edit="' + esc(it.id) + '" style="padding:2px 7px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);color:#e5e7eb;font-size:9.5px;font-weight:800;cursor:pointer;">Edit</button>' +
             (it.isCustom ? '<button type="button" data-bo-del="' + esc(it.id) + '" style="padding:2px 7px;border-radius:6px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.12);color:#fca5a5;font-size:9.5px;font-weight:800;cursor:pointer;">Del</button>' : '') +
           '</div>' +
         '</div>' +
@@ -55881,7 +55885,29 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         '</div>' +
         metricsHtml +
         (wikiSnippet ? '<div style="font-size:11px;color:#d1d5db;line-height:1.45;margin-bottom:8px;">' + esc(wikiSnippet) + '</div>' : '') +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+        (function () {
+              var dh = (local && Array.isArray(local.daily_history)) ? local.daily_history : [];
+              if (!dh.length) return '';
+              var maxV = Math.max.apply(null, dh.map(function (r) { return Number(r.daily_inr_cr || r.daily_usd_m || 0); }).concat([1]));
+              var rowsHtml = dh.slice(0, 14).map(function (r) {
+                var val = Number(r.daily_inr_cr || r.daily_usd_m || 0);
+                var unitStr = r.daily_inr_cr != null ? ('₹' + r.daily_inr_cr + ' Cr') : (r.daily_usd_m != null ? ('$' + r.daily_usd_m + 'M') : '—');
+                var pct = Math.max(8, Math.round((val / maxV) * 100));
+                return '<div style="display:flex;align-items:center;gap:8px;font-size:10.5px;margin-top:5px;">' +
+                  '<span style="width:46px;color:#94a3b8;font-weight:800;flex-shrink:0;">' + esc(r.label || ('Day ' + (r.day || ''))) + '</span>' +
+                  '<div style="flex:1;height:7px;background:rgba(255,255,255,0.08);border-radius:9999px;overflow:hidden;">' +
+                    '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:9999px;"></div>' +
+                  '</div>' +
+                  '<span style="min-width:70px;text-align:right;color:#fde68a;font-weight:800;">' + esc(unitStr) + '</span>' +
+                '</div>';
+              }).join('');
+              return '<div style="margin:8px 0;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,0.035);border:1px solid rgba(251,191,36,0.25);">' +
+                '<div style="font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:#fbbf24;font-weight:900;margin-bottom:3px;">📅 Day-by-Day / Week 1 Snapshot</div>' +
+                rowsHtml +
+              '</div>';
+            })() +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+          (isMovie ? '<button type="button" id="boV270PinLiveBtn" style="height:29px;padding:0 11px;border-radius:9999px;border:1px solid rgba(251,191,36,0.55);background:rgba(251,191,36,0.16);color:#fbbf24;font-size:11px;font-weight:900;cursor:pointer;">📌 Pin</button>' : '') +
           (isMovie ? '<button type="button" id="boV247SaveLiveBtn" style="height:29px;padding:0 12px;border-radius:9999px;border:none;background:#fbbf24;color:#0a0a10;font-size:11px;font-weight:900;cursor:pointer;">+ Save to Tracker</button>' : '') +
           (wikiUrl ? '<a href="' + esc(wikiUrl) + '" target="_blank" rel="noopener" style="height:27px;padding:0 10px;border-radius:9999px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.1);color:#38bdf8;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">Wikipedia ↗</a>' : '') +
           '<a href="' + esc(imdbUrl) + '" target="_blank" rel="noopener" style="height:27px;padding:0 10px;border-radius:9999px;border:1px solid rgba(251,191,36,0.35);background:rgba(251,191,36,0.08);color:#fbbf24;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">IMDb ↗</a>' +
@@ -55896,31 +55922,76 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       '</div>' +
     '</div>';
 
-    var saveBtn = document.getElementById('boV247SaveLiveBtn');
-    if (saveBtn) saveBtn.addEventListener('click', function () {
-      var id = (local && local.id) || ('custom-' + resolvedTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (year || Date.now()));
-      var custom = loadCustom().filter(function (x) { return x.id !== id; });
-      custom.unshift({
-        id: id,
-        title: resolvedTitle,
-        year: year || new Date().getFullYear(),
-        region: region,
-        lang: String(origLang || region).toUpperCase(),
-        budgetInrCr: local ? local.budgetInrCr : null,
-        domInrCr: local ? local.domInrCr : null,
-        wwInrCr: local ? local.wwInrCr : null,
-        budgetUsd: budgetUsd || null,
-        domUsd: domUsd || null,
-        wwUsd: wwUsd || 0,
-        day1: (local && local.day1) || '',
-        verdict: verdict || 'Released',
-        source: local ? local.source : 'TMDB + Wikipedia'
+    var pinLiveBtn = document.getElementById('boV270PinLiveBtn');
+    if (pinLiveBtn) {
+      pinLiveBtn.addEventListener('click', function () {
+        var pid = (local && local.id) || ('pinned-' + normTitleV248(resolvedTitle) + '-' + (year || 'x'));
+        var pObj = {
+          id: pid,
+          title: resolvedTitle,
+          year: year || '',
+          region: region,
+          lang: String(origLang || region).toUpperCase(),
+          budgetUsd: budgetUsd || null,
+          budgetInrCr: (local && local.budgetInrCr) || budgetInrCr || null,
+          domUsd: domUsd || null,
+          domInrCr: local ? local.domInrCr : null,
+          wwUsd: wwUsd || null,
+          wwInrCr: (local && local.wwInrCr) || wwInrCr || null,
+          day1: (local && local.day1) || '',
+          daily_history: (local && Array.isArray(local.daily_history)) ? local.daily_history : [],
+          verdict: verdict || 'Released',
+          isLiveSynced: !!(local && local.isLiveSynced),
+          source: local ? local.source : 'TMDB + Wikipedia'
+        };
+        if (typeof window.__boV270PinItem === 'function') window.__boV270PinItem(pObj);
+        pinLiveBtn.textContent = '📌 Pinned!';
+        pinLiveBtn.style.background = '#fbbf24';
+        pinLiveBtn.style.color = '#0a0a10';
       });
-      saveCustom(custom);
-      toast('Saved ' + resolvedTitle + ' to Box Office Tracker!');
-      render();
-      if (!wwUsd) openFormFor(id);
-    });
+    }
+    var saveBtn = document.getElementById('boV247SaveLiveBtn');
+    if (saveBtn) {
+      var preId = (local && local.id) || ('custom-' + resolvedTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (year || ''));
+      if (loadCustom().some(function (x) { return x.id === preId || normTitleV248(x.title) === normTitleV248(resolvedTitle); })) {
+        saveBtn.textContent = '✓ Saved in Tracker';
+        saveBtn.style.background = '#10b981';
+        saveBtn.style.color = '#06281e';
+      }
+      saveBtn.addEventListener('click', function () {
+        try {
+          var id = (local && local.id) || ('custom-' + resolvedTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + (year || Date.now()));
+          var custom = loadCustom().filter(function (x) { return x.id !== id; });
+          custom.unshift({
+            id: id,
+            title: resolvedTitle,
+            year: year || new Date().getFullYear(),
+            region: region,
+            lang: String(origLang || region).toUpperCase(),
+            budgetInrCr: (local && local.budgetInrCr) || budgetInrCr || null,
+            domInrCr: local ? local.domInrCr : null,
+            wwInrCr: (local && local.wwInrCr) || wwInrCr || null,
+            budgetUsd: budgetUsd || null,
+            domUsd: domUsd || null,
+            wwUsd: wwUsd || 0,
+            day1: (local && local.day1) || '',
+            daily_history: (local && Array.isArray(local.daily_history)) ? local.daily_history : undefined,
+            verdict: verdict || 'Released',
+            source: local ? local.source : 'TMDB + Wikipedia'
+          });
+          saveCustom(custom);
+          cmpA = id;
+          saveBtn.textContent = '✓ Saved in Tracker';
+          saveBtn.style.background = '#10b981';
+          saveBtn.style.color = '#06281e';
+          toast('✓ Saved “' + resolvedTitle + '” to Box Office list & Compare dropdowns!');
+          render();
+          if (!wwUsd) openFormFor(id);
+        } catch (err) {
+          toast('Could not save: ' + ((err && err.message) || 'storage error'));
+        }
+      });
+    }
 
     var cmpLiveBtn = document.getElementById('boV256CompareLiveBtn');
     if (cmpLiveBtn) cmpLiveBtn.addEventListener('click', function () {
@@ -56240,9 +56311,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
   var refBtnV249 = document.getElementById('boV249RefreshBtn');
   if (refBtnV249) refBtnV249.addEventListener('click', function () { syncLiveBoxOfficeV249(true); });
-  wireEvents();
-  render();
-  syncLiveBoxOfficeV249(false);
+  try { wireEvents(); } catch (e) { console.error('[BO wireEvents]', e); }
+  try { render(); } catch (e) { console.error('[BO render]', e); }
+  try { syncLiveBoxOfficeV249(false); } catch (e) { console.error('[BO sync]', e); }
 
   // v260: Type ANY 2 random movies to compare live (Local DB -> TMDB -> Wikipedia Infobox)
   function splitTitleYearV261(rawQuery, explicitYear) {
@@ -56333,7 +56404,23 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     };
   }
 
+  window.__boV269RunCmp = function () {
+    runTypeCompareV260().catch(function (err) {
+      var msg = document.getElementById('boV260CmpMsg');
+      if (msg) { msg.style.color = '#fca5a5'; msg.textContent = '⚠ Compare error: ' + ((err && err.message) || 'try again'); }
+    });
+  };
+  var __v269DirectGo = document.getElementById('boV260CmpGoBtn');
+  if (__v269DirectGo) {
+    __v269DirectGo.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      window.__boV269RunCmp();
+    }, true);
+  }
   async function runTypeCompareV260() {
+    var nowT = Date.now();
+    if (window.__boV269LastRun && nowT - window.__boV269LastRun < 250) return;
+    window.__boV269LastRun = nowT;
     var inA = document.getElementById('boV260CmpInputA');
     var inB = document.getElementById('boV260CmpInputB');
     var msg = document.getElementById('boV260CmpMsg');
@@ -56580,6 +56667,166 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       if (btn) btn.disabled = false;
     }
   };
+
+  // v270: 📌 Pinned Movie Box Office Spotlight (persistent via localStorage)
+  var PIN_ID_KEY = 'ac_bo_pinned_v270';
+  var PIN_DATA_KEY = 'ac_bo_pinned_data_v270';
+
+  function getPinnedItemV270() {
+    var pid = '';
+    try { pid = localStorage.getItem(PIN_ID_KEY); } catch (_) {}
+    if (pid === '__none__') return null;
+    var all = getAllItems();
+    if (pid) {
+      var found = all.find(function (x) { return x.id === pid; });
+      if (found) return found;
+      try {
+        var raw = localStorage.getItem(PIN_DATA_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.id === pid) return parsed;
+        }
+      } catch (_) {}
+    }
+    return all.find(function (x) { return x.id === 'live-avengers-doomsday'; }) || null;
+  }
+
+  function renderPinnedCardV270() {
+    var box = document.getElementById('boV270PinnedCard');
+    if (!box) return;
+    var it = getPinnedItemV270();
+    if (!it) {
+      box.innerHTML = '';
+      return;
+    }
+    var bUsd = getBudgetUsd(it);
+    var wUsd = getWwUsd(it);
+    var roiVal = (bUsd > 0 && wUsd > 0) ? (wUsd / bUsd) : 0;
+    var marginUsd = (bUsd > 0 && wUsd > 0) ? (wUsd - bUsd) : null;
+    var marginStr = marginUsd != null
+      ? ((marginUsd >= 0 ? '+' : '-') + fmtMoney({ wwUsd: Math.abs(marginUsd) }, 'ww'))
+      : '—';
+    var indiaStr = it.domInrCr ? ('₹' + Number(it.domInrCr).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr')
+      : (it.region === 'indian' && it.wwInrCr ? ('₹' + Number(it.wwInrCr).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr') : '—');
+    var qEnc = encodeURIComponent(it.title + (it.year ? ' ' + it.year : ''));
+    var imdbUrl = 'https://www.imdb.com/find/?q=' + encodeURIComponent(it.title);
+    var bomUrl = 'https://www.boxofficemojo.com/search/?q=' + qEnc;
+    var numsUrl = 'https://www.the-numbers.com/custom-search?searchterm=' + qEnc;
+    var sacUrl = 'https://www.sacnilk.com/search?q=' + qEnc;
+
+    var dh = Array.isArray(it.daily_history) ? it.daily_history : [];
+    var histHtml = '';
+    if (dh.length) {
+      var maxV = Math.max.apply(null, dh.map(function (r) { return Number(r.daily_inr_cr || r.daily_usd_m || 0); }).concat([1]));
+      var rows = dh.slice(0, 14).map(function (r) {
+        var val = Number(r.daily_inr_cr || r.daily_usd_m || 0);
+        var unitStr = r.daily_inr_cr != null ? ('₹' + r.daily_inr_cr + ' Cr') : (r.daily_usd_m != null ? ('$' + r.daily_usd_m + 'M') : '—');
+        var pct = Math.max(8, Math.round((val / maxV) * 100));
+        return '<div style="display:flex;align-items:center;gap:8px;font-size:10.5px;margin-top:5px;">' +
+          '<span style="width:48px;color:#cbd5e1;font-weight:800;flex-shrink:0;">' + esc(r.label || ('Day ' + (r.day || ''))) + '</span>' +
+          '<div style="flex:1;height:8px;background:rgba(255,255,255,0.08);border-radius:9999px;overflow:hidden;">' +
+            '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:9999px;"></div>' +
+          '</div>' +
+          '<span style="min-width:74px;text-align:right;color:#fde68a;font-weight:800;">' + esc(unitStr) + '</span>' +
+        '</div>';
+      }).join('');
+      histHtml = '<div style="margin-top:10px;padding:10px 12px;border-radius:11px;background:rgba(0,0,0,0.35);border:1px solid rgba(251,191,36,0.22);">' +
+        '<div style="font-size:9.5px;letter-spacing:0.14em;text-transform:uppercase;color:#fbbf24;font-weight:900;margin-bottom:3px;">📅 Day-by-Day / Week 1 Breakdown</div>' +
+        rows +
+      '</div>';
+    }
+
+    box.innerHTML =
+      '<div style="padding:14px;border-radius:16px;background:linear-gradient(145deg,rgba(251,191,36,0.11),rgba(15,23,42,0.92));border:1px solid rgba(251,191,36,0.42);">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+          '<div>' +
+            '<div style="font-size:9.5px;letter-spacing:0.18em;text-transform:uppercase;color:#fbbf24;font-weight:900;">📌 Pinned Spotlight' + (it.isLiveSynced ? ' • <span style="color:#34d399;">● Live</span>' : '') + '</div>' +
+            '<div style="font-size:17px;font-weight:900;color:#fff;margin-top:2px;">' + esc(regionFlag(it.region) + ' ' + it.title) + (it.year ? ' <span style="color:#94a3b8;font-size:13px;font-weight:700;">(' + esc(it.year) + ')</span>' : '') + '</div>' +
+          '</div>' +
+          '<button type="button" id="boV270UnpinBtn" style="height:26px;padding:0 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:10.5px;font-weight:800;cursor:pointer;">Unpin ×</button>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px;">' +
+          '<div style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(251,191,36,0.32);">' +
+            '<div style="font-size:9px;color:#fbbf24;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Worldwide</div>' +
+            '<div style="font-size:13.5px;font-weight:900;color:#fbbf24;">' + esc(fmtMoney(it, 'ww')) + '</div>' +
+          '</div>' +
+          '<div style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(56,189,248,0.28);">' +
+            '<div style="font-size:9px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Home Country</div>' +
+            '<div style="font-size:13px;font-weight:900;color:#38bdf8;">' + esc(fmtMoney(it, 'dom')) + '</div>' +
+          '</div>' +
+          '<div style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(249,115,22,0.28);">' +
+            '<div style="font-size:9px;color:#fb923c;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">India (₹ Cr)</div>' +
+            '<div style="font-size:13px;font-weight:900;color:#fed7aa;">' + esc(indiaStr) + '</div>' +
+          '</div>' +
+          '<div style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.1);">' +
+            '<div style="font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Budget</div>' +
+            '<div style="font-size:13px;font-weight:800;color:#e5e7eb;">' + esc(fmtMoney(it, 'budget')) + '</div>' +
+          '</div>' +
+          '<div style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(16,185,129,0.28);">' +
+            '<div style="font-size:9px;color:#34d399;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">ROI</div>' +
+            '<div style="font-size:13px;font-weight:900;color:#34d399;">' + (roiVal > 0 ? roiVal.toFixed(1) + 'x' : '—') + '</div>' +
+          '</div>' +
+          '<div style="padding:8px 10px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(16,185,129,0.22);">' +
+            '<div style="font-size:9px;color:#6ee7b7;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Gross Margin</div>' +
+            '<div style="font-size:12.5px;font-weight:900;color:' + (marginUsd != null && marginUsd < 0 ? '#f87171' : '#34d399') + ';">' + esc(marginStr) + '</div>' +
+          '</div>' +
+        '</div>' +
+        (it.day1 ? '<div style="margin-top:8px;padding:7px 10px;border-radius:9px;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);font-size:11.5px;color:#fed7aa;font-weight:700;">🚀 <strong style="color:#fb923c;">Day 1 / Opening:</strong> ' + esc(it.day1) + '</div>' : '') +
+        histHtml +
+        '<div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+          '<button type="button" id="boV270CmpPinBtn" style="height:27px;padding:0 11px;border-radius:9999px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);color:#38bdf8;font-size:10.5px;font-weight:900;cursor:pointer;">⚔️ Compare</button>' +
+          '<a href="' + esc(imdbUrl) + '" target="_blank" rel="noopener" style="height:26px;padding:0 10px;border-radius:9999px;border:1px solid rgba(251,191,36,0.35);background:rgba(251,191,36,0.08);color:#fbbf24;font-size:10px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">IMDb ↗</a>' +
+          '<a href="' + esc(bomUrl) + '" target="_blank" rel="noopener" style="height:26px;padding:0 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.05);color:#e5e7eb;font-size:10px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">BO Mojo ↗</a>' +
+          '<a href="' + esc(numsUrl) + '" target="_blank" rel="noopener" style="height:26px;padding:0 10px;border-radius:9999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.05);color:#e5e7eb;font-size:10px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">The Numbers ↗</a>' +
+          '<a href="' + esc(sacUrl) + '" target="_blank" rel="noopener" style="height:26px;padding:0 10px;border-radius:9999px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.1);color:#f87171;font-size:10px;font-weight:800;display:inline-flex;align-items:center;text-decoration:none;">Sacnilk ↗</a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  window.__boV270PinItem = function (item) {
+    if (!item || !item.id) return;
+    try {
+      localStorage.setItem(PIN_ID_KEY, item.id);
+      localStorage.setItem(PIN_DATA_KEY, JSON.stringify(item));
+    } catch (_) {}
+    renderPinnedCardV270();
+    var card = document.getElementById('boV270PinnedCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    toast('📌 Pinned “' + item.title + '” to Spotlight!');
+  };
+
+  document.addEventListener('click', function (e) {
+    var pinBtn = e.target && e.target.closest && e.target.closest('[data-bo-pin]');
+    if (pinBtn) {
+      var pid = pinBtn.getAttribute('data-bo-pin');
+      var it = getAllItems().find(function (x) { return x.id === pid; });
+      if (it) window.__boV270PinItem(it);
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest('#boV270UnpinBtn')) {
+      try { localStorage.setItem(PIN_ID_KEY, '__none__'); } catch (_) {}
+      renderPinnedCardV270();
+      toast('Unpinned Spotlight');
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest('#boV270CmpPinBtn')) {
+      var pit = getPinnedItemV270();
+      if (pit) {
+        cmpA = pit.id;
+        render();
+        var cmpEl = document.getElementById('boV247CompareBars');
+        if (cmpEl) cmpEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast('⚔ Loaded “' + pit.title + '” into Compare!');
+      }
+    }
+  }, true);
+
+  var __origRenderV270 = render;
+  render = function () {
+    __origRenderV270();
+    try { renderPinnedCardV270(); } catch (_) {}
+  };
+  try { renderPinnedCardV270(); } catch (_) {}
 })();
 </script>
 
