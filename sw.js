@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v270';
+const CACHE_NAME = 'absolute-cinema-v271';
 const CORE_ASSETS = [
   './',
   './index.html',

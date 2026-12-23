@@ -830,7 +830,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v270</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v271</div>
         </div>
       </button>
 
@@ -898,7 +898,7 @@
 
         <!-- STUDIO SUITE (Dedicated Page next to Experience — v257) -->
         <div class="relative nav-group-wrap">
-          <button type="button" data-studio-open="boxoffice" class="nav-group-btn px-2.5 py-1.5 rounded-full text-[11px] font-black text-amber-300 hover:text-black hover:bg-amber-400 border border-amber-400/40 bg-amber-400/10 transition inline-flex items-center gap-1 whitespace-nowrap">
+          <button type="button" data-studio-open="boxoffice" onclick="window.openStudioSuiteTabV257 && window.openStudioSuiteTabV257('boxoffice');" class="studio-nav-btn-v271 px-2.5 py-1.5 rounded-full text-[11px] font-black text-amber-300 hover:text-black hover:bg-amber-400 border border-amber-400/40 bg-amber-400/10 transition inline-flex items-center gap-1 whitespace-nowrap">
             <span>⚡ Studio</span>
           </button>
           <div class="nav-group-menu hidden absolute right-0 top-10 w-52 rounded-2xl bg-[#0b0b12] border border-cinema-gold/40 shadow-2xl p-1.5 space-y-0.5 z-[85]">
@@ -53965,7 +53965,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v270</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v271</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -54365,7 +54365,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var tab = trigger.getAttribute('data-studio-open') || 'boxoffice';
     document.querySelectorAll('.nav-group-menu').forEach(function (m) { m.classList.add('hidden'); });
     window.openStudioSuiteTabV257(tab);
-  });
+  }, true);
   var closeBtnV257 = document.getElementById('acV246CloseBtn');
   if (closeBtnV257) closeBtnV257.addEventListener('click', function () { document.body.style.overflow = ''; });
   document.addEventListener('keydown', function (ev) {
