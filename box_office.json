@@ -1,0 +1,103 @@
+{
+  "updated_at": "2026-12-23T06:15:00Z",
+  "sources": [
+    "Wikipedia API",
+    "TMDB API",
+    "Sacnilk (initial snapshot)",
+    "The Numbers (initial snapshot)"
+  ],
+  "movies": [
+    {
+      "id": "live-avengers-doomsday",
+      "title": "Avengers: Doomsday",
+      "wiki_title": "Avengers: Doomsday",
+      "tmdb_id": 1003596,
+      "year": 2026,
+      "region": "hollywood",
+      "lang": "English",
+      "budgetUsd": 400,
+      "domUsd": 412.5,
+      "domInrCr": 476.6,
+      "wwUsd": 1080.2,
+      "day1": "India Day 1: ₹126.5 Cr Net • $365.3M Dom OW",
+      "verdict": "In Run",
+      "source": "The Numbers / Sacnilk / Wikipedia"
+    },
+    {
+      "id": "live-dune-part-three",
+      "title": "Dune: Part Three",
+      "wiki_title": "Dune: Part Three",
+      "year": 2026,
+      "region": "hollywood",
+      "lang": "English",
+      "budgetUsd": null,
+      "domInrCr": 34.4,
+      "domUsd": 4.05,
+      "wwUsd": 4.05,
+      "day1": "India Net: ₹29.0 Cr (Day 6 Live)",
+      "verdict": "In Run",
+      "source": "Sacnilk (India) / Wikipedia"
+    },
+    {
+      "id": "in-ramayana",
+      "title": "Ramayana",
+      "wiki_title": "Ramayana (2026 film)",
+      "year": 2026,
+      "region": "indian",
+      "lang": "Hindi",
+      "budgetInrCr": null,
+      "domInrCr": 1250.88,
+      "wwInrCr": 1250.88,
+      "wwUsd": 147.2,
+      "domUsd": 147.2,
+      "day1": "In Run (India Gross)",
+      "verdict": "In Run",
+      "source": "Wikipedia (India Gross)"
+    },
+    {
+      "id": "in-jailer2",
+      "title": "Jailer 2",
+      "wiki_title": "Jailer 2",
+      "year": 2026,
+      "region": "indian",
+      "lang": "Tamil",
+      "budgetInrCr": null,
+      "domInrCr": 555,
+      "wwInrCr": 555,
+      "wwUsd": 65.3,
+      "domUsd": 65.3,
+      "day1": "In Run (India Gross)",
+      "verdict": "Blockbuster",
+      "source": "Wikipedia (India Gross)"
+    },
+    {
+      "id": "hw-sm-bnd",
+      "title": "Spider-Man: Brand New Day",
+      "wiki_title": "Spider-Man: Brand New Day",
+      "year": 2026,
+      "region": "hollywood",
+      "lang": "English",
+      "budgetUsd": null,
+      "domUsd": null,
+      "wwUsd": 2540.7,
+      "day1": "In Run • 2026 Global Record",
+      "verdict": "All-Time Blockbuster",
+      "source": "Wikipedia (Dec 2026)"
+    },
+    {
+      "id": "jp-godzillamz",
+      "title": "Godzilla Minus Zero",
+      "wiki_title": "Godzilla Minus Zero",
+      "year": 2026,
+      "region": "japanese",
+      "lang": "Japanese",
+      "budgetUsd": null,
+      "domJpyB": null,
+      "domUsd": null,
+      "wwUsd": 141.0,
+      "day1": "In Run",
+      "verdict": "Super Hit",
+      "source": "Wikipedia (Dec 2026)"
+    }
+  ]
+}
