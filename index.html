@@ -830,7 +830,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v262</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v266</div>
         </div>
       </button>
 
@@ -53965,7 +53965,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v262</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v266</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -54097,7 +54097,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           <input id="boV247SearchInput" type="text" placeholder="Search ANY movie, series, anime or cartoon (e.g. Endgame, Breaking Bad, One Piece, Ben 10)..." style="flex:1;min-width:220px;height:40px;padding:0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.35);color:#fff;font-size:12.5px;outline:none;" />
           <input id="boV262LiveYear" type="number" min="1900" max="2035" placeholder="Year" title="Optional release year for Live Lookup" style="width:76px;height:40px;padding:0 10px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.28);color:#cbd5e1;font-size:12px;outline:none;text-align:center;" />
           <button id="boV247SearchBtn" type="button" style="height:40px;padding:0 18px;border-radius:9999px;border:none;background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;">🔎 Live Lookup</button>
-          <button id="boV247AddToggleBtn" type="button" style="height:40px;padding:0 14px;border-radius:9999px;border:1px solid rgba(251,191,36,0.45);background:rgba(251,191,36,0.12);color:#fbbf24;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">+ Add / Log</button>
+          <button id="boV247AddToggleBtn" type="button" style="display:none;height:40px;padding:0 14px;border-radius:9999px;border:1px solid rgba(251,191,36,0.45);background:rgba(251,191,36,0.12);color:#fbbf24;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">+ Add / Log</button>
         </div>
 
         <!-- Live Lookup Result Area -->
@@ -54152,7 +54152,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             <button type="button" class="bo-v247-pill" data-bo-region="hollywood">🎬 Hollywood</button>
             <button type="button" class="bo-v247-pill" data-bo-region="korean">🇰🇷 Korean</button>
             <button type="button" class="bo-v247-pill" data-bo-region="japanese">🇯🇵 Japanese</button>
-            <button type="button" class="bo-v247-pill" data-bo-region="custom">⭐ My Logs</button>
+            <button type="button" class="bo-v247-pill" data-bo-region="custom" style="display:none;">⭐ My Logs</button>
           </div>
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <div id="boV247CurrBtns" style="display:flex;background:#0a0a10;border:1px solid rgba(255,255,255,0.14);border-radius:9999px;padding:2px;">
@@ -54162,10 +54162,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
               <button type="button" class="bo-v247-curr" data-bo-curr="JPY">¥B</button>
             </div>
             <select id="boV247SortSelect" style="height:30px;padding:0 10px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#e5e7eb;font-size:11px;font-weight:700;outline:none;">
-              <option value="ww">Sort: Worldwide</option>
-              <option value="dom">Sort: Domestic / India</option>
-              <option value="roi">Sort: ROI (x)</option>
-              <option value="year">Sort: Newest</option>
+              <option value="ww">Sort: Total Worldwide</option>
+              <option value="dom">Sort: Home Country Only</option>
+              <option value="roi">Sort: Highest Profit (ROI)</option>
+              <option value="year">Sort: Newest First</option>
             </select>
           </div>
         </div>
@@ -54181,6 +54181,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
               <select id="boV247CmpA" style="height:28px;max-width:170px;padding:0 8px;border-radius:8px;background:#0a0a10;border:1px solid rgba(255,255,255,0.16);color:#fff;font-size:11px;"></select>
               <span style="font-size:10px;color:#94a3b8;font-weight:900;">VS</span>
               <select id="boV247CmpB" style="height:28px;max-width:170px;padding:0 8px;border-radius:8px;background:#0a0a10;border:1px solid rgba(255,255,255,0.16);color:#fff;font-size:11px;"></select>
+              <button type="button" id="boV263CmpNoneBtn" title="Clear selected movies (None)" style="height:28px;padding:0 11px;border-radius:9999px;border:1px solid rgba(148,163,184,0.4);background:rgba(148,163,184,0.12);color:#cbd5e1;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;">None</button>
               <button type="button" id="boV254RandomVsBtn" title="Pick 2 random movies to compare" style="height:28px;padding:0 11px;border-radius:9999px;border:1px solid rgba(251,191,36,0.5);background:linear-gradient(90deg,rgba(245,158,11,0.22),rgba(239,68,68,0.22));color:#fbbf24;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;">🎲 Random VS</button>
             </div>
           </div>
@@ -54638,6 +54639,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     setTimeout(function () { swipeIdx++; renderSwipeCard(); }, 220);
   }
   document.getElementById('v246SwipeStartBtn')?.addEventListener('click', launchSwipeDeck);
+  document.addEventListener('input', function (e) {
+    if (e.target && (e.target.id === 'boV260CmpInputA' || e.target.id === 'boV260CmpInputB')) {
+      var val = e.target.value.trim();
+      if (val) {
+        var selId = e.target.id === 'boV260CmpInputA' ? 'boV247CmpA' : 'boV247CmpB';
+        var sel = document.getElementById(selId);
+        if (sel && sel.value !== '') sel.value = '';
+      }
+    }
+  });
   document.addEventListener('keydown', function (e) {
     if (!modal.classList.contains('open')) return;
     var pane = document.getElementById('v246Pane-swipe');
@@ -55252,21 +55263,25 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       if (!mergedCmp.some(function (x) { return x.id === ti.id; })) mergedCmp.push(ti);
     });
     var sortedAll = mergedCmp.sort(function (a, b) { return getWwUsd(b) - getWwUsd(a); });
-    if (!sortedAll.some(function (x) { return x.id === cmpA; })) cmpA = sortedAll[0].id;
-    if (!sortedAll.some(function (x) { return x.id === cmpB; })) cmpB = (sortedAll[1] || sortedAll[0]).id;
+    if (cmpA !== '' && !sortedAll.some(function (x) { return x.id === cmpA; })) cmpA = sortedAll[0].id;
+    if (cmpB !== '' && !sortedAll.some(function (x) { return x.id === cmpB; })) cmpB = (sortedAll[1] || sortedAll[0]).id;
 
-    var opts = sortedAll.map(function (it) {
+    var opts = '<option value="">— None —</option>' + sortedAll.map(function (it) {
       return '<option value="' + esc(it.id) + '">' + esc(regionFlag(it.region) + ' ' + it.title + ' (' + (it.year || '') + ')') + '</option>';
     }).join('');
     selA.innerHTML = opts; selA.value = cmpA;
     selB.innerHTML = opts; selB.value = cmpB;
+    if (!cmpA || !cmpB) {
+      bars.innerHTML = '<div style="font-size:11px;color:#94a3b8;padding:6px 0;">Selection cleared — pick from dropdowns or type 2 movies below.</div>';
+      return;
+    }
 
     var A = sortedAll.find(function (x) { return x.id === cmpA; }) || sortedAll[0];
     var B = sortedAll.find(function (x) { return x.id === cmpB; }) || sortedAll[0];
 
     var rows = [
       { label: 'Worldwide Gross', a: getWwUsd(A), b: getWwUsd(B), fa: fmtMoney(A, 'ww'), fb: fmtMoney(B, 'ww') },
-      { label: 'Domestic / India', a: getDomUsd(A), b: getDomUsd(B), fa: fmtMoney(A, 'dom'), fb: fmtMoney(B, 'dom') },
+      { label: 'Home Country', a: getDomUsd(A), b: getDomUsd(B), fa: fmtMoney(A, 'dom'), fb: fmtMoney(B, 'dom') },
       { label: 'Production Budget', a: getBudgetUsd(A), b: getBudgetUsd(B), fa: fmtMoney(A, 'budget'), fb: fmtMoney(B, 'budget') }
     ];
 
@@ -55301,9 +55316,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var bbCount = items.filter(function (it) { return /blockbuster/i.test(it.verdict || ''); }).length;
 
     kpiEl.innerHTML =
-      '<div class="bo-v247-kpi"><div class="bo-v247-kpi-lbl">Movies Tracked</div><div class="bo-v247-kpi-val">' + items.length + '</div></div>' +
-      '<div class="bo-v247-kpi"><div class="bo-v247-kpi-lbl">Combined Worldwide</div><div class="bo-v247-kpi-val" style="color:#fbbf24;">' + esc(fmtMoney({ wwUsd: totalWwUsd }, 'ww')) + '</div></div>' +
-      '<div class="bo-v247-kpi"><div class="bo-v247-kpi-lbl">#1 Leader</div><div class="bo-v247-kpi-val" style="font-size:13px;">' + (topItem ? esc(topItem.title) : '—') + '</div></div>' +
+      '<div class="bo-v247-kpi"><div class="bo-v247-kpi-lbl">Movies in List</div><div class="bo-v247-kpi-val">' + items.length + '</div></div>' +
+      '<div class="bo-v247-kpi"><div class="bo-v247-kpi-lbl">Total Gross</div><div class="bo-v247-kpi-val" style="color:#fbbf24;">' + esc(fmtMoney({ wwUsd: totalWwUsd }, 'ww')) + '</div></div>' +
+      '<div class="bo-v247-kpi"><div class="bo-v247-kpi-lbl">' + (curSort === 'dom' ? '#1 Home Country' : curSort === 'roi' ? '#1 Profit (ROI)' : curSort === 'year' ? 'Newest' : '#1 Worldwide') + '</div><div class="bo-v247-kpi-val" style="font-size:13px;">' + (topItem ? esc(topItem.title + (curSort === 'dom' && topItem.region ? ' (' + (topItem.region === 'indian' ? 'IN' : topItem.region === 'hollywood' ? 'US' : topItem.region === 'korean' ? 'KR' : topItem.region === 'japanese' ? 'JP' : '') + ')' : '')) : '—') + '</div></div>' +
       '<div class="bo-v247-kpi"><div class="bo-v247-kpi-lbl">Blockbusters</div><div class="bo-v247-kpi-val" style="color:#34d399;">' + bbCount + '</div></div>';
 
     renderCompare(all);
@@ -55969,6 +55984,13 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       searchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') liveLookup(searchInput.value); });
       var liveYrBind = document.getElementById('boV262LiveYear');
       if (liveYrBind) liveYrBind.addEventListener('keydown', function (e) { if (e.key === 'Enter') liveLookup(searchInput.value); });
+      searchInput.addEventListener('input', function () {
+        if (!searchInput.value.trim()) {
+          var liveBox = document.getElementById('boV247LiveResult');
+          if (liveBox) { liveBox.style.display = 'none'; liveBox.innerHTML = ''; }
+          if (liveYrBind) liveYrBind.value = '';
+        }
+      });
     }
     var addToggle = document.getElementById('boV247AddToggleBtn');
     var form = document.getElementById('boV247AddForm');
@@ -56052,20 +56074,24 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (selB) selB.addEventListener('change', function () { cmpB = selB.value; renderCompare(getAllItems()); });
     var rndBtn = document.getElementById('boV254RandomVsBtn');
     if (rndBtn) rndBtn.addEventListener('click', function () {
-      var pool = filteredItems();
-      var all = getAllItems();
-      if (pool.length < 2) pool = all;
-      if (pool.length < 2) return;
-      var i = Math.floor(Math.random() * pool.length);
-      var j = Math.floor(Math.random() * (pool.length - 1));
-      if (j >= i) j++;
-      cmpA = pool[i].id;
-      cmpB = pool[j].id;
       try { if (typeof playGlobalDiceSound === 'function') playGlobalDiceSound(); } catch (_) {}
       rndBtn.style.transform = 'scale(0.92)';
       setTimeout(function () { rndBtn.style.transform = ''; }, 140);
-      renderCompare(all);
-      toast('🎲 ' + pool[i].title + ' vs ' + pool[j].title);
+      if (typeof window.__boV264RunRandomVs === 'function') {
+        window.__boV264RunRandomVs();
+      } else {
+        var pool = filteredItems();
+        var all = getAllItems();
+        if (pool.length < 2) pool = all;
+        if (pool.length < 2) return;
+        var i = Math.floor(Math.random() * pool.length);
+        var j = Math.floor(Math.random() * (pool.length - 1));
+        if (j >= i) j++;
+        cmpA = pool[i].id;
+        cmpB = pool[j].id;
+        renderCompare(all);
+        toast('🎲 ' + pool[i].title + ' vs ' + pool[j].title);
+      }
     });
 
     var listEl = document.getElementById('boV247List');
@@ -56342,7 +56368,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     });
     cmpA = itemA.id;
     cmpB = itemB.id;
-    renderAll();
+    render();
     var missingGross = [];
     if (!(getWwUsd(itemA) > 0)) missingGross.push(itemA.title);
     if (!(getWwUsd(itemB) > 0)) missingGross.push(itemB.title);
@@ -56358,7 +56384,41 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   }
 
   document.addEventListener('click', function (e) {
-    if (e.target && e.target.id === 'boV260CmpGoBtn') runTypeCompareV260();
+    if (e.target && e.target.closest && e.target.closest('#boV260CmpGoBtn')) {
+      runTypeCompareV260().catch(function (err) {
+        var msg = document.getElementById('boV260CmpMsg');
+        if (msg) { msg.style.color = '#fca5a5'; msg.textContent = '⚠ Compare error: ' + ((err && err.message) || 'try again'); }
+      });
+    }
+    if (e.target && e.target.closest && e.target.closest('.v244-clear-btn, [data-clear-target="boV247SearchInput"]')) {
+      var sInp = document.getElementById('boV247SearchInput');
+      if (sInp && !sInp.value.trim()) {
+        var lBox = document.getElementById('boV247LiveResult');
+        if (lBox) { lBox.style.display = 'none'; lBox.innerHTML = ''; }
+        var lYr = document.getElementById('boV262LiveYear');
+        if (lYr) lYr.value = '';
+      }
+    }
+    if (e.target && e.target.closest && e.target.closest('#boV263CmpNoneBtn')) {
+      var selA = document.getElementById('boV247CmpA');
+      var selB = document.getElementById('boV247CmpB');
+      if (selA) selA.value = '';
+      if (selB) selB.value = '';
+      cmpA = '';
+      cmpB = '';
+      var inA = document.getElementById('boV260CmpInputA');
+      var inB = document.getElementById('boV260CmpInputB');
+      var yA = document.getElementById('boV261CmpYearA');
+      var yB = document.getElementById('boV261CmpYearB');
+      var msg = document.getElementById('boV260CmpMsg');
+      if (inA) inA.value = '';
+      if (inB) inB.value = '';
+      if (yA) yA.value = '';
+      if (yB) yB.value = '';
+      var bars = document.getElementById('boV247CompareBars');
+      if (bars) bars.innerHTML = '<div style="font-size:11px;color:#94a3b8;padding:6px 0;">Selection cleared — pick from dropdowns or type 2 movies below.</div>';
+      if (msg) { msg.style.color = '#94a3b8'; msg.textContent = ''; }
+    }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target && (e.target.id === 'boV260CmpInputA' || e.target.id === 'boV260CmpInputB' || e.target.id === 'boV261CmpYearA' || e.target.id === 'boV261CmpYearB')) {
@@ -56366,6 +56426,160 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       runTypeCompareV260();
     }
   });
+
+  // v264: Live World / Region Random VS via TMDB Discover (with Wikipedia & local fallback)
+  window.__boV264RunRandomVs = async function () {
+    var msg = document.getElementById('boV260CmpMsg');
+    var btn = document.getElementById('boV254RandomVsBtn');
+    var region = curRegion || 'all';
+    var key = tmdbKey();
+
+    function localFallback(reason) {
+      var pool = filteredItems();
+      var all = getAllItems();
+      if (pool.length < 2) pool = all;
+      if (pool.length < 2) return;
+      var i = Math.floor(Math.random() * pool.length);
+      var j = Math.floor(Math.random() * (pool.length - 1));
+      if (j >= i) j++;
+      cmpA = pool[i].id;
+      cmpB = pool[j].id;
+      renderCompare(all);
+      if (msg) {
+        msg.style.color = '#fbbf24';
+        msg.textContent = '🎲 ' + (reason ? reason + ' — ' : '') + pool[i].title + ' vs ' + pool[j].title;
+      }
+      toast('🎲 ' + pool[i].title + ' vs ' + pool[j].title);
+    }
+
+    if (!key || region === 'custom') {
+      localFallback(region === 'custom' ? 'From My Logs' : 'Offline/Seeded');
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    var scopeLabel = region === 'all' ? 'Worldwide (All)' : region.charAt(0).toUpperCase() + region.slice(1);
+    if (msg) {
+      msg.style.color = '#38bdf8';
+      msg.textContent = '🎲 Picking 2 random movies from ' + scopeLabel + '…';
+    }
+
+    try {
+      var params = '&sort_by=revenue.desc&include_adult=false&vote_count.gte=40';
+      var maxPage = 35;
+      if (region === 'indian') { params += '&with_origin_country=IN'; maxPage = 10; }
+      else if (region === 'hollywood') { params += '&with_original_language=en&with_origin_country=US'; maxPage = 25; }
+      else if (region === 'korean') { params += '&with_original_language=ko'; maxPage = 6; }
+      else if (region === 'japanese') { params += '&with_original_language=ja'; maxPage = 8; }
+      // region === 'all': no country/language restriction -> truly random across the whole world!
+
+      // Fetch 2 different random pages so matchups mix global eras & tiers
+      var p1 = 1 + Math.floor(Math.random() * maxPage);
+      var p2 = 1 + Math.floor(Math.random() * maxPage);
+      if (p2 === p1) p2 = (p1 % maxPage) + 1;
+
+      var fetches = await Promise.all([
+        fetch('https://api.themoviedb.org/3/discover/movie?api_key=' + encodeURIComponent(key) + params + '&page=' + p1).then(function (r) { return r.json(); }).catch(function () { return null; }),
+        fetch('https://api.themoviedb.org/3/discover/movie?api_key=' + encodeURIComponent(key) + params + '&page=' + p2).then(function (r) { return r.json(); }).catch(function () { return null; })
+      ]);
+
+      var pool = [];
+      fetches.forEach(function (d) {
+        if (d && Array.isArray(d.results)) pool = pool.concat(d.results);
+      });
+      // Deduplicate by id
+      var seen = {};
+      pool = pool.filter(function (m) {
+        if (!m || !m.id || seen[m.id]) return false;
+        seen[m.id] = true;
+        return true;
+      });
+      if (pool.length < 2) {
+        localFallback('Fallback');
+        return;
+      }
+
+      // Shuffle pool and pick 2 distinct titles
+      for (var s = pool.length - 1; s > 0; s--) {
+        var rIdx = Math.floor(Math.random() * (s + 1));
+        var tmp = pool[s]; pool[s] = pool[rIdx]; pool[rIdx] = tmp;
+      }
+      var picks = pool.slice(0, 2);
+
+      var dets = await Promise.all(picks.map(function (p) {
+        return fetch('https://api.themoviedb.org/3/movie/' + p.id + '?api_key=' + encodeURIComponent(key))
+          .then(function (r) { return r.json(); })
+          .catch(function () { return p; });
+      }));
+
+      // Build box office items (with Wikipedia fallback only if revenue is 0)
+      var built = await Promise.all(dets.map(async function (det) {
+        var title = (det && (det.title || det.name)) || 'Unknown';
+        var year = (det && det.release_date) ? parseInt(det.release_date.slice(0, 4), 10) : '';
+        var local = findLocalMatchV248(title, year || null);
+        if (local) return local;
+
+        var origLang = (det && det.original_language) || '';
+        var reg = (origLang === 'hi' || origLang === 'te' || origLang === 'ta' || origLang === 'kn' || origLang === 'ml') ? 'indian'
+          : (origLang === 'ko') ? 'korean'
+          : (origLang === 'ja') ? 'japanese' : 'hollywood';
+
+        var budgetUsd = (det && det.budget > 0) ? +(det.budget / 1e6).toFixed(2) : null;
+        var wwUsd = (det && det.revenue > 0) ? +(det.revenue / 1e6).toFixed(2) : null;
+        var budgetInrCr = null, wwInrCr = null;
+
+        if (!wwUsd) {
+          var wiki = await fetchWikiSummaryV248(title, year ? (year + ' film') : 'film');
+          var wi = (wiki && wiki.__infoV250) || {};
+          if (wi.wwInrCr > 0) { wwInrCr = wi.wwInrCr; wwUsd = +(wi.wwInrCr / (FX.INR_PER_USD / 10)).toFixed(2); }
+          else if (wi.wwUsd > 0) wwUsd = wi.wwUsd;
+          if (!budgetUsd) {
+            if (wi.budgetInrCr > 0) { budgetInrCr = wi.budgetInrCr; budgetUsd = +(wi.budgetInrCr / (FX.INR_PER_USD / 10)).toFixed(2); }
+            else if (wi.budgetUsd > 0) budgetUsd = wi.budgetUsd;
+          }
+        }
+
+        return {
+          id: 'live-cmp-' + normTitleV248(title) + '-' + (year || 'x'),
+          title: title,
+          year: year || '',
+          region: reg,
+          lang: origLang.toUpperCase(),
+          budgetUsd: budgetUsd,
+          budgetInrCr: budgetInrCr,
+          domUsd: null,
+          domInrCr: null,
+          wwUsd: wwUsd,
+          wwInrCr: wwInrCr,
+          verdict: autoVerdictV248(budgetUsd || 0, wwUsd || 0, null),
+          source: 'TMDB Discover'
+        };
+      }));
+
+      var itemA = built[0], itemB = built[1];
+      window.__boV260TempItems = Array.isArray(window.__boV260TempItems) ? window.__boV260TempItems : [];
+      [itemA, itemB].forEach(function (it) {
+        if (String(it.id).indexOf('live-cmp-') === 0) {
+          var ix = window.__boV260TempItems.findIndex(function (x) { return x.id === it.id; });
+          if (ix >= 0) window.__boV260TempItems[ix] = it;
+          else window.__boV260TempItems.push(it);
+        }
+      });
+
+      cmpA = itemA.id;
+      cmpB = itemB.id;
+      render();
+      if (msg) {
+        msg.style.color = '#34d399';
+        msg.textContent = '🎲 ' + scopeLabel + ': ' + itemA.title + (itemA.year ? ' (' + itemA.year + ')' : '') + ' vs ' + itemB.title + (itemB.year ? ' (' + itemB.year + ')' : '');
+      }
+      toast('🎲 ' + itemA.title + ' vs ' + itemB.title);
+    } catch (_) {
+      localFallback('Fallback');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
 })();
 </script>
 
