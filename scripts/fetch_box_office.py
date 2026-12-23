@@ -110,3 +110,39 @@ def main():
 
     updated = 0
     for mv in payload.get("movies", []):
+        title = mv.get("title", "")
+        wiki_title = mv.get("wiki_title") or title
+        print(f"Checking: {title}")
+
+        wiki = fetch_wikipedia_gross(wiki_title, mv.get("year"))
+        if wiki:
+            if wiki.get("wwUsd") and wiki["wwUsd"] >= (mv.get("wwUsd") or 0):
+                mv["wwUsd"] = wiki["wwUsd"]
+                mv["source"] = "Wikipedia Auto-Sync"
+                updated += 1
+            if wiki.get("wwInrCr") and wiki["wwInrCr"] >= (mv.get("wwInrCr") or 0):
+                mv["wwInrCr"] = wiki["wwInrCr"]
+                updated += 1
+            if wiki.get("budgetUsd") and not mv.get("budgetUsd"):
+                mv["budgetUsd"] = wiki["budgetUsd"]
+            if wiki.get("budgetInrCr") and not mv.get("budgetInrCr"):
+                mv["budgetInrCr"] = wiki["budgetInrCr"]
+
+        tmdb = fetch_tmdb(mv.get("tmdb_id"), title)
+        if tmdb:
+            mv["tmdb_id"] = tmdb["tmdb_id"]
+            if tmdb.get("wwUsd") and tmdb["wwUsd"] > (mv.get("wwUsd") or 0):
+                mv["wwUsd"] = tmdb["wwUsd"]
+                mv["source"] = "TMDB + Wikipedia Auto-Sync"
+                updated += 1
+            if tmdb.get("budgetUsd") and not mv.get("budgetUsd"):
+                mv["budgetUsd"] = tmdb["budgetUsd"]
+
+    payload["updated_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(JSON_PATH, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+    print(f"Done. Updated fields: {updated}. Timestamp: {payload['updated_at']}")
+
+
+if __name__ == "__main__":
+    main()
