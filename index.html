@@ -830,7 +830,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v271</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v273</div>
         </div>
       </button>
 
@@ -53965,7 +53965,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v271</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v273</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -54096,6 +54096,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
           <input id="boV247SearchInput" type="text" placeholder="Search ANY movie, series, anime or cartoon (e.g. Endgame, Breaking Bad, One Piece, Ben 10)..." style="flex:1;min-width:220px;height:40px;padding:0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.35);color:#fff;font-size:12.5px;outline:none;" />
           <input id="boV262LiveYear" type="number" min="1900" max="2035" placeholder="Year" title="Optional release year for Live Lookup" style="width:76px;height:40px;padding:0 10px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.28);color:#cbd5e1;font-size:12px;outline:none;text-align:center;" />
+          <select id="boV273LiveType" title="Filter Live Lookup type" style="height:40px;padding:0 10px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.28);color:#cbd5e1;font-size:11.5px;font-weight:700;outline:none;"><option value="all">All Types</option><option value="movie">🎬 Movie</option><option value="tv">📺 Series</option><option value="anime">🇯🇵 Anime</option></select>
           <button id="boV247SearchBtn" type="button" style="height:40px;padding:0 18px;border-radius:9999px;border:none;background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;">🔎 Live Lookup</button>
           <button id="boV247AddToggleBtn" type="button" style="display:none;height:40px;padding:0 14px;border-radius:9999px;border:1px solid rgba(251,191,36,0.45);background:rgba(251,191,36,0.12);color:#fbbf24;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;">+ Add / Log</button>
         </div>
@@ -55343,7 +55344,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             '<span style="font-size:13.5px;font-weight:900;color:#fff;">' + esc(it.title) + '</span>' +
             '<span style="font-size:11px;color:#9ca3af;font-weight:700;">(' + esc(it.year || '—') + ')</span>' +
             '<span class="bo-v247-badge" style="' + verdictStyle(it.verdict) + '">' + esc(it.verdict || 'Released') + '</span>' +
-            (it.isCustom ? '<span class="bo-v247-badge" style="background:rgba(168,85,247,0.2);color:#c084fc;border:1px solid rgba(168,85,247,0.4);">Custom</span>' : '')
+            (it.isCustom ? '<span class="bo-v247-badge" style="background:rgba(168,85,247,0.2);color:#c084fc;border:1px solid rgba(168,85,247,0.4);">Custom</span>' : '') +
             (it.isLiveSynced ? '<span class="bo-v247-badge" style="background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.45);">● Live</span>' : '') +
           '</div>' +
           '<div style="font-size:10.5px;color:#9ca3af;margin-top:3px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
@@ -55621,18 +55622,31 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       var parsedLiveV261 = splitTitleYearV261(q, explicitLiveYrV262);
       if (key && !picked) {
         var tmdbQ = parsedLiveV261.title || q;
+        var liveTypeElV273 = document.getElementById('boV273LiveType');
+        var liveTypeFilterV273 = liveTypeElV273 ? liveTypeElV273.value : 'all';
         var r = await fetch('https://api.themoviedb.org/3/search/multi?api_key=' + encodeURIComponent(key) + '&include_adult=false&query=' + encodeURIComponent(tmdbQ));
         var d = await r.json();
-        var rawMulti = ((d && d.results) || []).filter(function (x) { return x.media_type === 'movie' || x.media_type === 'tv'; });
-        if (parsedLiveV261.year) {
-          rawMulti.sort(function (a, b) {
-            var ay = parseInt(String(a.release_date || a.first_air_date || '').slice(0, 4), 10) || 0;
-            var by = parseInt(String(b.release_date || b.first_air_date || '').slice(0, 4), 10) || 0;
-            var am = ay === parsedLiveV261.year ? 1 : 0;
-            var bm = by === parsedLiveV261.year ? 1 : 0;
-            return bm - am;
-          });
+        var rawMulti = ((d && d.results) || []).filter(function (x) {
+          if (x.media_type !== 'movie' && x.media_type !== 'tv') return false;
+          if (liveTypeFilterV273 === 'movie') return x.media_type === 'movie';
+          if (liveTypeFilterV273 === 'tv') return x.media_type === 'tv';
+          if (liveTypeFilterV273 === 'anime') return (x.original_language === 'ja' && Array.isArray(x.genre_ids) && x.genre_ids.indexOf(16) !== -1);
+          return true;
+        });
+        var nqV273 = normTitleV248(tmdbQ);
+        function scoreHitV273(x) {
+          var nt = normTitleV248(x.title || x.name || '');
+          var no = normTitleV248(x.original_title || x.original_name || '');
+          var xy = parseInt(String(x.release_date || x.first_air_date || '').slice(0, 4), 10) || 0;
+          var sc = 0;
+          if (nt === nqV273 || no === nqV273) sc += 120;
+          else if (nt.indexOf(nqV273) === 0 || no.indexOf(nqV273) === 0) sc += 25;
+          if (parsedLiveV261.year && xy === parsedLiveV261.year) sc += 50;
+          if (liveTypeFilterV273 === 'all' && x.media_type === 'movie') sc += 15;
+          sc += Math.min(20, (Number(x.popularity) || 0) / 10);
+          return sc;
         }
+        rawMulti.sort(function (a, b) { return scoreHitV273(b) - scoreHitV273(a); });
         multiHits = rawMulti.slice(0, 6);
         if (multiHits.length) {
           picked = multiHits[0];
@@ -55697,7 +55711,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       jikan = await fetchJikanAnimeV248(resolvedTitle);
     }
 
-    var local = findLocalMatchV248(resolvedTitle, year) || findLocalMatchV248(q, year);
+    var local = findLocalMatchV248(resolvedTitle, year) || (normTitleV248(resolvedTitle) === normTitleV248(q) ? findLocalMatchV248(q, year) : null);
 
     if (!details && !wikiData && !local && !jikan) {
       box.innerHTML = '<div style="padding:12px;border-radius:12px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;font-size:12px;">No live result found on TMDB, Wikipedia, or MAL. Try adding it manually with <strong>+ Add / Log</strong>.</div>';
