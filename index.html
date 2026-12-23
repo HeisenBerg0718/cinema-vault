@@ -834,7 +834,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v280</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v284</div>
         </div>
       </button>
 
@@ -36893,6 +36893,8 @@
 
       let activePreviewItem = null;
 
+      window.openExternalPreviewModal = openExternalPreviewModal;
+      try { if (typeof openDetailModal === "function") window.openDetailModal = openDetailModal; } catch (_) {}
       function openExternalPreviewModal(rawItem) {
         if (!rawItem) return;
         const existing = state.vault.find(v => v.title.toLowerCase() === rawItem.title.toLowerCase());
@@ -53969,7 +53971,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v280</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v284</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -54338,10 +54340,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   }
   function openPreview(item) {
     try {
-      if (typeof openExternalPreviewModal === 'function') {
-        openExternalPreviewModal(item);
+      var fn = (typeof window.openExternalPreviewModal === 'function')
+        ? window.openExternalPreviewModal
+        : (typeof openExternalPreviewModal === 'function' ? openExternalPreviewModal : null);
+      if (fn) {
+        fn(item);
+      } else {
+        toast('Could not open title preview right now.');
       }
-    } catch (_) {}
+    } catch (e) {
+      toast('Preview error: ' + (e && e.message ? e.message : 'failed'));
+    }
   }
 
   // Modal open/close & tabs
@@ -54365,6 +54374,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     document.querySelectorAll('.v246-pane').forEach(function (p) {
       p.style.display = (p.id === 'v246Pane-' + name) ? 'block' : 'none';
     });
+    if (name === 'filmography' && typeof window.__v281RenderPinned === 'function') window.__v281RenderPinned();
     if (name === 'ott') loadUpcomingIN();
     if (name === 'badges') renderBadgesAndTimeline();
     if (name === 'boxoffice' && typeof window.renderBoxOfficeV247 === 'function') window.renderBoxOfficeV247();
@@ -54487,6 +54497,14 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     renderPinnedPeopleV276();
     if (currentPersonMeta) renderPersonCredits();
   }
+  window.__v281PinCurrentPerson = function () {
+    try {
+      if (!currentPersonMeta || !currentPersonMeta.name) return;
+      var wt = currentPersonCredits.filter(function (c) { return isWatched(c.title); }).length;
+      togglePinPersonV276(currentPersonMeta, wt, currentPersonCredits.length);
+    } catch (_) {}
+  };
+  window.__v281RenderPinned = renderPinnedPeopleV276;
   function syncPinnedProgressV276(meta, watched, total) {
     if (!meta || !meta.name) return;
     var list = getPinnedPeopleV276();
@@ -54509,8 +54527,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var row = document.getElementById('v276PinnedPeopleRow');
     if (!row) return;
     var list = getPinnedPeopleV276();
-    if (!list.length) { row.style.display = 'none'; row.innerHTML = ''; return; }
-    row.style.display = 'flex';
+    if (!list.length) {
+      row.style.cssText = 'display:flex !important;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center;';
+      row.innerHTML = '<span style="font-size:10px;color:#fbbf24;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;">📌 Pinned:</span><span style="font-size:11px;color:#71717a;">Click <strong>📌 Pin</strong> beside any actor, actress or director to keep track here.</span>';
+      return;
+    }
+    row.style.cssText = 'display:flex !important;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;';
     row.innerHTML = '<span style="font-size:10px;color:#fbbf24;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;">📌 Pinned:</span>' +
       list.map(function (p) {
         var tot = Number(p.total) || 0;
@@ -54571,7 +54593,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           '<div style="font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:#fbbf24;font-weight:900;">' + esc(currentPersonMeta.dept) + '</div>' +
           '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
             '<div class="font-cinema" style="font-size:28px;color:#fff;line-height:1.05;">' + esc(currentPersonMeta.name) + '</div>' +
-            '<button type="button" id="v276PinPersonBtn" style="height:28px;padding:0 12px;border-radius:9999px;font-size:11px;font-weight:900;cursor:pointer;border:1px solid rgba(251,191,36,0.55);' +
+            '<button type="button" id="v276PinPersonBtn" onclick="window.__v281PinCurrentPerson && window.__v281PinCurrentPerson();" style="height:28px;padding:0 12px;border-radius:9999px;font-size:11px;font-weight:900;cursor:pointer;border:1px solid rgba(251,191,36,0.55);' +
               (isPersonPinnedV276(currentPersonMeta.name) ? 'background:#fbbf24;color:#09090b;' : 'background:rgba(251,191,36,0.12);color:#fbbf24;') + '">' +
               (isPersonPinnedV276(currentPersonMeta.name) ? '📌 Pinned' : '📌 Pin') +
             '</button>' +
@@ -54635,12 +54657,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var saBtnV277 = document.getElementById('v277ShowAllBtn');
     if (saBtnV277) saBtnV277.addEventListener('click', function () { window.__v277PersonLimit = list.length; renderPersonCredits(); });
     syncPinnedProgressV276(currentPersonMeta, watchedCount, total);
-    var pinBtnV276 = document.getElementById('v276PinPersonBtn');
-    if (pinBtnV276) {
-      pinBtnV276.addEventListener('click', function () {
-        togglePinPersonV276(currentPersonMeta, watchedCount, total);
-      });
-    }
+    /* v281: handled via single onclick=__v281PinCurrentPerson to prevent double-toggle */
     body.querySelectorAll('[data-v246-pfilter]').forEach(function (b) {
       b.addEventListener('click', function () { currentPersonFilter = b.getAttribute('data-v246-pfilter'); renderPersonCredits(); });
     });
@@ -54834,6 +54851,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (!inData) return '<span style="font-size:11px;color:#a1a1aa;">No Indian streaming listing found on TMDB for “' + esc(fallbackTitle) + '”.</span>';
     var sections = [
       { key: 'flatrate', label: 'Stream' },
+      { key: 'free', label: 'Free' },
+      { key: 'ads', label: 'Free w/ Ads' },
       { key: 'rent', label: 'Rent' },
       { key: 'buy', label: 'Buy' }
     ];
@@ -54898,9 +54917,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       });
       if (!candidates.length) { box.innerHTML = 'No title found for “' + esc(q) + '”.'; return; }
       async function renderOttHitV279(pick) {
-        var inData = await fetchOttProvidersIN(pick.id, pick.media_type);
-        var pTitle = pick.title || pick.name || '';
-        var pYr = (pick.release_date || pick.first_air_date || '').slice(0, 4);
+        var mt = pick.media_type === 'tv' ? 'tv' : 'movie';
+        var results = await Promise.all([
+          fetchOttProvidersIN(pick.id, mt),
+          fetch('https://api.themoviedb.org/3/' + mt + '/' + pick.id + '?api_key=' + encodeURIComponent(key) + '&append_to_response=credits,external_ids')
+            .then(function (r) { return r.json(); })
+            .catch(function () { return null; })
+        ]);
+        var inData = results[0];
+        var det = results[1] || {};
+        var pTitle = pick.title || pick.name || det.title || det.name || '';
+        var pYr = (pick.release_date || pick.first_air_date || det.release_date || det.first_air_date || '').slice(0, 4);
         var others = candidates.slice(0, 6);
         var pillsHtml = others.length > 1
           ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;">' +
@@ -54914,12 +54941,111 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
               }).join('') +
             '</div>'
           : '';
-        box.innerHTML =
-          '<div class="v246-ott-strip" style="flex-direction:column;align-items:flex-start;">' +
-            '<div style="font-weight:900;color:#fff;font-size:13px;">' + (pick.media_type === 'tv' ? '📺 ' : '🎬 ') + esc(pTitle) + (pYr ? ' <span style="color:#71717a;font-size:11px;">(' + pYr + ')</span>' : '') + '</div>' +
-            renderOttBadgesHtml(inData, pTitle) +
-            pillsHtml +
+
+        var pPoster = (pick.poster_path || det.poster_path) ? ('https://image.tmdb.org/t/p/w185' + (pick.poster_path || det.poster_path)) : '';
+        var pRating = (det.vote_average || pick.vote_average) ? Number(det.vote_average || pick.vote_average).toFixed(1) : '';
+        var rawOv = det.overview || pick.overview || '';
+        var pOverview = rawOv ? String(rawOv).slice(0, 220) + (String(rawOv).length > 220 ? '…' : '') : '';
+        var pTypeLbl = mt === 'tv' ? '📺 Series' : '🎬 Movie';
+
+        // Metadata line: runtime/seasons + genres + language
+        var metaParts = [];
+        if (mt === 'movie' && det.runtime > 0) metaParts.push(det.runtime + ' min');
+        else if (mt === 'tv' && det.number_of_seasons > 0) metaParts.push(det.number_of_seasons + (det.number_of_seasons === 1 ? ' Season' : ' Seasons'));
+        if (Array.isArray(det.genres) && det.genres.length) {
+          metaParts.push(det.genres.slice(0, 3).map(function (g) { return g.name; }).join(', '));
+        }
+        var langMap = { en:'English', hi:'Hindi', te:'Telugu', ta:'Tamil', kn:'Kannada', ml:'Malayalam', ko:'Korean', ja:'Japanese', es:'Spanish', fr:'French' };
+        var rawLang = det.original_language || pick.original_language || '';
+        if (rawLang) metaParts.push(langMap[rawLang] || rawLang.toUpperCase());
+        var metaLine = metaParts.join(' • ');
+
+        // Director / Creator + Top Cast
+        var credits = det.credits || {};
+        var dirName = '';
+        if (mt === 'movie' && Array.isArray(credits.crew)) {
+          var dObj = credits.crew.find(function (c) { return c.job === 'Director'; });
+          if (dObj) dirName = dObj.name;
+        } else if (mt === 'tv' && Array.isArray(det.created_by) && det.created_by.length) {
+          dirName = det.created_by[0].name;
+        }
+        var castNames = Array.isArray(credits.cast) ? credits.cast.slice(0, 4).map(function (c) { return c.name; }).join(', ') : '';
+        var peopleHtml = (dirName || castNames)
+          ? '<div style="font-size:11px;color:#cbd5e1;line-height:1.4;">' +
+              (dirName ? '<span style="color:#fbbf24;font-weight:800;">' + (mt === 'tv' ? 'Creator:' : 'Dir:') + '</span> ' + esc(dirName) : '') +
+              (dirName && castNames ? ' <span style="color:#52525b;">•</span> ' : '') +
+              (castNames ? '<span style="color:#94a3b8;">' + esc(castNames) + '</span>' : '') +
+            '</div>'
+          : '';
+
+        // Vault status badge
+        var alreadyWatched = false, alreadyInVault = false;
+        try { alreadyWatched = isWatched(pTitle); } catch (_) {}
+        try { alreadyInVault = inVault(pTitle); } catch (_) {}
+        var statusBadge = alreadyWatched
+          ? '<span style="padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:900;background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.5);color:#34d399;">✓ Watched</span>'
+          : (alreadyInVault ? '<span style="padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:900;background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#fbbf24;">In Watchlist</span>' : '');
+
+        // Action links
+        var imdbId = (det.external_ids && det.external_ids.imdb_id) || det.imdb_id || '';
+        var imdbUrl = imdbId
+          ? ('https://www.imdb.com/title/' + encodeURIComponent(imdbId) + '/')
+          : ('https://www.imdb.com/find/?q=' + encodeURIComponent(pTitle + (pYr ? ' ' + pYr : '')));
+        var jwUrl = (inData && inData.link) ? inData.link : '';
+
+        var actionsHtml =
+          '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;align-items:center;">' +
+            (!alreadyInVault
+              ? '<button type="button" id="v284OttAddWlBtn" style="height:30px;padding:0 12px;border-radius:9999px;border:none;background:#fbbf24;color:#09090b;font-size:11px;font-weight:900;cursor:pointer;">+ Watchlist</button>'
+              : '<span style="height:30px;padding:0 12px;border-radius:9999px;display:inline-flex;align-items:center;border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.12);color:#34d399;font-size:11px;font-weight:900;">✓ In Vault</span>') +
+            '<button type="button" id="v284OttDetailsBtn" style="height:30px;padding:0 12px;border-radius:9999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#f8fafc;font-size:11px;font-weight:800;cursor:pointer;">Full Details</button>' +
+            '<a href="' + imdbUrl + '" target="_blank" rel="noopener" style="height:30px;padding:0 11px;border-radius:9999px;display:inline-flex;align-items:center;border:1px solid rgba(245,158,11,0.45);background:rgba(245,158,11,0.1);color:#fbbf24;font-size:11px;font-weight:800;text-decoration:none;">IMDb ↗</a>' +
+            (jwUrl ? '<a href="' + esc(jwUrl) + '" target="_blank" rel="noopener" style="height:30px;padding:0 11px;border-radius:9999px;display:inline-flex;align-items:center;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.1);color:#38bdf8;font-size:11px;font-weight:800;text-decoration:none;">JustWatch ↗</a>' : '') +
           '</div>';
+
+        var previewPayload = {
+          tmdbId: pick.id,
+          tmdbMediaType: mt,
+          title: pTitle,
+          type: mt === 'tv' ? 'series' : 'movie',
+          year: pYr,
+          rating: pRating ? Number(pRating) : 0,
+          poster: (pick.poster_path || det.poster_path) ? (TMDB_IMG + (pick.poster_path || det.poster_path)) : '',
+          synopsis: rawOv
+        };
+
+        box.innerHTML =
+          '<div class="v246-ott-strip" style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;">' +
+            (pPoster
+              ? '<img id="v282OttPosterOpen" src="' + pPoster + '" alt="' + esc(pTitle) + '" title="Open full details" style="width:104px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;border:1px solid rgba(251,191,36,0.38);flex-shrink:0;cursor:pointer;background:#161622;" />'
+              : '<div id="v282OttPosterOpen" style="width:104px;aspect-ratio:2/3;border-radius:12px;border:1px solid rgba(255,255,255,0.12);flex-shrink:0;background:#161622;display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;">🎬</div>') +
+            '<div style="flex:1;min-width:230px;display:flex;flex-direction:column;gap:7px;">' +
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">' +
+                '<span style="font-weight:900;color:#fff;font-size:16px;">' + esc(pTitle) + (pYr ? ' <span style="color:#94a3b8;font-size:12.5px;font-weight:700;">(' + pYr + ')</span>' : '') + '</span>' +
+                '<span style="padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:800;background:rgba(255,255,255,0.08);color:#e5e7eb;">' + pTypeLbl + '</span>' +
+                (pRating ? '<span style="padding:2px 8px;border-radius:9999px;font-size:10px;font-weight:900;background:rgba(251,191,36,0.14);color:#fbbf24;">★ ' + pRating + '</span>' : '') +
+                statusBadge +
+              '</div>' +
+              (metaLine ? '<div style="font-size:11px;color:#94a3b8;font-weight:700;">' + esc(metaLine) + '</div>' : '') +
+              peopleHtml +
+              (pOverview ? '<div style="font-size:11.5px;color:#a1a1aa;line-height:1.45;">' + esc(pOverview) + '</div>' : '') +
+              renderOttBadgesHtml(inData, pTitle) +
+              actionsHtml +
+              pillsHtml +
+            '</div>' +
+          '</div>';
+
+        var posterElV282 = document.getElementById('v282OttPosterOpen');
+        if (posterElV282) posterElV282.addEventListener('click', function () { openPreview(previewPayload); });
+        var detBtnV284 = document.getElementById('v284OttDetailsBtn');
+        if (detBtnV284) detBtnV284.addEventListener('click', function () { openPreview(previewPayload); });
+        var wlBtnV284 = document.getElementById('v284OttAddWlBtn');
+        if (wlBtnV284) {
+          wlBtnV284.addEventListener('click', function () {
+            try { quickAddWatchlist(previewPayload); } catch (_) {}
+            renderOttHitV279(pick);
+          });
+        }
         box.querySelectorAll('[data-ott-pick]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var next = others[Number(btn.getAttribute('data-ott-pick'))];
