@@ -834,7 +834,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v291</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v297</div>
         </div>
       </button>
 
@@ -2002,6 +2002,24 @@
           <button type="button" data-map-seed="3 Idiots" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">3 Idiots</button>
           <button type="button" data-map-seed="Breaking Bad" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Breaking Bad</button>
           <button type="button" data-map-seed="Cosmos: A Spacetime Odyssey" class="map-seed-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">🌍 Cosmos</button>
+        </div>
+
+        <div id="movieMapGenreRow" class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Genre Filter:</span>
+          <button type="button" data-map-genre="all" class="map-genre-chip px-2.5 py-1 rounded-full bg-cinema-gold text-black border border-cinema-gold text-[11px] font-black transition">All</button>
+          <button type="button" data-map-genre="Action" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Action</button>
+          <button type="button" data-map-genre="Sci-Fi" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Sci-Fi</button>
+          <button type="button" data-map-genre="Thriller" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Thriller</button>
+          <button type="button" data-map-genre="Drama" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Drama</button>
+          <button type="button" data-map-genre="Crime" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Crime</button>
+          <button type="button" data-map-genre="Mystery" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Mystery</button>
+          <button type="button" data-map-genre="Horror" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Horror</button>
+          <button type="button" data-map-genre="Comedy" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Comedy</button>
+          <button type="button" data-map-genre="Adventure" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Adventure</button>
+          <button type="button" data-map-genre="Fantasy" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Fantasy</button>
+          <button type="button" data-map-genre="Animation" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Animation</button>
+          <button type="button" data-map-genre="Romance" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Romance</button>
+          <button type="button" data-map-genre="History" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">History</button>
         </div>
 
         <div id="movieMapCanvas" class="relative w-full h-[540px] sm:h-[600px] rounded-3xl bg-obsidian-950/90 border border-white/10 overflow-hidden select-none"></div>
@@ -45929,6 +45947,24 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
       async function getMovieMapNeighbors(centerItem) {
         const neighbors = [];
         const seen = new Set([centerItem.title.toLowerCase()]);
+        const activeGenre = window.__movieMapGenreFilter || 'all';
+        const MAP_GENRE_IDS = {
+          'Action': [28, 10759], 'Sci-Fi': [878, 10765], 'Thriller': [53], 'Drama': [18],
+          'Crime': [80], 'Mystery': [9648], 'Horror': [27], 'Comedy': [35],
+          'Adventure': [12, 10759], 'Fantasy': [14, 10765], 'Animation': [16],
+          'Romance': [10749], 'History': [36]
+        };
+        const matchGenreIds = (r) => {
+          if (!activeGenre || activeGenre === 'all') return true;
+          const want = MAP_GENRE_IDS[activeGenre] || [];
+          const gids = r.genre_ids || [];
+          return want.some(id => gids.includes(id));
+        };
+        const matchGenreNames = (it) => {
+          if (!activeGenre || activeGenre === 'all') return true;
+          const gRe = activeGenre === 'Sci-Fi' ? /sci-fi|science fiction/i : new RegExp('\\b' + activeGenre + '\\b', 'i');
+          return (it.genres || []).some(g => gRe.test(String(g)));
+        };
 
         // Try live TMDB recommendations if key active
         if (state.tmdbKey && !window.__tmdbApiBlocked) {
@@ -45954,10 +45990,22 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                 if (la !== lb) return lb - la;
                 return (b.popularity || 0) - (a.popularity || 0);
               });
-              const filteredRecs = centerLang && rawRecs.some(r => r.original_language === centerLang)
+              const langRecs = centerLang && rawRecs.some(r => r.original_language === centerLang)
                 ? rawRecs.filter(r => r.original_language === centerLang || (r.vote_count || 0) >= 400)
                 : rawRecs;
-              for (const r of filteredRecs.slice(0, 8)) {
+              let filteredRecs = (activeGenre && activeGenre !== 'all') ? langRecs.filter(matchGenreIds) : langRecs;
+              // If genre filter leaves < 6 recommendations, top up via TMDB Discover in that genre
+              if (activeGenre && activeGenre !== 'all' && filteredRecs.length < 6 && MAP_GENRE_IDS[activeGenre]) {
+                try {
+                  const gid = (mType === 'tv' && MAP_GENRE_IDS[activeGenre].length > 1) ? MAP_GENRE_IDS[activeGenre][1] : MAP_GENRE_IDS[activeGenre][0];
+                  const dUrl = `https://api.themoviedb.org/3/discover/${mType}?api_key=${encodeURIComponent(state.tmdbKey)}&with_genres=${gid}&sort_by=popularity.desc&vote_count.gte=150&page=1`;
+                  const dr = await fetch(dUrl);
+                  const dd = await dr.json();
+                  const dRes = (dd?.results || []).filter(r => (r.title || r.name) && r.poster_path);
+                  filteredRecs = filteredRecs.concat(dRes);
+                } catch (_) {}
+              }
+              for (const r of filteredRecs.slice(0, 14)) {
                 const t = r.title || r.name;
                 if (!t || seen.has(t.toLowerCase())) continue;
                 seen.add(t.toLowerCase());
@@ -45972,7 +46020,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                   synopsis: r.overview || '',
                   tmdbId: r.id,
                   original_language: r.original_language || centerLang,
-                  reason: (centerLang && r.original_language === centerLang) ? 'Same-Industry AI' : 'TMDB AI Match'
+                  reason: (activeGenre && activeGenre !== 'all') ? activeGenre : ((centerLang && r.original_language === centerLang) ? 'Same-Industry AI' : 'TMDB AI Match')
                 });
                 if (neighbors.length >= 6) break;
               }
@@ -45983,7 +46031,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         if (neighbors.length < 6) {
           const cGenres = new Set((centerItem.genres || []).map(g => g.toLowerCase()));
           const scored = getUnifiedDiscoveryPool()
-            .filter(it => !seen.has(it.title.toLowerCase()))
+            .filter(it => !seen.has(it.title.toLowerCase()) && matchGenreNames(it))
             .map(it => {
               let score = 0;
               let reason = 'Taste DNA';
@@ -46099,6 +46147,29 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           ${outerHtml}
         `;
       }
+
+      // v294: Genre Filter click handler for Movie Map AI
+      window.__movieMapGenreFilter = window.__movieMapGenreFilter || 'all';
+      document.addEventListener('click', (e) => {
+        const gBtn = e.target && e.target.closest && e.target.closest('[data-map-genre]');
+        if (!gBtn) return;
+        const genre = gBtn.getAttribute('data-map-genre') || 'all';
+        window.__movieMapGenreFilter = genre;
+        document.querySelectorAll('.map-genre-chip').forEach(btn => {
+          const isAct = (btn.getAttribute('data-map-genre') || 'all') === genre;
+          btn.classList.toggle('bg-cinema-gold', isAct);
+          btn.classList.toggle('text-black', isAct);
+          btn.classList.toggle('border-cinema-gold', isAct);
+          btn.classList.toggle('font-black', isAct);
+          btn.classList.toggle('bg-obsidian-950', !isAct);
+          btn.classList.toggle('text-zinc-200', !isAct);
+          btn.classList.toggle('border-white/15', !isAct);
+          btn.classList.toggle('font-bold', !isAct);
+        });
+        if (typeof movieMapCurrentCenter !== 'undefined' && movieMapCurrentCenter) {
+          renderMovieMap(movieMapCurrentCenter, false);
+        }
+      });
 
       // === 🔀 2-MOVIE BLEND ===
       let blendSlotA = null;
@@ -46238,6 +46309,68 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           .slice(0, 6)
           .map((r, idx) => ({ ...r, pct: Math.max(71, Math.min(97, 96 - idx * 3 - ((r.score % 2)))) }));
 
+        // v295: Inject compact Particle FX Mode + Soft SFX controls right above #blendAnimStage
+        const _existingFxBar = document.getElementById('blendV295FxBar');
+        if (!_existingFxBar) {
+          const _stageRef = document.getElementById('blendAnimStage');
+          if (_stageRef && _stageRef.parentNode) {
+            const _bar = document.createElement('div');
+            _bar.id = 'blendV295FxBar';
+            _bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;';
+            _bar.innerHTML =
+              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">' +
+                '<span style="font-size:9.5px;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;color:#6ee7b7;margin-right:2px;">FX:</span>' +
+                '<button type="button" data-bfx="random" style="height:24px;padding:0 9px;border-radius:9999px;font-size:10px;font-weight:900;cursor:pointer;border:1px solid #34d399;background:#34d399;color:#052e1e;">🎲 Random</button>' +
+                '<button type="button" data-bfx="ember" style="height:24px;padding:0 9px;border-radius:9999px;font-size:10px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#d1d5db;">🌬️ Ember</button>' +
+                '<button type="button" data-bfx="vortex" style="height:24px;padding:0 9px;border-radius:9999px;font-size:10px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#d1d5db;">🧬 Vortex</button>' +
+                '<button type="button" data-bfx="pixel" style="height:24px;padding:0 9px;border-radius:9999px;font-size:10px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#d1d5db;">🧩 Pixel</button>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:5px;">' +
+                '<button type="button" id="blendV295SfxBtn" style="height:24px;padding:0 9px;border-radius:9999px;font-size:10px;font-weight:800;cursor:pointer;border:1px solid rgba(245,197,24,0.45);background:rgba(245,197,24,0.14);color:#f5c518;">🔊 SFX: ON</button>' +
+                '<button type="button" id="blendV295ReplayBtn" style="height:24px;padding:0 9px;border-radius:9999px;font-size:10px;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:#e4e4e7;">↻ Replay</button>' +
+              '</div>';
+            _stageRef.parentNode.insertBefore(_bar, _stageRef);
+            if (!window.__blendV295FxBound) {
+              window.__blendV295FxBound = true;
+              window.__blendV295Mode = localStorage.getItem('ac_blend_fx_v295') || 'random';
+              window.__blendV295SfxOn = localStorage.getItem('ac_blend_sfx_v295') !== '0';
+              const syncBar = () => {
+                document.querySelectorAll('[data-bfx]').forEach(b => {
+                  const act = b.getAttribute('data-bfx') === window.__blendV295Mode;
+                  b.style.background = act ? '#34d399' : 'rgba(255,255,255,0.04)';
+                  b.style.color = act ? '#052e1e' : '#d1d5db';
+                  b.style.borderColor = act ? '#34d399' : 'rgba(255,255,255,0.16)';
+                  b.style.fontWeight = act ? '900' : '800';
+                });
+                const sb = document.getElementById('blendV295SfxBtn');
+                if (sb) {
+                  sb.textContent = window.__blendV295SfxOn ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+                  sb.style.opacity = window.__blendV295SfxOn ? '1' : '0.6';
+                }
+              };
+              syncBar();
+              document.addEventListener('click', ev => {
+                const fxBtn = ev.target && ev.target.closest && ev.target.closest('[data-bfx]');
+                if (fxBtn) {
+                  window.__blendV295Mode = fxBtn.getAttribute('data-bfx') || 'random';
+                  try { localStorage.setItem('ac_blend_fx_v295', window.__blendV295Mode); } catch (_) {}
+                  syncBar();
+                  if (typeof window.__blendV295ReplayLast === 'function') window.__blendV295ReplayLast();
+                  return;
+                }
+                if (ev.target && ev.target.closest && ev.target.closest('#blendV295SfxBtn')) {
+                  window.__blendV295SfxOn = !window.__blendV295SfxOn;
+                  try { localStorage.setItem('ac_blend_sfx_v295', window.__blendV295SfxOn ? '1' : '0'); } catch (_) {}
+                  syncBar();
+                  return;
+                }
+                if (ev.target && ev.target.closest && ev.target.closest('#blendV295ReplayBtn')) {
+                  if (typeof window.__blendV295ReplayLast === 'function') window.__blendV295ReplayLast();
+                }
+              });
+            }
+          }
+        }
         const animStage = document.getElementById('blendAnimStage');
         if (animStage) {
           const pA = getPosterUrl(blendSlotA.title, blendSlotA.type || 'movie', blendSlotA.poster || '');
@@ -46276,6 +46409,16 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             const st = document.getElementById('blendStatusTxt');
             if (st) { st.textContent = 'DNA FUSED ✓'; st.classList.remove('animate-pulse'); }
           }, 900);
+          if (topPick && typeof window.__blendV295PlayCanvas === 'function') {
+            window.__blendV295LastPayload = {
+              stageEl: animStage,
+              tA: blendSlotA.title, pA: pA,
+              tB: blendSlotB.title, pB: pB,
+              tC: topPick.title, pC: pTop
+            };
+            window.__blendV295ReplayLast = () => window.__blendV295PlayCanvas(window.__blendV295LastPayload);
+            setTimeout(() => window.__blendV295PlayCanvas(window.__blendV295LastPayload), 40);
+          }
         }
 
         window._blendResultItems = results.map(r => r.it);
@@ -46314,7 +46457,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           hype: /action|adventure|superhero|war|crime|sport/i,
           comedy: /comedy|bollywood|laugh/i,
           dark: /crime|thriller|horror|dark|noir/i,
-          scifi: /sci-fi|space|fantasy|future/i,
+          scifi: /sci-fi|science fiction|space|cyberpunk|time travel|alien|dystopi|interstellar|matrix|dune/i,
           chill: /feel-good|comedy|drama|family|romance/i,
           doc: /doc|nat geo|discovery|nature|science|space/i,
           anime: /anime/i
@@ -46436,7 +46579,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             (mmActiveMood === 'anime' && it.type === 'anime') ||
             (mmActiveMood === 'doc' && it.galaxyCat === 'doc')
           );
-          matched = moodSub.length ? moodSub : filtered;
+          matched = (mmActiveMood && moodSub.length) ? moodSub : filtered;
           if (!matched.length) {
             fallbackNote = `No ${gfLabel || 'filter'} match in this format — showing best vibe match.`;
             matched = pool;
@@ -46450,6 +46593,24 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (!matched.length) matched = pool;
         }
 
+        // v296: Keep Epic Sci-Fi & High Energy moods free of rom-coms / soft comedies
+        if (mmActiveMood === 'scifi') {
+          const strictSci = matched.filter(it => {
+            const gStr = (it.genres || []).join(' ');
+            const isRomCom = /romance|rom-com/i.test(gStr) && !/\baction\b|\bthriller\b|\badventure\b/i.test(gStr);
+            const isPureCom = /\bcomedy\b/i.test(gStr) && /romance/i.test(gStr);
+            return !isRomCom && !isPureCom && !/teri baaton/i.test(it.title || '');
+          });
+          if (strictSci.length) matched = strictSci;
+        }
+        if (energy >= 4 && ['scifi', 'mind', 'hype', 'dark'].includes(mmActiveMood)) {
+          const hiEn = matched.filter(it => {
+            const gStr = (it.genres || []).join(' ');
+            const soft = /romance/i.test(gStr) && !/action|thriller|crime|war|horror/i.test(gStr);
+            return !soft && (parseFloat(it.rating || 0) === 0 || parseFloat(it.rating || 0) >= 6.8);
+          });
+          if (hiEn.length) matched = hiEn;
+        }
         const pick = matched[Math.floor(Math.random() * matched.length)];
         if (!pick) return;
         window._mmCurrentPick = pick;
@@ -46661,6 +46822,12 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
       });
       document.getElementById('mmGenreFilterSelect')?.addEventListener('change', async (e) => {
         const v = e.target.value || 'all';
+        if (v !== 'all') {
+          mmActiveMood = '';
+          document.querySelectorAll('.mm-chip').forEach(c => {
+            c.className = 'mm-chip px-3 py-1 rounded-full text-xs font-bold bg-obsidian-950 border border-white/15 text-zinc-200 hover:border-cinema-gold/50 transition';
+          });
+        }
         const fmt = document.getElementById('mmFormatSelect')?.value || 'all';
         if (v !== 'all' && typeof window.expandFullCatalogV245 === 'function') {
           const g = v.startsWith('genre:') ? v.slice(6) : 'all';
@@ -46686,6 +46853,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         const chip = e.target.closest('.mm-chip');
         if (!chip) return;
         mmActiveMood = chip.getAttribute('data-mm-mood') || 'mind';
+        const _gfReset = document.getElementById('mmGenreFilterSelect');
+        if (_gfReset && _gfReset.value !== 'all') _gfReset.value = 'all';
         document.querySelectorAll('.mm-chip').forEach(c => {
           const on = c.getAttribute('data-mm-mood') === mmActiveMood;
           c.className = on
@@ -53973,7 +54142,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v291</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v297</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -55531,6 +55700,16 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           document.querySelectorAll('[data-v288-badge]').forEach(function (el) { el.style.borderColor = ''; el.style.boxShadow = ''; });
           return;
         }
+        var tlEl = e.target && e.target.closest && e.target.closest('[data-v286-tlopen]');
+        if (tlEl) {
+          var tlTitle = tlEl.getAttribute('data-v286-tlopen') || '';
+          var tlItem = vaultList().find(function (x) { return (x.title || '') === tlTitle; });
+          if (tlItem) {
+            if (typeof window.openDetailModal === 'function') window.openDetailModal(tlItem.id || tlItem.title);
+            else if (typeof openPreview === 'function') openPreview(tlItem);
+          }
+          return;
+        }
         var card = e.target && e.target.closest && e.target.closest('[data-v288-badge]');
         if (card) {
           var bid = card.getAttribute('data-v288-badge');
@@ -55821,7 +56000,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (_) {}
   }
 
-  var liveSyncedItems = [{"id": "live-avengers-doomsday", "title": "Avengers: Doomsday", "wiki_title": "Avengers: Doomsday", "tmdb_id": 1003596, "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": 400, "domUsd": 412.5, "domInrCr": 476.6, "wwUsd": 1080.2, "day1": "India Day 1: ₹126.5 Cr Net • $365.3M Dom OW", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 126.5, "note": "India Net Opening (Sacnilk)"}, {"day": 6, "label": "Day 6", "date": "2026-12-23", "daily_inr_cr": 399.7, "note": "India Net Cumulative (Sacnilk)"}], "indiaGrossCr": 427.45}, {"id": "live-dune-part-three", "title": "Dune: Part Three", "wiki_title": "Dune: Part Three", "year": 2026, "release_date": "2026-12-18", "region": "hollywood", "lang": "English", "budgetUsd": 250, "domUsd": 88.3, "wwUsd": 203.7, "indiaNetCr": 30.49, "indiaGrossCr": 36.15, "day1": "US OW: $78.0M • India Net: ₹30.49 Cr (Day 6)", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 5.85, "note": "India Net (Sacnilk)"}, {"day": 2, "label": "Day 2", "date": "2026-12-19", "daily_inr_cr": 6.65, "note": "India Net (Sacnilk)"}, {"day": 3, "label": "Day 3", "date": "2026-12-20", "daily_inr_cr": 6.4, "note": "India Net (Sacnilk)"}, {"day": 4, "label": "Day 4", "date": "2026-12-21", "daily_inr_cr": 2.3, "note": "India Net (Sacnilk)"}, {"day": 5, "label": "Day 5", "date": "2026-12-22", "daily_inr_cr": 2.55, "note": "India Net (Sacnilk)"}, {"day": 6, "label": "Total", "date": "2026-12-23", "daily_inr_cr": 30.49, "note": "India Net Cumulative (Sacnilk)"}]}];
+  var liveSyncedItems = [{"id": "live-avengers-doomsday", "title": "Avengers: Doomsday", "wiki_title": "Avengers: Doomsday", "tmdb_id": 1003596, "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": 400, "domUsd": 412.5, "wwUsd": 1080.2, "day1": "India Day 1: ₹126.5 Cr Net • $365.3M Dom OW", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 126.5, "note": "India Net Opening (Sacnilk)"}, {"day": 6, "label": "Day 6", "date": "2026-12-23", "daily_inr_cr": 399.7, "note": "India Net Cumulative (Sacnilk)"}], "indiaNetCr": 476.6}, {"id": "live-dune-part-three", "title": "Dune: Part Three", "wiki_title": "Dune: Part Three", "year": 2026, "release_date": "2026-12-18", "region": "hollywood", "lang": "English", "budgetUsd": 250, "domUsd": 88.3, "wwUsd": 203.7, "indiaNetCr": 30.49, "indiaGrossCr": 36.15, "day1": "US OW: $78.0M • India Net: ₹30.49 Cr (Day 6)", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 5.85, "note": "India Net (Sacnilk)"}, {"day": 2, "label": "Day 2", "date": "2026-12-19", "daily_inr_cr": 6.65, "note": "India Net (Sacnilk)"}, {"day": 3, "label": "Day 3", "date": "2026-12-20", "daily_inr_cr": 6.4, "note": "India Net (Sacnilk)"}, {"day": 4, "label": "Day 4", "date": "2026-12-21", "daily_inr_cr": 2.3, "note": "India Net (Sacnilk)"}, {"day": 5, "label": "Day 5", "date": "2026-12-22", "daily_inr_cr": 2.55, "note": "India Net (Sacnilk)"}, {"day": 6, "label": "Total", "date": "2026-12-23", "daily_inr_cr": 30.49, "note": "India Net Cumulative (Sacnilk)"}]}];
 
   function getAllItems() {
     var custom = loadCustom();
@@ -55886,7 +56065,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   // Format any metric cleanly in active currency
   function fmtMoney(it, kind) {
     var usdVal = kind === 'ww' ? getWwUsd(it) : (kind === 'dom' ? getDomUsd(it) : getBudgetUsd(it));
-    var inrExact = kind === 'ww' ? it.wwInrCr : (kind === 'dom' ? it.domInrCr : it.budgetInrCr);
+    var inrExact = kind === 'ww' ? it.wwInrCr : (kind === 'dom' ? (it.region === 'indian' ? it.domInrCr : null) : it.budgetInrCr);
     if (curCurr === 'INR') {
       if (inrExact != null && inrExact > 0) return '₹' + Number(inrExact).toLocaleString('en-IN', { maximumFractionDigits: inrExact % 1 ? 1 : 0 }) + ' Cr';
       if (usdVal <= 0) return '—';
@@ -55958,13 +56137,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var opts = '<option value="">— None —</option>' + sortedAll.map(function (it) {
       return '<option value="' + esc(it.id) + '">' + esc(regionFlag(it.region) + ' ' + it.title + ' (' + (it.year || '') + ')') + '</option>';
     }).join('');
-    wrap.querySelectorAll('[data-v286-tlopen]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        var title = el.getAttribute('data-v286-tlopen') || '';
-        var item = vaultList().find(function (x) { return (x.title || '') === title; });
-        if (item) openPreview(item);
-      });
-    });
     selA.innerHTML = opts; selA.value = cmpA;
     selB.innerHTML = opts; selB.value = cmpB;
     if (!cmpA || !cmpB) {
@@ -58077,5 +58249,309 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 })();
 </script>
 
+<script id="ac-v295-blend-fx-js">
+(function () {
+  var activeRaf = null;
+  var audioCtx = null;
+
+  function getAudioCtx() {
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+    } catch (_) {}
+    return audioCtx;
+  }
+
+  function makeNoiseBuffer(ctx, sec) {
+    var len = Math.floor(ctx.sampleRate * sec);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    var last = 0;
+    for (var i = 0; i < len; i++) {
+      var w = Math.random() * 2 - 1;
+      last = (last + 0.02 * w) / 1.02;
+      data[i] = last * 3.5;
+    }
+    return buf;
+  }
+
+  function softThump(ctx, t, f0, f1, vol, dur) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.04);
+  }
+
+  function velvetPad(ctx, t, freqs, vol, dur) {
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(620, t);
+    var mg = ctx.createGain();
+    mg.gain.setValueAtTime(0.0001, t);
+    mg.gain.linearRampToValueAtTime(vol, t + 0.14);
+    mg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    lp.connect(mg); mg.connect(ctx.destination);
+    freqs.forEach(function (f) {
+      var o = ctx.createOscillator();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+      o.connect(lp); o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  function playSoftSfx(mode) {
+    if (window.__blendV295SfxOn === false) return;
+    var ctx = getAudioCtx();
+    if (!ctx) return;
+    var now = ctx.currentTime;
+    try {
+      if (mode === 'ember') {
+        var n = ctx.createBufferSource(); n.buffer = makeNoiseBuffer(ctx, 2.5);
+        var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.setValueAtTime(0.8, now);
+        lp.frequency.setValueAtTime(180, now);
+        lp.frequency.exponentialRampToValueAtTime(680, now + 1.15);
+        lp.frequency.exponentialRampToValueAtTime(160, now + 2.25);
+        var ng = ctx.createGain(); ng.gain.setValueAtTime(0.0001, now);
+        ng.gain.linearRampToValueAtTime(0.28, now + 0.45);
+        ng.gain.exponentialRampToValueAtTime(0.0001, now + 2.35);
+        n.connect(lp); lp.connect(ng); ng.connect(ctx.destination);
+        n.start(now); n.stop(now + 2.45);
+        softThump(ctx, now + 1.92, 95, 38, 0.22, 0.55);
+        velvetPad(ctx, now + 1.92, [196, 293.66], 0.055, 0.9);
+      } else if (mode === 'vortex') {
+        var n2 = ctx.createBufferSource(); n2.buffer = makeNoiseBuffer(ctx, 2.7);
+        var lp2 = ctx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.Q.setValueAtTime(1.2, now);
+        lp2.frequency.setValueAtTime(140, now);
+        lp2.frequency.exponentialRampToValueAtTime(520, now + 1.45);
+        lp2.frequency.exponentialRampToValueAtTime(95, now + 2.45);
+        var ng2 = ctx.createGain(); ng2.gain.setValueAtTime(0.0001, now);
+        ng2.gain.linearRampToValueAtTime(0.32, now + 0.8);
+        ng2.gain.exponentialRampToValueAtTime(0.0001, now + 2.55);
+        n2.connect(lp2); lp2.connect(ng2); ng2.connect(ctx.destination);
+        n2.start(now); n2.stop(now + 2.65);
+        velvetPad(ctx, now + 0.15, [65.41, 98.0], 0.09, 2.1);
+        softThump(ctx, now + 2.08, 125, 36, 0.28, 0.65);
+      } else {
+        for (var i = 0; i < 10; i++) softThump(ctx, now + 0.18 + i * 0.15, 260 + (i % 3) * 40, 110, 0.045, 0.06);
+        var n3 = ctx.createBufferSource(); n3.buffer = makeNoiseBuffer(ctx, 1.8);
+        var lp3 = ctx.createBiquadFilter(); lp3.type = 'lowpass'; lp3.frequency.setValueAtTime(420, now);
+        var ng3 = ctx.createGain(); ng3.gain.setValueAtTime(0.0001, now);
+        ng3.gain.linearRampToValueAtTime(0.16, now + 0.45);
+        ng3.gain.exponentialRampToValueAtTime(0.0001, now + 1.75);
+        n3.connect(lp3); lp3.connect(ng3); ng3.connect(ctx.destination);
+        n3.start(now); n3.stop(now + 1.8);
+        softThump(ctx, now + 1.85, 110, 42, 0.2, 0.5);
+        velvetPad(ctx, now + 1.85, [220, 329.63], 0.045, 0.8);
+      }
+    } catch (_) {}
+  }
+
+  function makeFallbackPoster(title, c1, c2, glow, isGold) {
+    var c = document.createElement('canvas'); c.width = 120; c.height = 180;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 120, 180);
+    g.addColorStop(0, c1); g.addColorStop(1, c2);
+    x.fillStyle = g; x.fillRect(0, 0, 120, 180);
+    var rg = x.createRadialGradient(60, 70, 8, 60, 70, 72);
+    rg.addColorStop(0, glow); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, 120, 180);
+    x.fillStyle = '#fff'; x.font = 'bold 12px sans-serif'; x.textAlign = 'center';
+    x.fillText(String(title || '').slice(0, 12), 60, 152);
+    x.strokeStyle = isGold ? 'rgba(245,197,24,0.85)' : 'rgba(255,255,255,0.22)';
+    x.lineWidth = isGold ? 3 : 2; x.strokeRect(1.5, 1.5, 117, 177);
+    return c;
+  }
+
+  function loadCorsPoster(url, title, c1, c2, glow, isGold) {
+    return new Promise(function (resolve) {
+      if (!url || /^data:/i.test(url)) {
+        resolve(makeFallbackPoster(title, c1, c2, glow, isGold));
+        return;
+      }
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      var done = false;
+      var finish = function (res) { if (!done) { done = true; resolve(res); } };
+      img.onload = function () {
+        try {
+          var tc = document.createElement('canvas'); tc.width = 96; tc.height = 144;
+          var tx = tc.getContext('2d'); tx.drawImage(img, 0, 0, 96, 144);
+          tx.getImageData(0, 0, 1, 1); // test CORS read
+          finish(tc);
+        } catch (_) {
+          finish(makeFallbackPoster(title, c1, c2, glow, isGold));
+        }
+      };
+      img.onerror = function () { finish(makeFallbackPoster(title, c1, c2, glow, isGold)); };
+      setTimeout(function () { finish(makeFallbackPoster(title, c1, c2, glow, isGold)); }, 1100);
+      img.src = url;
+    });
+  }
+
+  function samplePts(srcCanvas, x0, y0, pw, ph, step) {
+    var tmp = document.createElement('canvas'); tmp.width = pw; tmp.height = ph;
+    var tx = tmp.getContext('2d'); tx.drawImage(srcCanvas, 0, 0, pw, ph);
+    var d = tx.getImageData(0, 0, pw, ph).data;
+    var pts = [];
+    for (var y = 0; y < ph; y += step) {
+      for (var x = 0; x < pw; x += step) {
+        var i = (y * pw + x) * 4;
+        if (d[i + 3] > 60) pts.push({ sx: x0 + x, sy: y0 + y, r: d[i], g: d[i + 1], b: d[i + 2], rx: x / pw });
+      }
+    }
+    return pts;
+  }
+
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  window.__blendV295PlayCanvas = async function (payload) {
+    if (!payload || !payload.stageEl) return;
+    var stage = payload.stageEl;
+    stage.style.position = 'relative';
+    stage.style.overflow = 'hidden';
+
+    var modes = ['ember', 'vortex', 'pixel'];
+    var selMode = window.__blendV295Mode || 'random';
+    var mode = selMode === 'random' ? modes[Math.floor(Math.random() * modes.length)] : selMode;
+
+    var prev = stage.querySelector('#blendV295Canvas');
+    if (prev) prev.remove();
+    if (activeRaf) cancelAnimationFrame(activeRaf);
+
+    var cv = document.createElement('canvas');
+    cv.id = 'blendV295Canvas';
+    cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:25;pointer-events:none;border-radius:inherit;background:rgba(9,9,16,0.94);transition:opacity 0.35s ease;';
+    stage.appendChild(cv);
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = stage.getBoundingClientRect();
+    var W = Math.max(300, Math.round(rect.width));
+    var H = Math.max(150, Math.round(rect.height));
+    cv.width = W * dpr; cv.height = H * dpr;
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var posters = await Promise.all([
+      loadCorsPoster(payload.pA, payload.tA, '#064e3b', '#09090b', 'rgba(52,211,153,0.55)', false),
+      loadCorsPoster(payload.pB, payload.tB, '#451a03', '#09090b', 'rgba(249,115,22,0.55)', false),
+      loadCorsPoster(payload.pC, payload.tC, '#713f12', '#111827', 'rgba(250,204,21,0.62)', true)
+    ]);
+
+    playSoftSfx(mode);
+
+    var ph = Math.min(130, Math.round(H * 0.72));
+    var pw = Math.round(ph * 0.667);
+    var y0 = Math.round((H - ph) / 2);
+    var xA = Math.round(W * 0.16 - pw / 2);
+    var xB = Math.round(W * 0.42 - pw / 2);
+    var xC = Math.round(W * 0.79 - pw / 2);
+    var step = mode === 'pixel' ? 5 : 4;
+
+    var ptsA = samplePts(posters[0], xA, y0, pw, ph, step);
+    var ptsB = samplePts(posters[1], xB, y0, pw, ph, step);
+    var ptsC = samplePts(posters[2], xC, y0, pw, ph, step);
+    var all = [];
+    var tot = ptsA.length + ptsB.length;
+    for (var i = 0; i < tot; i++) {
+      var s = i < ptsA.length ? ptsA[i] : ptsB[i - ptsA.length];
+      var fromB = i >= ptsA.length;
+      var d = ptsC[i % Math.max(1, ptsC.length)] || s;
+      var delay = mode === 'ember'
+        ? (s.rx * 0.24 + Math.random() * 0.13 + (fromB ? 0.05 : 0))
+        : (Math.random() * 0.16 + (fromB ? 0.04 : 0));
+      all.push({
+        sx: s.sx, sy: s.sy, tx: d.sx, ty: d.sy,
+        sr: s.r, sg: s.g, sb: s.b, tr: d.r, tg: d.g, tb: d.b,
+        delay: delay, driftY: (Math.random() - 0.5) * 84, driftX: (Math.random() - 0.2) * 44,
+        angle: Math.random() * Math.PI * 2, radius: 18 + Math.random() * 40,
+        spin: (Math.random() > 0.5 ? 1 : -1) * (4.2 + Math.random() * 3),
+        size: mode === 'pixel' ? 4.2 : (2.0 + Math.random() * 1.8), fromB: fromB
+      });
+    }
+
+    var duration = mode === 'vortex' ? 2650 : 2400;
+    var start = performance.now();
+    var midX = W * 0.56, midY = H / 2;
+
+    function frame(now) {
+      var tg = Math.min(1, (now - start) / duration);
+      ctx.clearRect(0, 0, W, H);
+      if (tg < 0.26) {
+        ctx.save(); ctx.globalAlpha = (1 - tg / 0.26) * 0.9;
+        ctx.drawImage(posters[0], xA, y0, pw, ph);
+        ctx.drawImage(posters[1], xB, y0, pw, ph);
+        ctx.restore();
+      }
+      if (tg > 0.55) {
+        var ga = Math.min(1, (tg - 0.55) / 0.35);
+        var gr = ctx.createRadialGradient(xC + pw / 2, H / 2, 8, xC + pw / 2, H / 2, 100);
+        gr.addColorStop(0, 'rgba(245,197,24,' + (0.32 * ga) + ')');
+        gr.addColorStop(1, 'rgba(245,197,24,0)');
+        ctx.fillStyle = gr; ctx.fillRect(xC - 40, 0, pw + 80, H);
+      }
+      for (var k = 0; k < all.length; k++) {
+        var p = all[k];
+        var lt = Math.max(0, Math.min(1, (tg - p.delay) / (1 - p.delay - 0.02)));
+        var px, py, rot = 0;
+        if (mode === 'ember') {
+          var e = easeInOut(lt), arc = Math.sin(lt * Math.PI);
+          px = p.sx + (p.tx - p.sx) * e + arc * p.driftX;
+          py = p.sy + (p.ty - p.sy) * e + arc * p.driftY;
+        } else if (mode === 'vortex') {
+          if (lt < 0.55) {
+            var u = lt / 0.55, eu = easeInOut(u), ang = p.angle + u * p.spin;
+            var rad = p.radius * (0.25 + 0.75 * Math.sin(u * Math.PI));
+            px = p.sx + (midX + Math.cos(ang) * rad - p.sx) * eu;
+            py = p.sy + (midY + Math.sin(ang) * rad * 0.7 - p.sy) * eu;
+          } else {
+            var u2 = (lt - 0.55) / 0.45, eu2 = easeOut(u2), ang2 = p.angle + p.spin;
+            var vx = midX + Math.cos(ang2) * (p.radius * 0.25), vy = midY + Math.sin(ang2) * (p.radius * 0.18);
+            px = vx + (p.tx - vx) * eu2; py = vy + (p.ty - vy) * eu2;
+          }
+        } else {
+          var ep = easeOut(lt), hop = Math.sin(lt * Math.PI);
+          px = p.sx + (p.tx - p.sx) * ep;
+          py = p.sy + (p.ty - p.sy) * ep - hop * (30 + Math.abs(p.driftY) * 0.3);
+          rot = hop * (p.fromB ? 1.8 : -1.8);
+        }
+        var m = easeInOut(lt);
+        var spark = Math.sin(lt * Math.PI) * 0.38;
+        var r = Math.min(255, Math.round(p.sr + (p.tr - p.sr) * m + (250 - p.sr) * spark * 0.5));
+        var g = Math.min(255, Math.round(p.sg + (p.tg - p.sg) * m + (204 - p.sg) * spark * 0.5));
+        var b = Math.min(255, Math.round(p.sb + (p.tb - p.sb) * m + (21 - p.sb) * spark * 0.5));
+        ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',0.95)';
+        if (mode === 'pixel') {
+          ctx.save(); ctx.translate(px, py); if (rot) ctx.rotate(rot);
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        } else {
+          ctx.beginPath(); ctx.arc(px, py, p.size * (0.55 + 0.32 * Math.sin(lt * Math.PI)), 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      if (tg > 0.78) {
+        ctx.save(); ctx.globalAlpha = Math.min(1, (tg - 0.78) / 0.22);
+        ctx.drawImage(posters[2], xC, y0, pw, ph);
+        ctx.restore();
+      }
+      if (tg < 1) {
+        activeRaf = requestAnimationFrame(frame);
+      } else {
+        setTimeout(function () {
+          cv.style.opacity = '0';
+          setTimeout(function () { if (cv.parentNode) cv.remove(); }, 380);
+        }, 220);
+      }
+    }
+    activeRaf = requestAnimationFrame(frame);
+  };
+})();
+</script>
 </body>
 </html>
