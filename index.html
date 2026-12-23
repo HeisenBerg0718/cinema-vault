@@ -834,7 +834,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v297</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v299</div>
         </div>
       </button>
 
@@ -2020,6 +2020,30 @@
           <button type="button" data-map-genre="Animation" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Animation</button>
           <button type="button" data-map-genre="Romance" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">Romance</button>
           <button type="button" data-map-genre="History" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">History</button>
+          <button type="button" data-map-genre="Sports" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">🏆 Sports</button>
+          <button type="button" data-map-genre="Erotic" class="map-genre-chip px-2.5 py-1 rounded-full bg-obsidian-950 hover:bg-cinema-gold/15 border border-white/15 text-[11px] font-bold text-zinc-200 transition">🔥 Erotic</button>
+        </div>
+
+        <div id="movieMapFilterSelects" class="flex flex-wrap items-center gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-0.5">Filters:</span>
+          <select id="movieMapCountrySelect" class="h-8 px-3 rounded-full bg-obsidian-950 border border-white/15 text-[11px] font-bold text-zinc-200 focus:outline-none focus:border-cinema-gold cursor-pointer">
+            <option value="all">🌍 All Countries</option>
+            <option value="IN">🇮🇳 India (All)</option>
+            <option value="hi">🇮🇳 Bollywood (Hindi)</option>
+            <option value="south">🇮🇳 South (TE/TA/KN/ML)</option>
+            <option value="en">🇺🇸 Hollywood / English</option>
+            <option value="ko">🇰🇷 South Korea</option>
+            <option value="ja">🇯🇵 Japan</option>
+            <option value="fr">🇫🇷 France</option>
+            <option value="es">🇪🇸 Spain</option>
+            <option value="GB">🇬🇧 UK</option>
+          </select>
+          <select id="movieMapTypeSelect" class="h-8 px-3 rounded-full bg-obsidian-950 border border-white/15 text-[11px] font-bold text-zinc-200 focus:outline-none focus:border-cinema-gold cursor-pointer">
+            <option value="all">All Types</option>
+            <option value="movie">🎬 Movies</option>
+            <option value="tv">📺 TV Series</option>
+            <option value="anime">🇯🇵 Anime</option>
+          </select>
         </div>
 
         <div id="movieMapCanvas" class="relative w-full h-[540px] sm:h-[600px] rounded-3xl bg-obsidian-950/90 border border-white/10 overflow-hidden select-none"></div>
@@ -45948,11 +45972,51 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         const neighbors = [];
         const seen = new Set([centerItem.title.toLowerCase()]);
         const activeGenre = window.__movieMapGenreFilter || 'all';
+        const activeCountry = (document.getElementById('movieMapCountrySelect')?.value) || window.__movieMapCountryFilter || 'all';
+        const activeType = (document.getElementById('movieMapTypeSelect')?.value) || window.__movieMapTypeFilter || 'all';
+        const SOUTH_LANGS = ['te', 'ta', 'kn', 'ml'];
+        const matchCountryRec = (r) => {
+          if (!activeCountry || activeCountry === 'all') return true;
+          const ol = String(r.original_language || '').toLowerCase();
+          if (activeCountry === 'IN') return ['hi', 'te', 'ta', 'kn', 'ml', 'mr', 'pa', 'bn', 'gu'].includes(ol);
+          if (activeCountry === 'south') return SOUTH_LANGS.includes(ol);
+          if (activeCountry === 'GB') return ol === 'en' && (Array.isArray(r.origin_country) ? r.origin_country.includes('GB') : true);
+          return ol === activeCountry.toLowerCase();
+        };
+        const matchCountryLocal = (it) => {
+          if (!activeCountry || activeCountry === 'all') return true;
+          const meta = [it.original_language || '', it.language || '', it.industry || '', it.region || '', it.country || '', (it.genres || []).join(' ')].join(' ').toLowerCase();
+          try {
+            const ind = inferGalaxyIndustry(it);
+            if (activeCountry === 'IN') return ind === 'bollywood' || ind === 'south' || /\b(india|indian|hindi|telugu|tamil|kannada|malayalam|marathi)\b/.test(meta);
+            if (activeCountry === 'hi') return ind === 'bollywood' || /\b(bollywood|hindi|hi)\b/.test(meta);
+            if (activeCountry === 'south') return ind === 'south' || /\b(south|telugu|tamil|kannada|malayalam|te|ta|kn|ml)\b/.test(meta);
+            if (activeCountry === 'ko') return ind === 'korean' || /\b(korean|korea|ko)\b/.test(meta);
+            if (activeCountry === 'ja') return ind === 'japanese' || it.type === 'anime' || /\b(japanese|japan|ja|anime)\b/.test(meta);
+            if (activeCountry === 'en') return ind === 'hollywood' || /\b(english|hollywood|en|usa)\b/.test(meta);
+            if (activeCountry === 'fr') return /\b(french|france|fr)\b/.test(meta);
+            if (activeCountry === 'es') return /\b(spanish|spain|es)\b/.test(meta);
+            if (activeCountry === 'GB') return /\b(uk|british|gb|england)\b/.test(meta);
+          } catch (_) {}
+          return true;
+        };
+        const matchTypeLocal = (it) => {
+          if (!activeType || activeType === 'all') return true;
+          const tp = String(it.type || 'movie').toLowerCase();
+          if (activeType === 'movie') return tp === 'movie';
+          if (activeType === 'tv') return tp === 'series' || tp === 'tv';
+          if (activeType === 'anime') return tp === 'anime';
+          return true;
+        };
         const MAP_GENRE_IDS = {
           'Action': [28, 10759], 'Sci-Fi': [878, 10765], 'Thriller': [53], 'Drama': [18],
           'Crime': [80], 'Mystery': [9648], 'Horror': [27], 'Comedy': [35],
           'Adventure': [12, 10759], 'Fantasy': [14, 10765], 'Animation': [16],
           'Romance': [10749], 'History': [36]
+        };
+        const MAP_KEYWORD_FILTERS = {
+          'Sports': '6075|180547|2708|1565|10224|1491|1965|1848|1849|207142|163053',
+          'Erotic': '190370|158718'
         };
         const matchGenreIds = (r) => {
           if (!activeGenre || activeGenre === 'all') return true;
@@ -45962,6 +46026,12 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         };
         const matchGenreNames = (it) => {
           if (!activeGenre || activeGenre === 'all') return true;
+          if (activeGenre === 'Sports') {
+            return /sport|boxing|cricket|football|soccer|racing|f1|wrestling|baseball|basketball/i.test((it.genres || []).join(' ') + ' ' + (it.title || ''));
+          }
+          if (activeGenre === 'Erotic') {
+            return /erotic|sensual|steamy|seduction|fifty shades|eyes wide shut|basic instinct|365 days/i.test((it.genres || []).join(' ') + ' ' + (it.title || '') + ' ' + (it.synopsis || ''));
+          }
           const gRe = activeGenre === 'Sci-Fi' ? /sci-fi|science fiction/i : new RegExp('\\b' + activeGenre + '\\b', 'i');
           return (it.genres || []).some(g => gRe.test(String(g)));
         };
@@ -45993,12 +46063,33 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
               const langRecs = centerLang && rawRecs.some(r => r.original_language === centerLang)
                 ? rawRecs.filter(r => r.original_language === centerLang || (r.vote_count || 0) >= 400)
                 : rawRecs;
-              let filteredRecs = (activeGenre && activeGenre !== 'all') ? langRecs.filter(matchGenreIds) : langRecs;
-              // If genre filter leaves < 6 recommendations, top up via TMDB Discover in that genre
-              if (activeGenre && activeGenre !== 'all' && filteredRecs.length < 6 && MAP_GENRE_IDS[activeGenre]) {
+              const wantTmdbType = activeType === 'movie' ? 'movie' : ((activeType === 'tv' || activeType === 'anime') ? 'tv' : mType);
+              let filteredRecs = (activeType !== 'all' && wantTmdbType !== mType) ? [] : langRecs.slice();
+              if (activeGenre && MAP_KEYWORD_FILTERS[activeGenre]) filteredRecs = [];
+              else if (activeGenre && activeGenre !== 'all') filteredRecs = filteredRecs.filter(matchGenreIds);
+              if (activeCountry && activeCountry !== 'all') filteredRecs = filteredRecs.filter(matchCountryRec);
+              if (activeType === 'anime') filteredRecs = filteredRecs.filter(r => (r.genre_ids || []).includes(16) && r.original_language === 'ja');
+              // Top up via TMDB Discover whenever any filter leaves < 6 matches
+              const hasAnyFilter = (activeGenre && activeGenre !== 'all') || (activeCountry && activeCountry !== 'all') || (activeType && activeType !== 'all');
+              if (hasAnyFilter && filteredRecs.length < 6) {
                 try {
-                  const gid = (mType === 'tv' && MAP_GENRE_IDS[activeGenre].length > 1) ? MAP_GENRE_IDS[activeGenre][1] : MAP_GENRE_IDS[activeGenre][0];
-                  const dUrl = `https://api.themoviedb.org/3/discover/${mType}?api_key=${encodeURIComponent(state.tmdbKey)}&with_genres=${gid}&sort_by=popularity.desc&vote_count.gte=150&page=1`;
+                  const params = [`api_key=${encodeURIComponent(state.tmdbKey)}`, 'sort_by=popularity.desc', 'vote_count.gte=40', 'page=1'];
+                  const gList = [];
+                  if (activeGenre && activeGenre !== 'all' && MAP_GENRE_IDS[activeGenre]) {
+                    const gid = (wantTmdbType === 'tv' && MAP_GENRE_IDS[activeGenre].length > 1) ? MAP_GENRE_IDS[activeGenre][1] : MAP_GENRE_IDS[activeGenre][0];
+                    gList.push(gid);
+                  }
+                  if (activeType === 'anime' && !gList.includes(16)) gList.push(16);
+                  if (gList.length) params.push(`with_genres=${gList.join(',')}`);
+                  if (activeGenre && MAP_KEYWORD_FILTERS[activeGenre]) {
+                    params.push(`with_keywords=${MAP_KEYWORD_FILTERS[activeGenre]}`);
+                  }
+                  if (activeCountry === 'IN') params.push('with_origin_country=IN');
+                  else if (activeCountry === 'GB') params.push('with_origin_country=GB');
+                  else if (activeCountry === 'south') params.push('with_original_language=te|ta|kn|ml');
+                  else if (activeCountry && activeCountry !== 'all') params.push(`with_original_language=${encodeURIComponent(activeCountry)}`);
+                  else if (activeType === 'anime') params.push('with_original_language=ja');
+                  const dUrl = `https://api.themoviedb.org/3/discover/${wantTmdbType}?${params.join('&')}`;
                   const dr = await fetch(dUrl);
                   const dd = await dr.json();
                   const dRes = (dd?.results || []).filter(r => (r.title || r.name) && r.poster_path);
@@ -46013,7 +46104,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                 if (pUrl) state.posterCache[t.toLowerCase()] = pUrl;
                 neighbors.push({
                   title: t,
-                  type: mType === 'tv' ? (centerItem.type === 'anime' ? 'anime' : 'series') : 'movie',
+                  type: activeType === 'anime' ? 'anime' : (activeType === 'tv' ? 'series' : (activeType === 'movie' ? 'movie' : (mType === 'tv' ? (centerItem.type === 'anime' ? 'anime' : 'series') : 'movie'))),
                   year: parseInt((r.release_date || r.first_air_date || '2022').slice(0, 4), 10) || 2022,
                   rating: Number(r.vote_average || 8.0).toFixed(1),
                   poster: pUrl,
@@ -46031,7 +46122,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         if (neighbors.length < 6) {
           const cGenres = new Set((centerItem.genres || []).map(g => g.toLowerCase()));
           const scored = getUnifiedDiscoveryPool()
-            .filter(it => !seen.has(it.title.toLowerCase()) && matchGenreNames(it))
+            .filter(it => !seen.has(it.title.toLowerCase()) && matchGenreNames(it) && matchCountryLocal(it) && matchTypeLocal(it))
             .map(it => {
               let score = 0;
               let reason = 'Taste DNA';
@@ -46167,8 +46258,32 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           btn.classList.toggle('font-bold', !isAct);
         });
         if (typeof movieMapCurrentCenter !== 'undefined' && movieMapCurrentCenter) {
+          if (genre && genre !== 'all') {
+            const gCheck = genre === 'Sci-Fi' ? /sci-fi|science fiction/i
+              : genre === 'Sports' ? /sport|boxing|cricket|football|soccer|racing|f1|wrestling/i
+              : genre === 'Erotic' ? /erotic|sensual|steamy|fifty shades|eyes wide shut|basic instinct|365 days/i
+              : new RegExp('\\b' + genre + '\\b', 'i');
+            const curOk = gCheck.test((movieMapCurrentCenter.genres || []).join(' ') + ' ' + (movieMapCurrentCenter.title || ''));
+            if (!curOk) {
+              // Fetch matching pool and promote first result to center so Avengers doesn't sit in Comedy!
+              getMovieMapNeighbors(movieMapCurrentCenter).then(list => {
+                if (list && list.length) renderMovieMap(list[0], false);
+                else renderMovieMap(movieMapCurrentCenter, false);
+              });
+              return;
+            }
+          }
           renderMovieMap(movieMapCurrentCenter, false);
         }
+      });
+      ['movieMapCountrySelect', 'movieMapTypeSelect'].forEach(selId => {
+        document.getElementById(selId)?.addEventListener('change', (e) => {
+          if (selId === 'movieMapCountrySelect') window.__movieMapCountryFilter = e.target.value || 'all';
+          if (selId === 'movieMapTypeSelect') window.__movieMapTypeFilter = e.target.value || 'all';
+          if (typeof movieMapCurrentCenter !== 'undefined' && movieMapCurrentCenter) {
+            renderMovieMap(movieMapCurrentCenter, false);
+          }
+        });
       });
 
       // === 🔀 2-MOVIE BLEND ===
@@ -54142,7 +54257,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v297</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v299</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
