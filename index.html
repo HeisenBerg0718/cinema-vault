@@ -606,6 +606,10 @@
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
 <style id="ac-v257-dedicated-studio-css">
+/* v278: Keep movie/series detail & actor preview modals above full-page Studio Suite (z-index: 90) */
+#detailModal, #actorProfileModal, #externalPreviewModal, #trailerModal {
+  z-index: 140 !important;
+}
 #acV246Fab { display: none !important; }
 #acV246SuiteModal {
   padding: 0 !important;
@@ -830,7 +834,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v273</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v280</div>
         </div>
       </button>
 
@@ -53965,7 +53969,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v273</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v280</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -53987,6 +53991,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           <button id="v246PersonSearchBtn" type="button" style="height:40px;padding:0 18px;border-radius:9999px;background:#fbbf24;color:#09090b;font-weight:900;font-size:12px;border:none;cursor:pointer;">Search</button>
           <button id="v246PersonSpinBtn" type="button" style="height:40px;padding:0 16px;border-radius:9999px;background:#ef4444;color:#fff;font-weight:900;font-size:12px;border:none;cursor:pointer;">🎲 Spin Unwatched</button>
         </div>
+        <div id="v276PinnedPeopleRow" style="display:none;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;"></div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center;">
           <span style="font-size:10px;color:#71717a;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;">Try:</span>
           <button type="button" class="v246-pill" data-v246-person="Christopher Nolan">Christopher Nolan</button>
@@ -54047,7 +54052,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         <div style="margin-bottom:18px;">
           <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#fbbf24;font-weight:900;margin-bottom:6px;">🇮🇳 Where to Watch in India (Live TMDB)</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <input id="v246OttInput" type="text" placeholder="Search any movie or show to check Indian OTT platforms..." style="flex:1;min-width:220px;height:40px;padding:0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:12.5px;outline:none;" />
+            <div id="v280OttSearchWrap" style="position:relative;flex:1;min-width:220px;">
+              <input id="v246OttInput" type="text" autocomplete="off" placeholder="Search any movie, series or anime to check Indian OTT platforms..." style="width:100%;box-sizing:border-box;height:40px;padding:0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:12.5px;outline:none;" />
+              <div id="v280OttSuggestBox" style="display:none;position:absolute;top:46px;left:0;right:0;z-index:999;background:#0f111a;border:1px solid rgba(251,191,36,0.35);border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,0.65);overflow:hidden;max-height:340px;overflow-y:auto;"></div>
+            </div>
+            <input id="v280OttYear" type="number" min="1900" max="2035" placeholder="Year" title="Optional release year" style="width:76px;height:40px;padding:0 10px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#cbd5e1;font-size:12px;outline:none;text-align:center;" />
+            <select id="v280OttType" title="Filter by type" style="height:40px;padding:0 12px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(255,255,255,0.18);color:#e5e7eb;font-size:12px;font-weight:700;outline:none;cursor:pointer;">
+              <option value="all">All Types</option>
+              <option value="movie">🎬 Movie</option>
+              <option value="tv">📺 Series</option>
+              <option value="anime">🇯🇵 Anime</option>
+            </select>
             <button id="v246OttSearchBtn" type="button" style="height:40px;padding:0 18px;border-radius:9999px;background:#fbbf24;color:#09090b;font-weight:900;font-size:12px;border:none;cursor:pointer;">Check Platforms</button>
           </div>
           <div id="v246OttResult" style="font-size:12px;color:#a1a1aa;">Search any title — streaming badges also auto-appear inside every Title Details modal.</div>
@@ -54094,7 +54109,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
         <!-- Top Controls: Multi-Source Live Lookup -->
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
-          <input id="boV247SearchInput" type="text" placeholder="Search ANY movie, series, anime or cartoon (e.g. Endgame, Breaking Bad, One Piece, Ben 10)..." style="flex:1;min-width:220px;height:40px;padding:0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.35);color:#fff;font-size:12.5px;outline:none;" />
+          <div id="boV275SearchWrap" style="position:relative;flex:1;min-width:220px;">
+            <input id="boV247SearchInput" type="text" autocomplete="off" placeholder="Search ANY movie, series, anime or cartoon (e.g. Jumanji, Endgame, One Piece)..." style="width:100%;box-sizing:border-box;height:40px;padding:0 16px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.35);color:#fff;font-size:12.5px;outline:none;" />
+            <div id="boV275SuggestBox" style="display:none;position:absolute;top:46px;left:0;right:0;z-index:999;background:#0f111a;border:1px solid rgba(251,191,36,0.35);border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,0.65);overflow:hidden;max-height:340px;overflow-y:auto;"></div>
+          </div>
           <input id="boV262LiveYear" type="number" min="1900" max="2035" placeholder="Year" title="Optional release year for Live Lookup" style="width:76px;height:40px;padding:0 10px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.28);color:#cbd5e1;font-size:12px;outline:none;text-align:center;" />
           <select id="boV273LiveType" title="Filter Live Lookup type" style="height:40px;padding:0 10px;border-radius:9999px;background:#0a0a10;border:1px solid rgba(251,191,36,0.28);color:#cbd5e1;font-size:11.5px;font-weight:700;outline:none;"><option value="all">All Types</option><option value="movie">🎬 Movie</option><option value="tv">📺 Series</option><option value="anime">🇯🇵 Anime</option></select>
           <button id="boV247SearchBtn" type="button" style="height:40px;padding:0 18px;border-radius:9999px;border:none;background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;">🔎 Live Lookup</button>
@@ -54424,7 +54442,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         });
       });
       currentPersonCredits.sort(function (a, b) { return (b.rating * Math.log10((b.votes || 1) + 10)) - (a.rating * Math.log10((a.votes || 1) + 10)); });
-      currentPersonCredits = currentPersonCredits.slice(0, 40);
+      window.__v277PersonLimit = 40;
       currentPersonMeta = {
         name: person.name,
         dept: person.known_for_department || 'Film',
@@ -54436,6 +54454,103 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       body.innerHTML = 'Could not load filmography right now — check your connection.';
     }
   }
+
+  // v276: Persistent Pinned Actors / Actresses / Directors
+  var V276_PIN_KEY = 'ac_v276_pinned_people';
+  function getPinnedPeopleV276() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(V276_PIN_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) { return []; }
+  }
+  function savePinnedPeopleV276(arr) {
+    try { localStorage.setItem(V276_PIN_KEY, JSON.stringify(arr || [])); } catch (_) {}
+  }
+  function isPersonPinnedV276(name) {
+    var k = String(name || '').toLowerCase();
+    return getPinnedPeopleV276().some(function (p) { return String(p.name || '').toLowerCase() === k; });
+  }
+  function togglePinPersonV276(meta, watched, total) {
+    if (!meta || !meta.name) return;
+    var list = getPinnedPeopleV276();
+    var k = meta.name.toLowerCase();
+    var idx = list.findIndex(function (p) { return String(p.name || '').toLowerCase() === k; });
+    if (idx !== -1) {
+      list.splice(idx, 1);
+      savePinnedPeopleV276(list);
+      toast('Unpinned ' + meta.name);
+    } else {
+      list.unshift({ name: meta.name, dept: meta.dept || 'Film', photo: meta.photo || '', watched: watched || 0, total: total || 0 });
+      savePinnedPeopleV276(list);
+      toast('📌 Pinned ' + meta.name);
+    }
+    renderPinnedPeopleV276();
+    if (currentPersonMeta) renderPersonCredits();
+  }
+  function syncPinnedProgressV276(meta, watched, total) {
+    if (!meta || !meta.name) return;
+    var list = getPinnedPeopleV276();
+    var k = meta.name.toLowerCase();
+    var changed = false;
+    list.forEach(function (p) {
+      if (String(p.name || '').toLowerCase() === k) {
+        if (p.watched !== watched || p.total !== total || (meta.photo && p.photo !== meta.photo) || (meta.dept && p.dept !== meta.dept)) {
+          p.watched = watched; p.total = total;
+          if (meta.photo) p.photo = meta.photo;
+          if (meta.dept) p.dept = meta.dept;
+          changed = true;
+        }
+      }
+    });
+    if (changed) savePinnedPeopleV276(list);
+    renderPinnedPeopleV276();
+  }
+  function renderPinnedPeopleV276() {
+    var row = document.getElementById('v276PinnedPeopleRow');
+    if (!row) return;
+    var list = getPinnedPeopleV276();
+    if (!list.length) { row.style.display = 'none'; row.innerHTML = ''; return; }
+    row.style.display = 'flex';
+    row.innerHTML = '<span style="font-size:10px;color:#fbbf24;font-weight:900;letter-spacing:0.14em;text-transform:uppercase;">📌 Pinned:</span>' +
+      list.map(function (p) {
+        var tot = Number(p.total) || 0;
+        var wt = Number(p.watched) || 0;
+        var pct = tot ? Math.round((wt / tot) * 100) : 0;
+        var safeName = esc(p.name);
+        return '<div class="v276-pin-chip" data-pin-load="' + safeName + '" style="display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border-radius:9999px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.38);cursor:pointer;">' +
+          (p.photo
+            ? '<img src="' + esc(p.photo) + '" alt="" style="width:24px;height:24px;border-radius:9999px;object-fit:cover;border:1px solid #fbbf24;flex-shrink:0;" />'
+            : '<span style="width:24px;height:24px;border-radius:9999px;background:#27272a;display:inline-flex;align-items:center;justify-content:center;font-size:11px;">🎬</span>') +
+          '<div style="line-height:1.15;">' +
+            '<div style="font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap;">' + safeName + '</div>' +
+            '<div style="font-size:9.5px;color:#fbbf24;font-weight:700;white-space:nowrap;">' + esc(p.dept || 'Film') + (tot ? (' • ' + wt + '/' + tot + ' (' + pct + '%)') : '') + '</div>' +
+          '</div>' +
+          '<button type="button" data-pin-rm="' + safeName + '" title="Unpin ' + safeName + '" style="margin-left:2px;width:18px;height:18px;border-radius:9999px;border:none;background:rgba(255,255,255,0.12);color:#e5e7eb;font-size:11px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">×</button>' +
+        '</div>';
+      }).join('');
+    row.querySelectorAll('[data-pin-load]').forEach(function (chip) {
+      chip.addEventListener('click', function (e) {
+        if (e.target && e.target.getAttribute('data-pin-rm')) return;
+        var nm = chip.getAttribute('data-pin-load');
+        var inp = document.getElementById('v246PersonInput');
+        if (inp) inp.value = nm;
+        searchPerson(nm);
+      });
+    });
+    row.querySelectorAll('[data-pin-rm]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var nm = btn.getAttribute('data-pin-rm');
+        var k = String(nm || '').toLowerCase();
+        var next = getPinnedPeopleV276().filter(function (x) { return String(x.name || '').toLowerCase() !== k; });
+        savePinnedPeopleV276(next);
+        renderPinnedPeopleV276();
+        if (currentPersonMeta && String(currentPersonMeta.name || '').toLowerCase() === k) renderPersonCredits();
+        toast('Unpinned ' + nm);
+      });
+    });
+  }
+  renderPinnedPeopleV276();
 
   function renderPersonCredits() {
     var body = document.getElementById('v246PersonBody');
@@ -54454,7 +54569,13 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         (currentPersonMeta.photo ? '<img src="' + currentPersonMeta.photo + '" style="width:64px;height:64px;border-radius:9999px;object-fit:cover;border:2px solid #fbbf24;" />' : '') +
         '<div style="flex:1;min-width:180px;">' +
           '<div style="font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:#fbbf24;font-weight:900;">' + esc(currentPersonMeta.dept) + '</div>' +
-          '<div class="font-cinema" style="font-size:28px;color:#fff;line-height:1.05;">' + esc(currentPersonMeta.name) + '</div>' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+            '<div class="font-cinema" style="font-size:28px;color:#fff;line-height:1.05;">' + esc(currentPersonMeta.name) + '</div>' +
+            '<button type="button" id="v276PinPersonBtn" style="height:28px;padding:0 12px;border-radius:9999px;font-size:11px;font-weight:900;cursor:pointer;border:1px solid rgba(251,191,36,0.55);' +
+              (isPersonPinnedV276(currentPersonMeta.name) ? 'background:#fbbf24;color:#09090b;' : 'background:rgba(251,191,36,0.12);color:#fbbf24;') + '">' +
+              (isPersonPinnedV276(currentPersonMeta.name) ? '📌 Pinned' : '📌 Pin') +
+            '</button>' +
+          '</div>' +
           '<div style="margin-top:6px;display:flex;align-items:center;gap:10px;">' +
             '<div style="flex:1;max-width:260px;height:8px;border-radius:9999px;background:#1f1f2b;overflow:hidden;"><div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#fbbf24,#ef4444);"></div></div>' +
             '<span style="font-size:11.5px;font-weight:900;color:#fbbf24;">' + watchedCount + ' / ' + total + ' watched (' + pct + '%)</span>' +
@@ -54467,8 +54588,21 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         '</div>' +
       '</div>';
 
+    function getRoleBadgeV277(role) {
+      var r = String(role || '').toLowerCase();
+      if (!r) return '';
+      if (/archive footage/.test(r)) return '<span style="position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:6px;font-size:9px;font-weight:900;background:rgba(245,158,11,0.92);color:#09090b;box-shadow:0 2px 8px rgba(0,0,0,0.55);">📼 Archive</span>';
+      if (/narrator/.test(r)) return '<span style="position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:6px;font-size:9px;font-weight:900;background:rgba(139,92,246,0.94);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.55);">🎙 Narrator</span>';
+      if (/\bvoice\b/.test(r)) return '<span style="position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:6px;font-size:9px;font-weight:900;background:rgba(139,92,246,0.94);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.55);">🎙 Voice</span>';
+      if (/\b(self|himself|herself)\b/.test(r)) return '<span style="position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:6px;font-size:9px;font-weight:900;background:rgba(14,165,233,0.92);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.55);">👤 Self</span>';
+      if (/special appear|cameo|\bguest\b/.test(r)) return '<span style="position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:6px;font-size:9px;font-weight:900;background:rgba(236,72,153,0.92);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.55);">⭐ Cameo</span>';
+      if (/uncredit/.test(r)) return '<span style="position:absolute;bottom:6px;left:6px;padding:2px 7px;border-radius:6px;font-size:9px;font-weight:900;background:rgba(71,85,105,0.94);color:#f8fafc;box-shadow:0 2px 8px rgba(0,0,0,0.55);">Uncredited</span>';
+      return '';
+    }
+    var pLimV277 = Number(window.__v277PersonLimit) || 40;
+    var visListV277 = list.slice(0, pLimV277);
     var gridHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;">' +
-      list.map(function (c) {
+      visListV277.map(function (c) {
         var w = isWatched(c.title);
         var iv = inVault(c.title);
         var idx = currentPersonCredits.indexOf(c);
@@ -54477,6 +54611,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             (c.poster ? '<img src="' + c.poster + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />' : '') +
             '<span style="position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:9999px;font-size:9px;font-weight:900;background:' + (w?'rgba(16,185,129,0.92)':'rgba(0,0,0,0.75)') + ';color:#fff;">' + (w?'✓ WATCHED':(c.year || '')) + '</span>' +
             (c.rating ? '<span style="position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:9999px;font-size:9px;font-weight:900;background:rgba(0,0,0,0.8);color:#fbbf24;">★ ' + c.rating + '</span>' : '') +
+            getRoleBadgeV277(c.role) +
           '</div>' +
           '<div style="padding:8px;display:flex;flex-direction:column;gap:4px;flex:1;">' +
             '<div style="font-size:11.5px;font-weight:800;color:#fff;line-height:1.2;">' + esc(c.title) + '</div>' +
@@ -54486,7 +54621,26 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         '</div>';
       }).join('') + '</div>';
 
-    body.innerHTML = headerHtml + gridHtml;
+    var moreHtmlV277 = '';
+    if (list.length > pLimV277) {
+      var remV277 = list.length - pLimV277;
+      moreHtmlV277 = '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;">' +
+        '<button type="button" id="v277ShowMoreBtn" style="height:36px;padding:0 18px;border-radius:9999px;border:1px solid rgba(251,191,36,0.45);background:rgba(251,191,36,0.12);color:#fbbf24;font-size:12px;font-weight:900;cursor:pointer;">Show More (+' + Math.min(40, remV277) + ')</button>' +
+        '<button type="button" id="v277ShowAllBtn" style="height:36px;padding:0 18px;border-radius:9999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#f8fafc;font-size:12px;font-weight:800;cursor:pointer;">Show All (' + list.length + ')</button>' +
+      '</div>';
+    }
+    body.innerHTML = headerHtml + gridHtml + moreHtmlV277;
+    var smBtnV277 = document.getElementById('v277ShowMoreBtn');
+    if (smBtnV277) smBtnV277.addEventListener('click', function () { window.__v277PersonLimit = pLimV277 + 40; renderPersonCredits(); });
+    var saBtnV277 = document.getElementById('v277ShowAllBtn');
+    if (saBtnV277) saBtnV277.addEventListener('click', function () { window.__v277PersonLimit = list.length; renderPersonCredits(); });
+    syncPinnedProgressV276(currentPersonMeta, watchedCount, total);
+    var pinBtnV276 = document.getElementById('v276PinPersonBtn');
+    if (pinBtnV276) {
+      pinBtnV276.addEventListener('click', function () {
+        togglePinPersonV276(currentPersonMeta, watchedCount, total);
+      });
+    }
     body.querySelectorAll('[data-v246-pfilter]').forEach(function (b) {
       b.addEventListener('click', function () { currentPersonFilter = b.getAttribute('data-v246-pfilter'); renderPersonCredits(); });
     });
@@ -54709,16 +54863,71 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (!key) { box.innerHTML = 'Add your TMDB API key in Settings first.'; return; }
     box.innerHTML = '<span style="color:#fbbf24;">Checking Indian platforms for “' + esc(q) + '”…</span>';
     try {
-      var res = await fetch('https://api.themoviedb.org/3/search/multi?api_key=' + encodeURIComponent(key) + '&query=' + encodeURIComponent(q.trim()));
+      var res = await fetch('https://api.themoviedb.org/3/search/multi?api_key=' + encodeURIComponent(key) + '&query=' + encodeURIComponent(q.trim()) + '&include_adult=false');
       var data = await res.json();
-      var hit = (data.results || []).find(function (r) { return r.media_type === 'movie' || r.media_type === 'tv'; });
-      if (!hit) { box.innerHTML = 'No title found for “' + esc(q) + '”.'; return; }
-      var inData = await fetchOttProvidersIN(hit.id, hit.media_type);
-      box.innerHTML =
-        '<div class="v246-ott-strip" style="flex-direction:column;align-items:flex-start;">' +
-          '<div style="font-weight:900;color:#fff;font-size:13px;">' + esc(hit.title || hit.name) + ' <span style="color:#71717a;font-size:11px;">(' + (hit.release_date || hit.first_air_date || '').slice(0,4) + ')</span></div>' +
-          renderOttBadgesHtml(inData, hit.title || hit.name) +
-        '</div>';
+      var qNorm = q.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      var qYearM = q.match(/\b(19\d{2}|20\d{2})\b/);
+      var ottYearEl = document.getElementById('v280OttYear');
+      var ottTypeEl = document.getElementById('v280OttType');
+      var qYear = (ottYearEl && ottYearEl.value.trim()) ? ottYearEl.value.trim() : (qYearM ? qYearM[1] : '');
+      var wantType = ottTypeEl ? ottTypeEl.value : 'all';
+      var candidates = (data.results || []).filter(function (r) {
+        if (!r || (r.media_type !== 'movie' && r.media_type !== 'tv')) return false;
+        if (wantType === 'movie' && r.media_type !== 'movie') return false;
+        if (wantType === 'tv' && r.media_type !== 'tv') return false;
+        if (wantType === 'anime') {
+          var gids = Array.isArray(r.genre_ids) ? r.genre_ids : [];
+          if (!(r.original_language === 'ja' && gids.indexOf(16) !== -1)) return false;
+        }
+        return true;
+      });
+      candidates.sort(function (a, b) {
+        function sc(r) {
+          var t = String(r.title || r.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          var yr = String(r.release_date || r.first_air_date || '').slice(0, 4);
+          var s = 0;
+          if (t === qNorm) s += 120;
+          else if (qNorm && t.indexOf(qNorm) === 0) s += 25;
+          if (qYear && yr === qYear) s += 50;
+          if (r.media_type === 'movie') s += 15;
+          s += Math.min(Number(r.popularity) || 0, 100) * 0.4;
+          s += Math.min(Number(r.vote_count) || 0, 5000) * 0.005;
+          return s;
+        }
+        return sc(b) - sc(a);
+      });
+      if (!candidates.length) { box.innerHTML = 'No title found for “' + esc(q) + '”.'; return; }
+      async function renderOttHitV279(pick) {
+        var inData = await fetchOttProvidersIN(pick.id, pick.media_type);
+        var pTitle = pick.title || pick.name || '';
+        var pYr = (pick.release_date || pick.first_air_date || '').slice(0, 4);
+        var others = candidates.slice(0, 6);
+        var pillsHtml = others.length > 1
+          ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;">' +
+              '<span style="font-size:9.5px;color:#71717a;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;">Other Matches:</span>' +
+              others.map(function (c, i) {
+                var act = (c.id === pick.id && c.media_type === pick.media_type);
+                var ct = c.title || c.name || '';
+                var cy = (c.release_date || c.first_air_date || '').slice(0, 4);
+                var ico = c.media_type === 'tv' ? '📺 ' : '🎬 ';
+                return '<button type="button" data-ott-pick="' + i + '" style="padding:3px 9px;border-radius:9999px;font-size:10.5px;font-weight:800;cursor:pointer;border:1px solid ' + (act ? '#fbbf24' : 'rgba(255,255,255,0.16)') + ';background:' + (act ? 'rgba(251,191,36,0.18)' : 'rgba(255,255,255,0.05)') + ';color:' + (act ? '#fbbf24' : '#e5e7eb') + ';">' + ico + esc(ct) + (cy ? ' (' + cy + ')' : '') + '</button>';
+              }).join('') +
+            '</div>'
+          : '';
+        box.innerHTML =
+          '<div class="v246-ott-strip" style="flex-direction:column;align-items:flex-start;">' +
+            '<div style="font-weight:900;color:#fff;font-size:13px;">' + (pick.media_type === 'tv' ? '📺 ' : '🎬 ') + esc(pTitle) + (pYr ? ' <span style="color:#71717a;font-size:11px;">(' + pYr + ')</span>' : '') + '</div>' +
+            renderOttBadgesHtml(inData, pTitle) +
+            pillsHtml +
+          '</div>';
+        box.querySelectorAll('[data-ott-pick]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var next = others[Number(btn.getAttribute('data-ott-pick'))];
+            if (next) renderOttHitV279(next);
+          });
+        });
+      }
+      await renderOttHitV279(candidates[0]);
     } catch (_) {
       box.innerHTML = 'Failed to fetch availability right now.';
     }
@@ -54748,6 +54957,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           year: (x.release_date || '').slice(0, 4), date: x.release_date || '',
           poster: TMDB_IMG + x.poster_path, synopsis: x.overview || '', rating: x.vote_average ? Number(x.vote_average.toFixed(1)) : 0
         };
+      }).sort(function (a, b) {
+        return String(a.date || '9999-12-31').localeCompare(String(b.date || '9999-12-31'));
       });
       var today = new Date(); today.setHours(0,0,0,0);
       grid.innerHTML = upcomingItems.map(function (it, idx) {
@@ -55137,7 +55348,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (_) {}
   }
 
-  var liveSyncedItems = [{"id": "live-avengers-doomsday", "title": "Avengers: Doomsday", "wiki_title": "Avengers: Doomsday", "tmdb_id": 1003596, "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": 400, "domUsd": 412.5, "domInrCr": 476.6, "wwUsd": 1080.2, "day1": "India Day 1: ₹126.5 Cr Net • $365.3M Dom OW", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 126.5, "note": "India Net Opening (Sacnilk)"}, {"day": 6, "label": "Day 6", "date": "2026-12-23", "daily_inr_cr": 399.7, "note": "India Net Cumulative (Sacnilk)"}]}, {"id": "live-dune-part-three", "title": "Dune: Part Three", "wiki_title": "Dune: Part Three", "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": null, "domInrCr": 34.4, "domUsd": 4.05, "wwUsd": 4.05, "day1": "India Net: ₹29.0 Cr (Day 6 Live)", "verdict": "In Run", "source": "Sacnilk (India) / Wikipedia", "daily_history": [{"day": 5, "label": "Day 5", "date": "2026-12-22", "daily_inr_cr": 2.55, "note": "India Net (Sacnilk)"}, {"day": 6, "label": "Total", "date": "2026-12-23", "daily_inr_cr": 29.0, "note": "India Net Cumulative (Sacnilk)"}]}];
+  var liveSyncedItems = [{"id": "live-avengers-doomsday", "title": "Avengers: Doomsday", "wiki_title": "Avengers: Doomsday", "tmdb_id": 1003596, "year": 2026, "region": "hollywood", "lang": "English", "budgetUsd": 400, "domUsd": 412.5, "domInrCr": 476.6, "wwUsd": 1080.2, "day1": "India Day 1: ₹126.5 Cr Net • $365.3M Dom OW", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 126.5, "note": "India Net Opening (Sacnilk)"}, {"day": 6, "label": "Day 6", "date": "2026-12-23", "daily_inr_cr": 399.7, "note": "India Net Cumulative (Sacnilk)"}]}, {"id": "live-dune-part-three", "title": "Dune: Part Three", "wiki_title": "Dune: Part Three", "year": 2026, "release_date": "2026-12-18", "region": "hollywood", "lang": "English", "budgetUsd": 250, "domUsd": 88.3, "wwUsd": 203.7, "indiaNetCr": 30.49, "indiaGrossCr": 36.15, "day1": "US OW: $78.0M • India Net: ₹30.49 Cr (Day 6)", "verdict": "In Run", "source": "The Numbers / Sacnilk / Wikipedia", "daily_history": [{"day": 1, "label": "Day 1", "date": "2026-12-18", "daily_inr_cr": 5.85, "note": "India Net (Sacnilk)"}, {"day": 2, "label": "Day 2", "date": "2026-12-19", "daily_inr_cr": 6.65, "note": "India Net (Sacnilk)"}, {"day": 3, "label": "Day 3", "date": "2026-12-20", "daily_inr_cr": 6.4, "note": "India Net (Sacnilk)"}, {"day": 4, "label": "Day 4", "date": "2026-12-21", "daily_inr_cr": 2.3, "note": "India Net (Sacnilk)"}, {"day": 5, "label": "Day 5", "date": "2026-12-22", "daily_inr_cr": 2.55, "note": "India Net (Sacnilk)"}, {"day": 6, "label": "Total", "date": "2026-12-23", "daily_inr_cr": 30.49, "note": "India Net Cumulative (Sacnilk)"}]}];
 
   function getAllItems() {
     var custom = loadCustom();
@@ -55284,9 +55495,38 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     var A = sortedAll.find(function (x) { return x.id === cmpA; }) || sortedAll[0];
     var B = sortedAll.find(function (x) { return x.id === cmpB; }) || sortedAll[0];
 
+    function fmtMarginV274(it) {
+      var w = getWwUsd(it), b = getBudgetUsd(it);
+      if (w <= 0 || b <= 0) return '—';
+      var diffUsd = w - b;
+      var sign = diffUsd >= 0 ? '+' : '-';
+      var absUsd = Math.abs(diffUsd);
+      var amt;
+      if (curCurr === 'INR') {
+        var cr = absUsd * (FX.INR_PER_USD / 10);
+        amt = '₹' + Math.round(cr).toLocaleString('en-IN') + ' Cr';
+      } else if (curCurr === 'KRW') {
+        amt = '₩' + ((absUsd * FX.KRW_PER_USD) / 1000).toFixed(1) + 'B';
+      } else if (curCurr === 'JPY') {
+        amt = '¥' + ((absUsd * FX.JPY_PER_USD) / 1000).toFixed(1) + 'B';
+      } else {
+        amt = absUsd >= 1000 ? ('$' + (absUsd / 1000).toFixed(2) + 'B') : ('$' + absUsd.toFixed(1) + 'M');
+      }
+      var roiTxt = (w / b).toFixed(1) + 'x';
+      return sign + amt + ' (' + roiTxt + ')';
+    }
+    var bothDomV274 = getDomUsd(A) > 0 && getDomUsd(B) > 0;
+    var midRowV274;
+    if (bothDomV274) {
+      midRowV274 = { label: 'Home Country', a: getDomUsd(A), b: getDomUsd(B), fa: fmtMoney(A, 'dom'), fb: fmtMoney(B, 'dom') };
+    } else {
+      var profA = (getWwUsd(A) > 0 && getBudgetUsd(A) > 0) ? (getWwUsd(A) - getBudgetUsd(A)) : 0;
+      var profB = (getWwUsd(B) > 0 && getBudgetUsd(B) > 0) ? (getWwUsd(B) - getBudgetUsd(B)) : 0;
+      midRowV274 = { label: 'Net Profit / ROI', a: Math.max(profA, 0), b: Math.max(profB, 0), fa: fmtMarginV274(A), fb: fmtMarginV274(B) };
+    }
     var rows = [
       { label: 'Worldwide Gross', a: getWwUsd(A), b: getWwUsd(B), fa: fmtMoney(A, 'ww'), fb: fmtMoney(B, 'ww') },
-      { label: 'Home Country', a: getDomUsd(A), b: getDomUsd(B), fa: fmtMoney(A, 'dom'), fb: fmtMoney(B, 'dom') },
+      midRowV274,
       { label: 'Production Budget', a: getBudgetUsd(A), b: getBudgetUsd(B), fa: fmtMoney(A, 'budget'), fb: fmtMoney(B, 'budget') }
     ];
 
@@ -55507,14 +55747,28 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     return /\bmay refer to\b|\bdisambiguation\b/i.test(ex);
   }
 
-  function pickBestWikiTitleV259(hits, wantHint) {
+  function pickBestWikiTitleV259(hits, wantHint, wantTitle) {
     if (!hits || !hits.length) return null;
     var preferTv = /tv|series|anime/i.test(wantHint || '');
+    var wantYearM = String(wantHint || '').match(/\b(19\d{2}|20\d{2})\b/);
+    var wantYear = wantYearM ? wantYearM[1] : '';
+    var normWant = String(wantTitle || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     var scored = hits.map(function (h, idx) {
       var t = String(h.title || '');
       var sn = String(h.snippet || '').replace(/<[^>]+>/g, '');
+      var baseT = t.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       var score = (hits.length - idx);
       if (/\(disambiguation\)/i.test(t)) score -= 50;
+      if (normWant) {
+        if (baseT === normWant) score += 35;
+        else if (baseT.indexOf(normWant) === 0 || normWant.indexOf(baseT) === 0) score += 10;
+      }
+      var tYearM = t.match(/\((19\d{2}|20\d{2})\s*(?:film|movie|tv series|series)?\)/i);
+      if (wantYear) {
+        if (tYearM && tYearM[1] === wantYear) score += 18;
+        else if (tYearM && tYearM[1] !== wantYear) score -= 22;
+        else if (sn.indexOf(wantYear) !== -1) score += 8;
+      }
       if (preferTv) {
         if (/\((?:\d{4}\s*)?(?:tv series|television series|anime|animated series)\)/i.test(t)) score += 12;
         if (/\b(television series|tv series|anime|animated)\b/i.test(sn)) score += 5;
@@ -55525,7 +55779,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       return { title: t, score: score };
     });
     scored.sort(function (a, b) { return b.score - a.score; });
-    return scored[0] ? scored[0].title : hits[0].title;
+    return scored[0].title;
   }
 
   async function fetchSingleWikiTitleV259(wikiTitle) {
@@ -55572,7 +55826,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         hits = (d && d.query && d.query.search) || [];
       }
       if (!hits.length) return null;
-      var wikiTitle = pickBestWikiTitleV259(hits, hint);
+      var wikiTitle = pickBestWikiTitleV259(hits, hint, q);
       var summary = await fetchSingleWikiTitleV259(wikiTitle);
 
       // v259: Avoid disambiguation pages like "Arrival" -> retry with "film" hint
@@ -55813,10 +56067,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             '<div style="font-size:9px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Budget</div>' +
             '<div style="font-size:13px;font-weight:900;color:#e5e7eb;">' + esc(fmtMoney(fakeObj, 'budget')) + '</div>' +
           '</div>' +
-          '<div style="padding:7px 9px;border-radius:9px;background:rgba(0,0,0,0.35);border:1px solid rgba(56,189,248,0.25);">' +
+          ((domUsd > 0 || fakeObj.domInrCr) ? ('<div style="padding:7px 9px;border-radius:9px;background:rgba(0,0,0,0.35);border:1px solid rgba(56,189,248,0.25);">' +
             '<div style="font-size:9px;color:#38bdf8;text-transform:uppercase;letter-spacing:0.1em;font-weight:800;">Dom / IN</div>' +
-            '<div style="font-size:13px;font-weight:900;color:#38bdf8;">' + esc(domUsd > 0 || fakeObj.domInrCr ? fmtMoney(fakeObj, 'dom') : '—') + '</div>' +
-          '</div>' +
+            '<div style="font-size:13px;font-weight:900;color:#38bdf8;">' + esc(fmtMoney(fakeObj, 'dom')) + '</div>' +
+          '</div>') : '') +
           '<div style="padding:7px 9px;border-radius:9px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.4);">' +
             '<div style="font-size:9px;color:#fbbf24;text-transform:uppercase;letter-spacing:0.1em;font-weight:900;">Worldwide</div>' +
             '<div style="font-size:13.5px;font-weight:900;color:#fbbf24;">' + esc(fmtMoney(fakeObj, 'ww')) + '</div>' +
@@ -56528,6 +56782,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     }
   });
 
+  window.__boV275TmdbKey = tmdbKey;
   // v264: Live World / Region Random VS via TMDB Discover (with Wikipedia & local fallback)
   window.__boV264RunRandomVs = async function () {
     var msg = document.getElementById('boV260CmpMsg');
@@ -56841,6 +57096,285 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     try { renderPinnedCardV270(); } catch (_) {}
   };
   try { renderPinnedCardV270(); } catch (_) {}
+})();
+</script>
+
+
+<script id="ac-v275-suggest-js">
+(function () {
+  var timer = null;
+  var reqSeq = 0;
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getKey() {
+    try {
+      if (typeof window.__boV275TmdbKey === 'function') {
+        var k = window.__boV275TmdbKey();
+        if (k) return k;
+      }
+      if (typeof TMDB_API_KEY === 'string' && TMDB_API_KEY) return TMDB_API_KEY;
+    } catch (_) {}
+    return '';
+  }
+
+  function hideBox() {
+    var box = document.getElementById('boV275SuggestBox');
+    if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+  }
+
+  function isAnimeHit(it) {
+    var genres = Array.isArray(it.genre_ids) ? it.genre_ids : [];
+    return it.original_language === 'ja' && genres.indexOf(16) !== -1;
+  }
+
+  async function runSuggest() {
+    var inp = document.getElementById('boV247SearchInput');
+    var box = document.getElementById('boV275SuggestBox');
+    if (!inp || !box) return;
+    var q = inp.value.trim();
+    if (q.length < 2) { hideBox(); return; }
+
+    var key = getKey();
+    if (!key) { hideBox(); return; }
+
+    var typeEl = document.getElementById('boV273LiveType');
+    var yearEl = document.getElementById('boV262LiveYear');
+    var wantType = typeEl ? typeEl.value : 'all';
+    var wantYear = yearEl ? yearEl.value.trim() : '';
+    var mySeq = ++reqSeq;
+
+    try {
+      var url = 'https://api.themoviedb.org/3/search/multi?api_key=' + encodeURIComponent(key) +
+        '&query=' + encodeURIComponent(q) + '&include_adult=false&page=1';
+      var res = await fetch(url);
+      if (mySeq !== reqSeq) return;
+      var data = await res.json();
+      var raw = (data && Array.isArray(data.results)) ? data.results : [];
+
+      var items = raw.filter(function (it) {
+        if (!it || (it.media_type !== 'movie' && it.media_type !== 'tv')) return false;
+        if (wantType === 'movie' && it.media_type !== 'movie') return false;
+        if (wantType === 'tv' && it.media_type !== 'tv') return false;
+        if (wantType === 'anime' && !isAnimeHit(it)) return false;
+        if (wantYear) {
+          var d = it.release_date || it.first_air_date || '';
+          if (d && d.slice(0, 4) !== wantYear) return false;
+        }
+        return true;
+      }).slice(0, 6);
+
+      if (!items.length) {
+        box.innerHTML = '<div style="padding:10px 14px;font-size:11.5px;color:#94a3b8;">No matching titles found</div>';
+        box.style.display = 'block';
+        return;
+      }
+
+      box.innerHTML = items.map(function (it) {
+        var title = it.title || it.name || 'Untitled';
+        var dt = it.release_date || it.first_air_date || '';
+        var yr = dt ? dt.slice(0, 4) : '';
+        var poster = it.poster_path ? ('https://image.tmdb.org/t/p/w92' + it.poster_path) : '';
+        var badge = isAnimeHit(it) ? '🇯🇵 Anime' : (it.media_type === 'tv' ? '📺 Series' : '🎬 Movie');
+        var badgeColor = isAnimeHit(it) ? '#f472b6' : (it.media_type === 'tv' ? '#a78bfa' : '#fbbf24');
+        return '<button type="button" class="bo-v275-sug-item" data-title="' + escHtml(title) + '" data-year="' + escHtml(yr) + '" ' +
+          'style="width:100%;display:flex;align-items:center;gap:10px;padding:8px 12px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.06);color:#f8fafc;text-align:left;cursor:pointer;transition:background 0.12s;">' +
+          (poster
+            ? '<img src="' + poster + '" alt="" style="width:30px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#1e293b;" />'
+            : '<div style="width:30px;height:44px;border-radius:6px;flex-shrink:0;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:13px;">🎬</div>') +
+          '<div style="flex:1;min-width:0;">' +
+            '<div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escHtml(title) + (yr ? ' <span style="color:#94a3b8;font-weight:500;">(' + escHtml(yr) + ')</span>' : '') + '</div>' +
+            '<div style="font-size:10px;font-weight:700;color:' + badgeColor + ';margin-top:2px;">' + badge + (it.vote_average ? ' • ★ ' + Number(it.vote_average).toFixed(1) : '') + '</div>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+      box.style.display = 'block';
+    } catch (_) {
+      hideBox();
+    }
+  }
+
+  document.addEventListener('input', function (e) {
+    if (!e.target || e.target.id !== 'boV247SearchInput') return;
+    clearTimeout(timer);
+    var v = e.target.value.trim();
+    if (v.length < 2) { hideBox(); return; }
+    timer = setTimeout(runSuggest, 260);
+  });
+
+  document.addEventListener('change', function (e) {
+    if (!e.target) return;
+    if (e.target.id === 'boV273LiveType' || e.target.id === 'boV262LiveYear') {
+      var inp = document.getElementById('boV247SearchInput');
+      if (inp && inp.value.trim().length >= 2) runSuggest();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.bo-v275-sug-item') : null;
+    if (row) {
+      var inp = document.getElementById('boV247SearchInput');
+      var yearEl = document.getElementById('boV262LiveYear');
+      var btn = document.getElementById('boV247SearchBtn');
+      if (inp) inp.value = row.getAttribute('data-title') || '';
+      if (yearEl) yearEl.value = row.getAttribute('data-year') || '';
+      hideBox();
+      if (btn) btn.click();
+      return;
+    }
+    var wrap = document.getElementById('boV275SearchWrap');
+    if (wrap && !wrap.contains(e.target)) hideBox();
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Enter') hideBox();
+  });
+
+  document.addEventListener('mouseover', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.bo-v275-sug-item') : null;
+    if (row) row.style.background = 'rgba(251,191,36,0.12)';
+  });
+  document.addEventListener('mouseout', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.bo-v275-sug-item') : null;
+    if (row) row.style.background = 'transparent';
+  });
+})();
+</script>
+
+
+<script id="ac-v280-ott-suggest-js">
+(function () {
+  var timer = null;
+  var reqSeq = 0;
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function getKey() {
+    try {
+      if (typeof window.__boV275TmdbKey === 'function') {
+        var k = window.__boV275TmdbKey();
+        if (k) return k;
+      }
+      if (typeof TMDB_API_KEY === 'string' && TMDB_API_KEY) return TMDB_API_KEY;
+    } catch (_) {}
+    return '';
+  }
+  function hideBox() {
+    var box = document.getElementById('v280OttSuggestBox');
+    if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+  }
+  function isAnimeHit(it) {
+    var genres = Array.isArray(it.genre_ids) ? it.genre_ids : [];
+    return it.original_language === 'ja' && genres.indexOf(16) !== -1;
+  }
+
+  async function runSuggest() {
+    var inp = document.getElementById('v246OttInput');
+    var box = document.getElementById('v280OttSuggestBox');
+    if (!inp || !box) return;
+    var q = inp.value.trim();
+    if (q.length < 2) { hideBox(); return; }
+    var key = getKey();
+    if (!key) { hideBox(); return; }
+
+    var typeEl = document.getElementById('v280OttType');
+    var yearEl = document.getElementById('v280OttYear');
+    var wantType = typeEl ? typeEl.value : 'all';
+    var wantYear = yearEl ? yearEl.value.trim() : '';
+    var mySeq = ++reqSeq;
+
+    try {
+      var url = 'https://api.themoviedb.org/3/search/multi?api_key=' + encodeURIComponent(key) +
+        '&query=' + encodeURIComponent(q) + '&include_adult=false&page=1';
+      var res = await fetch(url);
+      if (mySeq !== reqSeq) return;
+      var data = await res.json();
+      var raw = (data && Array.isArray(data.results)) ? data.results : [];
+
+      var items = raw.filter(function (it) {
+        if (!it || (it.media_type !== 'movie' && it.media_type !== 'tv')) return false;
+        if (wantType === 'movie' && it.media_type !== 'movie') return false;
+        if (wantType === 'tv' && it.media_type !== 'tv') return false;
+        if (wantType === 'anime' && !isAnimeHit(it)) return false;
+        if (wantYear) {
+          var d = it.release_date || it.first_air_date || '';
+          if (d && d.slice(0, 4) !== wantYear) return false;
+        }
+        return true;
+      }).slice(0, 6);
+
+      if (!items.length) {
+        box.innerHTML = '<div style="padding:10px 14px;font-size:11.5px;color:#94a3b8;">No matching titles found</div>';
+        box.style.display = 'block';
+        return;
+      }
+
+      box.innerHTML = items.map(function (it) {
+        var title = it.title || it.name || 'Untitled';
+        var dt = it.release_date || it.first_air_date || '';
+        var yr = dt ? dt.slice(0, 4) : '';
+        var poster = it.poster_path ? ('https://image.tmdb.org/t/p/w92' + it.poster_path) : '';
+        var badge = isAnimeHit(it) ? '🇯🇵 Anime' : (it.media_type === 'tv' ? '📺 Series' : '🎬 Movie');
+        var badgeColor = isAnimeHit(it) ? '#f472b6' : (it.media_type === 'tv' ? '#a78bfa' : '#fbbf24');
+        return '<button type="button" class="ott-v280-sug-item" data-title="' + escHtml(title) + '" data-year="' + escHtml(yr) + '" ' +
+          'style="width:100%;display:flex;align-items:center;gap:10px;padding:8px 12px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.06);color:#f8fafc;text-align:left;cursor:pointer;transition:background 0.12s;">' +
+          (poster
+            ? '<img src="' + poster + '" alt="" style="width:30px;height:44px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#1e293b;" />'
+            : '<div style="width:30px;height:44px;border-radius:6px;flex-shrink:0;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:13px;">🎬</div>') +
+          '<div style="flex:1;min-width:0;">' +
+            '<div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escHtml(title) + (yr ? ' <span style="color:#94a3b8;font-weight:500;">(' + escHtml(yr) + ')</span>' : '') + '</div>' +
+            '<div style="font-size:10px;font-weight:700;color:' + badgeColor + ';margin-top:2px;">' + badge + (it.vote_average ? ' • ★ ' + Number(it.vote_average).toFixed(1) : '') + '</div>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+      box.style.display = 'block';
+    } catch (_) {
+      hideBox();
+    }
+  }
+
+  document.addEventListener('input', function (e) {
+    if (!e.target || e.target.id !== 'v246OttInput') return;
+    clearTimeout(timer);
+    if (e.target.value.trim().length < 2) { hideBox(); return; }
+    timer = setTimeout(runSuggest, 260);
+  });
+  document.addEventListener('change', function (e) {
+    if (!e.target) return;
+    if (e.target.id === 'v280OttType' || e.target.id === 'v280OttYear') {
+      var inp = document.getElementById('v246OttInput');
+      if (inp && inp.value.trim().length >= 2) runSuggest();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.ott-v280-sug-item') : null;
+    if (row) {
+      var inp = document.getElementById('v246OttInput');
+      var yearEl = document.getElementById('v280OttYear');
+      var btn = document.getElementById('v246OttSearchBtn');
+      if (inp) inp.value = row.getAttribute('data-title') || '';
+      if (yearEl) yearEl.value = row.getAttribute('data-year') || '';
+      hideBox();
+      if (btn) btn.click();
+      return;
+    }
+    var wrap = document.getElementById('v280OttSearchWrap');
+    if (wrap && !wrap.contains(e.target)) hideBox();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Enter') hideBox();
+  });
+  document.addEventListener('mouseover', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.ott-v280-sug-item') : null;
+    if (row) row.style.background = 'rgba(251,191,36,0.12)';
+  });
+  document.addEventListener('mouseout', function (e) {
+    var row = e.target && e.target.closest ? e.target.closest('.ott-v280-sug-item') : null;
+    if (row) row.style.background = 'transparent';
+  });
 })();
 </script>
 
