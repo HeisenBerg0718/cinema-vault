@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T06:15:00Z",
+  "updated_at": "2026-12-23T07:40:13Z",
   "sources": [
     "Wikipedia API",
     "TMDB API",
@@ -30,13 +30,13 @@
       "year": 2026,
       "region": "hollywood",
       "lang": "English",
-      "budgetUsd": null,
+      "budgetUsd": 250.0,
       "domInrCr": 34.4,
       "domUsd": 4.05,
-      "wwUsd": 4.05,
+      "wwUsd": 203.7,
       "day1": "India Net: ₹29.0 Cr (Day 6 Live)",
       "verdict": "In Run",
-      "source": "Sacnilk (India) / Wikipedia"
+      "source": "Wikipedia Auto-Sync"
     },
     {
       "id": "in-ramayana",
@@ -45,14 +45,15 @@
       "year": 2026,
       "region": "indian",
       "lang": "Hindi",
-      "budgetInrCr": null,
+      "budgetInrCr": 2000.0,
       "domInrCr": 1250.88,
-      "wwInrCr": 1250.88,
-      "wwUsd": 147.2,
+      "wwInrCr": 1864.82,
+      "wwUsd": 210.33,
       "domUsd": 147.2,
       "day1": "In Run (India Gross)",
       "verdict": "In Run",
-      "source": "Wikipedia (India Gross)"
+      "source": "Wikipedia Auto-Sync",
+      "budgetUsd": 238.0
     },
     {
       "id": "in-jailer2",
@@ -61,7 +62,7 @@
       "year": 2026,
       "region": "indian",
       "lang": "Tamil",
-      "budgetInrCr": null,
+      "budgetInrCr": 160.0,
       "domInrCr": 555,
       "wwInrCr": 555,
       "wwUsd": 65.3,
@@ -77,7 +78,7 @@
       "year": 2026,
       "region": "hollywood",
       "lang": "English",
-      "budgetUsd": null,
+      "budgetUsd": 225.0,
       "domUsd": null,
       "wwUsd": 2540.7,
       "day1": "In Run • 2026 Global Record",
@@ -91,7 +92,7 @@
       "year": 2026,
       "region": "japanese",
       "lang": "Japanese",
-      "budgetUsd": null,
+      "budgetUsd": 10.0,
       "domJpyB": null,
       "domUsd": null,
       "wwUsd": 141.0,
