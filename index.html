@@ -924,7 +924,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v305</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v306</div>
         </div>
       </button>
 
@@ -54548,7 +54548,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v305</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v306</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -59091,7 +59091,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     if (!url && typeof getPosterUrl === 'function') {
       try { url = getPosterUrl(item.title, item.type || 'movie', '') || ''; } catch (_) {}
     }
-    return /^https?:\/\//i.test(url) ? url : '';
+    if (url && /^\/[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(url)) {
+      url = 'https://image.tmdb.org/t/p/w500' + url;
+    }
+    if (url && window.__tmdbImageBlocked && url.includes('image.tmdb.org')) return '';
+    return /^(https?:\/\/|data:image\/)/i.test(url) ? url : '';
   }
 
   const GRADS = [
@@ -59104,18 +59108,22 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   ];
   function esc(s) { return (typeof escHtml === 'function') ? escHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-  function posterCardHtml(item, idx) {
+  function posterCardHtml(item, idx, isWin) {
     const p = resolvePoster(item);
     const grad = GRADS[(idx || 0) % GRADS.length];
     const safeTitle = esc(item?.title || 'Movie');
+    const safeType = esc(item?.type || 'movie');
+    const safeYear = esc(item?.year || '');
+    const winAttr = isWin ? ' data-rl-win-card="1"' : '';
+    const winImgAttr = isWin ? ' data-rl-win="1"' : '';
     if (p) {
-      return `<div class="rl-poster-card" style="background:${grad}">
-        <img src="${esc(p)}" alt="${safeTitle}" referrerpolicy="no-referrer" loading="eager" decoding="sync" onerror="this.style.display='none';" />
-        <div class="rl-poster-fallback" style="opacity:0.92;font-size:8.5px;padding:4px 3px;">${safeTitle}</div>
+      return `<div class="rl-poster-card"${winAttr} style="background:${grad}">
+        <img${winImgAttr} src="${esc(p)}" alt="${safeTitle}" data-poster-title="${safeTitle}" data-poster-type="${safeType}" data-poster-year="${safeYear}" referrerpolicy="no-referrer" loading="eager" decoding="sync" onerror="if(window.__healBrokenPoster){window.__healBrokenPoster(this);}else{this.style.display='none';}" />
+        <div class="rl-poster-fallback steelbook-fallback-title" style="opacity:0.92;font-size:8.5px;padding:4px 3px;">${safeTitle}</div>
       </div>`;
     }
-    return `<div class="rl-poster-card" style="background:${grad}">
-      <div class="rl-poster-fallback">${safeTitle}</div>
+    return `<div class="rl-poster-card"${winAttr} style="background:${grad}">
+      <div class="rl-poster-fallback steelbook-fallback-title">${safeTitle}</div>
     </div>`;
   }
 
@@ -59132,8 +59140,26 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
     // Pre-fetch winner's live poster DURING the spin so it's loaded before lock-in!
     let liveWinPoster = resolvePoster(win);
+    const applyWinPoster = (url) => {
+      if (!url) return;
+      const safeUrl = esc(url);
+      const safeT = esc(win.title || 'Movie');
+      const safeTy = esc(win.type || 'movie');
+      const safeY = esc(win.year || '');
+      box.querySelectorAll('[data-rl-win-card="1"]').forEach(card => {
+        let im = card.querySelector('img[data-rl-win="1"]');
+        if (im) {
+          im.src = url;
+          im.style.display = 'block';
+        } else {
+          card.insertAdjacentHTML('afterbegin', `<img data-rl-win="1" src="${safeUrl}" alt="${safeT}" data-poster-title="${safeT}" data-poster-type="${safeTy}" data-poster-year="${safeY}" referrerpolicy="no-referrer" loading="eager" decoding="sync" onerror="if(window.__healBrokenPoster){window.__healBrokenPoster(this);}else{this.style.display='none';}" />`);
+        }
+        const fb = card.querySelector('.rl-poster-fallback');
+        if (fb) { fb.style.opacity = '0.92'; fb.style.fontSize = '8.5px'; fb.style.padding = '4px 3px'; }
+      });
+    };
     if (!liveWinPoster && typeof fetchKeylessPoster === 'function') {
-      fetchKeylessPoster(win).then(live => {
+      fetchKeylessPoster(win, !!window.__tmdbImageBlocked).then(live => {
         if (!live?.poster || window._lastRouletteWin !== win) return;
         win.poster = live.poster;
         liveWinPoster = live.poster;
@@ -59142,12 +59168,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           state.backdropCache[winKey] = live.backdrop;
         }
         try { saveState(); } catch (_) {}
-        box.querySelectorAll('img[data-rl-win="1"]').forEach(im => { im.src = live.poster; im.style.display = 'block'; });
-        const pw = document.getElementById('roulettePosterWrap');
-        if (pw) {
-          pw.className = 'w-20 h-28 rounded-xl overflow-hidden bg-obsidian-900 border border-cinema-gold/40 shadow-lg flex items-center justify-center text-3xl shrink-0';
-          pw.innerHTML = `<img src="${esc(live.poster)}" alt="${esc(win.title)}" referrerpolicy="no-referrer" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" class="w-full h-full object-cover" />`;
-        }
+        applyWinPoster(live.poster);
       }).catch(() => {});
     }
 
@@ -59186,7 +59207,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       playReveal();
       box.classList.add('rl-stage-locked');
       const winPosterFinal = resolvePoster(win) || liveWinPoster;
-      if (winPosterFinal) win.poster = winPosterFinal;
+      if (winPosterFinal) { win.poster = winPosterFinal; applyWinPoster(winPosterFinal); }
       if (metaMount) {
         metaMount.style.opacity = '1';
         metaMount.innerHTML = `
@@ -59223,7 +59244,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
       const stripHtml = seq.map((m, i) => {
         const card = i === 1
-          ? posterCardHtml(win, i).replace('<img ', '<img data-rl-win="1" ')
+          ? posterCardHtml(win, i, true)
           : posterCardHtml(m, i);
         return `<div class="rl-slot">${card}</div>`;
       }).join('');
@@ -59271,7 +59292,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       const targetFace = Math.floor(Math.random() * count);
       const faces = Array.from({ length: count }, (_, i) => {
         const card = i === targetFace
-          ? posterCardHtml(win, i).replace('<img ', '<img data-rl-win="1" ')
+          ? posterCardHtml(win, i, true)
           : posterCardHtml(pickFiller(i + 5), i);
         return `<div class="rl-drum-face" style="transform:rotateX(${i * step}deg) translateZ(${R}px)">${card}</div>`;
       }).join('');
