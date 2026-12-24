@@ -924,7 +924,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v306</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v307</div>
         </div>
       </button>
 
@@ -972,6 +972,7 @@
             <button type="button" data-nav-view="relations" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🕸️ Relationship Explorer</button>
             <button type="button" data-nav-view="actors" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🎭 Actors</button>
             <button type="button" data-nav-view="decoder" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🧭 Lore Decoder</button>
+            <button type="button" id="acDoomsdayCodexNavBtn" onclick="window.acOpenDoomsdayCodex && window.acOpenDoomsdayCodex()" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">📘 Doomsday Codex</button>
           </div>
         </div>
 
@@ -1071,6 +1072,7 @@
           <button type="button" data-nav-view="relations" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🕸️ Relationships</button>
           <button type="button" data-nav-view="actors" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Actors</button>
           <button type="button" data-nav-view="decoder" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🧭 Decoder</button>
+          <button type="button" id="acDoomsdayCodexMobBtn" onclick="window.acOpenDoomsdayCodex && window.acOpenDoomsdayCodex()" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">📘 Codex</button>
         </div>
         <div data-mob-panel="knowledge" class="hidden flex-wrap items-center justify-center gap-1.5">
           <button type="button" data-nav-view="wiki" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">📚 Encyclopedia</button>
@@ -54548,7 +54550,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v306</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v307</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -59331,6 +59333,261 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       rafId = requestAnimationFrame(frame3d);
     }
   };
+})();
+</script>
+
+
+<style id="ac-v307-codex-css">
+  #acDoomsdayCodexModal {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    background: #09090b;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #acDoomsdayCodexModal.ac-open {
+    display: flex;
+  }
+  .ac-codex-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #141418 0%, #0d0d11 100%);
+    border-bottom: 1px solid rgba(245, 191, 36, 0.28);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .ac-codex-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .ac-codex-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .ac-codex-back:hover {
+    background: rgba(245, 191, 36, 0.2);
+    border-color: rgba(245, 191, 36, 0.55);
+  }
+  .ac-codex-title-wrap {
+    min-width: 0;
+  }
+  .ac-codex-title {
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ac-codex-sub {
+    color: #a1a1aa;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ac-codex-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .ac-codex-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 9999px;
+    background: rgba(245, 191, 36, 0.14);
+    border: 1px solid rgba(245, 191, 36, 0.42);
+    color: #fde68a;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .ac-codex-link:hover {
+    background: rgba(245, 191, 36, 0.28);
+  }
+  .ac-codex-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e4e4e7;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ac-codex-close:hover {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: rgba(239, 68, 68, 0.55);
+    color: #fff;
+  }
+  .ac-codex-stage {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    background: #09090b;
+    overflow: hidden;
+  }
+  #acDoomsdayCodexFrame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #09090b;
+  }
+  #acDoomsdayCodexLoader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #09090b;
+    color: #e4e4e7;
+    padding: 20px;
+    text-align: center;
+    z-index: 2;
+  }
+  #acDoomsdayCodexLoader.ac-hidden {
+    display: none;
+  }
+  .ac-codex-spinner {
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    border: 3px solid rgba(251, 191, 36, 0.2);
+    border-top-color: #fbbf24;
+    animation: acCodexSpin 0.85s linear infinite;
+  }
+  @keyframes acCodexSpin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<div id="acDoomsdayCodexModal" role="dialog" aria-modal="true" aria-label="The Doomsday Codex Viewer">
+  <div class="ac-codex-bar">
+    <div class="ac-codex-left">
+      <button type="button" class="ac-codex-back" id="acDoomsdayCodexBackBtn">← Back to Vault</button>
+      <div class="ac-codex-title-wrap">
+        <div class="ac-codex-title">📘 The Doomsday Codex</div>
+        <div class="ac-codex-sub">The Complete MCU Preparation Book • Interactive Reader</div>
+      </div>
+    </div>
+    <div class="ac-codex-actions">
+      <a href="./doomsday-codex.html" target="_blank" rel="noopener noreferrer" class="ac-codex-link" title="Open in new browser tab">↗ Open Full Page</a>
+      <button type="button" class="ac-codex-close" id="acDoomsdayCodexCloseBtn" aria-label="Close Doomsday Codex">✕</button>
+    </div>
+  </div>
+  <div class="ac-codex-stage">
+    <div id="acDoomsdayCodexLoader">
+      <div class="ac-codex-spinner" aria-hidden="true"></div>
+      <div style="font-size:14px;font-weight:800;color:#fbbf24;">Opening The Doomsday Codex...</div>
+      <div style="font-size:12px;color:#a1a1aa;max-width:440px;line-height:1.5;">
+        First load can take a few seconds because the Codex includes embedded images and audio.
+        If it shows a 404, place <code style="color:#fde68a;">doomsday-codex.html</code> next to <code style="color:#fde68a;">index.html</code> in your repo.
+      </div>
+    </div>
+    <iframe id="acDoomsdayCodexFrame" title="The Doomsday Codex — Complete MCU Preparation Book" allow="autoplay; fullscreen"></iframe>
+  </div>
+</div>
+
+<script id="ac-v307-codex-js">
+(function () {
+  var CODEX_URL = './doomsday-codex.html';
+  var prevOverflow = '';
+
+  function getEls() {
+    return {
+      modal: document.getElementById('acDoomsdayCodexModal'),
+      frame: document.getElementById('acDoomsdayCodexFrame'),
+      loader: document.getElementById('acDoomsdayCodexLoader'),
+      back: document.getElementById('acDoomsdayCodexBackBtn'),
+      close: document.getElementById('acDoomsdayCodexCloseBtn')
+    };
+  }
+
+  function closeOpenDropdowns() {
+    document.querySelectorAll('.nav-group-wrap.open').forEach(function (el) {
+      el.classList.remove('open');
+    });
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+  }
+
+  window.acOpenDoomsdayCodex = function () {
+    var els = getEls();
+    if (!els.modal || !els.frame) return;
+    closeOpenDropdowns();
+    if (!els.modal.classList.contains('ac-open')) {
+      prevOverflow = document.body.style.overflow || '';
+      document.body.style.overflow = 'hidden';
+      els.modal.classList.add('ac-open');
+    }
+    if (!els.frame.getAttribute('data-loaded')) {
+      if (els.loader) els.loader.classList.remove('ac-hidden');
+      els.frame.addEventListener('load', function onLoad() {
+        if (els.loader) els.loader.classList.add('ac-hidden');
+        els.frame.setAttribute('data-loaded', '1');
+        els.frame.removeEventListener('load', onLoad);
+      });
+      els.frame.src = CODEX_URL;
+    }
+  };
+
+  window.acCloseDoomsdayCodex = function () {
+    var els = getEls();
+    if (!els.modal || !els.modal.classList.contains('ac-open')) return;
+    els.modal.classList.remove('ac-open');
+    document.body.style.overflow = prevOverflow;
+  };
+
+  function bindCodexControls() {
+    var els = getEls();
+    if (els.back) els.back.addEventListener('click', window.acCloseDoomsdayCodex);
+    if (els.close) els.close.addEventListener('click', window.acCloseDoomsdayCodex);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && els.modal && els.modal.classList.contains('ac-open')) {
+        window.acCloseDoomsdayCodex();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindCodexControls);
+  } else {
+    bindCodexControls();
+  }
 })();
 </script>
 
