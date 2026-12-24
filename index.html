@@ -654,6 +654,96 @@
   .v258-suite-tabs { order: 3; width: 100%; padding-bottom: 0 !important; }
 }
 </style>
+
+<style id="ac-v305-roulette-fx-css">
+  .rl-fx-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:5px; margin-top:2px; }
+  .rl-fx-chip {
+    background:#121216; color:#d4d4d8; border:1px solid rgba(255,255,255,0.14);
+    border-radius:999px; padding:4px 9px; font-size:10px; font-weight:800; cursor:pointer;
+    transition:all .16s ease;
+  }
+  .rl-fx-chip:hover { border-color:#f5c518; color:#f5c518; }
+  .rl-fx-chip.active { background:#f5c518; color:#09090b; border-color:#f5c518; }
+  .rl-fx-chip.sfx-on { background:rgba(245,197,24,0.16); color:#f5c518; border-color:rgba(245,197,24,0.55); }
+
+  .rl-stage-locked {
+    border-color:rgba(245,197,24,0.72) !important;
+    box-shadow:0 0 28px rgba(245,197,24,0.22), inset 0 0 20px rgba(245,197,24,0.08);
+    transition:border-color .3s ease, box-shadow .3s ease;
+  }
+  .rl-flash-ring {
+    position:absolute; inset:0; border-radius:16px; pointer-events:none;
+    background:radial-gradient(circle at 22% 50%, rgba(245,197,24,0.42), transparent 62%);
+    opacity:0;
+  }
+  .rl-stage-locked .rl-flash-ring { animation:rlFlashPop .6s ease-out forwards; }
+  @keyframes rlFlashPop { 0% { opacity:0.95; } 100% { opacity:0; } }
+
+  .rl-vp-single {
+    position:relative; width:108px; height:162px; border-radius:14px; overflow:hidden;
+    background:#070709; border:2px solid rgba(245,197,24,0.55);
+    box-shadow:inset 0 12px 18px rgba(0,0,0,0.72), inset 0 -12px 18px rgba(0,0,0,0.72);
+    flex-shrink:0;
+  }
+  .rl-vp-single .rl-slot { width:108px; height:162px; padding:3px; }
+  .rl-strip { position:absolute; left:0; top:0; width:100%; will-change:transform, filter; }
+
+  .rl-vp-strip {
+    position:relative; width:122px; height:216px; border-radius:16px; overflow:hidden;
+    background:#050507; border:2px solid rgba(255,255,255,0.16);
+    box-shadow:inset 0 20px 24px rgba(0,0,0,0.88), inset 0 -20px 24px rgba(0,0,0,0.88);
+    flex-shrink:0;
+  }
+  .rl-vp-strip::before, .rl-vp-strip::after {
+    content:""; position:absolute; left:0; right:0; height:36px; z-index:4; pointer-events:none;
+  }
+  .rl-vp-strip::before { top:0; background:linear-gradient(180deg, #050507 0%, transparent 100%); }
+  .rl-vp-strip::after { bottom:0; background:linear-gradient(0deg, #050507 0%, transparent 100%); }
+  .rl-vp-strip .rl-focus-frame {
+    position:absolute; left:4px; right:4px; top:50%; height:108px; transform:translateY(-50%);
+    border:2px solid #f5c518; border-radius:12px; z-index:5; pointer-events:none;
+    box-shadow:0 0 16px rgba(245,197,24,0.35);
+  }
+  .rl-vp-strip .rl-slot { width:122px; height:104px; padding:4px 9px; }
+  .rl-film-holes {
+    position:absolute; top:0; bottom:0; width:5px; z-index:6; pointer-events:none;
+    background:repeating-linear-gradient(180deg, transparent 0 7px, rgba(245,197,24,0.28) 7px 12px);
+  }
+  .rl-film-holes.l { left:1px; }
+  .rl-film-holes.r { right:1px; }
+
+  .rl-vp-drum {
+    position:relative; width:124px; height:210px; perspective:560px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden; border-radius:16px; flex-shrink:0;
+  }
+  .rl-drum-wheel { position:relative; width:102px; height:128px; transform-style:preserve-3d; will-change:transform; }
+  .rl-drum-face { position:absolute; left:0; top:0; width:102px; height:128px; backface-visibility:hidden; padding:3px; }
+  .rl-drum-ptr {
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:0; height:0; border-top:6px solid transparent; border-bottom:6px solid transparent;
+    z-index:10; pointer-events:none;
+  }
+  .rl-drum-ptr.l { left:0; border-left:8px solid #f5c518; }
+  .rl-drum-ptr.r { right:0; border-right:8px solid #f5c518; }
+
+  .rl-poster-card {
+    width:100%; height:100%; border-radius:10px; overflow:hidden; position:relative;
+    background:linear-gradient(155deg,#1f2937 0%,#0b0f17 55%,#450a0a 100%);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    box-shadow:0 6px 14px rgba(0,0,0,0.45);
+  }
+  .rl-poster-card img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .rl-poster-fallback {
+    position:relative; z-index:1; padding:6px 5px;
+    background:linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.88) 100%);
+    color:#fff; font-size:9.5px; font-weight:900; line-height:1.1; text-transform:uppercase;
+    text-align:center;
+  }
+</style>
+
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -834,7 +924,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v303</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v305</div>
         </div>
       </button>
 
@@ -1853,6 +1943,13 @@
               <i data-lucide="dices" class="w-4 h-4"></i>
               <span>Spin the Reel</span>
             </button>
+            <div id="rouletteV305FxBar" class="rl-fx-bar">
+              <button type="button" class="rl-fx-chip" data-rl-fx="single">🎰 Single</button>
+              <button type="button" class="rl-fx-chip" data-rl-fx="strip">🎞️ Strip</button>
+              <button type="button" class="rl-fx-chip" data-rl-fx="drum">🧊 3D Drum</button>
+              <button type="button" class="rl-fx-chip" data-rl-fx="random">🎲 Random</button>
+              <button type="button" class="rl-fx-chip sfx-on" id="rouletteV305SfxBtn">🔊 SFX</button>
+            </div>
           </div>
 
           <div id="rouletteResultBox" class="rounded-2xl p-5 bg-obsidian-950/90 border border-white/10 text-center space-y-3 min-h-[220px] flex flex-col items-center justify-center">
@@ -44252,54 +44349,16 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           saveRouletteSeen();
           window._lastRouletteWin = win;
 
-          let ticks = 0;
-          rouletteSpinTimer = setInterval(() => {
-            const preview = freshPool[Math.floor(Math.random() * freshPool.length)];
-            box.innerHTML = `<div class="font-cinema text-3xl text-cinema-gold animate-pulse">${escHtml(preview.title)}</div><div class="text-xs text-zinc-400">Spinning ${freshPool.length} unseen titles...</div>`;
-            ticks++;
-            if (ticks >= 9) {
-              clearInterval(rouletteSpinTimer);
-              rouletteSpinTimer = null;
-              const inVault = state.vault.some(v => v.title.toLowerCase() === winKey);
-              const winPoster = win.poster || getPosterUrl(win.title) || '';
-              if (winPoster) win.poster = winPoster;
-              box.innerHTML = `
-                <div class="flex flex-col sm:flex-row items-center gap-4 text-left w-full">
-                  <div id="roulettePosterWrap" class="w-20 h-28 rounded-xl overflow-hidden bg-obsidian-900 border ${winPoster ? 'border-cinema-gold/40 shadow-lg' : 'border-white/15'} flex items-center justify-center text-3xl shrink-0">
-                    ${winPoster ? `<img src="${winPoster}" alt="${escHtml(win.title)}" data-poster-title="${escHtml(win.title)}" data-poster-type="${escHtml(win.type || 'movie')}" referrerpolicy="no-referrer" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" class="w-full h-full object-cover" />` : `${win.type === 'anime' ? '⛩️' : (win.type === 'cartoon' ? '🎨' : (win.type === 'series' ? '📺' : '🎬'))}`}
-                  </div>
-                  <div class="min-w-0 flex-1 space-y-1.5 text-center sm:text-left">
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-cinema-red text-white">Tonight's Pick</span>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-300">${escHtml(win.sourceLabel || 'Vault')}</span>
-                    </div>
-                    <div class="font-cinema text-3xl sm:text-4xl text-white leading-none">${escHtml(win.title)}</div>
-                    <div class="text-xs text-cinema-gold font-semibold">${win.year ? win.year + ' • ' : ''}${win.type.toUpperCase()}${win.genres?.length ? ' • ' + escHtml(win.genres.slice(0, 3).join(', ')) : ''}</div>
-                    <p class="text-[11px] text-zinc-400 line-clamp-3">${escHtml(win.synopsis || '')}</p>
-                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
-                      <button type="button" id="rouletteInspectWinBtn" class="h-7 px-3 rounded-full bg-white text-black hover:bg-zinc-200 text-[11px] font-extrabold transition">Inspect Details</button>
-                      <button type="button" id="rouletteSaveWinBtn" class="h-7 px-3 rounded-full ${inVault ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300' : 'bg-cinema-gold/20 hover:bg-cinema-gold/35 border-cinema-gold/45 text-cinema-gold'} border text-[11px] font-extrabold transition">${inVault ? '✓ In Vault' : '+ Add to Watchlist'}</button>
-                    </div>
-                  </div>
-                </div>`;
-              updateRouletteDeckBadge();
-              if (reshuffled) showToast('Every title in this category was spun — deck automatically reshuffled! 🎲');
-              if (!winPoster && typeof fetchKeylessPoster === 'function') {
-                fetchKeylessPoster(win).then(live => {
-                  if (!live?.poster || window._lastRouletteWin !== win) return;
-                  win.poster = live.poster;
-                  state.posterCache[winKey] = live.poster;
-                  if (live.backdrop && !state.backdropCache[winKey]) state.backdropCache[winKey] = live.backdrop;
-                  try { saveState(); } catch (e) {}
-                  const pw = document.getElementById('roulettePosterWrap');
-                  if (pw) {
-                    pw.className = 'w-20 h-28 rounded-xl overflow-hidden bg-obsidian-900 border border-cinema-gold/40 shadow-lg flex items-center justify-center text-3xl shrink-0';
-                    pw.innerHTML = `<img src="${live.poster}" alt="${escHtml(win.title)}" data-poster-title="${escHtml(win.title)}" data-poster-type="${escHtml(win.type || 'movie')}" referrerpolicy="no-referrer" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" class="w-full h-full object-cover" />`;
-                  }
-                }).catch(() => {});
+          const inVault = state.vault.some(v => v.title.toLowerCase() === winKey);
+          if (typeof window.runRouletteReelV305 === 'function') {
+            window.runRouletteReelV305({
+              win, winKey, pool: freshPool, allPool: pool, box, inVault, reshuffled,
+              onDone: () => {
+                updateRouletteDeckBadge();
+                if (reshuffled) showToast('Every title in this category was spun — deck automatically reshuffled! 🎲');
               }
-            }
-          }, 75);
+            });
+          }
         });
 
         document.getElementById('rouletteResultBox')?.addEventListener('click', e => {
@@ -46495,15 +46554,20 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
       window.__movieMapRefreshSeed = window.__movieMapRefreshSeed || 0;
       window.__movieMapSeenTitles = window.__movieMapSeenTitles || new Set();
       document.getElementById('movieMapRefreshBtn')?.addEventListener('click', () => {
-        if (window._movieMapNodes && window._movieMapNodes.length > 1) {
-          for (const n of window._movieMapNodes.slice(1)) {
+        if (window._movieMapNodes && window._movieMapNodes.length) {
+          for (const n of window._movieMapNodes) {
             if (n && n.title) window.__movieMapSeenTitles.add(String(n.title).toLowerCase());
           }
           if (window.__movieMapSeenTitles.size > 48) window.__movieMapSeenTitles.clear();
         }
         window.__movieMapRefreshSeed = (window.__movieMapRefreshSeed || 0) + 1;
         if (typeof movieMapCurrentCenter !== 'undefined' && movieMapCurrentCenter) {
-          renderMovieMap(movieMapCurrentCenter, false);
+          const mapCanvas = document.getElementById('movieMapCanvas');
+          if (mapCanvas) mapCanvas.innerHTML = `<div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-cinema-gold animate-pulse">🕸️ Refreshing entire map...</div>`;
+          getMovieMapNeighbors(movieMapCurrentCenter).then(list => {
+            if (list && list.length) renderMovieMap(list[0], false);
+            else renderMovieMap(movieMapCurrentCenter, false);
+          });
         }
       });
 
@@ -54484,7 +54548,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v303</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v305</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -58896,5 +58960,358 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   };
 })();
 </script>
+
+<script id="ac-v305-roulette-fx-js">
+(function () {
+  const FX_KEY = 'ac_roulette_fx_v305';
+  const SFX_KEY = 'ac_roulette_sfx_v305';
+  let fxPref = localStorage.getItem(FX_KEY) || 'random';
+  let sfxOn = localStorage.getItem(SFX_KEY) !== '0';
+  let audioCtx = null;
+  let noiseBuf = null;
+  let rafId = null;
+
+  function syncBar() {
+    document.querySelectorAll('#rouletteV305FxBar [data-rl-fx]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-rl-fx') === fxPref);
+    });
+    const sb = document.getElementById('rouletteV305SfxBtn');
+    if (sb) {
+      sb.textContent = sfxOn ? '🔊 SFX' : '🔇 SFX';
+      sb.classList.toggle('sfx-on', sfxOn);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const fb = e.target && e.target.closest && e.target.closest('#rouletteV305FxBar [data-rl-fx]');
+    if (fb) {
+      fxPref = fb.getAttribute('data-rl-fx') || 'random';
+      try { localStorage.setItem(FX_KEY, fxPref); } catch (_) {}
+      syncBar();
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest('#rouletteV305SfxBtn')) {
+      sfxOn = !sfxOn;
+      try { localStorage.setItem(SFX_KEY, sfxOn ? '1' : '0'); } catch (_) {}
+      syncBar();
+    }
+  });
+  setTimeout(syncBar, 80);
+
+  function ensureAudio() {
+    if (!sfxOn) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+  function getNoise(ctx) {
+    if (noiseBuf) return noiseBuf;
+    const len = Math.floor(ctx.sampleRate * 0.25);
+    noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return noiseBuf;
+  }
+  function playTick(mode, speed) {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    const src = ctx.createBufferSource(); src.buffer = getNoise(ctx);
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass';
+    const baseHz = mode === 'strip' ? 2800 : (mode === 'drum' ? 1450 : 2100);
+    bp.frequency.setValueAtTime(baseHz + speed * 950 + (Math.random() * 180 - 90), now);
+    bp.Q.setValueAtTime(mode === 'drum' ? 4.5 : 3.2, now);
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.095, now);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + 0.024);
+    src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+    src.start(now); src.stop(now + 0.028);
+
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle';
+    const pHz = mode === 'drum' ? 320 : (mode === 'strip' ? 520 : 410);
+    o.frequency.setValueAtTime(pHz + (1 - speed) * 260, now);
+    o.frequency.exponentialRampToValueAtTime(115, now + 0.028);
+    g.gain.setValueAtTime(0.055, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now + 0.036);
+  }
+  function playBounce() {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(118, now);
+    o.frequency.exponentialRampToValueAtTime(248, now + 0.095);
+    o.frequency.exponentialRampToValueAtTime(92, now + 0.24);
+    g.gain.setValueAtTime(0.14, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now + 0.28);
+
+    const src = ctx.createBufferSource(); src.buffer = getNoise(ctx);
+    const hp = ctx.createBiquadFilter(); hp.type = 'bandpass';
+    hp.frequency.setValueAtTime(3200, now + 0.08); hp.Q.setValueAtTime(2.6, now + 0.08);
+    const sg = ctx.createGain(); sg.gain.setValueAtTime(0.0001, now);
+    sg.gain.setValueAtTime(0.08, now + 0.08); sg.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+    src.connect(hp); hp.connect(sg); sg.connect(ctx.destination);
+    src.start(now); src.stop(now + 0.15);
+  }
+  function playReveal() {
+    const ctx = ensureAudio(); if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99, 987.77].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = now + i * 0.042;
+      o.type = i % 2 === 0 ? 'triangle' : 'sine';
+      o.frequency.setValueAtTime(f * 0.96, t);
+      o.frequency.exponentialRampToValueAtTime(f, t + 0.04);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.068, t + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + 0.48);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.52);
+    });
+    const src = ctx.createBufferSource(); src.buffer = getNoise(ctx);
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.setValueAtTime(5200, now);
+    const sg = ctx.createGain(); sg.gain.setValueAtTime(0.025, now); sg.gain.exponentialRampToValueAtTime(0.0005, now + 0.18);
+    src.connect(hp); hp.connect(sg); sg.connect(ctx.destination);
+    src.start(now); src.stop(now + 0.2);
+  }
+
+  function resolvePoster(item) {
+    if (!item) return '';
+    const k = String(item.title || '').toLowerCase();
+    let url = item.poster || '';
+    if (!url && typeof state !== 'undefined' && state.posterCache && state.posterCache[k]) {
+      url = state.posterCache[k];
+    }
+    if (!url && typeof getPosterUrl === 'function') {
+      try { url = getPosterUrl(item.title, item.type || 'movie', '') || ''; } catch (_) {}
+    }
+    return /^https?:\/\//i.test(url) ? url : '';
+  }
+
+  const GRADS = [
+    'linear-gradient(155deg,#1f2937 0%,#0b0f17 55%,#450a0a 100%)',
+    'linear-gradient(155deg,#0f2027 0%,#203a43 50%,#2c5364 100%)',
+    'linear-gradient(155deg,#78350f 0%,#451a03 55%,#1c1917 100%)',
+    'linear-gradient(155deg,#7f1d1d 0%,#3f0d12 55%,#18181b 100%)',
+    'linear-gradient(155deg,#14532d 0%,#052e16 55%,#422006 100%)',
+    'linear-gradient(155deg,#334155 0%,#0f172a 55%,#1f2937 100%)'
+  ];
+  function esc(s) { return (typeof escHtml === 'function') ? escHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  function posterCardHtml(item, idx) {
+    const p = resolvePoster(item);
+    const grad = GRADS[(idx || 0) % GRADS.length];
+    const safeTitle = esc(item?.title || 'Movie');
+    if (p) {
+      return `<div class="rl-poster-card" style="background:${grad}">
+        <img src="${esc(p)}" alt="${safeTitle}" referrerpolicy="no-referrer" loading="eager" decoding="sync" onerror="this.style.display='none';" />
+        <div class="rl-poster-fallback" style="opacity:0.92;font-size:8.5px;padding:4px 3px;">${safeTitle}</div>
+      </div>`;
+    }
+    return `<div class="rl-poster-card" style="background:${grad}">
+      <div class="rl-poster-fallback">${safeTitle}</div>
+    </div>`;
+  }
+
+  function easeOutRoll(t) { return 1 - Math.pow(1 - t, 4.1); }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function easeOutBack(t) { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+
+  window.runRouletteReelV305 = function ({ win, winKey, pool, allPool, box, inVault, reshuffled, onDone }) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    ensureAudio();
+
+    const modes = ['single', 'strip', 'drum'];
+    const mode = fxPref === 'random' ? modes[Math.floor(Math.random() * modes.length)] : fxPref;
+
+    // Pre-fetch winner's live poster DURING the spin so it's loaded before lock-in!
+    let liveWinPoster = resolvePoster(win);
+    if (!liveWinPoster && typeof fetchKeylessPoster === 'function') {
+      fetchKeylessPoster(win).then(live => {
+        if (!live?.poster || window._lastRouletteWin !== win) return;
+        win.poster = live.poster;
+        liveWinPoster = live.poster;
+        if (typeof state !== 'undefined' && state.posterCache) state.posterCache[winKey] = live.poster;
+        if (live.backdrop && typeof state !== 'undefined' && state.backdropCache && !state.backdropCache[winKey]) {
+          state.backdropCache[winKey] = live.backdrop;
+        }
+        try { saveState(); } catch (_) {}
+        box.querySelectorAll('img[data-rl-win="1"]').forEach(im => { im.src = live.poster; im.style.display = 'block'; });
+        const pw = document.getElementById('roulettePosterWrap');
+        if (pw) {
+          pw.className = 'w-20 h-28 rounded-xl overflow-hidden bg-obsidian-900 border border-cinema-gold/40 shadow-lg flex items-center justify-center text-3xl shrink-0';
+          pw.innerHTML = `<img src="${esc(live.poster)}" alt="${esc(win.title)}" referrerpolicy="no-referrer" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" class="w-full h-full object-cover" />`;
+        }
+      }).catch(() => {});
+    }
+
+    // Prioritize items with REAL loaded poster URLs for the reel strip!
+    const sourcePool = (Array.isArray(allPool) && allPool.length ? allPool : pool).slice();
+    const withPosters = sourcePool.filter(x => x && x.title && resolvePoster(x));
+    const fillerPool = withPosters.length >= 6 ? withPosters : sourcePool;
+
+    function pickFiller(i) {
+      return fillerPool[(i * 7 + Math.floor(Math.random() * fillerPool.length)) % fillerPool.length] || win;
+    }
+
+    const modeBadge = mode === 'drum' ? '🧊 3D Drum' : (mode === 'strip' ? '🎞️ Film Strip' : '🎰 Single Reel');
+
+    // Render shell with left visual viewport + right meta column
+    box.classList.remove('rl-stage-locked');
+    box.innerHTML = `
+      <div class="relative flex flex-col sm:flex-row items-center gap-4 text-left w-full">
+        <div class="rl-flash-ring"></div>
+        <div id="rlVisualMount" class="flex items-center justify-center shrink-0"></div>
+        <div id="rlMetaMount" class="min-w-0 flex-1 space-y-1.5 text-center sm:text-left transition-all duration-300" style="opacity:0.45;">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-cinema-red text-white">Spinning…</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-cinema-gold">${modeBadge}</span>
+          </div>
+          <div class="font-cinema text-2xl sm:text-3xl text-white/80 leading-none">Rolling ${pool.length} unseen titles</div>
+          <div class="text-[11px] text-zinc-400">Slowing down for tonight's pick…</div>
+        </div>
+      </div>`;
+
+    const mount = document.getElementById('rlVisualMount');
+    const metaMount = document.getElementById('rlMetaMount');
+
+    const finishReveal = () => {
+      rafId = null;
+      playReveal();
+      box.classList.add('rl-stage-locked');
+      const winPosterFinal = resolvePoster(win) || liveWinPoster;
+      if (winPosterFinal) win.poster = winPosterFinal;
+      if (metaMount) {
+        metaMount.style.opacity = '1';
+        metaMount.innerHTML = `
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-cinema-red text-white">Tonight's Pick</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-300">${esc(win.sourceLabel || 'Vault')}</span>
+          </div>
+          <div class="font-cinema text-3xl sm:text-4xl text-white leading-none">${esc(win.title)}</div>
+          <div class="text-xs text-cinema-gold font-semibold">${win.year ? win.year + ' • ' : ''}${esc((win.type || 'movie').toUpperCase())}${win.genres?.length ? ' • ' + esc(win.genres.slice(0, 3).join(', ')) : ''}</div>
+          <p class="text-[11px] text-zinc-400 line-clamp-3">${esc(win.synopsis || '')}</p>
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+            <button type="button" id="rouletteInspectWinBtn" class="h-7 px-3 rounded-full bg-white text-black hover:bg-zinc-200 text-[11px] font-extrabold transition">Inspect Details</button>
+            <button type="button" id="rouletteSaveWinBtn" class="h-7 px-3 rounded-full ${inVault ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300' : 'bg-cinema-gold/20 hover:bg-cinema-gold/35 border-cinema-gold/45 text-cinema-gold'} border text-[11px] font-extrabold transition">${inVault ? '✓ In Vault' : '+ Add to Watchlist'}</button>
+          </div>`;
+      }
+      if (typeof onDone === 'function') onDone();
+    };
+
+    const t0 = performance.now();
+    let playedBounce = false;
+
+    if (mode === 'single' || mode === 'strip') {
+      const isStrip = mode === 'strip';
+      const SLOT = isStrip ? 104 : 162;
+      const centerOffset = isStrip ? 56 : 0;
+      const totalFiller = isStrip ? 22 : 18;
+      const seq = [pickFiller(99), win]; // index 1 = winner
+      for (let i = 0; i < totalFiller; i++) seq.push(pickFiller(i));
+
+      const endY = centerOffset - 1 * SLOT;
+      const startY = centerOffset - (seq.length - 1) * SLOT;
+      const overshootY = endY + (isStrip ? 42 : 38);
+      const upY = endY - (isStrip ? 20 : 16);
+
+      const stripHtml = seq.map((m, i) => {
+        const card = i === 1
+          ? posterCardHtml(win, i).replace('<img ', '<img data-rl-win="1" ')
+          : posterCardHtml(m, i);
+        return `<div class="rl-slot">${card}</div>`;
+      }).join('');
+
+      mount.innerHTML = isStrip
+        ? `<div class="rl-vp-strip"><div class="rl-film-holes l"></div><div class="rl-film-holes r"></div><div class="rl-focus-frame"></div><div class="rl-strip" id="rlActiveStrip">${stripHtml}</div></div>`
+        : `<div class="rl-vp-single"><div class="rl-strip" id="rlActiveStrip">${stripHtml}</div></div>`;
+
+      const stripEl = document.getElementById('rlActiveStrip');
+      let lastSlot = Math.floor(-startY / SLOT);
+      const rollMs = 2400, upMs = 220, downMs = 250;
+
+      const frame = (now) => {
+        const el = now - t0;
+        if (el < rollMs) {
+          const p = el / rollMs;
+          const y = startY + (overshootY - startY) * easeOutRoll(p);
+          stripEl.style.transform = `translateY(${y}px)`;
+          const spd = Math.max(0, 1 - p);
+          stripEl.style.filter = spd > 0.42 ? `blur(${((spd - 0.42) * 3.2).toFixed(2)}px)` : 'none';
+          const s = Math.floor(-y / SLOT);
+          if (s !== lastSlot) { lastSlot = s; playTick(mode, spd); }
+          rafId = requestAnimationFrame(frame); return;
+        }
+        stripEl.style.filter = 'none';
+        const e1 = el - rollMs;
+        if (e1 < upMs) {
+          if (!playedBounce) { playedBounce = true; playBounce(); }
+          stripEl.style.transform = `translateY(${overshootY + (upY - overshootY) * easeInOut(e1 / upMs)}px)`;
+          rafId = requestAnimationFrame(frame); return;
+        }
+        const e2 = e1 - upMs;
+        if (e2 < downMs) {
+          stripEl.style.transform = `translateY(${upY + (endY - upY) * easeOutBack(e2 / downMs)}px)`;
+          rafId = requestAnimationFrame(frame); return;
+        }
+        stripEl.style.transform = `translateY(${endY}px)`;
+        finishReveal();
+      };
+      rafId = requestAnimationFrame(frame);
+    } else {
+      const R = 208;
+      const count = 10;
+      const step = 360 / count;
+      const targetFace = Math.floor(Math.random() * count);
+      const faces = Array.from({ length: count }, (_, i) => {
+        const card = i === targetFace
+          ? posterCardHtml(win, i).replace('<img ', '<img data-rl-win="1" ')
+          : posterCardHtml(pickFiller(i + 5), i);
+        return `<div class="rl-drum-face" style="transform:rotateX(${i * step}deg) translateZ(${R}px)">${card}</div>`;
+      }).join('');
+      mount.innerHTML = `<div class="rl-vp-drum"><div class="rl-drum-ptr l"></div><div class="rl-drum-ptr r"></div><div class="rl-drum-wheel" id="rlDrumWheel">${faces}</div></div>`;
+      const wheel = document.getElementById('rlDrumWheel');
+      const endDeg = -(3 * 360 + targetFace * step);
+      const overshootDeg = endDeg - 18;
+      const bounceUpDeg = endDeg + 9;
+      const rollMs = 2700, upMs = 250, downMs = 270;
+      let lastTick = 0;
+
+      const frame3d = (now) => {
+        const el = now - t0;
+        if (el < rollMs) {
+          const p = el / rollMs;
+          const deg = overshootDeg * easeOutRoll(p);
+          wheel.style.transform = `rotateX(${deg}deg)`;
+          const tick = Math.floor(Math.abs(deg) / step);
+          if (tick !== lastTick) { lastTick = tick; playTick(mode, Math.max(0, 1 - p)); }
+          rafId = requestAnimationFrame(frame3d); return;
+        }
+        const e1 = el - rollMs;
+        if (e1 < upMs) {
+          if (!playedBounce) { playedBounce = true; playBounce(); }
+          wheel.style.transform = `rotateX(${overshootDeg + (bounceUpDeg - overshootDeg) * easeInOut(e1 / upMs)}deg)`;
+          rafId = requestAnimationFrame(frame3d); return;
+        }
+        const e2 = e1 - upMs;
+        if (e2 < downMs) {
+          wheel.style.transform = `rotateX(${bounceUpDeg + (endDeg - bounceUpDeg) * easeOutBack(e2 / downMs)}deg)`;
+          rafId = requestAnimationFrame(frame3d); return;
+        }
+        wheel.style.transform = `rotateX(${endDeg}deg)`;
+        finishReveal();
+      };
+      rafId = requestAnimationFrame(frame3d);
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
