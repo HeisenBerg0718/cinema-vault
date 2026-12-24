@@ -972,7 +972,7 @@
             <button type="button" data-nav-view="relations" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🕸️ Relationship Explorer</button>
             <button type="button" data-nav-view="actors" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🎭 Actors</button>
             <button type="button" data-nav-view="decoder" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🧭 Lore Decoder</button>
-            <button type="button" id="acDoomsdayCodexNavBtn" onclick="window.acOpenDoomsdayCodex && window.acOpenDoomsdayCodex()" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">📘 Doomsday Codex</button>
+            <button type="button" id="acDoomsdayCodexNavBtn" onclick="window.acOpenDoomsdayCodex && window.acOpenDoomsdayCodex()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition">📘 Doomsday Codex</button>
           </div>
         </div>
 
@@ -37229,6 +37229,7 @@
       }
 
       function switchView(viewName) {
+        if (!viewName || !document.getElementById(`view-${viewName}`)) return;
         if (viewName !== 'arena' && typeof stopArcadeAudio === 'function') stopArcadeAudio();
         state.activeView = viewName;
         document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
@@ -41251,7 +41252,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           }
         });
         document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-          btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav-view')));
+          btn.addEventListener('click', () => { const v = btn.getAttribute('data-nav-view'); if (v) switchView(v); });
         });
 
         // Instant Spotlight Universal Search Dropdown (Vault + Actors + Directors + Movies + TV Shows + Anime)
@@ -59504,7 +59505,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       </div>
     </div>
     <div class="ac-codex-actions">
-      <a href="./doomsday-codex.html?v=308" target="_blank" rel="noopener noreferrer" class="ac-codex-link" title="Open in new browser tab">↗ Open Full Page</a>
+      <a href="./doomsday-codex.html?v=309" target="_blank" rel="noopener noreferrer" class="ac-codex-link" title="Open in new browser tab">↗ Open Full Page</a>
       <button type="button" class="ac-codex-close" id="acDoomsdayCodexCloseBtn" aria-label="Close Doomsday Codex">✕</button>
     </div>
   </div>
@@ -59523,7 +59524,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
 <script id="ac-v308-codex-js">
 (function () {
-  var CODEX_URL = './doomsday-codex.html?v=308';
+  var CODEX_URL = './doomsday-codex.html?v=309';
   var prevOverflow = '';
 
   function getEls() {
