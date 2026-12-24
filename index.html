@@ -834,7 +834,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v299</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v303</div>
         </div>
       </button>
 
@@ -2044,6 +2044,7 @@
             <option value="tv">📺 TV Series</option>
             <option value="anime">🇯🇵 Anime</option>
           </select>
+          <button type="button" id="movieMapRefreshBtn" class="h-8 px-3.5 rounded-full bg-cinema-gold/15 hover:bg-cinema-gold hover:text-black border border-cinema-gold/50 text-[11px] font-black text-cinema-gold transition cursor-pointer" title="Load a fresh batch of results">↻ Refresh</button>
         </div>
 
         <div id="movieMapCanvas" class="relative w-full h-[540px] sm:h-[600px] rounded-3xl bg-obsidian-950/90 border border-white/10 overflow-hidden select-none"></div>
@@ -2457,6 +2458,24 @@
             <option value="korean">🇰🇷 Korean</option>
             <option value="japanese">🇯🇵 Japanese</option>
             <option value="european">🇪🇸 European &amp; Spanish</option>
+          </select>
+          <select id="galaxyGenreSelect" aria-label="Filter Galaxy by Genre" class="px-3 py-1 rounded-full text-xs font-extrabold bg-obsidian-900 border border-cinema-gold/45 text-cinema-gold focus:outline-none focus:border-cinema-gold cursor-pointer">
+            <option value="all">🎭 All Genres</option>
+            <option value="Action">💥 Action</option>
+            <option value="Sci-Fi">🚀 Sci-Fi</option>
+            <option value="Thriller">🔪 Thriller</option>
+            <option value="Drama">🎭 Drama</option>
+            <option value="Crime">🕵️ Crime</option>
+            <option value="Mystery">🧩 Mystery</option>
+            <option value="Horror">👻 Horror</option>
+            <option value="Comedy">😂 Comedy</option>
+            <option value="Adventure">🧭 Adventure</option>
+            <option value="Fantasy">🪄 Fantasy</option>
+            <option value="Animation">🎨 Animation</option>
+            <option value="Romance">💖 Romance</option>
+            <option value="History">🏛️ History</option>
+            <option value="Sports">🏆 Sports</option>
+            <option value="Erotic">🔥 Erotic</option>
           </select>
           <button type="button" id="galaxyShuffleBtn" class="px-3.5 py-1 rounded-full text-xs font-black bg-cinema-gold hover:bg-amber-400 text-black transition ml-1">↻ Spawn Fresh</button>
         </div>
@@ -45749,6 +45768,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
 
       let galaxyActiveFilter = 'all';
       let galaxyActiveIndustry = 'all';
+      let galaxyActiveGenre = 'all';
       let galaxyDeckSeed = 0;
 
       function getUnifiedDiscoveryPool() {
@@ -45801,11 +45821,14 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
       }
 
       window._galaxyLivePool = [];
-      async function fetchGalaxyInfiniteBoost(cat, ind = 'all') {
+      async function fetchGalaxyInfiniteBoost(cat, ind = 'all', genre = 'all') {
+        const gSel = genre || (typeof galaxyActiveGenre !== 'undefined' ? galaxyActiveGenre : 'all');
         try {
           if ((cat === 'anime' || cat === 'all') && (ind === 'all' || ind === 'japanese')) {
             const page = 1 + (galaxyDeckSeed % 12);
-            const q = `query ($p:Int) { Page(page:$p, perPage:16) { media(type:ANIME, sort:POPULARITY_DESC, isAdult:false) { id title { english romaji } startDate { year } averageScore genres description(asHtml:false) coverImage { large } } } }`;
+            const aniGenreMap = { Action:'Action', 'Sci-Fi':'Sci-Fi', Thriller:'Thriller', Drama:'Drama', Crime:'Mystery', Mystery:'Mystery', Horror:'Horror', Comedy:'Comedy', Adventure:'Adventure', Fantasy:'Fantasy', Romance:'Romance', Sports:'Sports', Erotic:'Ecchi' };
+            const aniG = (gSel !== 'all' && aniGenreMap[gSel]) ? `, genre_in: ["${aniGenreMap[gSel]}"]` : '';
+            const q = `query ($p:Int) { Page(page:$p, perPage:16) { media(type:ANIME, sort:POPULARITY_DESC, isAdult:false${aniG}) { id title { english romaji } startDate { year } averageScore genres description(asHtml:false) coverImage { large } } } }`;
             const res = await fetch('https://graphql.anilist.co', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -45837,15 +45860,34 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             const page = 1 + (galaxyDeckSeed % 8);
             const isTv = cat === 'series' || cat === 'cartoon' || cat === 'doc';
             const ep = isTv ? 'tv' : 'movie';
-            const genreQ = cat === 'doc' ? '&with_genres=99' : (cat === 'cartoon' ? '&with_genres=16' : '');
+            const gIds = [];
+            if (cat === 'doc') gIds.push(99);
+            if (cat === 'cartoon') gIds.push(16);
+            const GAL_G_MAP = {
+              Action: [28, 10759], 'Sci-Fi': [878, 10765], Thriller: [53], Drama: [18],
+              Crime: [80], Mystery: [9648], Horror: [27], Comedy: [35],
+              Adventure: [12, 10759], Fantasy: [14, 10765], Animation: [16],
+              Romance: [10749], History: [36]
+            };
+            if (gSel !== 'all' && GAL_G_MAP[gSel]) {
+              const gid = (isTv && GAL_G_MAP[gSel].length > 1) ? GAL_G_MAP[gSel][1] : GAL_G_MAP[gSel][0];
+              if (!gIds.includes(gid)) gIds.push(gid);
+            }
+            const genreQ = gIds.length ? `&with_genres=${gIds.join(',')}` : '';
+            let kwQ = '';
+            if ((gSel === 'Sports' || gSel === 'Erotic') && typeof window.resolveTmdbKeywordsV300 === 'function') {
+              const kwIds = await window.resolveTmdbKeywordsV300(gSel, state.tmdbKey);
+              if (kwIds) kwQ = `&with_keywords=${encodeURIComponent(kwIds)}&include_adult=false${gSel === 'Erotic' && !gIds.length ? '&with_genres=10749|18|53' : ''}`;
+            }
             const langMap = { bollywood: 'hi', hollywood: 'en', south: 'te|ta|ml|kn', korean: 'ko', japanese: 'ja', european: 'es|fr|de|it' };
             const langQ = langMap[ind] ? `&with_original_language=${encodeURIComponent(langMap[ind])}` : '';
-            const r = await fetch(`https://api.themoviedb.org/3/discover/${ep}?api_key=${encodeURIComponent(state.tmdbKey)}&sort_by=popularity.desc&vote_count.gte=40&page=${page}${genreQ}${langQ}`);
+            const r = await fetch(`https://api.themoviedb.org/3/discover/${ep}?api_key=${encodeURIComponent(state.tmdbKey)}&sort_by=popularity.desc&vote_count.gte=40&page=${page}${genreQ}${kwQ}${langQ}`);
             if (r.ok) {
               const d = await r.json();
               (d.results || []).slice(0, 16).forEach(x => {
                 const t = x.title || x.name;
                 if (!t) return;
+                if ((gSel === 'Sports' || gSel === 'Erotic') && /\b(spider-?man|avengers|iron man|thor|captain america|hulk|batman|superman|dune|star wars|deadpool|venom)\b/i.test(t)) return;
                 const pUrl = x.poster_path ? `https://image.tmdb.org/t/p/w500${x.poster_path}` : '';
                 if (pUrl) state.posterCache[t.toLowerCase()] = pUrl;
                 const ol = x.original_language || '';
@@ -45857,7 +45899,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                   industry: inferredInd,
                   year: parseInt((x.release_date || x.first_air_date || '2022').slice(0, 4), 10) || 2022,
                   rating: Number(x.vote_average || 8.0).toFixed(1),
-                  genres: cat === 'doc' ? ['Documentary', 'Nat Geo'] : ['Cinema'],
+                  genres: (() => { const gs = cat === 'doc' ? ['Documentary', 'Nat Geo'] : ['Cinema']; if (gSel !== 'all' && !gs.includes(gSel)) gs.unshift(gSel); return gs; })(),
                   synopsis: x.overview || '',
                   poster: pUrl,
                   tmdbId: x.id
@@ -45907,14 +45949,24 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           return it.galaxyCat === galaxyActiveFilter || it.type === galaxyActiveFilter;
         };
         const matchesGalaxyInd = (it) => galaxyActiveIndustry === 'all' || inferGalaxyIndustry(it) === galaxyActiveIndustry;
+        const gActive = typeof galaxyActiveGenre !== 'undefined' ? galaxyActiveGenre : 'all';
+        const matchesGalaxyGenre = (it) => {
+          if (!gActive || gActive === 'all') return true;
+          const hay = ((it.genres || []).join(' ') + ' ' + (it.title || '') + ' ' + (it.synopsis || '')).toLowerCase();
+          if (gActive === 'Sports') return /\b(sport|sports|boxing|cricket|football|soccer|racing|formula 1|f1|wrestling|baseball|basketball|olympics|athlete)\b/i.test(hay) && !/\b(spider-?man|avengers|iron man|dune|batman|superman)\b/i.test(it.title || '');
+          if (gActive === 'Erotic') return /\b(erotic|ecchi|sensual|steamy|seduction|fifty shades|eyes wide shut|basic instinct|fatal attraction|unfaithful|jism|murder)\b/i.test(hay);
+          if (gActive === 'Sci-Fi') return /sci-fi|science fiction/i.test((it.genres || []).join(' '));
+          const gRe = new RegExp('\\b' + gActive + '\\b', 'i');
+          return (it.genres || []).some(g => gRe.test(String(g)));
+        };
 
-        let pool = getUnifiedDiscoveryPool().filter(it => matchesGalaxyCat(it) && matchesGalaxyInd(it));
+        let pool = getUnifiedDiscoveryPool().filter(it => matchesGalaxyCat(it) && matchesGalaxyInd(it) && matchesGalaxyGenre(it));
 
         // Merge any live-fetched infinite Galaxy items into pool
         if (Array.isArray(window._galaxyLivePool) && window._galaxyLivePool.length) {
           const seenT = new Set(pool.map(x => x.title.toLowerCase()));
           window._galaxyLivePool.forEach(lp => {
-            if (!seenT.has(lp.title.toLowerCase()) && matchesGalaxyCat(lp) && matchesGalaxyInd(lp)) {
+            if (!seenT.has(lp.title.toLowerCase()) && matchesGalaxyCat(lp) && matchesGalaxyInd(lp) && matchesGalaxyGenre(lp)) {
               pool.push(lp);
               seenT.add(lp.title.toLowerCase());
             }
@@ -45970,6 +46022,17 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
 
       async function getMovieMapNeighbors(centerItem) {
         const neighbors = [];
+        const refreshSeed = window.__movieMapRefreshSeed || 0;
+        const skipSeen = (window.__movieMapSeenTitles && window.__movieMapSeenTitles.size) ? window.__movieMapSeenTitles : new Set();
+        const shuffleArrV301 = (arr) => {
+          if (refreshSeed <= 0) return arr;
+          const out = arr.slice();
+          for (let i = out.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+          }
+          return out;
+        };
         const seen = new Set([centerItem.title.toLowerCase()]);
         const activeGenre = window.__movieMapGenreFilter || 'all';
         const activeCountry = (document.getElementById('movieMapCountrySelect')?.value) || window.__movieMapCountryFilter || 'all';
@@ -46015,9 +46078,82 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           'Romance': [10749], 'History': [36]
         };
         const MAP_KEYWORD_FILTERS = {
-          'Sports': '6075|180547|2708|1565|10224|1491|1965|1848|1849|207142|163053',
-          'Erotic': '190370|158718'
+          'Sports': true,
+          'Erotic': true
         };
+        const MAP_KW_QUERIES_V300 = {
+          'Sports': {
+            queries: ['sport', 'sports', 'boxing', 'football', 'soccer', 'auto racing', 'cricket', 'basketball'],
+            allowRe: /^(sports?|boxing|football|soccer|auto racing|formula 1|f1|cricket|baseball|basketball|wrestling|athletics|tennis|swimming|golf|hockey|olympics|martial arts|american football|rugby)$/i,
+            blockTitleRe: /\b(spider-?man|avengers|iron man|thor|captain america|hulk|batman|superman|dune|star wars|deadpool|venom|joker|x-?men|guardians of the galaxy|doctor strange)\b/i
+          },
+          'Erotic': {
+            queries: ['erotic', 'erotic thriller', 'eroticism', 'sensual'],
+            allowRe: /\b(erotic|eroticism|sensual)\b/i,
+            blockTitleRe: /\b(spider-?man|avengers|iron man|thor|captain america|hulk|batman|superman|dune|star wars)\b/i
+          }
+        };
+        const CURATED_MAP_FALLBACK_V300 = {
+          'Sports': [
+            { title: 'Ford v Ferrari', type: 'movie', year: 2019, rating: '8.1', original_language: 'en', genres: ['Sports', 'Drama', 'Action'], reason: 'Sports' },
+            { title: 'Rocky', type: 'movie', year: 1976, rating: '8.1', original_language: 'en', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Creed', type: 'movie', year: 2015, rating: '7.6', original_language: 'en', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Rush', type: 'movie', year: 2013, rating: '8.1', original_language: 'en', genres: ['Sports', 'Drama', 'Action'], reason: 'Sports' },
+            { title: 'Moneyball', type: 'movie', year: 2011, rating: '7.6', original_language: 'en', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Raging Bull', type: 'movie', year: 1980, rating: '8.1', original_language: 'en', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Warrior', type: 'movie', year: 2011, rating: '8.1', original_language: 'en', genres: ['Sports', 'Drama', 'Action'], reason: 'Sports' },
+            { title: 'Dangal', type: 'movie', year: 2016, rating: '8.3', original_language: 'hi', industry: 'bollywood', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Bhaag Milkha Bhaag', type: 'movie', year: 2013, rating: '8.2', original_language: 'hi', industry: 'bollywood', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Chak De! India', type: 'movie', year: 2007, rating: '8.1', original_language: 'hi', industry: 'bollywood', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Lagaan', type: 'movie', year: 2001, rating: '8.1', original_language: 'hi', industry: 'bollywood', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'M.S. Dhoni: The Untold Story', type: 'movie', year: 2016, rating: '8.0', original_language: 'hi', industry: 'bollywood', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Jersey', type: 'movie', year: 2019, rating: '8.5', original_language: 'te', industry: 'south', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Sarpatta Parambarai', type: 'movie', year: 2021, rating: '8.6', original_language: 'ta', industry: 'south', genres: ['Sports', 'Drama'], reason: 'Sports' },
+            { title: 'Ted Lasso', type: 'series', year: 2020, rating: '8.8', original_language: 'en', genres: ['Sports', 'Comedy', 'Drama'], reason: 'Sports' },
+            { title: 'Formula 1: Drive to Survive', type: 'series', year: 2019, rating: '8.5', original_language: 'en', genres: ['Sports', 'Documentary'], reason: 'Sports' },
+            { title: 'The Last Dance', type: 'series', year: 2020, rating: '9.1', original_language: 'en', genres: ['Sports', 'Documentary'], reason: 'Sports' },
+            { title: 'Haikyu!!', type: 'anime', year: 2014, rating: '8.7', original_language: 'ja', genres: ['Sports', 'Anime'], reason: 'Sports' },
+            { title: 'Hajime no Ippo', type: 'anime', year: 2000, rating: '8.8', original_language: 'ja', genres: ['Sports', 'Anime'], reason: 'Sports' },
+            { title: 'Blue Lock', type: 'anime', year: 2022, rating: '8.2', original_language: 'ja', genres: ['Sports', 'Anime'], reason: 'Sports' }
+          ],
+          'Erotic': [
+            { title: 'Eyes Wide Shut', type: 'movie', year: 1999, rating: '7.5', original_language: 'en', genres: ['Erotic', 'Thriller', 'Drama'], reason: 'Erotic' },
+            { title: 'Basic Instinct', type: 'movie', year: 1992, rating: '7.0', original_language: 'en', genres: ['Erotic', 'Thriller', 'Mystery'], reason: 'Erotic' },
+            { title: 'Fatal Attraction', type: 'movie', year: 1987, rating: '6.9', original_language: 'en', genres: ['Erotic', 'Thriller', 'Drama'], reason: 'Erotic' },
+            { title: 'Unfaithful', type: 'movie', year: 2002, rating: '6.7', original_language: 'en', genres: ['Erotic', 'Thriller', 'Romance'], reason: 'Erotic' },
+            { title: 'Fifty Shades of Grey', type: 'movie', year: 2015, rating: '4.2', original_language: 'en', genres: ['Erotic', 'Romance', 'Drama'], reason: 'Erotic' },
+            { title: 'Wild Things', type: 'movie', year: 1998, rating: '6.5', original_language: 'en', genres: ['Erotic', 'Thriller', 'Crime'], reason: 'Erotic' },
+            { title: '9½ Weeks', type: 'movie', year: 1986, rating: '6.0', original_language: 'en', genres: ['Erotic', 'Romance', 'Drama'], reason: 'Erotic' },
+            { title: 'The Dreamers', type: 'movie', year: 2003, rating: '7.1', original_language: 'en', genres: ['Erotic', 'Drama', 'Romance'], reason: 'Erotic' },
+            { title: 'Jism', type: 'movie', year: 2003, rating: '5.5', original_language: 'hi', industry: 'bollywood', genres: ['Erotic', 'Thriller', 'Romance'], reason: 'Erotic' },
+            { title: 'Murder', type: 'movie', year: 2004, rating: '5.5', original_language: 'hi', industry: 'bollywood', genres: ['Erotic', 'Thriller', 'Drama'], reason: 'Erotic' },
+            { title: 'Sex/Life', type: 'series', year: 2021, rating: '5.5', original_language: 'en', genres: ['Erotic', 'Drama', 'Romance'], reason: 'Erotic' },
+            { title: 'Normal People', type: 'series', year: 2020, rating: '8.4', original_language: 'en', genres: ['Erotic', 'Drama', 'Romance'], reason: 'Erotic' }
+          ]
+        };
+        window.__v300KwCache = window.__v300KwCache || {};
+        window.resolveTmdbKeywordsV300 = async function resolveTmdbKeywordsV300(genre, tmdbKey) {
+          const spec = MAP_KW_QUERIES_V300[genre];
+          if (!spec || !tmdbKey) return '';
+          if (Object.prototype.hasOwnProperty.call(window.__v300KwCache, genre)) return window.__v300KwCache[genre];
+          const ids = new Set();
+          try {
+            await Promise.all(spec.queries.map(async (q) => {
+              try {
+                const kr = await fetch(`https://api.themoviedb.org/3/search/keyword?api_key=${encodeURIComponent(tmdbKey)}&query=${encodeURIComponent(q)}`);
+                const kd = await kr.json();
+                for (const item of (kd?.results || [])) {
+                  if (item && item.id && spec.allowRe.test(String(item.name || '').trim())) {
+                    ids.add(String(item.id));
+                  }
+                }
+              } catch (_) {}
+            }));
+          } catch (_) {}
+          const out = Array.from(ids).slice(0, 12).join('|');
+          window.__v300KwCache[genre] = out;
+          return out;
+        }
         const matchGenreIds = (r) => {
           if (!activeGenre || activeGenre === 'all') return true;
           const want = MAP_GENRE_IDS[activeGenre] || [];
@@ -46070,10 +46206,11 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
               if (activeCountry && activeCountry !== 'all') filteredRecs = filteredRecs.filter(matchCountryRec);
               if (activeType === 'anime') filteredRecs = filteredRecs.filter(r => (r.genre_ids || []).includes(16) && r.original_language === 'ja');
               // Top up via TMDB Discover whenever any filter leaves < 6 matches
-              const hasAnyFilter = (activeGenre && activeGenre !== 'all') || (activeCountry && activeCountry !== 'all') || (activeType && activeType !== 'all');
+              const hasAnyFilter = refreshSeed > 0 || (activeGenre && activeGenre !== 'all') || (activeCountry && activeCountry !== 'all') || (activeType && activeType !== 'all');
               if (hasAnyFilter && filteredRecs.length < 6) {
                 try {
-                  const params = [`api_key=${encodeURIComponent(state.tmdbKey)}`, 'sort_by=popularity.desc', 'vote_count.gte=40', 'page=1'];
+                  const discoverPage = 1 + (refreshSeed % 5);
+                  const params = [`api_key=${encodeURIComponent(state.tmdbKey)}`, 'sort_by=popularity.desc', 'vote_count.gte=40', `page=${discoverPage}`];
                   const gList = [];
                   if (activeGenre && activeGenre !== 'all' && MAP_GENRE_IDS[activeGenre]) {
                     const gid = (wantTmdbType === 'tv' && MAP_GENRE_IDS[activeGenre].length > 1) ? MAP_GENRE_IDS[activeGenre][1] : MAP_GENRE_IDS[activeGenre][0];
@@ -46081,22 +46218,42 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                   }
                   if (activeType === 'anime' && !gList.includes(16)) gList.push(16);
                   if (gList.length) params.push(`with_genres=${gList.join(',')}`);
+                  let kwResolved = true;
                   if (activeGenre && MAP_KEYWORD_FILTERS[activeGenre]) {
-                    params.push(`with_keywords=${MAP_KEYWORD_FILTERS[activeGenre]}`);
+                    const kwIds = await window.resolveTmdbKeywordsV300(activeGenre, state.tmdbKey);
+                    if (kwIds) {
+                      params.push(`with_keywords=${encodeURIComponent(kwIds)}`);
+                      params.push('include_adult=false');
+                      if (activeGenre === 'Erotic' && !gList.length) params.push('with_genres=10749|18|53');
+                      params.push('vote_count.gte=50');
+                    } else {
+                      kwResolved = false;
+                    }
                   }
                   if (activeCountry === 'IN') params.push('with_origin_country=IN');
                   else if (activeCountry === 'GB') params.push('with_origin_country=GB');
                   else if (activeCountry === 'south') params.push('with_original_language=te|ta|kn|ml');
                   else if (activeCountry && activeCountry !== 'all') params.push(`with_original_language=${encodeURIComponent(activeCountry)}`);
                   else if (activeType === 'anime') params.push('with_original_language=ja');
-                  const dUrl = `https://api.themoviedb.org/3/discover/${wantTmdbType}?${params.join('&')}`;
-                  const dr = await fetch(dUrl);
-                  const dd = await dr.json();
-                  const dRes = (dd?.results || []).filter(r => (r.title || r.name) && r.poster_path);
-                  filteredRecs = filteredRecs.concat(dRes);
+                  if (kwResolved) {
+                    const dUrl = `https://api.themoviedb.org/3/discover/${wantTmdbType}?${params.join('&')}`;
+                    const dr = await fetch(dUrl);
+                    const dd = await dr.json();
+                    const kwSpec = MAP_KW_QUERIES_V300[activeGenre];
+                    const dRes = (dd?.results || []).filter(r => {
+                      const t = r.title || r.name;
+                      if (!t || !r.poster_path) return false;
+                      if (kwSpec && kwSpec.blockTitleRe && kwSpec.blockTitleRe.test(t)) return false;
+                      return true;
+                    });
+                    filteredRecs = filteredRecs.concat(dRes);
+                  }
                 } catch (_) {}
               }
-              for (const r of filteredRecs.slice(0, 14)) {
+              const recPool = shuffleArrV301(filteredRecs);
+              const recUnseen = refreshSeed > 0 ? recPool.filter(r => !skipSeen.has(String(r.title || r.name || '').toLowerCase())) : recPool;
+              const recIter = (recUnseen.length >= 4 ? recUnseen : recPool).slice(0, 18);
+              for (const r of recIter) {
                 const t = r.title || r.name;
                 if (!t || seen.has(t.toLowerCase())) continue;
                 seen.add(t.toLowerCase());
@@ -46111,7 +46268,14 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                   synopsis: r.overview || '',
                   tmdbId: r.id,
                   original_language: r.original_language || centerLang,
-                  reason: (activeGenre && activeGenre !== 'all') ? activeGenre : ((centerLang && r.original_language === centerLang) ? 'Same-Industry AI' : 'TMDB AI Match')
+                  reason: (() => {
+                    if (activeGenre && activeGenre !== 'all') return activeGenre;
+                    const C_LABELS = { IN: 'India', hi: 'Bollywood', south: 'South India', en: 'Hollywood', ko: 'Korean', ja: 'Japanese', fr: 'French', es: 'Spanish', GB: 'British' };
+                    if (activeCountry && activeCountry !== 'all' && C_LABELS[activeCountry]) return C_LABELS[activeCountry];
+                    const T_LABELS = { movie: 'Movie', tv: 'TV Series', anime: 'Anime' };
+                    if (activeType && activeType !== 'all' && T_LABELS[activeType]) return T_LABELS[activeType];
+                    return (centerLang && r.original_language === centerLang) ? 'Same-Industry AI' : 'TMDB AI Match';
+                  })()
                 });
                 if (neighbors.length >= 6) break;
               }
@@ -46119,6 +46283,18 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           } catch (e) {}
         }
 
+        if (neighbors.length < 6 && CURATED_MAP_FALLBACK_V300[activeGenre]) {
+          const curPool = shuffleArrV301(CURATED_MAP_FALLBACK_V300[activeGenre]);
+          const curUnseen = refreshSeed > 0 ? curPool.filter(cIt => !skipSeen.has(cIt.title.toLowerCase())) : curPool;
+          const curIter = curUnseen.length >= 3 ? curUnseen.concat(curPool) : curPool;
+          for (const cIt of curIter) {
+            if (neighbors.length >= 6) break;
+            if (seen.has(cIt.title.toLowerCase())) continue;
+            if (!matchCountryLocal(cIt) || !matchTypeLocal(cIt)) continue;
+            seen.add(cIt.title.toLowerCase());
+            neighbors.push({ ...cIt, poster: (state.posterCache && state.posterCache[cIt.title.toLowerCase()]) || '', reason: activeGenre });
+          }
+        }
         if (neighbors.length < 6) {
           const cGenres = new Set((centerItem.genres || []).map(g => g.toLowerCase()));
           const scored = getUnifiedDiscoveryPool()
@@ -46246,6 +46422,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         if (!gBtn) return;
         const genre = gBtn.getAttribute('data-map-genre') || 'all';
         window.__movieMapGenreFilter = genre;
+        window.__movieMapRefreshSeed = 0;
+        if (window.__movieMapSeenTitles) window.__movieMapSeenTitles.clear();
         document.querySelectorAll('.map-genre-chip').forEach(btn => {
           const isAct = (btn.getAttribute('data-map-genre') || 'all') === genre;
           btn.classList.toggle('bg-cinema-gold', isAct);
@@ -46265,7 +46443,9 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
               : new RegExp('\\b' + genre + '\\b', 'i');
             const curOk = gCheck.test((movieMapCurrentCenter.genres || []).join(' ') + ' ' + (movieMapCurrentCenter.title || ''));
             if (!curOk) {
-              // Fetch matching pool and promote first result to center so Avengers doesn't sit in Comedy!
+              // Fetch matching pool and promote first result to center so non-matching titles never sit in center!
+              const mapCanvas = document.getElementById('movieMapCanvas');
+              if (mapCanvas) mapCanvas.innerHTML = `<div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-cinema-gold animate-pulse">🕸️ Finding ${escHtml(genre)} picks...</div>`;
               getMovieMapNeighbors(movieMapCurrentCenter).then(list => {
                 if (list && list.length) renderMovieMap(list[0], false);
                 else renderMovieMap(movieMapCurrentCenter, false);
@@ -46280,10 +46460,51 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         document.getElementById(selId)?.addEventListener('change', (e) => {
           if (selId === 'movieMapCountrySelect') window.__movieMapCountryFilter = e.target.value || 'all';
           if (selId === 'movieMapTypeSelect') window.__movieMapTypeFilter = e.target.value || 'all';
+          window.__movieMapRefreshSeed = 0;
+          if (window.__movieMapSeenTitles) window.__movieMapSeenTitles.clear();
           if (typeof movieMapCurrentCenter !== 'undefined' && movieMapCurrentCenter) {
-            renderMovieMap(movieMapCurrentCenter, false);
+            const c = movieMapCurrentCenter;
+            const cFilter = window.__movieMapCountryFilter || 'all';
+            const tFilter = window.__movieMapTypeFilter || 'all';
+            const ol = String(c.original_language || '').toLowerCase();
+            const meta = [ol, c.language || '', c.industry || '', c.region || '', c.country || ''].join(' ').toLowerCase();
+            const cOk = cFilter === 'all'
+              || (cFilter === 'IN' && ['hi','te','ta','kn','ml','mr','pa','bn','gu'].includes(ol))
+              || (cFilter === 'south' && ['te','ta','kn','ml'].includes(ol))
+              || (cFilter === 'GB' && /(uk|british|gb|england)/.test(meta))
+              || (cFilter !== 'IN' && cFilter !== 'south' && cFilter !== 'GB' && ol === cFilter.toLowerCase());
+            const tp = String(c.type || 'movie').toLowerCase();
+            const tOk = tFilter === 'all'
+              || (tFilter === 'movie' && tp === 'movie')
+              || (tFilter === 'tv' && (tp === 'series' || tp === 'tv'))
+              || (tFilter === 'anime' && tp === 'anime');
+            if (!cOk || !tOk) {
+              const mapCanvas = document.getElementById('movieMapCanvas');
+              if (mapCanvas) mapCanvas.innerHTML = `<div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-cinema-gold animate-pulse">🕸️ Switching to matching title...</div>`;
+              getMovieMapNeighbors(c).then(list => {
+                if (list && list.length) renderMovieMap(list[0], false);
+                else renderMovieMap(c, false);
+              });
+              return;
+            }
+            renderMovieMap(c, false);
           }
         });
+      });
+      // v301: Refresh button for Movie Map AI
+      window.__movieMapRefreshSeed = window.__movieMapRefreshSeed || 0;
+      window.__movieMapSeenTitles = window.__movieMapSeenTitles || new Set();
+      document.getElementById('movieMapRefreshBtn')?.addEventListener('click', () => {
+        if (window._movieMapNodes && window._movieMapNodes.length > 1) {
+          for (const n of window._movieMapNodes.slice(1)) {
+            if (n && n.title) window.__movieMapSeenTitles.add(String(n.title).toLowerCase());
+          }
+          if (window.__movieMapSeenTitles.size > 48) window.__movieMapSeenTitles.clear();
+        }
+        window.__movieMapRefreshSeed = (window.__movieMapRefreshSeed || 0) + 1;
+        if (typeof movieMapCurrentCenter !== 'undefined' && movieMapCurrentCenter) {
+          renderMovieMap(movieMapCurrentCenter, false);
+        }
       });
 
       // === 🔀 2-MOVIE BLEND ===
@@ -46785,19 +47006,25 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         if (fb) {
           galaxyActiveFilter = fb.getAttribute('data-galaxy-filter') || 'all';
           renderGalaxyView();
-          fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry);
+          fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry, galaxyActiveGenre);
           return;
         }
         if (e.target.closest('#galaxyShuffleBtn')) {
           galaxyDeckSeed += 1;
           renderGalaxyView();
-          fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry);
+          fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry, galaxyActiveGenre);
         }
       });
       document.getElementById('galaxyIndustrySelect')?.addEventListener('change', e => {
         galaxyActiveIndustry = e.target.value || 'all';
         renderGalaxyView();
-        fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry);
+        fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry, galaxyActiveGenre);
+      });
+      document.getElementById('galaxyGenreSelect')?.addEventListener('change', e => {
+        galaxyActiveGenre = e.target.value || 'all';
+        galaxyDeckSeed = 0;
+        renderGalaxyView();
+        fetchGalaxyInfiniteBoost(galaxyActiveFilter, galaxyActiveIndustry, galaxyActiveGenre);
       });
 
       document.getElementById('galaxyStage')?.addEventListener('click', e => {
@@ -54257,7 +54484,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       <div class="v258-suite-brand" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:18px;">⚡</span>
         <div>
-          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v299</div>
+          <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#fbbf24;font-weight:900;">Absolute Cinema • v303</div>
           <div class="font-cinema" style="font-size:24px;line-height:1;color:#fff;">Studio Suite</div>
         </div>
       </div>
@@ -55036,8 +55263,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
           qp.push('with_genres=16');
           qp.push('with_original_language=ja');
         } else if (g === 'sports') {
-          // Verified TMDB keywords for sports/athletes/cricket/boxing/football/racing
-          qp.push('with_keywords=6075|180547|2708|1565|10224|1491|1965|1848|1849|207142|163053');
+          // Dynamically resolve verified TMDB sports keywords
+          var sKw = (typeof window.resolveTmdbKeywordsV300 === 'function') ? await window.resolveTmdbKeywordsV300('Sports', key) : '';
+          qp.push('with_keywords=' + encodeURIComponent(sKw || '6075'));
         } else if (g === 'superhero') {
           qp.push('with_keywords=9715');
         } else if (g !== 'all') {
