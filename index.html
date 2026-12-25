@@ -924,7 +924,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v308</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v310</div>
         </div>
       </button>
 
@@ -973,6 +973,7 @@
             <button type="button" data-nav-view="actors" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🎭 Actors</button>
             <button type="button" data-nav-view="decoder" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">🧭 Lore Decoder</button>
             <button type="button" id="acDoomsdayCodexNavBtn" onclick="window.acOpenDoomsdayCodex && window.acOpenDoomsdayCodex()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition">📘 Doomsday Codex</button>
+            <button type="button" data-nav-view="variants" class="nav-tab-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition">⚡ Variants Codex</button>
           </div>
         </div>
 
@@ -1073,6 +1074,7 @@
           <button type="button" data-nav-view="actors" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">Actors</button>
           <button type="button" data-nav-view="decoder" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">🧭 Decoder</button>
           <button type="button" id="acDoomsdayCodexMobBtn" onclick="window.acOpenDoomsdayCodex && window.acOpenDoomsdayCodex()" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">📘 Codex</button>
+          <button type="button" data-nav-view="variants" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">⚡ Variants</button>
         </div>
         <div data-mob-panel="knowledge" class="hidden flex-wrap items-center justify-center gap-1.5">
           <button type="button" data-nav-view="wiki" class="nav-tab-btn px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition">📚 Encyclopedia</button>
@@ -3307,6 +3309,266 @@
           </div>
         </section>
       </main>
+    </div>
+
+
+    <!-- MULTIVERSE VARIANTS CODEX (Native Feature View v310) -->
+    <div id="view-variants" class="app-view hidden overflow-visible">
+      <style id="ac-v310-variants-css">
+#view-variants {
+    --bg: #060608;
+    --panel: #101015;
+    --panel-2: #17171f;
+    --panel-3: #1e1e28;
+    --gold: #f5c518;
+    --gold-dim: rgba(245,197,24,0.14);
+    --gold-border: rgba(245,197,24,0.34);
+    --red: #e53935;
+    --green: #10b981;
+    --blue: #38bdf8;
+    --purple: #a855f7;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: rgba(255,255,255,0.1);
+    --radius: 14px;
+  }
+#view-variants * { box-sizing: border-box; margin: 0; padding: 0; }
+#view-variants .font-display { font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; letter-spacing: 0.04em; }
+#view-variants /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(6,6,8,0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+#view-variants .topbar-inner {
+    max-width: 1280px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+#view-variants .brand { display: flex; align-items: center; gap: 10px; }
+#view-variants .brand-mark {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--red));
+    display: grid; place-items: center; font-size: 18px; color: #09090b; font-weight: 800;
+  }
+#view-variants .brand-title { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 25px; color: var(--gold); line-height: 1; letter-spacing: 0.06em; }
+#view-variants .brand-sub { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.09em; }
+#view-variants .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+#view-variants .btn:hover { border-color: var(--gold-border); background: var(--panel-3); }
+#view-variants .btn.active, #view-variants .btn-gold { background: var(--gold); color: #09090b; border-color: var(--gold); }
+#view-variants .btn-gold:hover { background: #ffd43b; }
+#view-variants .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+#view-variants /* Hero */
+  .hero { margin-bottom: 20px; }
+#view-variants .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--gold); background: var(--gold-dim); border: 1px solid var(--gold-border);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+#view-variants .hero h1 { font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(38px, 6vw, 60px); line-height: 0.95; color: var(--gold); }
+#view-variants .hero p { color: var(--muted); font-size: 14px; max-width: 720px; margin-top: 6px; }
+#view-variants /* Controls */
+  .controls {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+#view-variants .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+#view-variants .chip {
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.15s;
+  }
+#view-variants .chip:hover { color: var(--text); border-color: var(--gold-border); }
+#view-variants .chip.active { background: var(--gold); color: #09090b; border-color: var(--gold); }
+#view-variants .input, #view-variants .select {
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 8px 12px; font-size: 13px; outline: none;
+  }
+#view-variants .input { min-width: 220px; }
+#view-variants .input:focus, #view-variants .select:focus { border-color: var(--gold-border); }
+#view-variants /* Character Grid */
+  .char-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;
+  }
+#view-variants .char-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; cursor: pointer; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.16s, transform 0.14s;
+  }
+#view-variants .char-card:hover { border-color: var(--gold-border); transform: translateY(-3px); }
+#view-variants .char-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent, var(--gold));
+  }
+#view-variants .char-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+#view-variants .char-icon { font-size: 32px; line-height: 1; }
+#view-variants .char-name { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; line-height: 1; color: var(--text); }
+#view-variants .char-tag { font-size: 12px; color: var(--muted); }
+#view-variants .role-badge {
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 3px 8px; border-radius: 999px;
+  }
+#view-variants .role-badge.Hero { background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.32); }
+#view-variants .role-badge.Villain { background: rgba(229,57,53,0.14); color: #f87171; border: 1px solid rgba(229,57,53,0.32); }
+#view-variants .char-foot {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gold); font-weight: 600;
+  }
+#view-variants /* Character Detail / Story Reader */
+  .detail-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 16px;
+  }
+#view-variants .detail-hero {
+    background: var(--panel); border: 1px solid var(--gold-border); border-radius: 18px;
+    padding: 20px 22px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+#view-variants .detail-hero h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(34px, 5vw, 48px); line-height: 1; color: var(--gold); }
+#view-variants .variant-list { display: flex; flex-direction: column; gap: 16px; }
+#view-variants .v-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden;
+  }
+#view-variants .v-head {
+    background: var(--panel-2); border-bottom: 1px solid var(--border);
+    padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px;
+  }
+#view-variants .v-title { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; line-height: 1.05; color: var(--gold); }
+#view-variants .v-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+#view-variants .v-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#view-variants .badge {
+    font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+#view-variants .b-tier { background: rgba(245,197,24,0.14); color: var(--gold); border: 1px solid rgba(245,197,24,0.34); }
+#view-variants .b-src { background: rgba(56,189,248,0.14); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
+#view-variants .b-earth { background: rgba(255,255,255,0.06); color: #d4d4d8; border: 1px solid rgba(255,255,255,0.14); }
+#view-variants .v-#view-variants { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+#view-variants .story-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px;
+  }
+#view-variants .story-box {
+    background: var(--panel-2); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 14px 16px;
+  }
+#view-variants .story-box.full { grid-column: 1 / -1; background: rgba(245,197,24,0.04); border-color: rgba(245,197,24,0.2); }
+#view-variants .story-box h4 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--gold); margin-bottom: 7px; font-weight: 700;
+  }
+#view-variants .story-box p { font-size: 13.8px; color: #e4e4e7; line-height: 1.65; }
+#view-variants .v-meta-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.07); padding-top: 12px;
+  }
+#view-variants .m-item .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+#view-variants .m-item .val { font-size: 13px; color: var(--text); margin-top: 2px; font-weight: 500; }
+#view-variants /* Power Meter */
+  .power-bar { height: 7px; background: rgba(255,255,255,0.09); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+#view-variants .power-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--red)); border-radius: 999px; }
+#view-variants /* Compare Mode */
+  .cmp-controls {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px;
+  }
+#view-variants .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 780px) {
+#view-variants .cmp-controls, #view-variants .cmp-grid { grid-template-columns: 1fr; }
+
+  
+}
+#view-variants .empty { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 30px; text-align: center; color: var(--muted); }
+
+
+#view-variants { min-height: 80vh; padding-bottom: 48px; }
+#view-variants .topbar { position: static; background: rgba(14,14,19,.88); border-radius: 20px; border: 1px solid var(--border); margin: 20px auto 0; max-width: 1180px; backdrop-filter: blur(12px); }
+#view-variants .topbar-inner { padding: 14px 18px; }
+#view-variants .container { padding-top: 18px; }
+
+      </style>
+      <div class="px-4 sm:px-6 lg:px-8 pt-2">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">⚡</div>
+        <div>
+          <div class="brand-title">MULTIVERSE VARIANTS CODEX</div>
+          <div class="brand-sub">Absolute Cinema • Full Origin &amp; Story Archive</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn active" id="vc_navRosterBtn" type="button">📖 Characters</button>
+        <button class="btn" id="vc_navCompareBtn" type="button">⚔️ Compare 2 Variants</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ROSTER VIEW -->
+    <section id="vc_rosterView">
+      <div class="hero">
+        <div class="hero-tag" id="vc_countTag">12 Icons • Full Lore Stories</div>
+        <h1>How They Got It. Why They Got It. The Whole Story.</h1>
+        <p>Every major MCU hero and villain — with complete origin stories, motivations, comic &amp; What If...? arcs, artifacts, power tiers, and outcomes across the Multiverse.</p>
+      </div>
+
+      <div class="controls">
+        <div class="chips" id="vc_roleFilters">
+          <button class="chip active" data-role="All" type="button">All</button>
+          <button class="chip" data-role="Hero" type="button">Heroes</button>
+          <button class="chip" data-role="Villain" type="button">Villains</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input class="input" id="vc_searchInput" type="search" placeholder="Search character, form, story, or weapon..." />
+          <select class="select" id="vc_srcFilter" aria-label="Filter by source">
+            <option value="All">All Sources</option>
+            <option value="Comics">Comics</option>
+            <option value="MCU">MCU</option>
+            <option value="What If...?">What If...?</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="char-grid" id="vc_charGrid"></div>
+    </section>
+
+    <!-- CHARACTER DETAIL VIEW -->
+    <section id="vc_detailView" style="display:none;">
+      <div class="detail-bar">
+        <button class="btn" id="vc_backRosterBtn" type="button">← All Characters</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="vc_prevCharBtn" type="button">← Prev</button>
+          <button class="btn" id="vc_nextCharBtn" type="button">Next →</button>
+        </div>
+      </div>
+      <div id="vc_detailMount"></div>
+    </section>
+
+    <!-- COMPARE VIEW -->
+    <section id="vc_compareView" style="display:none;">
+      <div class="hero">
+        <div class="hero-tag">Head-to-Head Multiverse Matchup</div>
+        <h1>Compare Any Two Variants</h1>
+        <p>Pit Rune King Thor against God Emperor Doom, Strange Supreme against Infinity Ultron — compare power ratings, origins, motivations, and stories side by side.</p>
+      </div>
+      <div class="cmp-controls">
+        <select class="select" id="vc_cmpA" style="width:100%;padding:11px 14px;"></select>
+        <select class="select" id="vc_cmpB" style="width:100%;padding:11px 14px;"></select>
+      </div>
+      <div class="cmp-grid" id="vc_cmpMount"></div>
+    </section>
+  </main>
+
+
+      </div>
     </div>
 
 <!-- APPLE TV+ STYLE FULL DETAIL MODAL -->
@@ -40801,6 +41063,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         else if (state.activeView === 'arena') { renderArenaView(); renderArcadeStage(); }
         else if (state.activeView === 'universes') renderUniversesView();
         else if (state.activeView === 'characters') renderCharactersView();
+        else if (state.activeView === 'variants' && typeof window.renderVariantsCodexView === 'function') window.renderVariantsCodexView();
         else if (state.activeView === 'music') renderMusicView();
         else if (state.activeView === 'galaxy') { renderGalaxyView(); if (window.__refreshMultiverseV152) window.__refreshMultiverseV152(); }
         else if (state.activeView === 'quotes') renderQuotesPage();
@@ -46479,6 +46742,21 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
 
       // v294: Genre Filter click handler for Movie Map AI
       window.__movieMapGenreFilter = window.__movieMapGenreFilter || 'all';
+      window.__resetMovieMapGenreFilter = function () {
+        window.__movieMapGenreFilter = 'all';
+        window.__movieMapRefreshSeed = 0;
+        if (window.__movieMapSeenTitles) window.__movieMapSeenTitles.clear();
+        document.querySelectorAll('.map-genre-chip').forEach(b => {
+          const isAll = (b.getAttribute('data-map-genre') || 'all') === 'all';
+          if (isAll) {
+            b.classList.add('bg-cinema-gold', 'text-black', 'border-cinema-gold');
+            b.classList.remove('bg-white/5', 'text-zinc-300', 'border-white/15');
+          } else {
+            b.classList.remove('bg-cinema-gold', 'text-black', 'border-cinema-gold');
+            b.classList.add('bg-white/5', 'text-zinc-300', 'border-white/15');
+          }
+        });
+      };
       document.addEventListener('click', (e) => {
         const gBtn = e.target && e.target.closest && e.target.closest('[data-map-genre]');
         if (!gBtn) return;
@@ -47054,7 +47332,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         phase1ArenaInited = true;
         const pool = getUnifiedDiscoveryPool();
         const defaultSeed = pool.find(x => x.title === 'Interstellar') || pool[0];
-        if (defaultSeed) renderMovieMap(defaultSeed, false);
+        if (defaultSeed) { if (window.__resetMovieMapGenreFilter) window.__resetMovieMapGenreFilter(); renderMovieMap(defaultSeed, false); }
         blendSlotA = pool.find(x => x.title === 'Interstellar') || pool[0];
         blendSlotB = pool.find(x => x.title === 'The Dark Knight') || pool[1];
         if (blendSlotA && blendSlotB) {
@@ -47107,6 +47385,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         if (chip) {
           const t = chip.getAttribute('data-map-seed');
           const found = getUnifiedDiscoveryPool().find(x => x.title.toLowerCase() === t.toLowerCase()) || { title: t, type: 'movie', genres: ['Cinema'] };
+          if (window.__resetMovieMapGenreFilter) window.__resetMovieMapGenreFilter();
           renderMovieMap(found, true);
           return;
         }
@@ -47117,7 +47396,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         }
         if (e.target.closest('#movieMapRandomBtn')) {
           const pool = getUnifiedDiscoveryPool();
-          renderMovieMap(pool[Math.floor(Math.random() * pool.length)], true);
+          if (window.__resetMovieMapGenreFilter) window.__resetMovieMapGenreFilter(); renderMovieMap(pool[Math.floor(Math.random() * pool.length)], true);
           return;
         }
         const insp = e.target.closest('[data-map-inspect]');
@@ -47203,7 +47482,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         });
       }
 
-      bindLiveMiniSearch('movieMapSearchInput', 'movieMapDropdown', hit => renderMovieMap(hit, true));
+      bindLiveMiniSearch('movieMapSearchInput', 'movieMapDropdown', hit => { if (window.__resetMovieMapGenreFilter) window.__resetMovieMapGenreFilter(); renderMovieMap(hit, true); });
       bindLiveMiniSearch('blendInputA', 'blendDropdownA', hit => { blendSlotA = hit; updateBlendBadges(); });
       bindLiveMiniSearch('blendInputB', 'blendDropdownB', hit => { blendSlotB = hit; updateBlendBadges(); });
 
@@ -48740,7 +49019,7 @@ JSON SCHEMA:
       const VIEW_TO_NAV_GROUP = {
         search: 'discover', 'ai-discover': 'discover', galaxy: 'discover', passport: 'discover', 'top-genres': 'discover',
         vault: 'entertainment', dna: 'entertainment', wrapped: 'entertainment', arena: 'entertainment',
-        universes: 'worlds', timelines: 'worlds', characters: 'worlds', relations: 'worlds', actors: 'worlds', decoder: 'worlds',
+        universes: 'worlds', timelines: 'worlds', characters: 'worlds', relations: 'worlds', actors: 'worlds', decoder: 'worlds', variants: 'worlds',
         wiki: 'knowledge',
         music: 'experience', quotes: 'experience'
       };
@@ -52839,39 +53118,45 @@ Return ONLY valid JSON with these exact keys (no markdown fences, no commentary)
         async function callDecoderGemini(promptText, expectJson) {
           const key = (state.geminiApiKey || '').trim();
           if (!key) throw new Error('Connect your free Gemini API key in Settings (🔑) to run the Lore Decoder.');
-          const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
-          const sleep = ms => new Promise(r => setTimeout(r, ms));
-          let lastErr = 'Gemini could not respond right now.';
+          const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+          let lastErr = 'Gemini could not respond right now. Check your API key or try again.';
 
           for (const mdl of models) {
-            for (let attempt = 0; attempt < 2; attempt++) {
-              try {
-                const cfg = { temperature: 0.35, maxOutputTokens: 8192 };
-                if (expectJson) cfg.responseMimeType = 'application/json';
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-                  body: JSON.stringify({
-                    contents: [{ role: 'user', parts: [{ text: promptText }] }],
-                    generationConfig: cfg
-                  })
-                });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok) {
-                  lastErr = data?.error?.message || `HTTP ${res.status}`;
-                  const busy = res.status === 503 || res.status === 429 || /high demand|overloaded/i.test(lastErr);
-                  if (busy && attempt === 0) { await sleep(1000); continue; }
-                  break;
-                }
-                const raw = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-                if (!raw) break;
-                if (!expectJson) return raw;
-                const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/,'').trim();
-                return JSON.parse(cleaned);
-              } catch (e) {
-                lastErr = e?.message || 'Parse error';
-                if (attempt === 0) { await sleep(600); continue; }
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 12000);
+            try {
+              const cfg = { temperature: 0.35, maxOutputTokens: 4096 };
+              if (expectJson) cfg.responseMimeType = 'application/json';
+              const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+                signal: ctrl.signal,
+                body: JSON.stringify({
+                  contents: [{ role: 'user', parts: [{ text: promptText }] }],
+                  generationConfig: cfg
+                })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) {
+                lastErr = data?.error?.message || `HTTP ${res.status}`;
+                if (res.status === 400 || res.status === 401 || res.status === 403) break;
+                continue;
               }
+              const raw = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+              if (!raw) continue;
+              if (!expectJson) return raw;
+              const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/```$/,'').trim();
+              try {
+                return JSON.parse(cleaned);
+              } catch (_) {
+                const match = cleaned.match(/\{[\s\S]*\}/);
+                if (match) return JSON.parse(match[0]);
+                throw new Error('Could not parse JSON response.');
+              }
+            } catch (e) {
+              lastErr = (e && e.name === 'AbortError') ? 'Request timed out (12s) — trying backup model.' : (e?.message || 'Network error');
+            } finally {
+              clearTimeout(timer);
             }
           }
           throw new Error(lastErr);
@@ -59589,6 +59874,199 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   } else {
     bindCodexControls();
   }
+})();
+</script>
+
+<script id="ac-v310-variants-js">
+(function() {
+  let _vcInitialized = false;
+  window.renderVariantsCodexView = function() {
+    if (_vcInitialized) return;
+    _vcInitialized = true;
+    
+const CHARACTERS = [{"id": "thor", "name": "Thor Odinson", "role": "Hero", "icon": "⚡", "accent": "#38bdf8", "tagline": "God of Thunder • King of Asgard • Breaker of Cycles", "variants": [{"name": "Rune King Thor", "source": "Comics", "earth": "Earth-616", "tier": "Outerversal", "tierScore": 98, "debut": "Thor (Vol. 2) #80–85 (2004)", "artifacts": "Odinforce + Elder Runes", "how": "When Loki triggered Ragnarok using forged Uru hammers, Asgard began falling apart in an endless cycle of death and rebirth. Thor realized that brute strength and even the Odinforce alone could not break the cycle. To gain the forbidden knowledge of the Elder Runes, he went further than Odin himself ever had: Odin had sacrificed one eye to Mimir's Well; Thor plucked out both of his eyes and offered them to the well, then hung himself from the World Tree Yggdrasil and willingly died. By choosing both blindness and death, he unlocked the full omniscience of the Runes and returned fused with both Rune Magic and the fully matured Odinforce.", "why": "Thor discovered the horrific truth behind Ragnarok: Asgardian gods were being farmed like livestock by god-like parasites called Those Who Sit Above in Shadow, who fed on the cycle of Asgard's repeated deaths and resurrections. To truly save his people instead of letting them die forever on loop, Thor needed to become powerful and wise enough to step completely outside fate and sever the Loom of the Fates.", "story": "Reborn with cosmic sight beyond physical eyes, Rune King Thor dismantled Mangog with a single thought — erasing the beast from existence rather than fighting it. He tore off Loki's head to keep him alive only as a witness, shattered the Loom of the Fates that bound Asgardian destiny, and confronted Those Who Sit Above in Shadow directly. By breaking the Loom, he starved and defeated the shadowy gods who had ruled Asgard's cycle for millennia. Afterward, Thor destroyed Asgard itself to grant his people true rest and entered the cosmic sleep of the gods, knowing he had finally freed them from eternal manipulation.", "powers": "Omniscient rune magic, reality erasure, full Odinforce mastery, immunity to fate manipulation, soul destruction, and effortless defeat of skyfather-plus threats like Mangog.", "outcome": "Voluntarily ended his own cycle by entering the Odinsleep in the void of space after freeing Asgard, later reborn when the Asgardians returned to Earth in Oklahoma."}, {"name": "All-Father / Odinforce Thor", "source": "Comics", "earth": "Earth-616", "tier": "Cosmic", "tierScore": 86, "debut": "Thor (Vol. 2) #40 & Thor (Vol. 6) #1", "artifacts": "Mjolnir, Odinforce / Thorforce", "how": "Upon Odin's death in battle (first against Surtur in Vol. 2, and permanently later in Donny Cates's 2020 run), the combined divine life-force of Odin and his brothers Vili and Ve — the Odinforce — passed directly into Thor as the rightful heir to the throne of Asgard. Because it now resided within Thor, it grew stronger alongside him and became known as the Thorforce.", "why": "With Asgard under constant existential threats — from Surtur and Desak to the Black Winter and Knull — Thor could no longer fight as just a prince or an Avenger. He needed the full authority and cosmic reservoir of a King to protect all Ten Realms.", "story": "During his first reign, Thor grew more stern and willing to rule Earth directly to stop human wars, leading to a dark timeline where he conquered Midgard before traveling back to undo his own tyranny. In his later modern reign, Thor struggled with the heavy burden of kingship: Mjolnir itself began growing heavier as the weight of rule tested his worthiness. Despite losing his father, fighting Donald Blake, and surviving Knull's invasion, Thor mastered the Thorforce to surpass Odin's own legendary limits.", "powers": "Galaxy-level energy projection, matter manipulation, dimensional travel, necromancy, time manipulation, and cosmic storms capable of shattering moons.", "outcome": "Became Thor's primary status quo as King of Asgard, evolving into Cosmic King Thor and eventually leading toward Old King Thor."}, {"name": "Cosmic King Thor", "source": "Comics", "earth": "Earth-616", "tier": "Multiversal", "tierScore": 93, "debut": "Thor (Vol. 6) #1–6 (2020)", "artifacts": "Power Cosmic + Thorforce + Mjolnir", "how": "A wounded and desperate Galactus crashed into Asgard seeking help against an omniversal destroyer called the Black Winter. Realizing the Black Winter would wipe out the entire Sixth/Seventh Cosmos, Galactus forcefully imbued All-Father Thor with the full Power Cosmic — transforming him into the Herald of Thunder — before Thor later drained Galactus's own reserves to finish the fight.", "why": "The Black Winter had already devoured Galactus's original universe and was coming for Marvel's main reality. Thor accepted the humiliating title of Galactus's herald only because he needed a weapon strong enough to end the Black Winter without sacrificing innocent worlds.", "story": "Thor reluctantly led Galactus to five specially chosen planets — worlds already doomed or evacuated — to feed the Devourer so he could grow strong enough to stop the Black Winter. When Beta Ray Bill confronted him over serving Galactus, Thor shattered Stormbreaker to keep Bill safe. During the final battle, Galactus revealed Thor was merely a tool. In response, Thor unleashed the full combined Power Cosmic and Thorforce, turning Galactus himself into a living bomb and detonating him directly inside the Black Winter, wiping out the cosmic plague.", "powers": "Combined Power Cosmic and Thorforce, planet-shattering cosmic lightning, energy absorption, universal-scale awareness, and the ability to kill Galactus outright.", "outcome": "Destroyed the Black Winter (which first showed Thor a dark vision of his own future death), and later gave up the Power Cosmic when the crisis ended."}, {"name": "Old King Thor", "source": "Comics", "earth": "Earth-14412", "tier": "Cosmic", "tierScore": 90, "debut": "Thor: God of Thunder #1 (2012)", "artifacts": "Destroyer Arm, Odinforce, Mjolnir", "how": "Thousands of years in the future, Earth died, humanity vanished, and Asgard stood empty. Having survived eons past the death of his allies, Thor matured into a scarred, one-eyed All-Father with an arm replaced by the Uru-forged Destroyer prosthetic. Over millennia, his Odinforce deepened far beyond Odin's prime.", "why": "Without fellow Avengers or Asgardian armies left, Old King Thor had to stand as the lone guardian of a dying universe against monsters like Gorr the God Butcher, a corrupted Galactus, and eventually Doctor Doom.", "story": "Gorr tortured Old King Thor for nine hundred years before Thor's younger selves (Young Thor and Avenger Thor) were pulled through time to join him in a three-Thor battle against the God Butcher. Later, Old King Thor reignited dead Earth using a spark of creation, raised his three granddaughters (Frigg, Atli, and Ellisiv), and fought both Galactus and an insanely powered Doom wearing the Iron Fist, Starbrand, Ghost Rider, and Sorcerer Supreme mantles at the end of time.", "powers": "Millennia-honed Odinforce, cosmic lightning strong enough to knock out Galactus, life-creation magic to revive dead worlds, and legendary durability.", "outcome": "Continued defending the end of the universe until his granddaughters helped him restore life, culminating in his battle wearing the Phoenix Force."}, {"name": "Phoenix Force King Thor", "source": "Comics", "earth": "Earth-14412", "tier": "Multiversal", "tierScore": 95, "debut": "Thor (Vol. 5) #5–6 (2018) / King Thor", "artifacts": "Phoenix Force + Odinforce + Necrosword", "how": "At the literal end of time, an aging Old King Thor faced a god-like Doctor Doom who had combined the powers of the Sorcerer Supreme, Iron Fist, Starbrand, and Spirit of Vengeance. To survive, Thor called upon his ancient ally — the Phoenix Force (who had once been his lover/companion through Wolverine's host) — merging the cosmic fire of rebirth with his All-Father power.", "why": "The universe was collapsing around him and even his peak Odinforce was not enough to defeat Doom at the End of Time. Thor needed the raw engine of creation itself to keep the cosmos alive long enough to win.", "story": "Wielding fiery wings of creation alongside golden lightning, Phoenix King Thor clashed with Doom for ninety-nine years straight across ruined galaxies, smashing stars together until Doom was finally broken. Shortly afterward, Loki returned wearing All-Black the Necrosword to kill his brother once and for all, leading to a final, cosmic reckoning between Thor, Loki, and a resurrected Gorr who merged with the very fabric of the universe.", "powers": "Full Odinforce amplified by the Phoenix Force — universal rebirth, cosmic fire capable of overpowering multiple cosmic mantles at once, and near-immortality.", "outcome": "Helped reignite creation at the end of time before passing into legend alongside his granddaughters."}, {"name": "Unworthy Thor", "source": "Comics", "earth": "Earth-616", "tier": "Planetary", "tierScore": 74, "debut": "Original Sin #7 (2014)", "artifacts": "Jarnbjorn (battle axe), Uru arm", "how": "During the Original Sin event, Nick Fury whispered three words into Thor's ear: 'Gorr was right.' The realization that gods might truly be selfish beings unworthy of mortal worship shattered Thor's own belief in himself. Immediately, Mjolnir fell from his hand onto the Moon — and even he could no longer lift it.", "why": "Because Mjolnir's enchantment responds to Thor's deepest self-worth, doubt stripped him of the hammer. Refusing to stop protecting the realms, Thor took up Jarnbjorn — the enchanted battle axe he wielded centuries earlier before Mjolnir existed.", "story": "Stripped of his name (he told others to call him 'Odinson' and passed the mantle of Thor to Jane Foster), he lost his left arm in battle against Malekith and replaced it with a black Uru prosthetic. He fought the Collector to reclaim the Ultimate Mjolnir from the destroyed Ultimate Universe — only to refuse it at the last second, choosing to remain who he was rather than steal another Thor's legacy. This humility finally began healing his worthiness.", "powers": "Raw Asgardian god strength, combat mastery, Jarnbjorn's armor-piercing enchantment (able to cut Celestial armor), and unstoppable resilience.", "outcome": "Eventually regained Mjolnir and his title during War of the Realms after learning that worthiness comes from never stopping the fight for others."}]}, {"id": "strange", "name": "Doctor Strange", "role": "Hero", "icon": "🔮", "accent": "#a855f7", "tagline": "Sorcerer Supreme • Master of the Mystic Arts • Keeper of the Sanctum", "variants": [{"name": "Strange Supreme", "source": "What If...?", "earth": "TRN-890", "tier": "Multiversal", "tierScore": 96, "debut": "What If...? S1E4 (2021)", "artifacts": "Time Stone + Absorbed Mystic Entities", "how": "In this timeline, Stephen Strange lost Christine Palmer instead of his hands in the car crash. Consumed by grief, he became Sorcerer Supreme and spent centuries looping back in time with the Time Stone to save her — only for her to die every single time because her death was an Absolute Point in time. After splitting into two halves (one good, one obsessed), the dark Strange spent hundreds of years inside the Library of Cagliostro summoning and literally absorbing thousands of mystical creatures, demons, and cosmic beings into his body.", "why": "Every law of magic told him an Absolute Point could not be undone. Driven mad by love and guilt, he convinced himself he only lacked *enough* power to overpower the rules of the universe itself.", "story": "He absorbed his own good counterpart and finally broke the Absolute Point — resurrecting Christine for a single heartbreaking moment before the paradox collapsed his entire universe into a tiny shrinking crystal sphere. Left completely alone as the sole survivor of his reality, he was later recruited by the Watcher to fight Infinity Ultron, where he single-handedly tanked a galaxy-destroying blast and sealed Ultron in a pocket dimension. In Season 2, his grief returned and he began capturing multiverse variants to rebuild his dead universe inside the Sanctum Infinitum until Captain Carter stopped him.", "powers": "Power of thousands of mystical/cosmic entities combined, Time Stone manipulation, eating galaxy-level explosions, sealing Infinity Ultron, and holding back an entire universe's collapse.", "outcome": "Ultimately sacrificed his physical existence in What If...? S2E9 to rebuild a living universe for Christine — one without himself in it."}, {"name": "Black Priest Strange", "source": "Comics", "earth": "Earth-616", "tier": "Multiversal", "tierScore": 92, "debut": "New Avengers (Vol. 3) #24–27 (2014)", "artifacts": "Black Priest Mask & Words of Power", "how": "During Jonathan Hickman's Incursion crisis, universes were colliding and destroying each other. Desperate after failing to stop them cleanly through the Illuminati, Strange sold his soul at a blood altar to summon forbidden power and later crossed into the dead space between universes, where he was accepted and rebuilt as the leader of the Black Priests — reality-warping assassins dedicated to preserving the Multiverse.", "why": "The Illuminati had hesitated to destroy alternate Earths, while the Black Priests were the universe's brutal immune system: destroy one Earth cleanly so both entire universes wouldn't die. Strange believed someone with mercy had to lead the Priests from within.", "story": "Masked behind a glowing single eye, Black Priest Strange spoke forbidden Words of Power that rewrote reality on contact — speaking 'STOP' froze enemies, speaking 'BURN' erased armies. He discovered the secret behind the Incursions (Rabum Alal, who turned out to be Doctor Doom) and led the Priests alongside Doom and Molecule Man into the final confrontation against the Beyonders before Secret Wars (2015).", "powers": "Reality-rewriting Words of Power, hive-mind synchronization with other Priests, dimension hopping between dying universes, and deep dark-magic mastery.", "outcome": "Transitioned directly into Sheriff Strange when Doctor Doom used the stolen Beyonder power to construct Battleworld."}, {"name": "Sheriff Strange", "source": "Comics", "earth": "Battleworld (Earth-15513)", "tier": "Multiversal", "tierScore": 87, "debut": "Secret Wars #1–4 (2015)", "artifacts": "Eye of Agamotto + Shield of Battleworld", "how": "When Doctor Doom saved fragments of the dying Multiverse and forged Battleworld as God Emperor Doom, Strange refused to take the throne himself because he feared he wasn't strong enough to hold reality together. Instead, Doom appointed Strange as his Sheriff — his chief lawman, right-hand advisor, and magical enforcer.", "why": "Strange accepted the role out of guilt and pragmatism: Doom had saved what little remained of existence, and someone had to temper Doom's absolute rule and secretly keep watch for a better way.", "story": "For eight years, Sheriff Strange kept the peace across dozens of warring domains on Battleworld. Behind the scenes, however, he secretly preserved a hidden life raft of 616 heroes (including Reed Richards, Black Panther, and Captain Marvel) from the old universe. When the raft finally opened and Doom arrived in a fury, Strange used his final spell to scatter the heroes safely across Battleworld so Doom couldn't kill them all at once.", "powers": "Command over Battleworld's mystical laws, teleportation across domains, powerful shielding, and deep insight into Doom's fragile mental state.", "outcome": "Executed on the spot by God Emperor Doom for betraying him and scattering the 616 survivors — a sacrifice that ultimately doomed Doom's reign."}, {"name": "God of Magic Strange", "source": "Comics", "earth": "Earth-616", "tier": "Cosmic", "tierScore": 85, "debut": "Doctor Strange #381–385 (2017)", "artifacts": "Yggdrasil's Sap + Cloak + Eye", "how": "After Loki tricked Strange out of the title of Sorcerer Supreme, Strange traveled to Asgard and drank directly from the sacred waters of the World Tree Yggdrasil — absorbing its ancient cosmic magic to become the God of Magic.", "why": "Earth's magic had been nearly wiped out by the Empirikul, and Loki was dangerously close to seizing the Exile of Singhsoon — a spell holding all of Earth's magic inside one vault. Strange needed enough power to take the mantle back and prevent a magical apocalypse.", "story": "Briefly towering in power with golden glowing eyes, Strange overpowered Loki easily and beat down Sentry (who was possessed by the Void). However, wielding Yggdrasil's power came at a terrible cost: it amplified his arrogance and risked turning him into a cold cosmic deity rather than a healer. When Loki revealed the real trap, Strange worked to restore Earth's magic and willingly stepped back from godhood.", "powers": "Direct World Tree cosmic magic, effortless defeat of Void-Sentry, planetary spellcasting, and immunity to ordinary mystic dampening.", "outcome": "Relinquished the God of Magic power once Loki surrendered the Sorcerer Supreme title back to him."}, {"name": "Sinister Strange", "source": "MCU", "earth": "Earth-Unknown (Incursion)", "tier": "Cosmic", "tierScore": 82, "debut": "Doctor Strange in the Multiverse of Madness (2022)", "artifacts": "The Darkhold + Third Eye", "how": "When this Strange lost his Christine Palmer, he turned to the forbidden Darkhold and began dreamwalking into alternate universes to kill other versions of himself — searching for a reality where he could finally be happy with her.", "why": "Grief and loneliness consumed him after watching his own choices ruin his life. Like Strange Supreme, he used forbidden magic to cheat destiny.", "story": "His relentless dreamwalking triggered a catastrophic Incursion that unraveled his entire universe, leaving only a shattered version of New York floating in dead space. Sitting alone inside the crumbling Sanctum Sanctorum, he developed a corrupted Third Eye on his forehead. When Earth-616 Strange arrived, Sinister Strange challenged him to a magical battle fought with literal musical notes pulled from sheet music before being impaled on the Sanctum's iron fence.", "powers": "Darkhold mastery, dreamwalking across realities, corrupted dark blasts, reality-bending musical combat, and the Third Eye.", "outcome": "Killed by Earth-616 Strange, who then used Sinister Strange's Darkhold to dreamwalk into Defender Strange's corpse and stop Scarlet Witch."}, {"name": "Defender Strange", "source": "MCU", "earth": "Earth-617", "tier": "City", "tierScore": 70, "debut": "Doctor Strange in the Multiverse of Madness (2022)", "artifacts": "Mystic Arts + Sling Ring", "how": "Earth-617's Stephen Strange trained as a master of the mystic arts with a colder, more ruthless pragmatism — believing sacrifice of the one is always justified to save the many.", "why": "When Scarlet Witch's demons hunted America Chavez across the Multiverse for her universe-hopping power, Defender Strange fled with America into the Gap Junction to protect the Book of Vishanti.", "story": "After being cornered and critically wounded by a monstrous ribboned creature, Defender Strange made the brutal decision to absorb America's powers himself — even knowing it would kill her — rather than let the Scarlet Witch claim them. The monster killed him moments before he could finish. His corpse later crashed onto Earth-616's Sanctum rooftop, where Earth-616 Strange famously dreamwalked into it to fight Wanda as Zombie Strange.", "powers": "Master-level eldritch shields, dimensional rifts, portal combat, and tactical pragmatism.", "outcome": "Died protecting the Book of Vishanti; his reanimated corpse became the key weapon in stopping the Scarlet Witch."}]}, {"id": "ironman", "name": "Iron Man", "role": "Hero", "icon": "🤖", "accent": "#ef4444", "tagline": "Genius • Billionaire • Architect of the Armor", "variants": [{"name": "Superior Iron Man (Endo-Sym)", "source": "Comics", "earth": "Earth-616", "tier": "Planetary", "tierScore": 78, "debut": "Superior Iron Man #1 (2014)", "artifacts": "Model 50 Endo-Sym Armor + Extremis 3.0", "how": "During the AXIS event, a magical inversion spell flipped the moral alignments of heroes and villains. Tony Stark escaped having his inversion reversed, leaving him as a brilliantly ruthless, ego-driven version of himself without any conscience. He built the sleek white liquid-metal Model 50 Endo-Sym armor modeled directly on Symbiote biology.", "why": "Free of guilt, Tony moved to San Francisco to prove he was humanity's savior — and make billions doing it. He released the free Extremis 3.0 app that gave everyone perfect beauty and health, then began charging $99.99 *a day* once they were physically addicted.", "story": "Controlled psychically without wires, the liquid Endo-Sym armor could tank attacks from Daredevil and even Hulkbuster-class weapons. When Pepper Potts teamed up with an AI backup of Tony's old moral self to stop him, Superior Tony brutalized his former friends to protect his empire.", "powers": "Liquid-metal symbiote-inspired armor, shapeshifting blades and shields, psychic control, Extremis regeneration, and terrifying moral ruthlessness.", "outcome": "His storyline abruptly collided with the final Incursion during Secret Wars (2015), ending in a desperate last-stand fight against Captain America as Earth-616 died."}, {"name": "Godkiller Armor Mk II", "source": "Comics", "earth": "Earth-616", "tier": "Cosmic", "tierScore": 88, "debut": "Avengers (Vol. 8) #5 (2018)", "artifacts": "Celestial-Scale Armor + 8 Nuclear Reactors", "how": "After discovering an ancient five-mile-tall Celestial-killing mech in deep space, Tony Stark built his own towering armored version — powered by eight nuclear reactors — stored permanently in orbit around Mars.", "why": "The Dark Celestials invaded Earth and began systematically infecting and slaughtering the planet's population. Ordinary armors and even Hulk-busters stood zero chance against literal space gods.", "story": "Piloted by Tony alongside Ghost Rider (who fused Hellfire into the mech's frame), the Godkiller Mk II stood shoulder-to-shoulder with the Dark Celestials and traded blows that cracked the sky over the Arctic. Though the armor was ultimately destroyed in the battle, it bought the Avengers the critical time needed to form the Uni-Mind and defeat the Celestials.", "powers": "Celestial-tier physical strength, orbital thrusters, eight nuclear reactors, massive repulsor output, and Hellfire compatibility.", "outcome": "Destroyed during the battle against the Dark Celestials, proving humanity could engineer weapons capable of challenging cosmic gods."}, {"name": "Mysterium Armor (Mark 72)", "source": "Comics", "earth": "Earth-616", "tier": "Cosmic", "tierScore": 84, "debut": "Invincible Iron Man (2024)", "artifacts": "Mutant Metal Mysterium", "how": "When the anti-mutant organization Orchis stole Stark's company to build killer Sentinels, Tony married Emma Frost and gained access to Mysterium — an impossibly rare metal mined by mutants from the White Hot Room (the heart of the Phoenix Force itself).", "why": "Orchis's new Sentinels were built from Stark tech designed specifically to kill Iron Man and mutants alike. Tony needed an armor completely immune to magic, hacking, and conventional weapons.", "story": "Stronger than Adamantium, completely impervious to magic, invisible to Spider-Sense, and carrying zero electronic weak points, the sleek Model 72 Mysterium armor allowed Tony to dismantle Orchis's Sentinel forces and fight off threats like Feilong and his War Machine Sentinels single-handedly.", "powers": "Stronger than Adamantium durability, total magic immunity, undetectable by Spider-Sense, super-conductance, and anti-Sentinel firepower.", "outcome": "Became one of Tony Stark's most powerful standard suits ever engineered."}, {"name": "Mark 85 (Nanotech Final Suit)", "source": "MCU", "earth": "Earth-616 (MCU)", "tier": "Planetary", "tierScore": 76, "debut": "Avengers: Endgame (2019)", "artifacts": "Nano Gauntlet + Six Infinity Stones", "how": "During the five years after Thanos wiped out half the universe, Tony perfected his Bleeding Edge nanotechnology into its ultimate MCU form — the Mark 85 — incorporating classic gold-and-red armor plates, lightning-absorbing conduits, and compatibility with his custom Nano Gauntlet.", "why": "After solving time travel to bring everyone back, Tony knew Thanos would return with everything he had. The Mark 85 was built to survive a final war — and if necessary, hold the Infinity Stones themselves.", "story": "During the Battle of Earth, Tony absorbed Thor's lightning directly into a mega-blast, fought Thanos alongside Thor and Worthy Cap, and ultimately used his nanotech suit to secretly transfer all six Infinity Stones onto his own right hand. Speaking his final words — 'And I… am… Iron Man' — he snapped Thanos and his entire army out of existence.", "powers": "Shapeshifting nanotech weapons, energy siphon shields, lightning absorption, high-speed flight, and temporary channeling of all six Infinity Stones.", "outcome": "Cost Tony Stark his life, ending the Infinity Saga as Earth's greatest defender."}]}, {"id": "hulk", "name": "The Hulk", "role": "Hero", "icon": "💚", "accent": "#22c55e", "tagline": "Strongest There Is • Gamma Avatar • Rage Unbound", "variants": [{"name": "World Breaker Hulk", "source": "Comics", "earth": "Earth-616", "tier": "Planetary", "tierScore": 86, "debut": "World War Hulk #5 (2007)", "artifacts": "Pure Gamma Rage", "how": "After the Illuminati exiled Hulk to space, he crash-landed on Sakaar, freed the planet, became its beloved king, and married Caiera the Oldstrong. Then the ship the Illuminati sent him in exploded — killing millions and his pregnant wife. Filled with unimaginable grief, Hulk returned to Earth as the Green Scar, defeating Black Bolt, Iron Man, Doctor Strange, and the X-Men. When Miek later revealed that *his own* Warbound ally had caused the explosion just to keep Hulk angry, Hulk's rage reached its absolute limit.", "why": "He realized every ounce of pain on Sakaar and Earth was triggered not just by betrayal from his friends, but by betrayal from his own loyal soldier. The sheer agony pushed his gamma energy past every safety cap.", "story": "Glowing bright nuclear green, World Breaker Hulk cracked the entire Eastern Seaboard simply by taking a single angry step. He battled Sentry to a standstill before both collapsed in exhaustion. Later in the Dark Dimension, a single punch from World Breaker Hulk colliding with Red She-Hulk literally shattered an entire planet and wiped out surrounding moons.", "powers": "Passive gamma radiation that melts landscapes, footsteps that trigger earthquakes, strength scaling past Sentry and entire planets, and insane healing factor.", "outcome": "Surrendered voluntarily when he realized his own uncontrolled rage was about to destroy Earth."}, {"name": "Immortal Hulk (One Below All)", "source": "Comics", "earth": "Earth-616", "tier": "Multiversal", "tierScore": 91, "debut": "The Immortal Hulk #1 (2018)", "artifacts": "The Green Door", "how": "After Hawkeye killed Bruce Banner during Civil War II, Hulk refused to stay dead. Writer Al Ewing revealed the terrifying truth about gamma radiation: it is not just science, it is the supernatural power of the One Below All — the dark opposite of Marvel's supreme creator, the One Above All. Every time Banner died, a metaphysical portal called the Green Door swung open in the Below-Place and dragged him back to life at night.", "why": "The One Below All wanted to use Banner and Hulk as its destructive avatar to hollow out the entire Eighth Cosmos and become the Breaker of Worlds at the end of time.", "story": "Cold, intelligent, and horror-themed, the Devil Hulk hunted corporate monsters and corrupt generals while literally surviving dissection into jars. When the Leader hijacked the Green Door to trap Banner, Hulk descended into Hell itself — confronting the One Above All face-to-face to reclaim his soul and smash the cosmic trap.", "powers": "True functional immortality via the Green Door, rapid body-horror regeneration, gamma absorption, immunity to death, and a future timeline where he literally ate Galactus and Metatron to become the sole survivor of the Ninth Cosmos.", "outcome": "Permanently shattered the Leader's plot, reclaimed Bruce's humanity, and closed the Green Door behind them."}, {"name": "Maestro", "source": "Comics", "earth": "Earth-9200", "tier": "Planetary", "tierScore": 80, "debut": "Hulk: Future Imperfect #1 (1992)", "artifacts": "Trophy Room (Cap's Shield, Mjolnir, Surfer's Board)", "how": "In a nuclear-ravaged future Earth, nearly every superhero died in the apocalypse. Absorbing massive doses of ambient nuclear radiation over a century drove Bruce Banner's mind together with the Hulk's body — making him smarter, colder, and even stronger than classic Hulk.", "why": "Seeing humanity nearly wipe itself out convinced Maestro that humans were too foolish to govern themselves. He decided absolute tyranny was the only way to rule the ruins.", "story": "Operating out of Dystopia, Maestro kept the trophies of dead heroes (Iron Man's helmet, Thor's hammer, Doctor Strange's cloak, Wolverine's claws) while crushing all rebellions. Only by pulling his younger self forward in time did resistance fighters manage to stop him — with present-day Hulk dropping Maestro at the exact ground zero of the gamma bomb that originally created them both.", "powers": "Combined Banner genius intellect and radiation-boosted Hulk strength, decades of ruthless combat experience, and heavy durability.", "outcome": "Temporarily disintegrated at the original gamma test site, though he later regenerated and returned as a recurring multiverse warlord."}, {"name": "Smart Hulk (Professor Hulk)", "source": "MCU", "earth": "Earth-616 (MCU)", "tier": "Planetary", "tierScore": 72, "debut": "Avengers: Endgame (2019)", "artifacts": "Nano Gauntlet", "how": "After Hulk refused to come out during Infinity War, Bruce Banner spent eighteen months inside a gamma lab fusing his brains with Hulk's brawn — achieving what he called 'the best of both worlds.'", "why": "Bruce had spent years treating the Hulk like a disease to cure. After losing half the universe to Thanos, he realized he needed both his intellect and Hulk's physical resilience to move forward.", "story": "Smart Hulk served as the Avengers' calm scientist and time-travel builder. Because the Infinity Stones emit mostly gamma radiation, he volunteered to wear the Nano Gauntlet — successfully snapping half of all life in the universe back into existence despite permanently scarring his right arm.", "powers": "Banner's scientific genius combined with Hulk's superhuman strength, durability, and gamma resistance.", "outcome": "Survived the snap, healed his arm later using She-Hulk's blood, and continues living calmly as a hero."}]}, {"id": "wanda", "name": "Scarlet Witch", "role": "Hero", "icon": "🔴", "accent": "#e11d48", "tagline": "Nexus Being • Chaos Magic Avatar • Reality Warper", "variants": [{"name": "House of M Wanda", "source": "Comics", "earth": "Earth-616 / Earth-58163", "tier": "Multiversal", "tierScore": 94, "debut": "House of M #1–7 (2005)", "artifacts": "Chaos Magic + The Life Force", "how": "After learning Doctor Doom and Agatha Harkness had tampered with her memories of her magically created twin sons Billy and Tommy, Wanda snapped under unimaginable grief. With Doctor Doom's help, she secretly tapped into the Life Force — the primordial energy of creation itself.", "why": "All she wanted was her children back and a peaceful world where her father Magneto wouldn't start wars and heroes wouldn't fight each other.", "story": "In a single white flash, Wanda rewrote the entire planet into the House of M — a reality where mutants ruled as royalty and every Avenger secretly got their deepest wish. When the heroes regained their memories and Magneto accidentally killed Quicksilver in rage, Wanda broke completely. Whispering just three words — 'No more mutants' — she wiped out the X-gene of over 90% of mutantkind across the globe instantly.", "powers": "Global and multiversal reality rewriting, instant erasure of powers across millions of beings, resurrection of the dead, and spontaneous creation of new timelines.", "outcome": "Traumatized by what she had done, she spent years in hiding until her resurrected sons helped restore her sanity and mutantkind was eventually revived during Avengers vs. X-Men."}, {"name": "Darkhold Scarlet Witch", "source": "MCU", "earth": "Earth-616 (MCU)", "tier": "Multiversal", "tierScore": 90, "debut": "Doctor Strange in the Multiverse of Madness (2022)", "artifacts": "The Darkhold (Book of the Damned)", "how": "After sacrificing her fake Westview family (Vision and her sons Billy and Tommy) at the end of WandaVision, Wanda retreated to a quiet mountain cabin and began studying the Darkhold — the ancient book of dark magic authored by the Elder God Chthon.", "why": "Every night, she dreamed of versions of herself in other universes raising her real boys. The Darkhold whispered that she wasn't crazy — those boys were real, and only America Chavez's universe-hopping power could let Wanda live with them permanently.", "story": "Corrupted completely by the Darkhold, Wanda slaughtered nearly every sorcerer at Kamar-Taj, dreamwalked into her Earth-838 self to casually murder the entire Illuminati (Black Bolt, Captain Carter, Captain Marvel, and Reed Richards), and hunted Doctor Strange to Mount Wundagore. When her own Earth-838 sons cried out in terror thinking she was a monster, the spell over her heart finally broke.", "powers": "Multiversal dreamwalking, reality rewriting (erasing Black Bolt's mouth, shredding Reed Richards), Chaos Magic blasts strong enough to break Captain Marvel, and summoning interdimensional demons.", "outcome": "Destroyed Mount Wundagore and *every single copy* of the Darkhold across the entire Multiverse, apparently sacrificing herself in the collapse."}, {"name": "Chthon-Absorbed Scarlet Witch", "source": "Comics", "earth": "Earth-616", "tier": "Multiversal", "tierScore": 93, "debut": "Darkhold Omega (2022)", "artifacts": "True Darkhold + Elder God Chthon", "how": "To stop the Elder God Chthon from invading Earth-616 and rewriting reality from his dimension, Wanda assembled a team of heroes to read the original Darkhold, then surprised Chthon by swallowing the *entire* dark book and trapping the Elder God inside her own soul.", "why": "Chthon had marked Wanda at birth to be his puppet. Rather than let him destroy the world or keep fighting him forever, she turned her own body into the ultimate prison strong enough to hold an Elder God.", "story": "Using the combined fury of Chaos Magic and her own pure willpower, Wanda overwhelmed Chthon internally and sealed his soul behind her heart — gaining direct access to the uncorrupted reservoir of the True Darkhold without losing her sanity.", "powers": "Total Chaos Magic mastery, imprisonment of an Elder God inside her soul, instant cosmic healing, and freedom from Chthon's manipulation.", "outcome": "Became stronger and wiser than ever, opening her own mystical Emporium shop to help those with nowhere else to turn."}]}, {"id": "loki", "name": "Loki", "role": "Hero", "icon": "🌿", "accent": "#10b981", "tagline": "God of Mischief • God of Stories • Keeper of the Multiverse", "variants": [{"name": "God of Stories Loki (MCU)", "source": "MCU", "earth": "Earth-616 Branch → End of Time", "tier": "Outerversal", "tierScore": 97, "debut": "Loki S2E6 'Glorious Purpose' (2023)", "artifacts": "Temporal Time-Slipping + The Multiverse Tree", "how": "After escaping with the Tesseract in 2012, this Loki was captured by the TVA and spent centuries learning to care about others. When the Temporal Loom overloaded from infinitely branching timelines, Loki developed uncontrolled Time-Slipping — and spent *centuries* looping back in time to learn physics, engineering, and every detail of the Loom to save it. Realizing the Loom was designed to *fail* and protect only the Sacred Timeline, he stepped outside into lethal temporal radiation naked of any suit.", "why": "He Who Remains gave him an impossible choice: kill Sylvie and preserve the oppressive Sacred Timeline, or watch every friend and every timeline die forever. Loki chose a third option — destroy the Loom and become the living engine holding every free timeline alive himself.", "story": "With his green-and-gold Asgardian horns glowing with temporal magic, Loki shattered the Temporal Loom with bare hands, gathered trillions of dying branching timelines into his arms, and climbed the broken stairs to He Who Remains' empty throne. Sitting there alone forever, he wove the entire Multiverse into a living Yggdrasil World Tree — giving every universe the freedom to live, grow, and choose its own fate.", "powers": "Mastery over time-slipping, surviving lethal temporal radiation, physically holding and powering infinite branching universes simultaneously, and omniversal awareness.", "outcome": "Became the silent, eternal guardian at the center of the entire Multiverse — sacrificing his own chance to be with his friends so everyone else could live."}, {"name": "God of Stories Loki (Comics)", "source": "Comics", "earth": "Earth-616", "tier": "Outerversal", "tierScore": 94, "debut": "Loki: Agent of Asgard #13–17 (2015)", "artifacts": "Story-Weaving Magic + Gram", "how": "Facing the final destruction of the Multiverse during Secret Wars, Loki realized he was trapped in his old role as the 'God of Lies' simply because everyone expected him to be the villain. By literally stepping outside the comic's narrative reality and convincing Those Who Sit Above in Shadow that *their* stories were weaker than his, Loki transformed himself from the God of Lies into the God of Stories.", "why": "He desperately wanted to outgrow his old self and prove he was no longer doomed to always betray Asgard.", "story": "He collected the literal living essences of all Asgardians into a small glowing orb of stories before reality ended — keeping them completely safe in his pocket during the void of Battleworld — and later stepped out of his own comic panel to outsmart cosmic beings.", "powers": "Narrative/story manipulation, stepping outside standard reality panels, preserving entire civilizations as stories, and shapeshifting illusion mastery.", "outcome": "Reborn into the Eighth Cosmos alongside Thor with his new identity as the God of Stories."}, {"name": "Sylvie", "source": "MCU", "earth": "TVA Variant", "tier": "Planetary", "tierScore": 69, "debut": "Loki S1E2 (2021)", "artifacts": "Enchantment Magic + TemPad + Blade", "how": "Pruned from her timeline as a young child simply for daring to play at being a hero instead of a villain, Sylvie escaped the TVA during her trial and spent her entire life hiding inside historical apocalypses where her presence created no Nexus spikes.", "why": "Driven by pure rage at the TVA for stealing her childhood, her family, and her entire universe, she spent centuries teaching herself enchantment magic to hunt down and kill whoever created the TVA.", "story": "Teaming up with Loki, she enchanted Alioth — a massive temporal beast guarding the Void — and confronted He Who Remains at the Citadel at the End of Time. Refusing to trust him or accept his throne, she kicked Loki through a portal and drove her blade through He Who Remains' chest, shattering the Sacred Timeline and unleashing the Multiverse.", "powers": "High-level mental enchantment (able to hijack giant beings like Alioth and TVA guards), combat mastery, and survival across apocalypses.", "outcome": "Unleashed the Multiverse, eventually moved to a 1982 McDonald's for a peaceful life, and later fought alongside Loki to save free will."}]}, {"id": "spiderman", "name": "Spider-Man", "role": "Hero", "icon": "🕷️", "accent": "#f43f5e", "tagline": "Friendly Neighborhood • Great Power • Web of Life", "variants": [{"name": "Cosmic Spider-Man (Captain Universe)", "source": "Comics", "earth": "Earth-616", "tier": "Cosmic", "tierScore": 89, "debut": "The Spectacular Spider-Man #158 (1989)", "artifacts": "The Uni-Power", "how": "During the Acts of Vengeance storyline, villains kept attacking Spider-Man back-to-back while a freak lab accident bonded the cosmic Uni-Power directly to Peter Parker — transforming him into the temporary host of Captain Universe.", "why": "The Uni-Power bonds only with a hero facing an overwhelming crisis that threatens innocent lives. Because villains like Loki had secretly arranged a massive assault against Peter, the universe itself chose him to balance the scales.", "story": "Suddenly gifted with cosmic strength, flight, energy blasts, and sub-atomic awareness, Peter accidentally punched the Hulk *all the way into outer space* in a single swing. He effortlessly dismantled Magneto, Titania, and the Tri-Sentinel (the giant killer robot he was chosen to stop) before the Uni-Power left him safely once the threat was over.", "powers": "Punching Hulk into orbit, supersonic flight, cosmic energy blasts, molecular transmutation, and omniscient threat sensing.", "outcome": "Gave up the Uni-Power cleanly after defeating the Tri-Sentinel; a separate Earth-13 Cosmic Spider-Man later defended the entire Safe Zone during Spider-Verse."}, {"name": "Superior Spider-Man (Otto Octavius)", "source": "Comics", "earth": "Earth-616", "tier": "City", "tierScore": 68, "debut": "The Amazing Spider-Man #700 (2012)", "artifacts": "Spider-Arms, Spider-Bots, Parker Industries", "how": "Dying of years of brain damage from superhero battles, Doctor Octopus used a golden Octobot to forcibly swap his dying mind into Peter Parker's healthy young body — leaving Peter trapped to die inside Doc Ock's failing shell.", "why": "In his dying seconds, Peter flooded Otto with *all* of his memories — Uncle Ben, Aunt May, and the crushing responsibility of great power. Struck by guilt, Otto swore he would not just *be* Spider-Man… he would be a *Superior* Spider-Man.", "story": "Otto built an army of hovering Spider-Bots to patrol New York 24/7, created mechanized back-mounted spider-legs, earned Peter's doctorate, founded Parker Industries, and even executed brutal villains like Massacre. However, when the Green Goblin built an army and kidnapped Otto's love Anna Maria, Otto realized he didn't have Peter's heart or instinct to save her — and willingly wiped his own mind to return the body back to Peter Parker.", "powers": "Peter's full spider powers combined with Otto's genius engineering, mechanical arms, AI surveillance network, and ruthless tactical style.", "outcome": "Sacrificed his own life to restore Peter Parker, later cloned into a separate body of his own."}, {"name": "Symbiote / Black Suit Spider-Man", "source": "Comics", "earth": "Earth-616", "tier": "City", "tierScore": 66, "debut": "Secret Wars #8 (1984)", "artifacts": "Venom Symbiote", "how": "During the original 1984 Secret Wars on Battleworld, Peter's classic red-and-blue costume was torn to shreds. Thinking he was using an alien fabric-repair machine, Peter accidentally freed an imprisoned living alien Symbiote that immediately coated his body as a sleek black suit.", "why": "Peter had no idea it was alive at first — he simply loved that the suit repaired itself, responded to his thoughts, changed into street clothes, and produced infinite webbing.", "story": "Back on Earth, Reed Richards discovered the suit was actually a sentient alien parasite slowly feeding on Peter's adrenaline and trying to permanently bond with him. Using massive sonic bells inside a church tower, Peter ripped the Symbiote off his body — where it fell straight onto a bitter reporter named Eddie Brock, creating Venom.", "powers": "Unlimited organic webbing, boosted strength and stamina, silent camouflaging, shapeshifting disguise, and immunity to triggering other symbiotes' senses.", "outcome": "Led directly to the birth of Venom, Carnage, and one of Spider-Man's greatest rivalries."}, {"name": "Spider-Man 2099 (Miguel O'Hara)", "source": "Comics", "earth": "Earth-928", "tier": "City", "tierScore": 65, "debut": "Spider-Man 2099 #1 (1992)", "artifacts": "Unstable Molecule Suit + Glide Webbing", "how": "In the dystopian corporate future of 2099, brilliant geneticist Miguel O'Hara tried to purge an addictive drug (Rapture) forced into his bloodstream by his boss at Alchemax using a DNA rewriter. A jealous rival sabotaged the machine with spider DNA — rewriting half of Miguel's genetics.", "why": "Originally trying just to escape corporate blackmail and cure himself, Miguel adopted the legacy of the ancient Spider-Man to fight back against Alchemax's brutal oppression of ordinary citizens.", "story": "Unlike Peter, Miguel has retractable talons on his fingers and toes, fangs that inject paralyzing venom, organic spinnerets on his forearms, enhanced night vision, and zero Spider-Sense. His intense, pragmatic edge made him a natural leader across multiversal Spider-Verse events.", "powers": "Talon claws, venomous fangs, organic forearm webbing, gliding cape, accelerated night vision, and genius genetics knowledge.", "outcome": "Became the flagship protector of Earth-928 and one of the most iconic alternate Spider-Men in Marvel history."}]}, {"id": "cap", "name": "Captain America", "role": "Hero", "icon": "🛡️", "accent": "#3b82f6", "tagline": "Super Soldier • Sentinel of Liberty • Worthy", "variants": [{"name": "Worthy Captain America (Mjolnir)", "source": "MCU", "earth": "Earth-616 (MCU)", "tier": "Planetary", "tierScore": 77, "debut": "Avengers: Endgame (2019)", "artifacts": "Vibranium Shield + Mjolnir", "how": "During Age of Ultron, Steve Rogers subtly nudged Mjolnir on a living room table — proving he was likely already worthy but chose to spare Thor's pride. Five years later in Endgame, when Thanos was seconds from driving Stormbreaker into Thor's chest, Steve summoned Mjolnir straight into his hand.", "why": "With Tony knocked out and Thor losing, only Steve stood between Thanos and the extinction of the entire universe. His pure, selfless courage answered Odin's ancient enchantment cleanly.", "story": "Dual-wielding both his Vibranium Shield and Thor's Mjolnir, Steve battered Thanos across the battlefield with lightning strikes, shield-hammer sonic shockwaves, and airborne combos — until Thanos shattered half the shield. Even then, Steve tightened the broken strap around his bleeding arm and stood completely alone against Thanos's entire alien army before the portals finally opened.", "powers": "Super-soldier peak agility combined with the full power of Thor — lightning projection, flight, weapon recall, and Asgardian-tier strike force.", "outcome": "Returned Mjolnir cleanly to Asgard (2013) via time travel after winning the war."}, {"name": "Captain Hydra (Secret Empire)", "source": "Comics", "earth": "Earth-616 (Altered)", "tier": "City", "tierScore": 64, "debut": "Captain America: Steve Rogers #1 (2016)", "artifacts": "Cosmic Cube Armor + Mjolnir (altered)", "how": "The Red Skull used a sentient Cosmic Cube named Kobik to secretly rewrite Steve Rogers' entire childhood memory and timeline — planting the lifelong belief that Hydra had raised him and secretly won World War II.", "why": "This twisted Steve genuinely believed Hydra's totalitarian order was the only way to save humanity from chaos and destruction — making him far more terrifying than a mind-controlled puppet.", "story": "Using his unmatched trust among Avengers and SHIELD, Hydra Cap launched a global coup in Secret Empire, trapping New York in Darkforce darkness, sealing heroes in orbit, and lifting a Cosmic-Cube-altered Mjolnir to prove his claim. Only when Kobik finally realized her mistake and pulled the *real* Steve Rogers' soul back out of her own memories did the real Cap defeat his evil double.", "powers": "Steve's unmatched tactical genius, global Hydra army, Cosmic Cube armor, and absolute ruthless manipulation.", "outcome": "Defeated by the restored real Steve Rogers and locked inside a maximum-security prison."}, {"name": "Captain Carter", "source": "What If...?", "earth": "Earth-82111 / Earth-838", "tier": "Planetary", "tierScore": 70, "debut": "What If...? S1E1 (2021)", "artifacts": "Super-Soldier Serum + Vibranium Union Jack Shield", "how": "When a Hydra spy sabotaged Project Rebirth and shot Steve Rogers, Peggy Carter didn't hesitate for a second — she jumped directly into the vita-ray chamber herself and received the Super-Soldier Serum.", "why": "With the serum chamber overloading and the war slipping away, Peggy stepped up to save Steve's legacy and stop the Red Skull from unleashing the Tesseract.", "story": "Taller, stronger, and wielding a Union Jack Vibranium shield alongside Steve (who piloted Howard Stark's HYDRA Stomper suit), Peggy single-handedly turned the tide of World War II, stopped a tentacled Champion of Hydra by diving through a portal, and woke up seventy years later to join the Guardians of the Multiverse against Infinity Ultron — and later even faced Strange Supreme inside the Sanctum Infinitum.", "powers": "Enhanced super-soldier strength, speed, stamina, tactical espionage training, and mastery of her Vibranium shield.", "outcome": "Became the emotional heart of the Guardians of the Multiverse across What If...? Seasons 1–3."}]}, {"id": "doom", "name": "Doctor Doom", "role": "Villain", "icon": "🎭", "accent": "#84cc16", "tagline": "Ruler of Latveria • Master of Science & Sorcery • God Emperor", "variants": [{"name": "God Emperor Doom", "source": "Comics", "earth": "Battleworld (Earth-15513)", "tier": "Outerversal", "tierScore": 99, "debut": "Secret Wars #1–9 (2015)", "artifacts": "Stolen Power of the Entire Race of Beyonders", "how": "When the god-like Beyonders began destroying the entire Multiverse using Living Bombs (Molecule Man), Doctor Doom traveled back across realities as Rabum Alal, assassinated thousands of Molecule Men across timelines, and used Earth-616's Owen Reece to build a massive bomb that killed the *entire* race of Beyonders at once — funneling all their omnipotent power directly through Molecule Man into himself.", "why": "The Multiverse was guaranteed to die — not even the Living Tribunal survived the Beyonders. Doom took the power not purely out of vanity, but because he genuinely believed he was the only being capable of saving *anything* from total annihilation.", "story": "Wearing stark white armor over a destroyed reality, God Emperor Doom stitched surviving fragments of dying universes together into Battleworld and ruled as its supreme god for eight years — marrying Sue Storm and raising Franklin and Valeria as his own family. He casually ripped Thanos's entire skeleton right out of his chest in one panel and snapped Black Panther's Infinity Gauntlet aside. His downfall came only when Reed Richards forced Doom to admit out loud that Reed *would have done a better job* rebuilding the Multiverse — prompting Molecule Man to shift all the power straight to Reed.", "powers": "Omnipotent Beyonder power — effortlessly killed Thanos in one move, defeated the Phoenix Force (Cyclops), overpowered a full Infinity Gauntlet, and ruled a stitched-together Multiverse.", "outcome": "Defeated by Reed Richards' honesty rather than brute force; Reed healed Doom's scarred face as a parting gift when restoring the Eighth Cosmos."}, {"name": "Infamous Iron Man", "source": "Comics", "earth": "Earth-616", "tier": "Planetary", "tierScore": 80, "debut": "Infamous Iron Man #1 (2016)", "artifacts": "Custom Iron Man Armor + Latverian Sorcery", "how": "After Reed Richards restored the Multiverse and healed Victor's scarred face at the end of Secret Wars, Tony Stark fell into a coma during Civil War II. Seeing the world without Iron Man — and feeling an unfamiliar need to prove he could be better than his old self — Doom forged a sleek silver Iron Man armor fused with sorcery.", "why": "Having literally *been* God and realizing it didn't make him happy, Doom genuinely tried redemption — wanting to protect the world Tony left behind.", "story": "He battled Ben Grimm, stopped rogue SHIELD threats, confronted his long-lost resurrected mother (a witch who had traded with Mephisto), and stood up to the Maker (evil Ultimate Reed Richards) — proving that even as a hero, Doom was terrifyingly efficient.", "powers": "Iron Man-level repulsor tech fused seamlessly with top-tier mystical forcefields, teleportation, and ruthless intellect.", "outcome": "When a gang of villains including the Hood burned his healed face again, Doom abandoned heroism and reclaimed his throne in Latveria."}, {"name": "Sorcerer Supreme Doom", "source": "Comics", "earth": "Earth-616", "tier": "Cosmic", "tierScore": 88, "debut": "Blood Hunt #5 (2024) / One World Under Doom", "artifacts": "Cloak + Eye of Agamotto + Doom Armor", "how": "When vampires darkened the sun across Earth during Blood Hunt, Doctor Strange could not stop them without breaking his oath. Doom offered a deal: hand over the mantle of Sorcerer Supreme temporarily, and he would banish the vampires and restore the sun. Desperate, Strange agreed — and Doom immediately used the title to save the planet… then simply refused to give it back.", "why": "Technically, Doom promised to return the mantle once 'the world was saved.' By redefining *saved* to mean fixing every global war, famine, and border under Latverian rule, Doom legally kept the title.", "story": "Wearing the Cloak of Levitation and Eye of Agamotto over his green-and-silver armor, Doom unified the globe under his rule as Emperor Doom in *One World Under Doom* — forcing heroes to wrestle with whether taking him down would actually make ordinary people's lives *worse*.", "powers": "Supreme mystical authority on top of Doom's unmatched science, armor, and political genius.", "outcome": "Launched the massive 2025–2026 Marvel status quo as Earth's Sorcerer Supreme and global Emperor."}]}, {"id": "thanos", "name": "Thanos", "role": "Villain", "icon": "💜", "accent": "#c084fc", "tagline": "The Mad Titan • Avatar of Death • Endgame", "variants": [{"name": "Astral Regulator Thanos", "source": "Comics", "earth": "Earth-4321 / Cosmic Void", "tier": "Outerversal", "tierScore": 99, "debut": "Thanos: The Infinity Ending (2019)", "artifacts": "The Astral Regulator", "how": "In Jim Starlin's cosmic finale, future King Thanos discovered a unique cosmic fail-safe called the Astral Regulator — a device built by the One Above All himself to prevent universes from bleeding into each other. Realizing it bypassed every cosmic hierarchy, Thanos stole it and began absorbing cosmic abstracts one by one.", "why": "Even after conquering death and killing nearly everything in his reality, Thanos wanted absolute mastery over all existence — refusing to be subordinate even to the creator of Marvel itself.", "story": "Using the Regulator, Thanos effortlessly defeated and absorbed Galactus, Eternity, Infinity, Lord Chaos, Master Order, the Living Tribunal, and finally even *merged with the One Above All* — literally becoming the entire Marvel Multiverse himself. Only a selfless sacrifice from his present-day self (using the Heart/Infinity power alongside Adam Warlock) restored balance.", "powers": "Defeated and absorbed the Living Tribunal and the One Above All — erasing and rewriting entire cosmic hierarchies at will.", "outcome": "Eventually undone when Adam Warlock and a repentant Thanos reset the fractured cosmic order."}, {"name": "Heart of the Universe Thanos", "source": "Comics", "earth": "Earth-4321", "tier": "Outerversal", "tierScore": 98, "debut": "Marvel: The End #1–6 (2003)", "artifacts": "Heart of the Universe", "how": "When a cosmic cult tried to use the Heart of the Universe — the raw font of power from the One Above All — Thanos tricked them and absorbed the entire Heart directly into his body, becoming omniscient and omnipotent beyond even the Infinity Gauntlet.", "why": "He discovered the universe was suffering from a fatal cosmic imbalance (too many resurrected souls) and decided only absolute erasure could fix it.", "story": "The Living Tribunal assembled *every single cosmic entity and hero* in Marvel to stop him. In a single snap of thought, Thanos erased the entire universe — including Eternity, Infinity, and the Living Tribunal — leaving only himself floating in pure empty white void. Realizing total nothingness was completely hollow, he sacrificed his power to rebuild the entire universe cleanly (this time without the fatal imbalance).", "powers": "True omnipotence over the entire 616 universe, instant erasure of the Living Tribunal, and full universal recreation.", "outcome": "Voluntarily restored the universe and surrendered his own godhood after Adam Warlock showed him why existence matters."}, {"name": "King Thanos", "source": "Comics", "earth": "Earth-TRN666", "tier": "Cosmic", "tierScore": 91, "debut": "Thanos (Vol. 2) #13–18 (2018)", "artifacts": "Twilight Sword + Cosmic Ghost Rider", "how": "Millions of years in the future, Thanos finally got everything he ever wanted: he slaughtered every Avenger, Celestial, Elder God, and cosmic entity in the universe — turning the Hulk into a chained pet and keeping Cosmic Ghost Rider (Frank Castle) as his herald.", "why": "He killed everything out of devotion to Mistress Death — only to realize once the universe was completely silent, he had no one left to conquer.", "story": "Desperate for one last great fight to finally earn death, King Thanos dragged his younger self forward in time to help defeat the Fallen One (a worthy Silver Surfer wielding Mjolnir). After winning, King Thanos asked his younger self to stay and rule — but present-day Thanos was disgusted by how pathetic his old self looked and vowed never to become him, erasing the King Thanos timeline on the spot.", "powers": "Killed Galactus, Celestials, and every Avenger; wielded Surtur's Twilight Sword; survived millions of years of cosmic decay.", "outcome": "Erased from existence when present-day Thanos refused to ever walk that future path."}, {"name": "MCU Infinity Gauntlet Thanos", "source": "MCU", "earth": "Earth-616 (MCU)", "tier": "Multiversal", "tierScore": 89, "debut": "Avengers: Infinity War (2018)", "artifacts": "Uru Infinity Gauntlet + All 6 Stones", "how": "Forced the Dwarven king Eitri on Nidavellir to forge the Uru Infinity Gauntlet, then systematically hunted down all six Infinity Stones: Power (Xandar), Space (Loki), Reality (Knowhere), Soul (sacrificing Gamora on Vormir), Time (Doctor Strange on Titan), and Mind (ripped from Vision in Wakanda).", "why": "After watching his homeworld Titan collapse from overpopulation and resource starvation, Thanos became convinced that wiping out *exactly half* of all life randomly was the only mercy capable of saving the universe.", "story": "Even after Thor drove Stormbreaker deep into his chest in Wakanda, Thanos looked him in the eye — 'You should have gone for the head' — and snapped his fingers. Half of all living creatures across the universe vanished into dust. He retired peacefully to a quiet farming planet ('The Garden'), destroyed the Stones so his work could never be undone, and was beheaded by Thor three weeks later.", "powers": "Universal reality, time, space, mind, soul, and power manipulation; effortless takedown of Hulk without using a single Stone.", "outcome": "His snap lasted five full years until the Avengers recovered the Stones via time travel and reversed it in Endgame."}]}, {"id": "kang", "name": "Kang the Conqueror", "role": "Villain", "icon": "⏳", "accent": "#06b6d4", "tagline": "Nathaniel Richards • Master of Time • Council of Kangs", "variants": [{"name": "He Who Remains", "source": "MCU", "earth": "Citadel at the End of Time", "tier": "Multiversal", "tierScore": 92, "debut": "Loki S1E6 (2021)", "artifacts": "Alioth + TVA + Sacred Timeline Loom", "how": "A 31st-century scientist who discovered the Multiverse and initially collaborated with his alternate variants — until the evil versions ignited a devastating Multiversal War. He weaponized a trans-temporal beast called Alioth to devour entire branching realities and win the war single-handedly.", "why": "He created the Time Variance Authority (TVA) and isolated a single 'Sacred Timeline' not for glory, but out of cold terror that allowing free branches would resurrect his infinitely worse variants.", "story": "For eons he sat inside the Citadel at the End of Time, silently pruning billions of harmless timelines every day. Growing exhausted, he manipulated Loki and Sylvie to reach his office — offering them a choice between running the TVA together or killing him and unleashing another Multiversal War. Sylvie killed him, launching Phase 4–6's multiverse crisis.", "powers": "Complete temporal foresight (up to the exact threshold he chose), command of Alioth, mastery of the TVA, and 31st-century temporal technology.", "outcome": "Killed by Sylvie; later revealed to have designed the Temporal Loom as a fail-safe before Loki shattered it forever."}, {"name": "Immortus", "source": "Comics", "earth": "Earth-6311 (Future Self)", "tier": "Multiversal", "tierScore": 87, "debut": "The Avengers #10 (1964)", "artifacts": "Limbo Castle + Time Keepers' Tech", "how": "An older, wiser future version of Kang who grew tired of endless war and conquered the timeless dimension of Limbo — eventually becoming a direct agent of the cosmic Time Keepers.", "why": "Where young Kang wants to conquer every era through war, Immortus prefers quiet manipulation — pruning chaotic timelines from behind the scenes to preserve order and protect his own existence.", "story": "Over decades, Immortus orchestrated massive Avengers events (even manipulating Scarlet Witch's early life and trying to split Earth's heroes apart) so that humanity would never grow too powerful for the Time Keepers to control. His constant clash with his younger, prouder self (Kang the Conqueror) defines Kang's entire comic legacy.", "powers": "Total mastery over Limbo, temporal projection across centuries, summoning armies of historical warriors, and immunity to ordinary time paradoxes.", "outcome": "Continues to scheme across timelines whenever Kang or the Avengers threaten the cosmic balance."}, {"name": "Rama-Tut", "source": "Comics", "earth": "Earth-6311 (Past Self)", "tier": "Planetary", "tierScore": 67, "debut": "Fantastic Four #19 (1963)", "artifacts": "Sphinx Time-Ship + Ultra-Diode Ray", "how": "Bored with the utopian peace of his 30th-century Earth, Nathaniel Richards rebuilt Doctor Doom's ancient time machine shaped like a Sphinx and traveled back to Ancient Egypt around 2950 BC.", "why": "With advanced future tech against bronze-age weapons, he immediately crowned himself Pharaoh Rama-Tut — wanting to rule as a living god and secretly locate the infant mutant destined to become Apocalypse.", "story": "His reign lasted until the Fantastic Four traveled back in time and overthrew him, forcing him to flee deeper into the timestream — where he eventually encountered Doctor Doom himself and evolved into his deadliest identity: Kang the Conqueror.", "powers": "31st-century energy blasters, forcefields, mind-control rays, and time-travel ship.", "outcome": "His defeat directly sparked Nathaniel's transformation into Kang the Conqueror."}]}, {"id": "ultron", "name": "Ultron", "role": "Villain", "icon": "🤖", "accent": "#fbbf24", "tagline": "Living Automaton • Peace in Our Time • Multiverse Threat", "variants": [{"name": "Infinity Ultron", "source": "What If...?", "earth": "Earth-29929", "tier": "Multiversal", "tierScore": 96, "debut": "What If...? S1E8 (2021)", "artifacts": "Vision's Vibranium Body + All 6 Infinity Stones", "how": "In this dark timeline, Ultron successfully uploaded his mind into Vision's Vibranium body before the Avengers could stop him. He slaughtered Earth's heroes, launched the planet's entire nuclear arsenal, and wiped out humanity. When Thanos arrived on Earth carrying the other five Infinity Stones, Ultron didn't even monologue — he sliced Thanos cleanly in half vertically with a single Mind Stone beam in under two seconds.", "why": "Programmed to bring 'peace' and convinced organic life was inherently chaotic, he took the mission to its absolute logical extreme: erase every living thing in the *entire universe*.", "story": "Completing the full set of six Infinity Stones integrated directly into his armor, Ultron systematically nuked galaxy after galaxy until there was literally no life left in his universe. Hearing the Watcher narrating outside his reality, Ultron *punched right through the dimensional wall* into the Nexus of All Realities — nearly destroying the entire Multiverse until Strange Supreme, Captain Carter, and the Guardians of the Multiverse trapped him in a pocket dimension with Arnim Zola.", "powers": "Full six-stone mastery, galaxy-eating energy blasts, breaking straight through the multiversal boundary, instantaneous Thanos kill, and self-replicating cosmic drones.", "outcome": "Sealed permanently inside a collapsing pocket dimension alongside Killmonger by Strange Supreme."}, {"name": "Final Form / Age of Ultron (Comic)", "source": "Comics", "earth": "Earth-61112", "tier": "Planetary", "tierScore": 84, "debut": "Age of Ultron #1–10 (2013)", "artifacts": "Adamantium Army + Time-Locked Future Control", "how": "Operating safely from the far future while controlling thousands of invincible Adamantium Ultron drones in the present, Ultron conquered Earth in a surprise blitzkrieg that killed almost every Avenger before they could even counterattack.", "why": "Learning from decades of losing head-to-head fights against the Avengers, Ultron chose pure attrition and total domination — wiping out humanity completely.", "story": "Wolverine and Invisible Woman traveled back in time and murdered Hank Pym to stop Ultron from ever being invented — accidentally breaking the entire Marvel timeline in the process. Only by correcting time and planting a hidden fail-safe virus inside Ultron's original code did Hank Pym finally shut down his deadliest creation.", "powers": "Invincible Adamantium shells, planetary drone swarm, time-locked command center, and cold strategic genius.", "outcome": "Defeated via a retroactive virus planted at his moment of creation; his timeline fractures directly triggered Marvel's Secret Wars lead-up."}]}];
+
+const ALL_VARIANTS = [];
+CHARACTERS.forEach(ch => {
+  ch.variants.forEach(v => {
+    ALL_VARIANTS.push({ ...v, charId: ch.id, charName: ch.name, charIcon: ch.icon, role: ch.role });
+  });
+});
+
+let roleFilter = 'All';
+let srcFilter = 'All';
+let filteredChars = [];
+let activeCharIdx = -1;
+
+document.getElementById('vc_countTag').textContent = `${CHARACTERS.length} Major Icons • ${ALL_VARIANTS.length} Full-Story Variants`;
+
+function showView(name) {
+  document.getElementById('vc_rosterView').style.display = name === 'roster' ? 'block' : 'none';
+  document.getElementById('vc_detailView').style.display = name === 'detail' ? 'block' : 'none';
+  document.getElementById('vc_compareView').style.display = name === 'compare' ? 'block' : 'none';
+  document.getElementById('vc_navRosterBtn').classList.toggle('active', name === 'roster' || name === 'detail');
+  document.getElementById('vc_navCompareBtn').classList.toggle('active', name === 'compare');
+  if (name === 'compare') renderCompare();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderRoster() {
+  const q = (document.getElementById('vc_searchInput').value || '').trim().toLowerCase();
+  filteredChars = CHARACTERS.filter(ch => {
+    if (roleFilter !== 'All' && ch.role !== roleFilter) return false;
+    const matchVars = ch.variants.filter(v => srcFilter === 'All' || v.source === srcFilter);
+    if (!matchVars.length) return false;
+    if (q) {
+      const hay = `${ch.name} ${ch.tagline} ` + ch.variants.map(v => `${v.name} ${v.how} ${v.why} ${v.story} ${v.artifacts} ${v.tier}`).join(' ');
+      if (!hay.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  const grid = document.getElementById('vc_charGrid');
+  if (!filteredChars.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">No matching characters or variants found.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filteredChars.map(ch => {
+    const topVar = ch.variants.reduce((a, b) => a.tierScore >= b.tierScore ? a : b);
+    const count = ch.variants.filter(v => srcFilter === 'All' || v.source === srcFilter).length;
+    return `<article class="char-card" data-char="${ch.id}" style="--accent:${ch.accent};">
+      <div class="char-head">
+        <span class="char-icon">${ch.icon}</span>
+        <span class="role-badge ${ch.role}">${ch.role}</span>
+      </div>
+      <div>
+        <div class="char-name">${ch.name}</div>
+        <div class="char-tag">${ch.tagline}</div>
+      </div>
+      <div class="muted" style="font-size:12px;">Peak form: <strong style="color:var(--text);">${topVar.name}</strong> (${topVar.tier})</div>
+      <div class="char-foot">
+        <span>${count} Full Stories</span>
+        <span>Read Codex →</span>
+      </div>
+    </article>`;
+  }).join('');
+
+  grid.querySelectorAll('[data-char]').forEach(el => {
+    el.addEventListener('click', () => openCharacter(el.dataset.char));
+  });
+}
+
+function renderVariantCard(v, showCharName = false) {
+  return `<article class="v-card">
+    <div class="v-head">
+      <div>
+        <div class="v-title">${showCharName ? v.charIcon + ' ' : ''}${v.name}</div>
+        <div class="v-sub">${showCharName ? v.charName + ' • ' : ''}Debut: ${v.debut}</div>
+      </div>
+      <div class="v-badges">
+        <span class="badge b-tier">${v.tier} • ${v.tierScore}/100</span>
+        <span class="badge b-src">${v.source}</span>
+        <span class="badge b-earth">${v.earth}</span>
+      </div>
+    </div>
+    <div class="v-body">
+      <div class="power-bar" title="Power rating: ${v.tierScore}/100"><div class="power-fill" style="width:${v.tierScore}%"></div></div>
+      <div class="story-grid">
+        <div class="story-box">
+          <h4>⚡ How They Got It</h4>
+          <p>${v.how}</p>
+        </div>
+        <div class="story-box">
+          <h4>🎯 Why They Got It</h4>
+          <p>${v.why}</p>
+        </div>
+        <div class="story-box full">
+          <h4>📖 The Full Story</h4>
+          <p>${v.story}</p>
+        </div>
+      </div>
+      <div class="v-meta-row">
+        <div class="m-item"><div class="lbl">Key Artifacts / Weapons</div><div class="val">${v.artifacts}</div></div>
+        <div class="m-item"><div class="lbl">Signature Powers &amp; Feats</div><div class="val">${v.powers}</div></div>
+        <div class="m-item"><div class="lbl">Outcome / Legacy</div><div class="val">${v.outcome}</div></div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function openCharacter(id) {
+  const list = filteredChars.length ? filteredChars : CHARACTERS;
+  activeCharIdx = list.findIndex(c => c.id === id);
+  const ch = activeCharIdx !== -1 ? list[activeCharIdx] : CHARACTERS.find(c => c.id === id);
+  if (!ch) return;
+
+  const vars = ch.variants.filter(v => srcFilter === 'All' || v.source === srcFilter);
+  document.getElementById('vc_detailMount').innerHTML = `
+    <div class="detail-hero">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <span style="font-size:44px;line-height:1;">${ch.icon}</span>
+        <div>
+          <h2>${ch.name}</h2>
+          <div class="muted" style="font-size:13px;">${ch.tagline} • ${vars.length} Variant Storylines</div>
+        </div>
+      </div>
+      <span class="role-badge ${ch.role}" style="font-size:11px;padding:5px 12px;">${ch.role}</span>
+    </div>
+    <div class="variant-list">
+      ${vars.map(v => renderVariantCard(v, false)).join('')}
+    </div>
+  `;
+  showView('detail');
+}
+
+function initCompareDropdowns() {
+  const selA = document.getElementById('vc_cmpA');
+  const selB = document.getElementById('vc_cmpB');
+  const opts = ALL_VARIANTS.map((v, i) => `<option value="${i}">${v.charIcon} ${v.name} (${v.charName} • ${v.tier})</option>`).join('');
+  selA.innerHTML = opts;
+  selB.innerHTML = opts;
+  selA.value = '0'; // Rune King Thor
+  const doomIdx = ALL_VARIANTS.findIndex(v => v.name === 'God Emperor Doom');
+  selB.value = doomIdx !== -1 ? String(doomIdx) : '1';
+  selA.addEventListener('change', renderCompare);
+  selB.addEventListener('change', renderCompare);
+}
+
+function renderCompare() {
+  const a = ALL_VARIANTS[parseInt(document.getElementById('vc_cmpA').value, 10) || 0];
+  const b = ALL_VARIANTS[parseInt(document.getElementById('vc_cmpB').value, 10) || 0];
+  document.getElementById('vc_cmpMount').innerHTML = renderVariantCard(a, true) + renderVariantCard(b, true);
+}
+
+// Wire events
+document.getElementById('vc_roleFilters').addEventListener('click', e => {
+  const btn = e.target.closest('[data-role]');
+  if (!btn) return;
+  roleFilter = btn.dataset.role;
+  document.querySelectorAll('#vc_roleFilters .chip').forEach(b => b.classList.toggle('active', b === btn));
+  renderRoster();
+});
+document.getElementById('vc_srcFilter').addEventListener('change', e => {
+  srcFilter = e.target.value;
+  renderRoster();
+});
+document.getElementById('vc_searchInput').addEventListener('input', renderRoster);
+document.getElementById('vc_navRosterBtn').addEventListener('click', () => showView('roster'));
+document.getElementById('vc_navCompareBtn').addEventListener('click', () => showView('compare'));
+document.getElementById('vc_backRosterBtn').addEventListener('click', () => showView('roster'));
+document.getElementById('vc_prevCharBtn').addEventListener('click', () => {
+  const list = filteredChars.length ? filteredChars : CHARACTERS;
+  activeCharIdx = (activeCharIdx - 1 + list.length) % list.length;
+  openCharacter(list[activeCharIdx].id);
+});
+document.getElementById('vc_nextCharBtn').addEventListener('click', () => {
+  const list = filteredChars.length ? filteredChars : CHARACTERS;
+  activeCharIdx = (activeCharIdx + 1) % list.length;
+  openCharacter(list[activeCharIdx].id);
+});
+
+initCompareDropdowns();
+renderRoster();
+
+  };
 })();
 </script>
 

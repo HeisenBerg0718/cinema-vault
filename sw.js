@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v308';
+const CACHE_NAME = 'absolute-cinema-v310';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -26,6 +26,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.url.includes('box_office.json')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
   if (event.request.url.includes('doomsday-codex.html')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
+  if (event.request.url.includes('variants-codex.html')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
   const req = event.request;
   if (req.method !== 'GET') return;
 
