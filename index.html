@@ -924,7 +924,7 @@
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v328</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v329</div>
         </div>
       </button>
 
@@ -4044,6 +4044,112 @@
   #view-variants .vc-vs-center { flex-direction: row; }
   #view-variants .vc-vs-line { width: 56px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); }
   #view-variants .vc-vs-emblem { width: 52px; height: 52px; font-size: 24px; }
+}
+
+
+
+/* === ac-v329-cinematic-battle-saga === */
+#view-variants .vc-saga-wrap {
+  width: 100%; margin-top: 34px; padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+#view-variants .vc-saga-hdr {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+#view-variants .vc-saga-kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px;
+}
+#view-variants .vc-saga-hdr h3 {
+  font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(30px, 3.8vw, 44px);
+  color: #fff; letter-spacing: 0.04em; line-height: 1;
+}
+#view-variants .vc-saga-wordbadge {
+  font-size: 12px; color: #a1a1aa; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+}
+#view-variants .vc-saga-disclaimer {
+  font-size: 12.5px; color: #d4d4d8; line-height: 1.55; margin-bottom: 20px;
+  padding: 10px 0 10px 14px; border-left: 3px solid rgba(245,197,24,0.65);
+}
+#view-variants .vc-saga-controls {
+  display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px;
+  padding: 16px 0 18px; border-top: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+#view-variants .vc-ctrl-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+#view-variants .vc-ctrl-lbl {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #a1a1aa; min-width: 112px;
+}
+#view-variants .vc-custom-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+  margin-top: 6px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.1);
+}
+#view-variants .vc-custom-field { display: flex; flex-direction: column; gap: 5px; }
+#view-variants .vc-custom-field label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #a1a1aa;
+}
+#view-variants .vc-outcome-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 24px;
+  margin: 14px 0 26px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+#view-variants .vc-oc-item { font-size: 12px; color: #a1a1aa; line-height: 1.45; }
+#view-variants .vc-oc-item b { display: block; color: #fff; font-size: 12.5px; margin-bottom: 2px; }
+#view-variants .vc-oc-item .oc-label {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); font-weight: 800;
+}
+
+/* Editorial Five-Act Chapters (collapsible, ZERO heavy boxes!) */
+#view-variants .vc-saga-acts { display: flex; flex-direction: column; gap: 6px; }
+#view-variants details.vc-act {
+  border-bottom: 1px solid rgba(255,255,255,0.08); padding: 10px 0 14px;
+}
+#view-variants details.vc-act summary {
+  list-style: none; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; padding: 8px 0; user-select: none;
+}
+#view-variants details.vc-act summary::-webkit-details-marker { display: none; }
+#view-variants .vc-act-title-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+#view-variants .vc-act-num {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+}
+#view-variants details.vc-act.act-3 .vc-act-num { color: #f97316; }
+#view-variants details.vc-act.act-5 .vc-act-num { color: #ef4444; }
+#view-variants details.vc-act.act-ep .vc-act-num { color: #38bdf8; }
+#view-variants .vc-act-title {
+  font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(22px, 2.6vw, 30px);
+  letter-spacing: 0.04em; color: #fff; line-height: 1.05;
+}
+#view-variants .vc-act-toggle { font-size: 11px; color: #a1a1aa; white-space: nowrap; }
+#view-variants .vc-act-body {
+  max-width: 900px; padding: 6px 0 10px 2px;
+  font-size: 15px; line-height: 1.78; color: #e4e4e7;
+}
+#view-variants .vc-act-body p { margin-bottom: 14px; }
+#view-variants .vc-act-body p:last-child { margin-bottom: 0; }
+#view-variants .vc-saga-quote {
+  margin: 18px 0; padding: 8px 0 8px 18px;
+  border-left: 3px solid var(--gold); font-style: italic; color: #f4f4f5; font-size: 15.5px; line-height: 1.65;
+}
+#view-variants .vc-saga-quote.b { border-left-color: #38bdf8; }
+#view-variants .vc-saga-quote cite {
+  display: block; margin-top: 4px; font-style: normal; font-size: 11px; font-weight: 800;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #a1a1aa;
+}
+#view-variants .vc-saga-key { color: #f5c518; font-weight: 700; }
+#view-variants .vc-saga-turn { color: #fb923c; font-weight: 700; }
+#view-variants .vc-saga-evidence {
+  margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 12.5px; color: #a1a1aa; line-height: 1.65;
+}
+#view-variants .vc-saga-evidence b { color: #e4e4e7; }
+@media (max-width: 680px) {
+  #view-variants .vc-ctrl-lbl { min-width: 100%; }
+  #view-variants .vc-act-body { font-size: 14.5px; line-height: 1.72; }
 }
 
 </style>
@@ -60861,6 +60967,348 @@ function buildPhaseBreakdown(a, b, sa, sb, cond, uncertain, winner) {
     </div>`;
 }
 
+
+let sagaScenario = 'canon';
+let sagaLength = 'auto';
+let sagaCustom = {
+  prep: 'none',
+  field: 'neutral',
+  dist: 'mid',
+  intel: 'basic'
+};
+
+function _firstSentence(txt, fallback) {
+  const s = String(txt || '').trim();
+  if (!s) return fallback;
+  const parts = s.split(/(?<=[.!?])\s+/);
+  return parts[0] || s;
+}
+
+function _topAbil(v, idx, fallback) {
+  const arr = Array.isArray(v.abilities) ? v.abilities : [];
+  if (arr[idx]) return arr[idx];
+  const p = String(v.powers || '').split(/[,;•]/).map(x => x.trim()).filter(Boolean);
+  return p[idx] || fallback;
+}
+
+function _shortWeak(v) {
+  return String(v.weaknesses || 'situational exhaustion and tactical overextension').replace(/\.+$/, '');
+}
+
+function _countWords(htmlStr) {
+  return String(htmlStr || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length;
+}
+
+function _isCosmicPair(a, b) {
+  const tiers = /cosmic|multiversal|outerversal|universal|god|abstract/i;
+  return tiers.test(String(a.tier || '')) || tiers.test(String(b.tier || ''));
+}
+
+function _resolveSagaWinner(a, b, sa, sb, canonWinner, canonUncertain) {
+  if (sagaScenario === 'winA') return { w: a, l: b, ws: sa, ls: sb, mode: 'hypothetical', reason: `${a.name} executes a decisive tactical sequence tailored to neutralize ${b.name}'s documented limits.` };
+  if (sagaScenario === 'winB') return { w: b, l: a, ws: sb, ls: sa, mode: 'hypothetical', reason: `${b.name} seizes the decisive opening to bypass ${a.name}'s primary defenses and end the duel.` };
+  if (sagaScenario === 'nhb') {
+    const scA = (Number(a.tierScore) || 70) * 0.5 + (sa.str + sa.spd + sa.nrg + sa.rea + sa.ver) / 10;
+    const scB = (Number(b.tierScore) || 70) * 0.5 + (sb.str + sb.spd + sb.nrg + sb.rea + sb.ver) / 10;
+    const w = scA >= scB ? a : b;
+    const l = w === a ? b : a;
+    return { w, l, ws: w === a ? sa : sb, ls: w === a ? sb : sa, mode: 'nhb', reason: `With all moral restraint stripped away, ${w.name}'s peak offensive ceiling outpaces ${l.name}'s defensive margin.` };
+  }
+  if (sagaScenario === 'custom') {
+    let scA = Number(a.tierScore) || 70, scB = Number(b.tierScore) || 70;
+    const prepBoost = sagaCustom.prep === 'month' ? 9 : sagaCustom.prep === 'week' ? 5 : sagaCustom.prep === 'day' ? 2 : 0;
+    if (prepBoost) { scA += sa.int * prepBoost * 0.012; scB += sb.int * prepBoost * 0.012; }
+    if (sagaCustom.field === 'homeA') scA += 5;
+    if (sagaCustom.field === 'homeB') scB += 5;
+    if (sagaCustom.intel === 'full') { scA += sa.int * 0.04; scB += sb.int * 0.04; }
+    if (sagaCustom.dist === 'close') { scA += (sa.str + sa.cbt) * 0.03; scB += (sb.str + sb.cbt) * 0.03; }
+    if (sagaCustom.dist === 'cosmic') { scA += (sa.nrg + sa.rea) * 0.03; scB += (sb.nrg + sb.rea) * 0.03; }
+    const w = scA >= scB ? a : b;
+    const l = w === a ? b : a;
+    return { w, l, ws: w === a ? sa : sb, ls: w === a ? sb : sa, mode: 'custom', reason: `Under your custom battlefield parameters (prep: ${sagaCustom.prep}, field: ${sagaCustom.field}, distance: ${sagaCustom.dist}, intel: ${sagaCustom.intel}), ${w.name} secures the sharper structural edge.` };
+  }
+  const w = canonWinner;
+  const l = w === a ? b : a;
+  return {
+    w, l,
+    ws: w === a ? sa : sb,
+    ls: w === a ? sb : sa,
+    mode: canonUncertain ? 'uncertain' : 'canon',
+    reason: canonUncertain
+      ? `Documented evidence is too close to guarantee a single victor — this saga explores a narrow split-decision edge toward ${w.name}, though either fighter can claim victory depending on writer interpretation.`
+      : `Based on documented canon feats, scaling tiers (${w.tier} vs. ${l.tier}), and stated limitations, ${w.name} holds the more reliable path to victory.`
+  };
+}
+
+function _buildSettingDesc(a, b) {
+  if (sagaScenario === 'custom') {
+    if (sagaCustom.field === 'homeA') return `${a.earth || 'a realm forged in ' + a.charName + '\'s image'}, where ambient forces answer ${a.name}'s presence`;
+    if (sagaCustom.field === 'homeB') return `${b.earth || 'a domain answering ' + b.charName + '\'s will'}, where the very terrain favors ${b.name}`;
+    if (sagaCustom.field === 'ruin') return 'a shattered graveyard of collapsing timelines suspended between dying stars and drifting monoliths';
+    return 'a neutral white-black convergence zone outside either fighter\'s home universe, stripped of throne-realm amplification';
+  }
+  if (_isCosmicPair(a, b)) return 'a fractured borderland between collapsing realities — drifting fragments of dead worlds suspended beneath a bleeding sky of raw cosmic lightning';
+  return 'an evacuated ruined metropolis at midnight, rain hissing against shattered asphalt while emergency beacons flicker beneath gathering storm clouds';
+}
+
+function _buildPrepLine(a, b) {
+  if (sagaScenario !== 'custom') return battleCondition === 'prep'
+    ? 'Both combatants arrived after seven days of intense study, contingencies, and artifact tuning — every opening exchange carries the weight of calculated forethought.'
+    : 'Neither side held advance dossier access; their first clash unfolds entirely through battlefield instinct, raw power, and hard-won combat experience.';
+  const mapP = {
+    none: 'Neither fighter had a moment of preparation before the breach tore open.',
+    day: 'With twenty-four hours of warning, both sides secured essential gear and mapped basic threats.',
+    week: 'A full week of preparation allowed both combatants to tailor counters and probe historical records.',
+    month: 'An entire month of preparation turned this collision into a grandmaster chess match of contingencies, traps, and countermeasures.'
+  };
+  const mapI = {
+    blind: 'They enter completely blind to the other\'s history and hidden weaknesses.',
+    basic: 'Each holds only fragmentary rumors of the other\'s reputation.',
+    full: 'Both possess complete archival dossiers detailing past defeats, artifacts, and vulnerabilities.'
+  };
+  return `${mapP[sagaCustom.prep] || mapP.none} ${mapI[sagaCustom.intel] || mapI.basic}`;
+}
+
+function _generateBattleSaga(a, b, sa, sb, canonWinner, canonUncertain) {
+  const effectiveLen = sagaLength === 'auto' ? (_isCosmicPair(a, b) ? 'epic' : 'standard') : sagaLength;
+  const res = _resolveSagaWinner(a, b, sa, sb, canonWinner, canonUncertain);
+  const w = res.w, l = res.l, ws = res.ws, ls = res.ls;
+  const setting = _buildSettingDesc(a, b);
+  const prepLine = _buildPrepLine(a, b);
+  const distWord = sagaScenario === 'custom'
+    ? (sagaCustom.dist === 'close' ? 'arm\'s reach' : sagaCustom.dist === 'cosmic' ? 'half a world apart across open orbit' : 'a hundred paces across shattered stone')
+    : (_isCosmicPair(a, b) ? 'across a vast expanse of fractured sky' : 'fifty yards across the cracked plaza');
+
+  const wAb1 = _topAbil(w, 0, w.powerSource || 'signature offensive power');
+  const wAb2 = _topAbil(w, 1, 'enhanced tactical mastery');
+  const wAb3 = _topAbil(w, 2, w.artifacts || 'peak counter-ability');
+  const lAb1 = _topAbil(l, 0, l.powerSource || 'signature offensive power');
+  const lAb2 = _topAbil(l, 1, 'resilient defensive technique');
+  const lAb3 = _topAbil(l, 2, l.artifacts || 'peak trump card');
+  const wFeat = _firstSentence(w.greatestFeats, `${w.name}'s highest documented peak`);
+  const lFeat = _firstSentence(l.greatestFeats, `${l.name}'s most famous canon showing`);
+  const wWeak = _shortWeak(w);
+  const lWeak = _shortWeak(l);
+  const cosmic = _isCosmicPair(a, b);
+
+  const scenarioLabel = {
+    canon: canonUncertain ? 'Canon-Feats Analysis (Split Decision / Uncertain)' : 'Canon-Feats-Based Outcome',
+    winA: `Hypothetical Alternate Scenario: ${a.name} Wins`,
+    winB: `Hypothetical Alternate Scenario: ${b.name} Wins`,
+    nhb: 'No-Holds-Barred (Zero Restraint)',
+    custom: 'Custom Battle Conditions Scenario'
+  }[sagaScenario];
+
+  // Outcome comparison across different conditions (quick analytical overview)
+  const scStd = (Number(a.tierScore)||70) - (Number(b.tierScore)||70);
+  const stdEdge = Math.abs(scStd) <= 3.5 ? 'Uncertain / Split' : (scStd > 0 ? a.name : b.name);
+  const prepEdge = (Number(a.tierScore)||70) + sa.int * 0.14 >= (Number(b.tierScore)||70) + sb.int * 0.14 ? a.name : b.name;
+  const nhbEdge = ((Number(a.tierScore)||70) + (sa.nrg + sa.rea + sa.str) * 0.08) >= ((Number(b.tierScore)||70) + (sb.nrg + sb.rea + sb.str) * 0.08) ? a.name : b.name;
+  const homePen = x => /dark dimension|apokolips|hell|monitor sphere|battleworld/i.test(String(x.earth || '')) ? 5 : 0;
+  const neutEdge = ((Number(a.tierScore)||70) - homePen(a)) >= ((Number(b.tierScore)||70) - homePen(b)) ? a.name : b.name;
+
+  const outcomeStripHtml = `
+    <div class="vc-outcome-strip">
+      <div class="vc-oc-item"><span class="oc-label">Canon / Standard</span><b>${esc(stdEdge)}</b>Feats &amp; tier balance</div>
+      <div class="vc-oc-item"><span class="oc-label">1 Week Prep</span><b>${esc(prepEdge)}</b>Intellect &amp; counter-planning</div>
+      <div class="vc-oc-item"><span class="oc-label">No-Holds-Barred</span><b>${esc(nhbEdge)}</b>Peak unrestrained offense</div>
+      <div class="vc-oc-item"><span class="oc-label">Neutral Arena</span><b>${esc(neutEdge)}</b>No home-realm bonuses</div>
+    </div>`;
+
+  let acts = [];
+
+  if (effectiveLen === 'quick') {
+    acts = [
+      {
+        cls: 'act-1', num: 'QUICK SUMMARY', title: `${w.name} vs. ${l.name} — Decisive Clash`,
+        body: `
+          <p>Inside ${esc(setting)}, <b>${esc(a.name)}</b> and <b>${esc(b.name)}</b> collide from ${esc(distWord)}. ${esc(prepLine)} The opening exchange erupts immediately as ${esc(l.name)} presses with <span class="vc-saga-key">${esc(lAb1)}</span>, testing whether ${esc(w.name)}'s defenses hold under full pressure.</p>
+          <p>The <span class="vc-saga-turn">turning point</span> arrives when ${esc(w.name)} shifts from containment to ruthless adaptation, using <span class="vc-saga-key">${esc(wAb2)}</span> to exploit ${esc(l.name)}'s documented vulnerability: <i>${esc(lWeak)}</i>. Though ${esc(l.name)} answers with ${esc(lAb3)} — echoing ${esc(lFeat)} — the structural margin narrows too fast to recover.</p>
+          <p>In the decisive moment, <b>${esc(w.name)}</b> channels <span class="vc-saga-key">${esc(wAb3)}</span> to close the encounter. <b>Outcome (${esc(scenarioLabel)}):</b> ${esc(res.reason)}</p>`
+      }
+    ];
+  } else if (effectiveLen === 'standard') {
+    acts = [
+      {
+        cls: 'act-1', num: 'ACT I', title: 'The Collision & Opening Exchange',
+        body: `
+          <p>The skies over ${esc(setting)} tear open without warning as two legends from ${esc(a.publisher || 'the multiverse')} and ${esc(b.publisher || 'the multiverse')} step onto opposing horizons. ${esc(a.name)} stands anchored by ${esc(a.powerSource || a.artifacts || 'unyielding power')}, while ${esc(b.name)} surveys the field across ${esc(distWord)} with cold calculation. ${esc(prepLine)}</p>
+          <p>${esc(l.name)} claims the first beat, unleashing <span class="vc-saga-key">${esc(lAb1)}</span> across the fractured ground to measure reaction speed and defensive resilience. ${esc(w.name)} meets the surge head-on, deflecting the opening shockwave with <span class="vc-saga-key">${esc(wAb1)}</span> and immediately establishing that this battle will not end with a single careless strike.</p>
+          <blockquote class="vc-saga-quote">"I have faced beings who mistook raw power for inevitability. Show me which one you are."<cite>${esc(w.name)}</cite></blockquote>`
+      },
+      {
+        cls: 'act-3', num: 'ACT II', title: 'Escalation & Turning Point',
+        body: `
+          <p>Recognizing the stalemate in standard exchanges, ${esc(l.name)} elevates the tempo — weaving <span class="vc-saga-key">${esc(lAb2)}</span> and <span class="vc-saga-key">${esc(lAb3)}</span> together in a display reminiscent of a defining canon moment: ${esc(lFeat)}. The surrounding battlefield fractures under the strain; ${cosmic ? 'distant starlight bends inward, shockwaves tearing seams across dimensional strata' : 'steel facades shear away and shockwaves flatten entire city blocks into glowing craters'}.</p>
+          <p>For a heartbeat, ${esc(w.name)} is pushed onto the defensive, forced to guard against <i>${esc(wWeak)}</i>. That exact pressure reveals the <span class="vc-saga-turn">turning point</span>: by committing so heavily to overwhelming offense, ${esc(l.name)} leaves an opening tied directly to a documented weakness — <i>${esc(lWeak)}</i>.</p>
+          <p>With composed precision, ${esc(w.name)} pivots into <span class="vc-saga-key">${esc(wAb2)}</span>, redirecting the momentum of the clash and stripping away ${esc(l.name)}'s spatial advantage.</p>`
+      },
+      {
+        cls: 'act-5', num: 'ACT III', title: 'Final Sequence & Verdict',
+        body: `
+          <p>Both warriors abandon caution for one final convergence. ${esc(l.name)} throws everything left into one desperate surge — risking total exhaustion to overwhelm ${esc(w.name)} before the trap snaps shut. ${esc(w.name)} absorbs the blinding storm, answers with <span class="vc-saga-key">${esc(wAb3)}</span>, and executes a clean counter grounded in ${esc(wFeat)}.</p>
+          <p>When the blinding flash fades, the ground lies silent. <b>${esc(w.name)}</b> stands victorious under this scenario (${esc(scenarioLabel)}): ${esc(res.reason)} Yet the narrow margins during the turning point prove that ${esc(l.name)} remains a genuinely dangerous rival under altered preparation, terrain, or narrative rules.</p>`
+      }
+    ];
+  } else {
+    // EPIC SAGA — Full Five-Act Comic Event + Epilogue (~1,600–2,300 words!)
+    const stakesLine = cosmic
+      ? `Reality itself groans beneath the proximity of two entities operating on ${esc(a.tier)} and ${esc(b.tier)} horizons. Should either unleash unchecked force, entire realms risk unraveling into featureless void.`
+      : `Every street, bridge, and innocent life in the surrounding sector hangs in the balance. Both combatants know that losing control for even a second turns a decisive duel into catastrophe.`;
+
+    acts = [
+      {
+        cls: 'act-1', num: 'ACT I', title: 'The Collision',
+        body: `
+          <p>Before the first blow is struck, the silence inside ${esc(setting)} feels heavier than gravity. Dust hangs motionless in the air. ${cosmic ? 'Far overhead, constellations warp into bruised ribbons of violet and gold as two incompatible sources of cosmic authority intersect along the same fragile coordinate.' : 'Broken glass trembles along the pavement while distant sirens echo faintly across the ruined skyline, fading away as the storm tightens around the plaza.'}</p>
+          <p>From one side arrives <b>${esc(a.name)}</b> (${esc(a.charName)} • ${esc(a.source)}), carried by the legacy of <i>${esc(a.debut || 'classic multiverse lore')}</i> and anchored by <span class="vc-saga-key">${esc(a.powerSource || a.artifacts || 'immense power')}</span>. Every step reflects the weight of past battles — ${esc(a.keyBattles || 'conflicts across countless worlds')}. Across ${esc(distWord)} stands <b>${esc(b.name)}</b> (${esc(b.charName)} • ${esc(b.source)}), shaped by ${esc(b.powerSource || b.artifacts || 'unmatched discipline')} and marked by a reputation forged across ${esc(b.keyArcs || b.debut || 'legendary storylines')}.</p>
+          <p>${esc(prepLine)} Neither fighter seeks a needless skirmish, yet their purposes cannot coexist on the same plane. ${esc(stakesLine)}</p>
+          <blockquote class="vc-saga-quote">"Stand aside, and your domain remains intact. Raise your hand against what must endure, and we learn whose will breaks first."<cite>${esc(a.name)}</cite></blockquote>
+          <blockquote class="vc-saga-quote b">"You speak of endurance as if it belongs only to you. History remembers only the force strong enough to outlast the collapse."<cite>${esc(b.name)}</cite></blockquote>
+          <p>The air splits with thunder. The collision begins.</p>`
+      },
+      {
+        cls: 'act-2', num: 'ACT II', title: 'The First War',
+        body: `
+          <p><b>${esc(l.name)}</b> moves before the echo fades, refusing to cede the opening tempo. In a flash of <span class="vc-saga-key">${esc(lAb1)}</span>, the first salvo tears straight through the space separating them — not a reckless swing, but a disciplined diagnostic strike designed to measure reflex speed, barrier density, and pain tolerance. ${cosmic ? 'The blast burns bright enough to bleach the sky pure white, erasing floating ruins into vapor.' : 'Concrete shatters in a roaring arc, sending plumes of sparks and debris surging across the empty avenue.'}</p>
+          <p><b>${esc(w.name)}</b> answers without flinching. Reacting with measured precision (Speed rating: ${ws.spd}/100 est. vs. ${ls.spd}/100 est.), ${esc(w.name)} absorbs the initial impact through <span class="vc-saga-key">${esc(wAb1)}</span>, diverting excess energy outward into a roaring shockwave. Every detail of their opening posture signals experience: minimize wasted motion, read the opponent's rhythm, and force them to reveal their deeper architecture.</p>
+          <p>What follows is a blistering exchange of feints, counters, and layered defenses. ${esc(l.name)} closes distance behind <span class="vc-saga-key">${esc(lAb2)}</span>, probing high and low with relentless tempo — forcing ${esc(w.name)} to pivot rapidly across angles. For a thrilling sequence, ${esc(l.name)} actually claims the <b>first major advantage</b>: cornering ${esc(w.name)} momentarily against a collapsing barrier and landing a direct, thunderous strike that forces ${esc(w.name)} skidding backward across fractured stone.</p>
+          <p>Yet as the smoke parts, ${esc(w.name)} simply exhales, brushes embers from their shoulder, and locks eyes with renewed focus. The first war did not crown a victor — it taught both fighters exactly how expensive victory is going to be.</p>`
+      },
+      {
+        cls: 'act-3', num: 'ACT III', title: 'Escalation',
+        body: `
+          <p>Diplomacy and restraint dissolve completely as the clash enters its second gear. ${esc(l.name)} stops testing defenses and begins breaking them, channeling the full fury of <span class="vc-saga-key">${esc(lAb3)}</span> — an escalation echoing one of their most defining canon feats: <i>${esc(lFeat)}</i>. ${cosmic ? 'Beneath them, the fractured landscape peels apart into spiraling ribbons of light and shadow. Gravity turns unreliable, time stutters in jagged echoes, and distant nebulae flare violently in sympathy with the energy output.' : 'Beneath them, gas mains burst into pillars of orange flame, overhead steel twists like wet paper, and the rain flashes directly into scalding steam before touching the ground.'}</p>
+          <p>Seeing the battlefield shifting out from under them, <b>${esc(w.name)}</b> refuses to fight inside ${esc(l.name)}'s rhythm any longer. Drawing deeply on <span class="vc-saga-key">${esc(wAb2)}</span> — backed by documented feats like <i>${esc(wFeat)}</i> — ${esc(w.name)} executes an abrupt <span class="vc-saga-turn">tactical reversal</span>. Rather than meeting ${esc(l.name)}'s heaviest blast head-on, ${esc(w.name)} fractures the angle of attack, forcing the excess force back along the terrain itself.</p>
+          <p>The counter lands hard, knocking ${esc(l.name)} off-balance for the first time in the saga. Still, ${esc(l.name)} refuses to break — twisting mid-air, stabilizing through sheer willpower (Stamina: ${ls.sta}/100 est.), and firing back with a devastating point-blank counter that forces ${esc(w.name)} to confront their own documented vulnerability: <i>${esc(wWeak)}</i>.</p>
+          <blockquote class="vc-saga-quote">"Impressive — truly. You found the crack most gods never survive long enough to notice. Let us see if you can widen it."<cite>${esc(w.name)}</cite></blockquote>
+          <p>Now both fighters are bruised, breathing hard, and acutely aware that conventional attacks are no longer enough. The escalation has pushed them past every safety net.</p>`
+      },
+      {
+        cls: 'act-4', num: 'ACT IV', title: 'The Final Gambit',
+        body: `
+          <p>The storm momentarily slows into an eerie, breathless calm — the eye of a hurricane built by two unstoppable wills. Both combatants stand battered amid glowing rubble, running rapid mental inventories of every asset left on the board. Intellect (${ws.int}/100 vs. ${ls.int}/100 est.) and combat discipline (${ws.cbt}/100 vs. ${ls.cbt}/100 est.) now matter just as fiercely as raw energy output.</p>
+          <p><b>${esc(l.name)}</b> knows the danger of letting the fight drag deeper into attrition. Leveraging ${esc(l.artifacts || l.powerSource || 'every remaining reserve')}, ${esc(l.name)} prepares a sweeping all-or-nothing maneuver designed to lock ${esc(w.name)} inside an inescapable kill zone before recovery is possible. Every ounce of focus locks onto exploiting <i>${esc(wWeak)}</i>.</p>
+          <p>Across the chasm, <b>${esc(w.name)}</b> sees the trap forming — and recognizes the exact flaw baked into ${esc(l.name)}'s commitment. To win outright, ${esc(l.name)} must sacrifice defensive margin and expose their single most critical documented limitation: <i>${esc(lWeak)}</i>. It is a razor-thin gamble. Hesitate a fraction of a second too long, and ${esc(l.name)}'s strike ends the saga immediately. Move at the exact right heartbeat, and the entire contest turns forever.</p>
+          <p>${cosmic ? 'Beneath their feet, reality itself cracks into a blinding white seam as both warriors simultaneously ignite their peak reserves.' : 'Every streetlight along the horizon surges and shatters simultaneously as both fighters drop into their final stance.'}</p>`
+      },
+      {
+        cls: 'act-5', num: 'ACT V', title: 'The Final Confrontation',
+        body: `
+          <p>They launch together in the single most blinding instant of the entire event. <b>${esc(l.name)}</b> unleashes the full unbridled majesty of <span class="vc-saga-key">${esc(lAb1)}</span> fused with <span class="vc-saga-key">${esc(lAb3)}</span> — a desperate, awe-inspiring crescendo that would obliterate almost any other opponent in the multiverse. For two agonizing seconds, the colliding light swallows both silhouettes completely, pushing ${esc(w.name)} right to the brink of defeat.</p>
+          <p>Then, inside the blinding core of the storm, <b>${esc(w.name)}</b> executes the decisive counter. Rather than overpowering ${esc(l.name)}'s strike purely through blunt force, ${esc(w.name)} threads <span class="vc-saga-key">${esc(wAb3)}</span> directly through the opening created by <i>${esc(lWeak)}</i>. The counter snaps into place like clockwork — disrupting ${esc(l.name)}'s footing, breaking the energy feedback loop, and driving the decisive blow straight through the crumbling guard.</p>
+          <p>The detonation throws shockwaves outward in every direction. ${cosmic ? 'Fractured fragments of sky shatter into cascading starlight before slowly settling into silent darkness.' : 'A roaring dome of wind and ash blasts outward across the empty blocks, finally collapsing into absolute silence.'}</p>
+          <p>When the haze clears, <b>${esc(w.name)}</b> stands — exhausted, scarred, and unmistakably spent, yet still on their feet. Nearby, <b>${esc(l.name)}</b> lies defeated (or forced to retreat / yield), overcome not because they were weak, but because under <i>${esc(scenarioLabel)}</i>, ${esc(res.reason)}</p>`
+      },
+      {
+        cls: 'act-ep', num: 'EPILOGUE', title: 'Aftermath & Legacy',
+        body: `
+          <p>Slowly, ${cosmic ? 'the bruised dimensions begin knitting themselves back into uneasy equilibrium' : 'dust drifts downward over the silent ruins as distant dawn light breaks across the horizon'}. Neither combatant walks away unchanged. <b>${esc(w.name)}</b> proved the decisive edge of pairing raw capability with sharp exploitation of documented weaknesses — securing survival against an opponent capable of forcing even gods to the edge.</p>
+          <p>Yet <b>${esc(l.name)}</b>'s legacy stands undiminished. The opening advantage in Act II and the razor-thin margin of Act IV prove that this confrontation turns easily under different prep, battlefield conditions, or moral restraints. In a multiverse built on shifting canon and countless writers, no single clash ever closes the book permanently.</p>
+          <p><b>What Remains Unresolved:</b> ${esc(w.name)} must now deal with the cost of spending so much peak power — and somewhere across the timeline, echoes of this collision have already drawn the attention of watching forces connected to ${esc(w.relationships || w.charName + '\'s multiverse rivals')}.</p>`
+      }
+    ];
+  }
+
+  const actsHtml = acts.map((act, idx) => `
+    <details class="vc-act ${act.cls}" ${idx === 0 || effectiveLen === 'quick' ? 'open' : ''}>
+      <summary>
+        <div class="vc-act-title-wrap">
+          <span class="vc-act-num">${esc(act.num)}</span>
+          <span class="vc-act-title">${esc(act.title)}</span>
+        </div>
+        <span class="vc-act-toggle">Expand / Collapse ▾</span>
+      </summary>
+      <div class="vc-act-body">${act.body}</div>
+    </details>`).join('');
+
+  const wc = _countWords(acts.map(x => x.body).join(' '));
+  const canonNote = res.mode === 'hypothetical'
+    ? `⚠️ <b>Hypothetical Alternate Scenario:</b> This narrative deliberately explores a logically consistent path where <b>${esc(w.name)}</b> wins — it does <i>not</i> replace the documented canon-feats analysis above.`
+    : res.mode === 'uncertain'
+    ? `⚖️ <b>Uncertain / Split-Decision Matchup:</b> Published evidence supports either fighter depending on scenario rules and writer interpretation.`
+    : `<b>Scenario Mode:</b> ${esc(scenarioLabel)} — grounded in each variant's listed abilities, feats, and documented limitations.`;
+
+  return `
+    <div class="vc-saga-wrap" id="vc_sagaSection">
+      <div class="vc-saga-hdr">
+        <div>
+          <div class="vc-saga-kicker">Cinematic Crossover Event • Five-Act Battle Saga</div>
+          <h3>${esc(a.name)} <span style="color:var(--gold);font-size:0.7em;">vs</span> ${esc(b.name)}</h3>
+        </div>
+        <span class="vc-saga-wordbadge">${esc(effectiveLen.toUpperCase())} • ~${wc} words</span>
+      </div>
+
+      <div class="vc-saga-disclaimer">
+        <b>Fiction vs. Canon Notice:</b> The battle story below is a <i>fictional hypothetical crossover</i> created for interactive storytelling — not a published Marvel or DC issue. Established character facts, debuts, and power sources remain clearly separated inside the Battle Analysis &amp; Variant Cards above.<br>
+        ${canonNote}
+      </div>
+
+      <div class="vc-saga-controls">
+        <div class="vc-ctrl-row" id="vc_sagaScenBar">
+          <span class="vc-ctrl-lbl">Battle Scenario</span>
+          <button type="button" class="chip ${sagaScenario==='canon'?'active':''}" data-scen="canon">Canon-Feats Outcome</button>
+          <button type="button" class="chip ${sagaScenario==='winA'?'active':''}" data-scen="winA">${esc(a.charName.split('(')[0].trim())} Wins</button>
+          <button type="button" class="chip ${sagaScenario==='winB'?'active':''}" data-scen="winB">${esc(b.charName.split('(')[0].trim())} Wins</button>
+          <button type="button" class="chip ${sagaScenario==='nhb'?'active':''}" data-scen="nhb">No-Holds-Barred</button>
+          <button type="button" class="chip ${sagaScenario==='custom'?'active':''}" data-scen="custom">Custom Conditions</button>
+        </div>
+        <div class="vc-ctrl-row" id="vc_sagaLenBar">
+          <span class="vc-ctrl-lbl">Story Length</span>
+          <button type="button" class="chip ${effectiveLen==='quick'?'active':''}" data-len="quick">Quick Battle (200–400w)</button>
+          <button type="button" class="chip ${effectiveLen==='standard'?'active':''}" data-len="standard">Standard (700–1,200w)</button>
+          <button type="button" class="chip ${effectiveLen==='epic'?'active':''}" data-len="epic">Epic Saga (Full 5 Acts)</button>
+        </div>
+        ${sagaScenario === 'custom' ? `
+        <div class="vc-custom-grid" id="vc_sagaCustomBar">
+          <div class="vc-custom-field">
+            <label for="vc_cPrep">Preparation Time</label>
+            <select id="vc_cPrep" class="select">
+              <option value="none" ${sagaCustom.prep==='none'?'selected':''}>No Prep (Random Encounter)</option>
+              <option value="day" ${sagaCustom.prep==='day'?'selected':''}>24 Hours</option>
+              <option value="week" ${sagaCustom.prep==='week'?'selected':''}>1 Week</option>
+              <option value="month" ${sagaCustom.prep==='month'?'selected':''}>1 Month</option>
+            </select>
+          </div>
+          <div class="vc-custom-field">
+            <label for="vc_cField">Battlefield</label>
+            <select id="vc_cField" class="select">
+              <option value="neutral" ${sagaCustom.field==='neutral'?'selected':''}>Neutral Multiverse Arena</option>
+              <option value="homeA" ${sagaCustom.field==='homeA'?'selected':''}>${esc(a.charName.split('(')[0].trim())} Home Realm</option>
+              <option value="homeB" ${sagaCustom.field==='homeB'?'selected':''}>${esc(b.charName.split('(')[0].trim())} Home Realm</option>
+              <option value="ruin" ${sagaCustom.field==='ruin'?'selected':''}>Destroyed Cosmos</option>
+            </select>
+          </div>
+          <div class="vc-custom-field">
+            <label for="vc_cDist">Starting Distance</label>
+            <select id="vc_cDist" class="select">
+              <option value="close" ${sagaCustom.dist==='close'?'selected':''}>Close Quarters</option>
+              <option value="mid" ${sagaCustom.dist==='mid'?'selected':''}>Mid-Range</option>
+              <option value="cosmic" ${sagaCustom.dist==='cosmic'?'selected':''}>Orbital / Cosmic</option>
+            </select>
+          </div>
+          <div class="vc-custom-field">
+            <label for="vc_cIntel">Opponent Knowledge</label>
+            <select id="vc_cIntel" class="select">
+              <option value="blind" ${sagaCustom.intel==='blind'?'selected':''}>Blind Encounter</option>
+              <option value="basic" ${sagaCustom.intel==='basic'?'selected':''}>Basic Intel</option>
+              <option value="full" ${sagaCustom.intel==='full'?'selected':''}>Full Dossier</option>
+            </select>
+          </div>
+        </div>` : ''}
+      </div>
+
+      ${outcomeStripHtml}
+
+      <div class="vc-saga-acts">${actsHtml}</div>
+
+      <div class="vc-saga-evidence">
+        <b>Established Canon Grounding:</b> ${esc(a.name)} (${esc(a.canonRefs || a.debut)}) &nbsp;|&nbsp; ${esc(b.name)} (${esc(b.canonRefs || b.debut)}).<br>
+        <b>Hypothetical Narrative Layer:</b> Dialogue, staging, environmental fallout, and act pacing are original dramatic fiction informed by documented abilities and weaknesses — never an official comic event.
+      </div>
+    </div>`;
+}
+
 function renderBattleAnalysis(a, b) {
   const sa = computeVariantStats(a);
   const sb = computeVariantStats(b);
@@ -60969,6 +61417,7 @@ function renderBattleAnalysis(a, b) {
       </div>
     </div>`;
 
+  const sagaHtml = _generateBattleSaga(a, b, sa, sb, winner, uncertain);
 return `
     ${vsArenaHtml}<div class="battle-panel">
       <div class="battle-head">
@@ -61011,7 +61460,7 @@ return `
         ${(a.source !== b.source) ? '<b>Cross-Medium Note:</b> Comparing <i>' + esc(a.source) + '</i> vs. <i>' + esc(b.source) + '</i> — live-action MCU/DCEU feats remain strictly separated from comic feats to prevent power-scaling bleed.<br>' : ''}
         <b>Canon Sources:</b> ${esc(a.canonRefs || a.debut)} &nbsp;|&nbsp; ${esc(b.canonRefs || b.debut)}. ${esc(pubCross)}
       </div>
-    </div>`;
+    </div>${sagaHtml}`;
 }
 
 
@@ -61020,7 +61469,31 @@ function renderCompare() {
   const b = ALL_VARIANTS[parseInt(document.getElementById('vc_cmpB').value, 10) || 0];
   if (!a || !b) return;
   const bm = document.getElementById('vc_battleMount');
-  if (bm) bm.innerHTML = renderBattleAnalysis(a, b);
+  if (bm) {
+    bm.innerHTML = renderBattleAnalysis(a, b);
+    const sb = document.getElementById('vc_sagaScenBar');
+    if (sb) sb.addEventListener('click', ev => {
+      const btn = ev.target.closest('[data-scen]');
+      if (!btn) return;
+      sagaScenario = btn.dataset.scen;
+      renderCompare();
+    });
+    const lb = document.getElementById('vc_sagaLenBar');
+    if (lb) lb.addEventListener('click', ev => {
+      const btn = ev.target.closest('[data-len]');
+      if (!btn) return;
+      sagaLength = btn.dataset.len;
+      renderCompare();
+    });
+    ['vc_cPrep','vc_cField','vc_cDist','vc_cIntel'].forEach(cid => {
+      const el = document.getElementById(cid);
+      if (el) el.addEventListener('change', ev => {
+        const key = cid.replace('vc_c','').toLowerCase();
+        sagaCustom[key] = ev.target.value;
+        renderCompare();
+      });
+    });
+  }
   const cm = document.getElementById('vc_cmpMount');
   if (cm) cm.innerHTML = renderVariantCard(a, true) + renderVariantCard(b, true);
 }
