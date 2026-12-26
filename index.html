@@ -929,6 +929,550 @@ button[onclick*="_v388SimulateBattleRoyale"] {
   #vc_baseView input,#vc_baseView select,#vc_teamSearch,#vc_teamPubFilter{width:100%!important;min-width:0!important;box-sizing:border-box;}
 }
 </style>
+<style id="ac-v400-dossier-styles">
+/* === ac-v400-content-adaptive-dossier-layout === */
+#view-variants .v-card {
+  align-items: start;
+}
+#view-variants .detail-lore-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  align-items: start;
+  gap: 18px 28px;
+}
+#view-variants .lore-chip-box {
+  height: auto;
+  min-height: 0;
+  align-self: start;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#view-variants .vc-enc-idgrid {
+  align-items: start;
+  gap: 12px 22px;
+}
+#view-variants .vc-enc-iditem {
+  height: auto;
+  min-height: 0;
+  align-self: start;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#view-variants .story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 28px;
+  margin-bottom: 18px;
+}
+#view-variants .story-box,
+#view-variants .story-box.full {
+  height: auto;
+  min-height: 0;
+  align-self: start;
+  padding: 12px 0 0 0 !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#view-variants .story-box p {
+  margin: 0;
+  line-height: 1.62;
+}
+#view-variants .v-meta-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px 24px;
+  padding-top: 14px;
+  margin-top: 0;
+}
+#view-variants .m-item {
+  height: auto;
+  min-height: 0;
+  align-self: start;
+  padding: 10px 12px !important;
+  background: rgba(255, 255, 255, 0.024) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 10px !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#view-variants .m-item .lbl {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+#view-variants .m-item .val {
+  font-size: 13px;
+  line-height: 1.56;
+  color: #f1f5f9;
+}
+#view-variants .v-ext-grid {
+  display: block;
+  column-count: 4;
+  column-gap: 14px;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+}
+#view-variants .v-ext-box {
+  display: inline-block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0 0 12px 0;
+  padding: 10px 12px 10px 13px !important;
+  box-sizing: border-box;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  vertical-align: top;
+  background: rgba(255, 255, 255, 0.025) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-left: 2px solid rgba(245, 197, 24, 0.45) !important;
+  border-radius: 8px !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+#view-variants .v-ext-box:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-left-color: rgba(245, 197, 24, 0.85) !important;
+}
+#view-variants .v-ext-box .lbl {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+#view-variants .v-ext-box .val {
+  font-size: 13px;
+  color: #e2e8f0;
+  line-height: 1.56;
+  margin: 0;
+}
+#view-variants #vc_cmpMount .v-ext-grid {
+  column-count: 2;
+  column-gap: 12px;
+}
+#view-variants #vc_cmpMount .v-meta-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+@media (max-width: 1280px) {
+  #view-variants .v-ext-grid { column-count: 3; }
+}
+@media (max-width: 980px) {
+  #view-variants .v-ext-grid { column-count: 2; }
+  #view-variants .v-meta-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  #view-variants .v-ext-grid,
+  #view-variants #vc_cmpMount .v-ext-grid { column-count: 1; column-gap: 0; }
+  #view-variants .v-ext-box { margin-bottom: 10px; }
+  #view-variants .story-grid,
+  #view-variants .v-meta-row,
+  #view-variants #vc_cmpMount .v-meta-row,
+  #view-variants .detail-lore-strip,
+  #view-variants .vc-enc-idgrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+/* === end ac-v400-content-adaptive-dossier-layout === */
+
+/* === ac-v400-section-hierarchy === */
+.vc400-sec-group {
+  margin: 0 0 22px 0;
+  padding: 16px 18px 14px 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(9, 13, 24, 0.52) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-top: 3px solid var(--vc400-accent, rgba(245, 197, 24, 0.75));
+  box-sizing: border-box;
+}
+.vc400-sec-group:last-child {
+  margin-bottom: 8px;
+}
+.vc400-sec-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 14px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.vc400-sec-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--vc400-accent, #facc15);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.vc400-sec-count {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+/* Content-adaptive multi-column subsection container (zero stretched cards) */
+.vc400-sub-grid {
+  display: block;
+  column-count: 3;
+  column-gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.vc400-sub-grid.cols-4 { column-count: 4; }
+.vc400-sub-grid.cols-2 { column-count: 2; }
+.vc400-sub-card {
+  display: inline-block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0 0 12px 0;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  vertical-align: top;
+  background: rgba(17, 24, 39, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 2px solid var(--vc400-accent, rgba(245, 197, 24, 0.55));
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.vc400-sub-card:hover {
+  background: rgba(24, 33, 52, 0.94);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.vc400-sub-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vc400-accent, #fde68a);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.vc400-sub-body {
+  font-size: 13px;
+  line-height: 1.58;
+  color: #e2e8f0;
+  margin: 0;
+}
+#view-variants #vc_cmpMount .vc400-sub-grid,
+#view-variants #vc_cmpMount .vc400-sub-grid.cols-4,
+#view-variants #vc_cmpMount .vc400-sub-grid.cols-2 {
+  column-count: 2;
+  column-gap: 12px;
+}
+@media (max-width: 1280px) {
+  .vc400-sub-grid.cols-4 { column-count: 3; }
+}
+@media (max-width: 980px) {
+  .vc400-sub-grid,
+  .vc400-sub-grid.cols-4 { column-count: 2; }
+  .vc400-sec-group { padding: 14px 14px 12px 14px; }
+}
+@media (max-width: 680px) {
+  .vc400-sub-grid,
+  .vc400-sub-grid.cols-4,
+  .vc400-sub-grid.cols-2,
+  #view-variants #vc_cmpMount .vc400-sub-grid,
+  #view-variants #vc_cmpMount .vc400-sub-grid.cols-4,
+  #view-variants #vc_cmpMount .vc400-sub-grid.cols-2 {
+    column-count: 1;
+    column-gap: 0;
+  }
+  .vc400-sec-group {
+    padding: 12px 12px 10px 12px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+  .vc400-sub-card { margin-bottom: 10px; }
+}
+/* === end ac-v400-section-hierarchy === */
+
+</style>
+<style id="ac-v401-weapons-styles">
+/* === Vault • v401: Weapons, Artifacts & Equipment Codex === */
+#vc_weaponsView { width: 100%; }
+.vc401-hero {
+  background: linear-gradient(135deg, rgba(245,197,66,0.09), rgba(56,189,248,0.05) 55%, rgba(16,24,40,0.88));
+  border: 1px solid rgba(245,197,66,0.28);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.vc401-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #f5c542;
+  margin-bottom: 6px;
+}
+.vc401-title {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 900;
+  color: #f8fafc;
+  margin: 0 0 6px;
+  line-height: 1.15;
+}
+.vc401-sub {
+  font-size: 13.5px;
+  color: rgba(226,232,240,.82);
+  margin: 0 0 14px;
+  line-height: 1.5;
+  max-width: 820px;
+}
+.vc401-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.vc401-kpi {
+  background: rgba(15,23,42,.72);
+  border: 1px solid rgba(148,163,184,.22);
+  border-radius: 10px;
+  padding: 8px 13px;
+  min-width: 108px;
+}
+.vc401-kpi-val { font-size: 17px; font-weight: 800; color: #f5c542; line-height: 1.1; }
+.vc401-kpi-lbl { font-size: 11px; color: rgba(203,213,225,.78); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+.vc401-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+.vc401-tab {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(148,163,184,.28);
+  background: rgba(15,23,42,.75);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.vc401-tab:hover { border-color: rgba(245,197,66,.55); color: #fff; }
+.vc401-tab.active {
+  background: linear-gradient(135deg, rgba(245,197,66,.22), rgba(245,197,66,.08));
+  border-color: #f5c542;
+  color: #fde68a;
+}
+.vc401-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: rgba(15,23,42,.62);
+  border: 1px solid rgba(148,163,184,.2);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.vc401-input, .vc401-select {
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(148,163,184,.3);
+  background: rgba(2,6,23,.75);
+  color: #f1f5f9;
+  font-size: 13px;
+}
+.vc401-input { flex: 1 1 210px; min-width: 180px; }
+.vc401-select { flex: 0 1 auto; max-width: 210px; }
+.vc401-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(226,232,240,.85);
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(245,197,66,.12);
+  border: 1px solid rgba(245,197,66,.3);
+}
+.vc401-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.vc401-card {
+  background: rgba(15,23,42,.82);
+  border: 1px solid rgba(148,163,184,.22);
+  border-radius: 13px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  height: auto;
+  align-self: start;
+  transition: border-color .15s, transform .15s;
+}
+.vc401-card:hover { border-color: rgba(245,197,66,.55); transform: translateY(-1px); }
+.vc401-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.vc401-card-title { font-size: 16px; font-weight: 800; color: #f8fafc; line-height: 1.25; margin: 0; }
+.vc401-card-alias { font-size: 11.5px; color: rgba(203,213,225,.72); margin-top: 2px; }
+.vc401-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.vc401-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  letter-spacing: .03em;
+  border: 1px solid rgba(148,163,184,.28);
+  background: rgba(30,41,59,.8);
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+.vc401-b-marvel { background: rgba(239,68,68,.16); border-color: rgba(239,68,68,.45); color: #fca5a5; }
+.vc401-b-dc { background: rgba(56,189,248,.16); border-color: rgba(56,189,248,.45); color: #7dd3fc; }
+.vc401-b-aot { background: rgba(16,185,129,.16); border-color: rgba(16,185,129,.45); color: #6ee7b7; }
+.vc401-b-imp { background: rgba(245,197,66,.16); border-color: rgba(245,197,66,.45); color: #fde68a; }
+.vc401-card-meta { font-size: 12px; color: rgba(203,213,225,.85); line-height: 1.45; }
+.vc401-card-meta strong { color: #f1f5f9; }
+.vc401-card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.vc401-btn {
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(245,197,66,.42);
+  background: rgba(245,197,66,.14);
+  color: #fde68a;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vc401-btn:hover { background: rgba(245,197,66,.24); color: #fff; }
+.vc401-btn-sec {
+  border-color: rgba(56,189,248,.4);
+  background: rgba(56,189,248,.12);
+  color: #bae6fd;
+}
+.vc401-btn-sec:hover { background: rgba(56,189,248,.22); color: #fff; }
+.vc401-detail-hdr {
+  background: rgba(15,23,42,.85);
+  border: 1px solid rgba(245,197,66,.32);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.vc401-link-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.vc401-link-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(56,189,248,.35);
+  background: rgba(15,23,42,.82);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vc401-link-chip:hover { border-color: #f5c542; color: #fde68a; }
+.vc401-cmp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.vc401-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.vc401-preset-btn {
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(148,163,184,.3);
+  background: rgba(30,41,59,.75);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vc401-preset-btn:hover { border-color: #f5c542; color: #fde68a; }
+.vc401-cmp-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(148,163,184,.22); }
+.vc401-cmp-table { width: 100%; border-collapse: collapse; background: rgba(15,23,42,.85); font-size: 13px; }
+.vc401-cmp-table th, .vc401-cmp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(148,163,184,.16);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.vc401-cmp-table th { background: rgba(2,6,23,.82); color: #f5c542; font-weight: 800; }
+.vc401-cmp-dim { width: 170px; font-weight: 800; color: #cbd5e1; white-space: nowrap; }
+.vc401-char-sec {
+  margin: 14px 0 18px;
+  background: rgba(15,23,42,.72);
+  border: 1px solid rgba(245,197,66,.26);
+  border-radius: 13px;
+  padding: 14px 16px;
+}
+.vc401-char-sec-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.vc401-char-sec-title { font-size: 14px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; color: #f5c542; }
+.vc401-empty {
+  padding: 28px;
+  text-align: center;
+  color: rgba(203,213,225,.78);
+  background: rgba(15,23,42,.62);
+  border: 1px dashed rgba(148,163,184,.28);
+  border-radius: 12px;
+  grid-column: 1 / -1;
+}
+@media (max-width: 680px) {
+  .vc401-tab, .vc401-btn, .vc401-input, .vc401-select, .vc401-link-chip, .vc401-preset-btn { min-height: 44px; }
+  .vc401-select { max-width: 100%; flex: 1 1 140px; }
+  .vc401-count { margin-left: 0; }
+  .vc401-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -1109,7 +1653,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v399</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v401</div>
         </div>
       </button>
 
@@ -4614,6 +5158,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
         <button class="btn active" id="vc_navRosterBtn" type="button">📖 Characters</button>
         <button class="btn" id="vc_navCompareBtn" type="button">⚔️ Compare 2 Variants</button>
         <button class="btn" id="vc_navBaseBtn" type="button">🏛 Base Variants</button>
+        <button class="btn" id="vc_navWeaponsBtn" type="button" onclick="window.showView('weapons')">⚔ Weapons</button>
         <button class="btn" id="vc_navStudioBtn" type="button">🌌 Multiverse Studio</button>
       </div>
     </div>
@@ -4732,7 +5277,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
       <div style="background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(15,23,42,.95));border:1px solid rgba(250,204,21,.35);border-radius:16px;padding:18px;margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
-            <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#facc15;">Vault • v399 • Canonical Foundation</div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#facc15;">Vault • v401 • Canonical Foundation</div>
             <h2 style="margin:3px 0 0;font-size:22px;color:#f8fafc;">BASE VARIANTS — Standard Continuity Roster</h2>
           </div>
           <span id="vc_baseCountLbl" style="font-size:12px;font-weight:700;color:#fde68a;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);padding:5px 11px;border-radius:999px;">250 Canonical Base Variants</span>
@@ -4757,9 +5302,52 @@ button[onclick*="_v388SimulateBattleRoyale"] {
       <div id="vc_baseViewMount" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;"></div>
     </section>
 
+
+<section id="vc_weaponsView" style="display:none;" aria-label="Weapons and Artifacts Codex">
+  <div class="vc401-hero">
+    <div class="vc401-eyebrow">Vault • v401 • Global Equipment Archive</div>
+    <h2 class="vc401-title">⚔ Weapons, Artifacts &amp; Equipment Codex</h2>
+    <p class="vc401-sub">An independent encyclopedia cataloging canonical weapons, mystical artifacts, armor, cosmic devices, and military gear across Marvel, DC, and Attack on Titan — bidirectionally linked to characters, variants, and related equipment.</p>
+    <div class="vc401-kpis" id="vc401_kpis"></div>
+  </div>
+  <div class="vc401-subnav">
+    <button type="button" class="vc401-tab active" id="vc401_tabBrowse" onclick="window._v401SetSubView('browse')">📚 Browse Archive</button>
+    <button type="button" class="vc401-tab" id="vc401_tabDetail" onclick="window._v401SetSubView('detail')">📜 Weapon Dossier</button>
+    <button type="button" class="vc401-tab" id="vc401_tabCompare" onclick="window._v401SetSubView('compare')">⚖ Compare 2 Weapons</button>
+    <button type="button" class="vc401-tab" id="vc401_backRoster" onclick="window.showView('roster')">← Back to Characters</button>
+  </div>
+  <div id="vc401_browsePanel">
+    <div class="vc401-toolbar">
+      <input type="search" id="vc401_search" class="vc401-input" placeholder="Search weapon, alias, creator, material, wielder, or ability..." oninput="window._v401RenderGrid()">
+      <select id="vc401_filterUni" class="vc401-select" onchange="window._v401RenderGrid()"><option value="All">All Universes</option></select>
+      <select id="vc401_filterCat" class="vc401-select" onchange="window._v401RenderGrid()"><option value="All">All Categories</option></select>
+      <select id="vc401_filterChar" class="vc401-select" onchange="window._v401RenderGrid()"><option value="All">All Linked Characters</option></select>
+      <select id="vc401_filterCont" class="vc401-select" onchange="window._v401RenderGrid()"><option value="All">All Continuities</option></select>
+      <select id="vc401_sort" class="vc401-select" onchange="window._v401RenderGrid()">
+        <option value="imp">Sort: Importance High → Low</option>
+        <option value="name">Sort: Name A → Z</option>
+        <option value="uni">Sort: Universe → Name</option>
+      </select>
+      <button type="button" class="vc401-btn vc401-btn-sec" onclick="window._v401ResetFilters()">Reset</button>
+      <span class="vc401-count" id="vc401_count">Loading…</span>
+    </div>
+    <div class="vc401-grid" id="vc401_grid"></div>
+  </div>
+  <div id="vc401_detailPanel" style="display:none;"></div>
+  <div id="vc401_comparePanel" style="display:none;">
+    <div class="vc401-cmp-controls">
+      <select id="vc401_cmpA" class="vc401-select" style="flex:1 1 220px;max-width:none;" onchange="window._v401RenderCompare()"></select>
+      <span style="font-weight:900;color:#f5c542;">VS</span>
+      <select id="vc401_cmpB" class="vc401-select" style="flex:1 1 220px;max-width:none;" onchange="window._v401RenderCompare()"></select>
+    </div>
+    <div class="vc401-presets" id="vc401_presets"></div>
+    <div id="vc401_cmpOutput"></div>
+  </div>
+</section>
+
 <section id="vc_studioView" style="display:none;">
       <div class="hero">
-        <div class="hero-tag">Vault • v399 Command Center &amp; Multi-Mode Arena</div>
+        <div class="hero-tag">Vault • v401 Command Center &amp; Multi-Mode Arena</div>
         <h1>Multiverse Studio</h1>
         <p>Team Battles, Battle Royale, Interactive Tournaments, Crossover Events, Faction Builder, Objective Editor, and Multiverse Analytics — all in one dedicated workspace.</p>
       </div>
@@ -61459,6 +62047,381 @@ window._v396ValidateBaseVariants = _v396ValidateBaseVariants;
 window._v396RenderBaseView = _v396RenderBaseView;
 window._v396CompareBase = _v396CompareBase;
 
+// === Vault • v401: WEAPONS, ARTIFACTS & EQUIPMENT CODEX ===
+const WEAPONS_CODEX = [{"id":"mjolnir","name":"Mjolnir","aliases":["The Crusher","Thor's Hammer"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":100,"categories":["Melee Weapons","Magical Weapons","Legendary Artifacts"],"creator":"Dwarven Smiths (Brokkr & Eitri) at Nidavellir","firstAppearance":"Journey into Mystery #83 (1962)","status":"Active (Comics); Restored via Mighty Thor (MCU)","origin":"Forged in the heart of a dying star using mystical Uru metal on Odin's commission.","process":"Enchanted by Odin with runes of power and the worthiness enchantment.","material":"Uru (Asgardian mystical ore)","purpose":"Weapon of Asgardian royalty and channel for storm and dimensional energy.","history":"Passed from Odin to Thor Odinson; destroyed by Hela in the MCU and reforged for Jane Foster; shattered and reforged multiple times in comics.","originalOwner":"Odin Borson","previousWielders":["Thor Odinson","Beta Ray Bill","Jane Foster","Captain America","Eric Masterson"],"currentOwner":"Thor Odinson","transfers":"Temporary lifts by Captain America (Endgame / Fear Itself), Vision (Age of Ultron), and Wonder Woman (JLA/Avengers).","primaryAbilities":"Weather & lightning manipulation, supersonic flight, dimensional portal opening, energy absorption and redirection, automatic return.","specialProperties":"Contains the sentient cosmic storm known as the God Tempest (Earth-616).","enchantments":"Worthiness enchantment prevents unworthy beings from lifting or moving it; grants the power of Thor to worthy wielders.","offense":"Planetary-to-star-level blunt force, God-Blast energy projection capable of staggering cosmic entities.","defense":"Near-indestructible durability; deflects cosmic and mystical beams.","destructivePotential":"Continent to planetary shockwaves; God-Blast threatens Galactus-tier beings.","range":"Melee to interdimensional recall and thrown orbital strikes.","combatApplications":"Throwing arcs, storm generation, anti-magic disruption, portal traversal.","weaknesses":"Worthiness restriction; vulnerable to All-Father-level magic (Hela/Odin) and cosmic beings exceeding Odin's enchantment.","feats":"Channeled the God-Blast against Galactus and Ymir; shattered planetary crusts; survived immersion inside stars.","historicalUses":"Defended the Nine Realms across millennia, during the Siege of Asgard, and the Battle of Earth.","enhancements":"Temporarily fused with Odinforce, Power Cosmic, and Phoenix Force variants in alternate arcs.","battles":"Thor vs. Surtur, Thor vs. Gorr the God Butcher, Battle of New York, Avengers vs. Thanos (Endgame).","storyArcs":"The Mighty Thor (Jane Foster), War of the Realms, Thor: Ragnarok (MCU).","relatedWeapons":["stormbreaker","gungnir","all_black_necrosword"],"versions":["Earth-616 Classic Uru Mjolnir","MCU Mjolnir (Destroyed by Hela / Reforged)","Ultimate Mjolnir (Axe-Hammer Hybrid)","Throg's Frogjolnir"],"characterLinks":[{"charId":"thor","relationship":"Primary Owner","continuity":"Earth-616 & MCU","variant":"Base Thor Odinson","note":"Signature enchanted weapon across mainline eras."},{"charId":"beta_ray_bill","relationship":"Worthy Wielder","continuity":"Earth-616","variant":"Korbinite Champion","note":"Lifted Mjolnir in duel before receiving Stormbreaker."},{"charId":"cap","relationship":"Temporary Wielder","continuity":"MCU / Earth-616","variant":"Worthy Captain America (Mjolnir)","note":"Wielded in Endgame and Fear Itself."},{"charId":"vision","relationship":"Temporary Wielder","continuity":"MCU (Earth-199999)","variant":"MCU Mind Stone Vision","note":"Lifted briefly in Age of Ultron."}]},{"id":"stormbreaker","name":"Stormbreaker","aliases":["King's Weapon","Bill's Hammer"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":95,"categories":["Melee Weapons","Magical Weapons","Cosmic Weapons"],"creator":"Eitri of Nidavellir (with Groot handle in MCU)","firstAppearance":"Thor #339 (1984); Avengers: Infinity War (2018)","status":"Active","origin":"Commissioned by Odin for Beta Ray Bill in comics; forged by Eitri for Thor to counter Thanos in the MCU.","process":"Smelted in the restarted star-forge of Nidavellir; in MCU bound by Groot's arm as handle.","material":"Uru metal (+ living wood handle in MCU)","purpose":"Weapon matching Mjolnir (comics) or summoning the Bifrost and killing Thanos (MCU).","history":"In Earth-616 destroyed by Thor during a clash with Beta Ray Bill; in MCU wielded by Thor in Wakanda and the Battle of Earth.","originalOwner":"Beta Ray Bill (Comics) / Thor Odinson (MCU)","previousWielders":["Beta Ray Bill","Thor Odinson","Gorr (briefly MCU)"],"currentOwner":"Thor Odinson (MCU) / Replaced in 616","transfers":"Held briefly by Captain America and stolen by Gorr to summon the Bifrost.","primaryAbilities":"Bifrost summoning (MCU), lightning & weather mastery, energy channeling, flight.","specialProperties":"Lacks the worthiness enchantment in the MCU — relies on immense strength to handle.","enchantments":"Flight recall and Bifrost conduit (MCU); mirror enchantments to Mjolnir (comics).","offense":"Overpowered a full six-stone Infinity Gauntlet energy beam in Wakanda (MCU); decapitated weakened Thanos.","defense":"Deflects heavy cosmic/energy strikes.","destructivePotential":"City-to-planetary surface devastation and dimensional Bifrost tearing.","range":"Melee, thrown combat, and galactic Bifrost teleportation.","combatApplications":"Axe/hammer dual combat, armor piercing, instant planetary transit.","weaknesses":"No worthiness lock in MCU (enemies can steal it); physically breakable by peak skyfather force (616).","feats":"Cleft through a combined six-Infinity-Stone beam in Wakanda; decapitated Thanos on the Garden.","historicalUses":"Defended Korbinite fleet across space (comics); enabled Thor's arrival in Wakanda (MCU).","enhancements":"Paired alongside Mjolnir during Avengers: Endgame final battle.","battles":"Battle of Wakanda, Battle of Earth, Beta Ray Bill vs. Asteroth.","storyArcs":"The Ballad of Beta Ray Bill, Infinity War, Love and Thunder.","relatedWeapons":["mjolnir","gungnir","infinity_gauntlet"],"versions":["Earth-616 Beta Ray Bill Hammer","MCU Uru-Groot Battleaxe"],"characterLinks":[{"charId":"beta_ray_bill","relationship":"Primary Owner","continuity":"Earth-616","variant":"Stormbreaker Worthy Bill","note":"Forged specifically for Beta Ray Bill by Odin."},{"charId":"thor","relationship":"Primary Owner","continuity":"MCU (Earth-199999)","variant":"All-Father / Odinforce Thor","note":"Main weapon after Mjolnir's destruction."},{"charId":"cap","relationship":"Temporary User","continuity":"MCU (Earth-199999)","variant":"Worthy Captain America (Mjolnir)","note":"Briefly swapped with Mjolnir in Endgame."}]},{"id":"cap_shield","name":"Captain America's Shield","aliases":["The Shield","Vibranium-Steel Alloy Shield"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":96,"categories":["Shields and Defensive Equipment","Melee Weapons","Ranged Weapons"],"creator":"Dr. Myron MacLain (Comics) / Howard Stark (MCU)","firstAppearance":"Captain America Comics #1 (1941)","status":"Active","origin":"Accidentally forged during WWII from a unique Vibranium-iron alloy (616) or pure Vibranium (MCU).","process":"One-of-a-kind metallurgical bonding that has never been duplicated.","material":"Proto-Adamantium (616); pure Vibranium (MCU)","purpose":"Indestructible defensive shield and kinetic ricochet weapon.","history":"Carried through WWII, frozen with Steve Rogers in Arctic ice, later passed to Sam Wilson and briefly Bucky Barnes.","originalOwner":"Steve Rogers","previousWielders":["Steve Rogers","Bucky Barnes","John Walker","Sam Wilson"],"currentOwner":"Sam Wilson / Steve Rogers (alternate eras)","transfers":"Passed by elderly Steve Rogers to Sam Wilson at the end of Avengers: Endgame.","primaryAbilities":"Absorbs and dissipates nearly 100% of kinetic energy; aerodynamic ricochet precision.","specialProperties":"Minimal rebound vibration prevents recoil injuries to the wielder.","enchantments":"None naturally (temporarily enchanted with Uru in Fear Itself).","offense":"High-momentum thrown impact capable of shattering armor and concussive deflection.","defense":"Blocked Mjolnir strikes, Ultron beams, and Chitauri barrages.","destructivePotential":"Tactical-to-building structural impact; excels via precision deflection.","range":"Close-quarters bash and long-distance ricochet throws.","combatApplications":"Blocking, crowd control, combo deflections, fall cushioning.","weaknesses":"Can be shattered by reality manipulation, Molecule Man, full Infinity Gauntlet, or extreme cosmic-blade strikes.","feats":"Withstood direct strike from Thor's Mjolnir in Avengers (2012); cracked only by Thanos's Double-Edged Sword (Endgame).","historicalUses":"Symbol of resistance across WWII, Cold War, Secret Empire, and the Infinity Saga.","enhancements":"Uru-repaired variant during Fear Itself.","battles":"Battle of New York, Avengers Civil War, Battle of Earth.","storyArcs":"The Winter Soldier, Fear Itself, Endgame.","relatedWeapons":["thanos_double_blade","ww_shield_bracelet","mjolnir"],"versions":["Earth-616 Proto-Adamantium Disc","MCU Pure Vibranium Disc","Uru-Forged Fear Itself Shield","Captain Carter Union Jack Shield"],"characterLinks":[{"charId":"cap","relationship":"Primary Owner","continuity":"Earth-616 & MCU","variant":"Base Captain America","note":"Signature circular shield."},{"charId":"cap","relationship":"Alternate Variant","continuity":"What If / Multiverse","variant":"Captain Carter","note":"Carries the Union Jack Vibranium shield."},{"charId":"punisher","relationship":"Temporary User","continuity":"Earth-616","variant":"Base The Punisher","note":"Briefly wielded Rogers' gear during specific arcs."}]},{"id":"tesseract","name":"Tesseract","aliases":["The Space Stone Vessel","MCU Cosmic Cube"],"universe":"Marvel","continuity":"MCU (Earth-199999)","importance":95,"categories":["Legendary Artifacts","Energy Sources and Power Devices","Cosmic Weapons"],"creator":"Cosmic Singularity (containment cube by ancient beings)","firstAppearance":"Thor (2011); Captain America: The First Avenger (2011)","status":"Destroyed by Thanos (Space Stone extracted)","origin":"Crystalline containment vessel housing the Space Stone, one of the six singularities predating the universe.","process":"Natural cosmic energy condensed into a translucent blue cube.","material":"Translucent crystalline shell around the Space Stone","purpose":"Safe housing, energy tap, and interstellar portal generator.","history":"Guarded in Asgard, hidden in Norway, recovered by Hydra in 1942, studied by Mar-Vell/S.H.I.E.L.D., stolen by Loki, and crushed by Thanos.","originalOwner":"Odin / Asgard","previousWielders":["Red Skull","Howard Stark","Mar-Vell","S.H.I.E.L.D.","Loki","Thanos"],"currentOwner":"Destroyed (Space Stone returned via Time Heist)","transfers":"Stolen by Loki during the 2012 branch timeline.","primaryAbilities":"Unlimited clean energy emission, interstellar wormhole opening, lightspeed drive fuel.","specialProperties":"Distinct from Earth-616's reality-warping Cosmic Cube — houses only the Space Stone.","enchantments":"Emits intense gamma signatures when activated.","offense":"Powers Hydra plasma weapons capable of disintegrating targets.","defense":"Contains the raw Space Stone safely for brief handling.","destructivePotential":"Opens planetary invasion portals and fuels lightspeed engines.","range":"Universal spatial teleportation.","combatApplications":"Portal deployment, weapon battery, Bifrost repair.","weaknesses":"Shattered by extreme cosmic strength (Thanos); burns bare hands (banished Red Skull to Vormir).","feats":"Opened the Chitauri wormhole over Manhattan; infused Carol Danvers with lightspeed engine energy.","historicalUses":"Fueled Hydra WWII weapons, rebuilt Asgard's Bifrost, powered the Lightspeed Engine.","enhancements":"Extracted core fused into the Infinity Gauntlet.","battles":"Battle of New York, Assault on Hydra Base, Attack on Statesman.","storyArcs":"The First Avenger, The Avengers, Captain Marvel, Loki Season 1.","relatedWeapons":["cosmic_cube","infinity_stones","infinity_gauntlet"],"versions":["Mainline MCU Tesseract (Destroyed 2018)","TVA 2012 Branch Tesseract"],"characterLinks":[{"charId":"red_skull","relationship":"Former Wielder","continuity":"MCU (Earth-199999)","variant":"MCU Red Skull","note":"Used to power Hydra weapons before exile to Vormir."},{"charId":"loki","relationship":"Former Wielder","continuity":"MCU (Earth-199999)","variant":"Base Loki","note":"Stole from S.H.I.E.L.D. and later surrendered to Thanos."},{"charId":"captain_marvel","relationship":"Energy Recipient","continuity":"MCU (Earth-199999)","variant":"MCU Full Binary","note":"Absorbed Tesseract-powered lightspeed engine energy."},{"charId":"thanos","relationship":"Destroyer / Extractor","continuity":"MCU (Earth-199999)","variant":"MCU Infinity Gauntlet Thanos","note":"Crushed cube to extract Space Stone."}]},{"id":"infinity_gauntlet","name":"Infinity Gauntlet","aliases":["The Gauntlet","Uru Gauntlet"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":100,"categories":["Cosmic Weapons","Legendary Artifacts","Armor and Protective Equipment","Energy Sources and Power Devices"],"creator":"Thanos (616) / Eitri of Nidavellir (MCU)","firstAppearance":"The Infinity Gauntlet #1 (1991); Avengers: Infinity War (2018)","status":"Damaged / Retired (MCU); Active in alternate arcs (616)","origin":"Built specifically to house and channel all six Infinity Gems/Stones simultaneously.","process":"MCU version forged from Uru at Nidavellir; 616 version adapted from Thanos's armor glove.","material":"Uru (MCU) / Titan alloy (616)","purpose":"Safe conduit for universal manipulation via all six Infinity Stones.","history":"Used by Thanos to erase half of all life in both comics and MCU; reversed by Hulk and Iron Man (Nano Gauntlet).","originalOwner":"Thanos","previousWielders":["Thanos","Nebula (616)","Adam Warlock (616)","Black Panther (616)","Hulk (MCU)","Iron Man (MCU)"],"currentOwner":"Destroyed / Unpowered (MCU prime)","transfers":"Snapped by Hulk to restore life and by Tony Stark to erase Thanos's army.","primaryAbilities":"Simultaneous control over Space, Mind, Reality, Power, Time, and Soul.","specialProperties":"Requires deliberate gesture (closing fist / snapping) in MCU to fire stones.","enchantments":"Channels limitless cosmic feedback through reinforced metal.","offense":"Universal erasure, reality rewriting, black-hole projection, temporal freezing.","defense":"Deflects celestial and abstract assaults (comics); damaged by overload snaps (MCU).","destructivePotential":"Universal (616) / Universal-range snap with severe backlash (MCU).","range":"Entire universe (single reality).","combatApplications":"Total environmental control, erasure, resurrection, combat empowerment.","weaknesses":"Only functions inside its home universe (616); severe radiation backlash injures/kills mortal users in MCU.","feats":"Erased 50% of all life across the universe; defeated Eternity and cosmic abstracts (616).","historicalUses":"Central artifact of the Infinity Gauntlet saga and Infinity War/Endgame.","enhancements":"Stark Mark 85 Nano Gauntlet replica built from nanotech.","battles":"Battle on Titan, Battle of Wakanda, Battle of Earth, Thanos vs. Cosmic Abstracts.","storyArcs":"The Infinity Gauntlet (1991), Secret Wars (2015), Avengers: Infinity War & Endgame.","relatedWeapons":["infinity_stones","tesseract","cosmic_cube","ultimate_nullifier"],"versions":["Earth-616 Infinity Gauntlet","MCU Uru Gauntlet","Stark Nano Gauntlet","Odin's Fake Trophy Gauntlet"],"characterLinks":[{"charId":"thanos","relationship":"Primary Owner","continuity":"Earth-616 & MCU","variant":"MCU Infinity Gauntlet Thanos","note":"Executed the Decimation."},{"charId":"hulk","relationship":"Temporary Wielder","continuity":"MCU (Earth-199999)","variant":"Smart Hulk (Professor Hulk)","note":"Snapped to restore half of all life."},{"charId":"ironman","relationship":"Temporary Wielder","continuity":"MCU (Earth-199999)","variant":"Mark 85 (Nanotech Final Suit)","note":"Built Nano Gauntlet and snapped away Thanos's army."},{"charId":"black_panther","relationship":"Temporary Wielder","continuity":"Earth-616","variant":"King of the Dead","note":"Wielded briefly against God Emperor Doom."}]},{"id":"infinity_stones","name":"Infinity Stones","aliases":["Infinity Gems","Soul Gems"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":100,"categories":["Energy Sources and Power Devices","Legendary Artifacts","Cosmic Weapons"],"creator":"Remnants of Nemesis / Six Cosmic Singularities","firstAppearance":"Marvel Premiere #1 (1972)","status":"Reduced to atoms (MCU prime); Dispersed/Bonded to hosts (616)","origin":"Six crystallized aspects of creation representing Space, Mind, Reality, Power, Time, and Soul.","process":"Condensed at the dawn of the universe into indestructible cosmic jewels.","material":"Pure crystallized cosmic singularities","purpose":"Fundamental governing pillars of a single universe.","history":"Sought by Thanos, Adam Warlock's Infinity Watch, the Avengers, and the Illuminati; inert in the TVA outside home universes.","originalOwner":"None (Primordial Forces)","previousWielders":["Thanos","Adam Warlock","Doctor Strange","Vision","Loki","Ultron (What If)"],"currentOwner":"Atomized (MCU); Sentient hosts (616)","transfers":"Returned to exact branch moments by Steve Rogers during Endgame epilogue.","primaryAbilities":"Control of Time, Space, Reality, Mind, Power, and Soul.","specialProperties":"Powerless outside their universe of origin.","enchantments":"Soul Stone demands a sacrifice of what one loves most (MCU Vormir).","offense":"Planetary obliteration (Power), reality collapse (Reality), time loops (Time).","defense":"Impenetrable temporal/spatial shielding when combined.","destructivePotential":"Universal when united; planetary individually.","range":"Universal within home continuity.","combatApplications":"Used individually in artifacts or united in a Gauntlet.","weaknesses":"Cross-universe inertness; massive physical toll on unprotected holders.","feats":"Destroyed Xandar's fleet, reversed Hong Kong's destruction, powered Vision's consciousness.","historicalUses":"Shaped galactic empires and triggered the Infinity Saga.","enhancements":"Synergistic feedback loop when all six are joined.","battles":"Infinity War, Guardians vs. Ronan, Doctor Strange vs. Dormammu.","storyArcs":"Infinity Watch, The Infinity Gauntlet, Infinity Wars (2018).","relatedWeapons":["infinity_gauntlet","tesseract","eye_of_agamotto","soul_gem_adam"],"versions":["Earth-616 Infinity Gems","MCU Infinity Stones","Ultron Infinite Armor Set (What If...?)"],"characterLinks":[{"charId":"thanos","relationship":"Primary Collector","continuity":"Earth-616 & MCU","variant":"MCU Infinity Gauntlet Thanos","note":"United all six stones."},{"charId":"strange","relationship":"Time Stone Custodian","continuity":"Earth-616 & MCU","variant":"Base Doctor Strange","note":"Protected Time Stone inside Eye of Agamotto."},{"charId":"adam_warlock","relationship":"Soul Gem Custodian","continuity":"Earth-616","variant":"Soul Gem Messiah","note":"Led the Infinity Watch."},{"charId":"ultron","relationship":"Multiversal Wielder","continuity":"What If...?","variant":"Infinity Ultron","note":"Fused all six stones into his vibranium body."}]},{"id":"eye_of_agamotto","name":"Eye of Agamotto","aliases":["The Eye","Amulet of Agamotto"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":93,"categories":["Magical Weapons","Legendary Artifacts","Energy Sources and Power Devices"],"creator":"Agamotto (First Sorcerer Supreme)","firstAppearance":"Strange Tales #115 (1963)","status":"Active","origin":"Ancient mystic artifact created by Agamotto to channel light of truth and cosmic perception.","process":"Blessed by the Vishanti in comics; built to safely hold the Time Stone in the MCU.","material":"Ancient enchanted gold/brass relic (+ Time Stone in MCU)","purpose":"Dispelling illusions, seeing truth, and manipulating time (MCU).","history":"Passed down through generations of Sorcerers Supreme at Kamar-Taj and the Sanctum Sanctorum.","originalOwner":"Agamotto","previousWielders":["Agamotto","Ancient One","Doctor Strange","Doctor Doom (Sorcerer Supreme)"],"currentOwner":"Doctor Strange","transfers":"Surrendered briefly by Strange to Thanos on Titan to spare Tony Stark.","primaryAbilities":"Time loops, reversal, foresight of 14M futures (MCU); truth-revealing light, illusion breaking, astral amplification (616).","specialProperties":"Responds only to pure mystical intent in comics.","enchantments":"Spell-lock prevented Thanos from tearing it off Strange's neck directly.","offense":"Temporal entrapment (Dormammu loop) and blinding mystical purge light.","defense":"Shields against illusions, possession, and Dark Dimension encroachment.","destructivePotential":"Can fracture natural temporal laws if misused.","range":"Cosmic perception / local-to-planetary temporal reversal.","combatApplications":"Stalemating immortals via time loops, detecting shapeshifters.","weaknesses":"Can be shattered if unguarded; temporal misuse risks branching paradoxes.","feats":"Forced Dormammu into eternal bargain loop; restored Hong Kong Sanctum.","historicalUses":"Protected Earth from Dormammu and guided the Avengers' Endgame plan.","enhancements":"Pairs with Cloak of Levitation and Book of the Vishanti.","battles":"Doctor Strange vs. Dormammu, Battle on Titan.","storyArcs":"Doctor Strange (2016), Infinity War, Strange Tales.","relatedWeapons":["infinity_stones","darkhold"],"versions":["Earth-616 Mystic Relic (Vishanti)","MCU Time Stone Amulet"],"characterLinks":[{"charId":"strange","relationship":"Primary Owner","continuity":"Earth-616 & MCU","variant":"Base Doctor Strange","note":"Signature Sorcerer Supreme amulet."},{"charId":"doom","relationship":"Temporary Wielder","continuity":"Earth-616","variant":"Sorcerer Supreme Doom","note":"Assumed mantle of Sorcerer Supreme."}]},{"id":"ten_rings","name":"The Ten Rings","aliases":["Makluan Power Rings","Rings of the Mandarin"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":90,"categories":["Magical Weapons","Cosmic Weapons","Technological Equipment","Energy Sources and Power Devices"],"creator":"Makluans (616) / Unknown ancient origin (MCU)","firstAppearance":"Tales of Suspense #50 (1964); Shang-Chi (2021)","status":"Active (worn by Shang-Chi in MCU)","origin":"Ten alien finger rings from a crashed Makluan vessel (616) or ten iron arm bracelets transmitting a cosmic beacon (MCU).","process":"Engineered alien tech (616); unknown mystical-cosmic forge (MCU).","material":"Makluan alloy (616) / Unknown glowing metal (MCU)","purpose":"Immortality, concussive energy projection, elemental mastery, and combat.","history":"Wielded for centuries by the Mandarin (616) and Xu Wenwu (MCU) before passing to Shang-Chi.","originalOwner":"Makluan Pilots (616) / Xu Wenwu (MCU)","previousWielders":["The Mandarin","Xu Wenwu","Shang-Chi"],"currentOwner":"Shang-Chi (MCU)","transfers":"Passed willingly from dying Xu Wenwu to Shang-Chi in Ta Lo.","primaryAbilities":"MCU: immortality, shockwave rings, energy whips, aerial leaps. Comics: ten distinct elemental/matter powers.","specialProperties":"Transmits a subspace beacon to an unknown cosmic destination (MCU).","enchantments":"Psychic bond allows fluent control by skilled martial artists.","offense":"Pierced the Dweller-in-Darkness; repulsed armies effortlessly.","defense":"Forms swirling kinetic shields around forearms.","destructivePotential":"City-block to monster-slaying energy bursts.","range":"Close-quarters martial strikes to mid-range projectiles.","combatApplications":"Fluid martial arts extension, grapple chains, explosive impact boosts.","weaknesses":"Can be wrested away by superior opposing ring mastery.","feats":"Defeated the Dweller-in-Darkness in Ta Lo; granted Wenwu 1,000 years of rule.","historicalUses":"Built the Ten Rings empire across centuries.","enhancements":"Harmonized with Ta Lo dragon-scale energy.","battles":"Battle of Ta Lo, Shang-Chi vs. Xu Wenwu.","storyArcs":"Shang-Chi and the Legend of the Ten Rings.","relatedWeapons":["iron_man_armor","norn_stones"],"versions":["Earth-616 Makluan Finger Rings","MCU Arm-Band Rings"],"characterLinks":[{"charId":"mandarin","relationship":"Primary Owner","continuity":"Earth-616 & MCU","variant":"MCU Xu Wenwu","note":"Used for a millennium to conquer empires."},{"charId":"shang_chi","relationship":"Current Owner","continuity":"MCU (Earth-199999)","variant":"Shang-Chi (MCU)","note":"Inherited rings during Battle of Ta Lo."}]},{"id":"cosmic_cube","name":"Cosmic Cube","aliases":["Kubik","Kobik"],"universe":"Marvel","continuity":"Earth-616","importance":96,"categories":["Legendary Artifacts","Transformative Objects","Energy Sources and Power Devices"],"creator":"A.I.M. / M.O.D.O.K.","firstAppearance":"Tales of Suspense #79 (1966)","status":"Active (sentient cubes exist)","origin":"Containment matrix tapping extra-dimensional energy from the Beyonders' realm to reshape reality by will.","process":"Scientific containment of raw extradimensional energy by A.I.M.","material":"Hardened extradimensional energy field","purpose":"Unlimited wish-fulfillment and reality alteration.","history":"Sought by Red Skull, Doctor Doom, Thanos, and Hydra; gave rise to sentient cubes Kubik and Kobik.","originalOwner":"A.I.M.","previousWielders":["Red Skull","Thanos","Doctor Doom","Captain America (Kobik)"],"currentOwner":"Sentient / Dispersed","transfers":"Re-formed across multiple incarnations.","primaryAbilities":"Near-omnipotent reality warping, matter transformation, timeline rewriting, mind control.","specialProperties":"Distinct from MCU's Tesseract (which holds only the Space Stone).","enchantments":"Evolves sentience reflecting its wielders' minds.","offense":"Can erase or transform opponents instantly.","defense":"Complete spatial-reality shielding around wielder.","destructivePotential":"Universal pocket manipulation / localized timeline rewrite.","range":"Cosmic scale.","combatApplications":"Wish-driven battle rewriting, teleportation, depowering foes.","weaknesses":"Limited by holder's imagination; vulnerable to higher cosmic abstracts.","feats":"Rewrote Captain America's entire history into Hydra agent (Secret Empire).","historicalUses":"Cornerstone of Secret Empire and classic Avengers arcs.","enhancements":"Evolved sentient forms (Kubik, Kobik).","battles":"Thanos vs. Avengers, Secret Empire Finale.","storyArcs":"Secret Empire, The Cosmic Cube Saga, Thanos War.","relatedWeapons":["tesseract","infinity_gauntlet","ultimate_nullifier"],"versions":["A.I.M. Classic Cube","Kubik (Sentient)","Kobik (Secret Empire)"],"characterLinks":[{"charId":"red_skull","relationship":"Frequent Wielder","continuity":"Earth-616","variant":"Earth-616 Classic Hydra","note":"Repeatedly sought and wielded cubes."},{"charId":"modok","relationship":"Creator / A.I.M.","continuity":"Earth-616","variant":"Earth-616 A.I.M. Scientist Supreme","note":"Engineered A.I.M.'s Cosmic Cube."},{"charId":"thanos","relationship":"Former Wielder","continuity":"Earth-616","variant":"Base Thanos","note":"Used Cube during first Thanos War."},{"charId":"cap","relationship":"Affected / Alternate","continuity":"Earth-616","variant":"Captain Hydra (Secret Empire)","note":"Rewritten by sentient cube Kobik."}]},{"id":"ebony_blade","name":"Ebony Blade","aliases":["Cursed Sword of Black Knight"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":82,"categories":["Melee Weapons","Magical Weapons","Legendary Artifacts"],"creator":"Merlin (Starstone meteorite)","firstAppearance":"Avengers #47 (1967)","status":"Active","origin":"Forged from a fallen enchanted meteorite and bound to Sir Percy of Scandia by Merlin.","process":"Enchanted meteorite iron imbued with a bloodlust curse.","material":"Mystical Starstone meteorite metal","purpose":"Unbreakable sword cutting through nearly any substance or spell.","history":"Passed down the Black Knight lineage, carrying a blood curse feeding on wrath.","originalOwner":"Sir Percy of Scandia","previousWielders":["Sir Percy","Dane Whitman","Valkyrie (briefly)"],"currentOwner":"Dane Whitman","transfers":"Revealed to Dane Whitman in Eternals post-credits (MCU).","primaryAbilities":"Cleaves through vibranium and magic barriers; absorbs energy; summons itself back.","specialProperties":"Amplified by wielder's darkest impulses.","enchantments":"Curse of Blood drives wielders toward violence.","offense":"Slices magical/energy attacks and armored hulls.","defense":"Grants near-invulnerability and rapid recovery while held.","destructivePotential":"City-block to deity-piercing melee precision.","range":"Melee blade.","combatApplications":"Anti-magic fencing, armor-cutting.","weaknesses":"Severe psychological blood curse.","feats":"Cut through Kang's shields and pierced Sentry-level defenses.","historicalUses":"Defended Camelot and served with the Avengers.","enhancements":"Temporary supernatural crossovers with Blade.","battles":"Black Knight vs. Morgan le Fay, King in Black tie-ins.","storyArcs":"The Curse of the Ebony Blade, Eternals.","relatedWeapons":["all_black_necrosword","darkhold"],"versions":["Earth-616 Cursed Blade","MCU Eternals Teased Blade"],"characterLinks":[{"charId":"blade","relationship":"Related Crossover","continuity":"Earth-616","variant":"Daywalker","note":"Connected in supernatural crossovers."},{"charId":"strange","relationship":"Mystic Consultant","continuity":"Earth-616","variant":"Base Doctor Strange","note":"Assisted managing the blade's curse."}]},{"id":"ultimate_nullifier","name":"Ultimate Nullifier","aliases":["The Nullifier"],"universe":"Marvel","continuity":"Earth-616","importance":99,"categories":["Cosmic Weapons","Legendary Artifacts","Energy Sources and Power Devices"],"creator":"Aspect of Galactus's own cosmic essence","firstAppearance":"Fantastic Four #50 (1966)","status":"Active (kept aboard Taa II)","origin":"Tiny handheld device existing as an extension of Galactus's cosmic power and the multiverse.","process":"Unknown primordial cosmic artifact.","material":"Unknown metallic cosmic housing","purpose":"Complete existential erasure of any target up to entire universes.","history":"Retrieved from Taa II to deter Galactus from devouring Earth.","originalOwner":"Galactus","previousWielders":["Galactus","Reed Richards","Johnny Storm","Quasar"],"currentOwner":"Galactus","transfers":"Borrowed in existential crises.","primaryAbilities":"Deletes target from existence across space-time.","specialProperties":"Requires total mental focus — stray thoughts erase the wielder instead.","enchantments":"Connected directly to Galactus's cosmic consciousness.","offense":"Absolute erasure bypassing conventional durability.","defense":"Ultimate deterrence weapon.","destructivePotential":"Multiversal (rebooted reality against Abraxas).","range":"Target-locked universal reach.","combatApplications":"Last-resort stalemate breaker.","weaknesses":"Kills the user if focus wavers.","feats":"Forced Galactus to retreat from Earth; erased multiversal threat Abraxas.","historicalUses":"Prevented Earth's consumption (FF #50).","enhancements":"Already peak existential potency.","battles":"Coming of Galactus, Fantastic Four vs. Abraxas.","storyArcs":"The Galactus Trilogy, Abraxas Saga.","relatedWeapons":["infinity_gauntlet","cosmic_cube"],"versions":["Earth-616 Ultimate Nullifier"],"characterLinks":[{"charId":"galactus","relationship":"Primary Owner","continuity":"Earth-616","variant":"Base Galactus (Galan)","note":"Housed aboard Taa II."},{"charId":"reed_richards","relationship":"Notable User","continuity":"Earth-616","variant":"616 Mister Fantastic","note":"Used against Galactus and Abraxas."},{"charId":"quasar","relationship":"Temporary User","continuity":"Earth-616","variant":"Protector of the Universe","note":"Wielded in cosmic crisis arcs."}]},{"id":"darkhold","name":"Darkhold","aliases":["Book of the Damned","Book of Sins"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":94,"categories":["Magical Weapons","Legendary Artifacts","Transformative Objects"],"creator":"Chthon (Elder God of Chaos)","firstAppearance":"Marvel Spotlight #4 (1972); WandaVision (2021)","status":"Destroyed across universes (MCU); Active copies (616)","origin":"Grimoire transcribed by Elder God Chthon on indestructible parchment to tether chaos magic to Earth.","process":"Written in dark runes recording forbidden spells.","material":"Indestructible parchment bound in cursed hide/metal","purpose":"Source of Chaos Magic knowledge and portal for Chthon.","history":"Used by Agatha Harkness, Wanda Maximoff, and Sinister Strange in MCU before Wanda destroyed every multiversal copy.","originalOwner":"Chthon","previousWielders":["Agatha Harkness","Scarlet Witch","Sinister Strange","Doctor Doom"],"currentOwner":"Destroyed (MCU); Active (616)","transfers":"Copies etched onto Mount Wundagore temple walls.","primaryAbilities":"Dreamwalking across multiversal variants, chaos magic amplification, undead summoning.","specialProperties":"Exact toll levied upon every reader's soul.","enchantments":"Corrupts all users toward Chthon's agenda.","offense":"Reality-warping attacks and interdimensional possession.","defense":"Resists conventional destruction.","destructivePotential":"Multiversal incursion risk via dreamwalking.","range":"Multiversal.","combatApplications":"Variant possession, necromancy, demonic summoning.","weaknesses":"Corrupts wielder; destroyed when Wanda collapsed Mount Wundagore.","feats":"Enabled Scarlet Witch to solo Earth-838 Illuminati; caused Sinister Strange's incursion.","historicalUses":"Created Marvel's first vampires and corrupted Sorcerers Supreme.","enhancements":"Paired with Chaos Magic prophecy.","battles":"Illuminati Massacre (Earth-838), Battle at Mount Wundagore.","storyArcs":"Darkhold Alpha/Omega, Multiverse of Madness, WandaVision.","relatedWeapons":["eye_of_agamotto","ebony_blade","norn_stones"],"versions":["Earth-616 Iron-Bound Grimoire","MCU Darkhold (Destroyed)","Mount Wundagore Carving"],"characterLinks":[{"charId":"chthon","relationship":"Creator","continuity":"Earth-616","variant":"Elder God of Chaos","note":"Authored the Darkhold."},{"charId":"wanda","relationship":"Primary User (MCU)","continuity":"MCU (Earth-199999)","variant":"Darkhold Scarlet Witch","note":"Used for dreamwalking before destroying every copy."},{"charId":"strange","relationship":"Variant User","continuity":"Earth-838 / Sinister","variant":"Sinister Strange","note":"Corrupted into causing an incursion."},{"charId":"doom","relationship":"Occasional User","continuity":"Earth-616","variant":"Sorcerer Supreme Doom","note":"Consulted forbidden lore."}]},{"id":"all_black_necrosword","name":"All-Black the Necrosword","aliases":["The First Symbiote","God-Slayer"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":95,"categories":["Melee Weapons","Cosmic Weapons","Magical Weapons","Transformative Objects"],"creator":"Knull (God of the Symbiotes)","firstAppearance":"Thor: God of Thunder #2 (2012)","status":"Destroyed (MCU); Active in cosmic arcs (616)","origin":"Tempered by Knull from his living abyss inside the severed head of a Celestial.","process":"Living darkness forged with the heat of a dying Celestial.","material":"Living Symbiote Abyss","purpose":"Slaying Celestials and gods across the cosmos.","history":"Lost by Knull and discovered by Gorr the God Butcher, later bonding with Old King Thor and Loki in distant futures.","originalOwner":"Knull","previousWielders":["Knull","Gorr","Old King Thor","Loki (All-Butcher)"],"currentOwner":"Destroyed (MCU) / Scattered across timelines (616)","transfers":"Broken by Jane Foster's Mjolnir in MCU.","primaryAbilities":"God-slaying regeneration negation, shapeshifting tendrils, flight, immortality.","specialProperties":"Weakened by intense sound/fire (diminished with age).","enchantments":"Feeds directly on divine blood, growing stronger with every god killed.","offense":"Decapitated a Celestial; pierced Skyfather-tier durability.","defense":"Living symbiote armor heals lethal blows.","destructivePotential":"Galactic god-slaying potential.","range":"Melee to planet-spanning shadow tendrils.","combatApplications":"Deicide blades, Black Berserker armies, cosmic armor.","weaknesses":"Curse corrupts user; shattered by extreme divine energy.","feats":"Decapitated a Celestial at dawn of time; nearly killed Old King Thor.","historicalUses":"Drove Gorr's God Butcher crusade.","enhancements":"Bonded with Ego in far-future timelines.","battles":"Thor vs. Gorr (3-era battle), Shadow Realm Clash.","storyArcs":"God Butcher / Godbomb, King in Black, Love and Thunder.","relatedWeapons":["mjolnir","ebony_blade","stormbreaker"],"versions":["Earth-616 Living First Symbiote","MCU Necrosword (Destroyed)"],"characterLinks":[{"charId":"knull","relationship":"Creator / Original Owner","continuity":"Earth-616","variant":"All-Black Creator","note":"Forged from his living shadow."},{"charId":"thor","relationship":"Future Wielder","continuity":"Earth-616","variant":"Old King Thor","note":"Bonded briefly against Galactus."},{"charId":"loki","relationship":"Future Wielder","continuity":"Earth-616","variant":"God of Stories Loki (Comics)","note":"Wielded as All-Butcher in far future."}]},{"id":"norn_stones","name":"Norn Stones","aliases":["Stones of the Norns"],"universe":"Marvel","continuity":"Earth-616","importance":84,"categories":["Magical Weapons","Legendary Artifacts","Transformative Objects"],"creator":"The Norns (Keepers of Destiny)","firstAppearance":"Journey into Mystery #107 (1964)","status":"Active","origin":"Ancient Asgardian mystical stones drawn from Nornheim, radiating latent fate magic.","process":"Natural mystic mineral repositories shaped by Asgardian sorcery.","material":"Enchanted Asgardian crystal","purpose":"Amplifying innate physical and mystical abilities.","history":"Exploited by Karnilla, Loki, and the Hood to empower armies or oppose the Void.","originalOwner":"The Norns / Karnilla","previousWielders":["Karnilla","Loki","The Hood","Avengers (Siege)"],"currentOwner":"Dispersed / Nornheim","transfers":"Surrendered by Loki to empower Avengers against the Void.","primaryAbilities":"Instant power amplification, granting hidden desires, small-scale reality warping.","specialProperties":"Responds dynamically to what the wielder needs in battle.","enchantments":"Bound to threads of Asgardian fate.","offense":"Boosted ordinary heroes to stun the Void.","defense":"Enhances durability and healing.","destructivePotential":"City-to-Asgardian level depending on user.","range":"Empowerment aura spanning battlefield armies.","combatApplications":"Squad buffing, crisis turnaround.","weaknesses":"Can be stripped back by Loki/Karnilla.","feats":"Empowered Avengers to hold off Sentry/The Void during Siege.","historicalUses":"Crucial turning point of Siege of Asgard.","enhancements":"Stacked power output when multiple stones unite.","battles":"Siege of Asgard.","storyArcs":"Siege (2010), Journey into Mystery.","relatedWeapons":["darkhold","ten_rings"],"versions":["Earth-616 Norn Stones"],"characterLinks":[{"charId":"loki","relationship":"Key Custodian","continuity":"Earth-616","variant":"Base Loki","note":"Sacrificed them to help defeat the Void."},{"charId":"sentry","relationship":"Opposed Threat","continuity":"Earth-616","variant":"The Void","note":"Staggered by Norn-empowered Avengers."}]},{"id":"iron_man_armor","name":"Iron Man Armor (Mark Series)","aliases":["Mark 85","Endo-Sym","Godkiller Mk II"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":95,"categories":["Armor and Protective Equipment","Technological Equipment","Ranged Weapons","Mobility Equipment"],"creator":"Tony Stark","firstAppearance":"Tales of Suspense #39 (1963)","status":"Active (Continuously Upgraded)","origin":"Powered exoskeletons invented by Tony Stark starting with the Mark I cave armor.","process":"Iterative engineering from gold-titanium alloys to nanotech and Mysterium.","material":"Gold-Titanium, Nanotech, Symbiote Liquid, Mysterium","purpose":"Flight, defense, weapons platform, and cosmic containment.","history":"Over 70 comic armors and 85 MCU marks spanning Hulkbuster, Endo-Sym, Godkiller, and Mark 85.","originalOwner":"Tony Stark","previousWielders":["Tony Stark","James Rhodes","Pepper Potts"],"currentOwner":"Tony Stark (616) / Legacy (MCU)","transfers":"Mark 85 channeled the six Infinity Stones in Endgame.","primaryAbilities":"Supersonic flight, repulsor beams, unibeam, adaptive nanotech, AI targeting.","specialProperties":"Mark 85 houses Infinity Stones cleanly enough to execute a Snap.","enchantments":"Magic-resistant Mysterium armor (Mark 72) in comics.","offense":"Repulsors, micro-missiles, energy blades, laser arrays.","defense":"Survives orbital re-entry and Power Stone blasts (briefly).","destructivePotential":"City-block to planetary defense (Godkiller/Hulkbuster).","range":"Melee to orbital bombardment.","combatApplications":"Modular problem solving, heavy brawling, aerial dominance.","weaknesses":"Finite power draw (early suits), extreme cosmic blunt force.","feats":"Drew blood from four-stone Thanos (Mark 50); survived Snap (Mark 85); battled Celestials (Godkiller Mk II).","historicalUses":"Signature symbol of Earth's technological defense.","enhancements":"Hulkbuster, Extremis, Bleeding Edge, Mysterium.","battles":"Battle of New York, Battle on Titan, Battle of Earth.","storyArcs":"Extremis, Superior Iron Man, Endgame.","relatedWeapons":["infinity_gauntlet","lex_warsuit"],"versions":["Mark 85 Nanotech (MCU)","Endo-Sym Armor","Godkiller Armor Mk II","Mysterium Mark 72"],"characterLinks":[{"charId":"ironman","relationship":"Creator & Primary Owner","continuity":"Earth-616 & MCU","variant":"Mark 85 (Nanotech Final Suit)","note":"Signature evolving armor arsenal."},{"charId":"riri_williams","relationship":"Successor Tech","continuity":"Earth-616 & MCU","variant":"Ironheart","note":"Built Stark-inspired armors."}]},{"id":"thanos_double_blade","name":"Thanos's Double-Edged Sword","aliases":["Titan War Blade"],"universe":"Marvel","continuity":"MCU (Earth-199999)","importance":84,"categories":["Melee Weapons","Ranged Weapons"],"creator":"Unknown alien weaponsmith","firstAppearance":"Avengers: Endgame (2019)","status":"Erased with 2014 Thanos","origin":"Twin-bladed war sword wielded by 2014 Thanos prior to collecting the Infinity Stones.","process":"Forged from an extraordinarily dense alloy surpassing vibranium.","material":"Unknown hyper-dense extraterrestrial metal","purpose":"Frontline war combat and defensive blade spinning.","history":"Carried aboard Sanctuary II; shattered Captain America's vibranium shield in Endgame.","originalOwner":"Thanos (2014)","previousWielders":["Thanos"],"currentOwner":"Erased by Tony Stark's Snap","transfers":"None.","primaryAbilities":"Spinning shield barrier, armor-cleaving chops, boomerang throws.","specialProperties":"Out-massed and fractured MCU Vibranium under Thanos's strength.","enchantments":"None known.","offense":"Overwhelmed Thor, Iron Man, and Captain America simultaneously.","defense":"Blocked repulsor blasts and Mjolnir strikes when spun.","destructivePotential":"Shattered Vibranium shield and destroyed Stark's Time Van.","range":"Melee and boomerang throws.","combatApplications":"Wide sweeping crowd control, shield breaking.","weaknesses":"Broken apart by Scarlet Witch's telekinetic rage.","feats":"Shattered Captain America's shield; held off the Avengers Trinity.","historicalUses":"Used by Thanos conquering planets before the Infinity Quest.","enhancements":"None.","battles":"Battle of Earth (Avengers: Endgame).","storyArcs":"Avengers: Endgame.","relatedWeapons":["cap_shield","infinity_gauntlet"],"versions":["2014 Sanctuary II Double-Edged Sword"],"characterLinks":[{"charId":"thanos","relationship":"Primary Owner","continuity":"MCU (Earth-199999)","variant":"Base Thanos","note":"Standard war weapon prior to Infinity Stones."}]},{"id":"web_shooters","name":"Web-Shooters","aliases":["Mechanical Web-Shooters"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":86,"categories":["Technological Equipment","Mobility Equipment","Ranged Weapons"],"creator":"Peter Parker (upgraded by Tony Stark in MCU)","firstAppearance":"Amazing Fantasy #15 (1962)","status":"Active","origin":"Wrist-mounted high-pressure fluid dispensers invented by Peter Parker.","process":"Micro-nozzles pressurized to fire shear-thinning synthetic silk.","material":"Steel/titanium casing + proprietary web fluid","purpose":"Urban swinging mobility, restraint, and combat.","history":"Refined across dozens of suits including Symbiote, Superior, and Iron Spider.","originalOwner":"Peter Parker","previousWielders":["Peter Parker","Otto Octavius (Superior)"],"currentOwner":"Peter Parker","transfers":"Upgraded with 576 web combinations by Tony Stark (MCU).","primaryAbilities":"High-tensile swinging lines, ricochet webbing, taser webs, web grenades.","specialProperties":"Dissolves cleanly after ~1-2 hours.","enchantments":"None.","offense":"Binding, blinding, and explosive web-shot combos.","defense":"Web shields and improvised safety nets.","destructivePotential":"Tactical restraint and non-lethal containment.","range":"Up to ~60+ meters per line.","combatApplications":"Disarming, aerial traversal, hostage rescue.","weaknesses":"Finite cartridges; vulnerable to extreme heat/acid/claws.","feats":"Briefly bridged the split Staten Island Ferry (MCU).","historicalUses":"Signature gadget of Spider-Man across media.","enhancements":"Stark Taser webs, Superior webware.","battles":"Almost every Spider-Man confrontation.","storyArcs":"Spider-Man: Homecoming, Superior Spider-Man.","relatedWeapons":["iron_man_armor"],"versions":["Classic 616 Mechanical","MCU Stark-Enhanced Shooters","Superior Shooters"],"characterLinks":[{"charId":"spiderman","relationship":"Creator & Primary Owner","continuity":"Earth-616 & MCU","variant":"Base Spider-Man","note":"Signature mobility and containment gadget."},{"charId":"spiderman","relationship":"Variant User","continuity":"Earth-616","variant":"Superior Spider-Man (Otto Octavius)","note":"Upgraded with webware."}]},{"id":"crimson_gem_cyttorak","name":"Crimson Gem of Cyttorak","aliases":["Ruby of Cyttorak"],"universe":"Marvel","continuity":"Earth-616","importance":88,"categories":["Magical Weapons","Legendary Artifacts","Transformative Objects","Energy Sources and Power Devices"],"creator":"Cyttorak (Demon God)","firstAppearance":"X-Men #12 (1965)","status":"Active","origin":"Mystical ruby housing a fragment of Cyttorak's infinite destructive kinetic power.","process":"Enchanted conduit inscribed with the oath of the Juggernaut.","material":"Mystical crimson crystal","purpose":"Transforming a mortal host into the unstoppable Avatar of Cyttorak.","history":"Discovered by Cain Marko in Korea; briefly bonded to Colossus during Fear Itself.","originalOwner":"Cyttorak","previousWielders":["Cain Marko","Colossus"],"currentOwner":"Cain Marko (Juggernaut)","transfers":"Transferred temporarily to Colossus to oppose Kuurth.","primaryAbilities":"Near-limitless strength, unstoppable momentum, mystical invulnerability.","specialProperties":"Once moving, virtually nothing physical can halt the Avatar.","enchantments":"Demands perpetual destruction to satisfy Cyttorak.","offense":"Rivals Hulk and Thor in pure physical collision.","defense":"Mystic forcefield deflects energy and melee blows.","destructivePotential":"City-to-tectonic tremors via unchecked charge.","range":"Melee / physical juggernaut charge.","combatApplications":"Barrier smashing, unstoppable vanguard assault.","weaknesses":"Mind vulnerable to psychic attack without helmet; Cyttorak can withdraw favor.","feats":"Empowered Juggernaut to battle World War Hulk and Thor.","historicalUses":"Created one of the X-Men's most iconic unstoppable foes.","enhancements":"Trion Juggernaut dimension-breaking surge.","battles":"Juggernaut vs. X-Men, Juggernaut vs. World War Hulk.","storyArcs":"Fear Itself, World War Hulk.","relatedWeapons":["norn_stones","darkhold"],"versions":["Earth-616 Crimson Gem"],"characterLinks":[{"charId":"cyttorak","relationship":"Creator","continuity":"Earth-616","variant":"Lord of the Crimson Cosmos","note":"Source of the gem's magic."},{"charId":"juggernaut","relationship":"Primary Avatar","continuity":"Earth-616","variant":"Classic Unstoppable Juggernaut","note":"Transformed by reading the inscription."}]},{"id":"gungnir","name":"Gungnir","aliases":["Spear of Heaven","Odin's Spear"],"universe":"Marvel","continuity":"Earth-616 & MCU","importance":88,"categories":["Melee Weapons","Magical Weapons","Legendary Artifacts"],"creator":"Sons of Ivaldi (Nidavellir)","firstAppearance":"Journey into Mystery #89 (1963)","status":"Active (Comics); Destroyed with Asgard (MCU)","origin":"Ancient royal spear symbolizing rule over Asgard and channeling the Odinforce.","process":"Forged from Uru and inscribed with elder royal runes.","material":"Asgardian Uru metal","purpose":"Weapon of the All-Father and remote trigger for the Destroyer & Bifrost.","history":"Wielded by Bor, Odin, Loki (regency), and Thor.","originalOwner":"Odin Borson","previousWielders":["Bor","Odin","Loki","Thor"],"currentOwner":"Thor Odinson (Comics)","transfers":"Used by Loki as acting King in Thor (2011).","primaryAbilities":"Never misses its thrown target, Odinforce blasts, unlocks Bifrost.","specialProperties":"Bound to the throne of Asgard.","enchantments":"Returns to wielder automatically; controls the Destroyer armor.","offense":"Skyfather-tier energy blasts.","defense":"Deflects celestial/frost giant assaults.","destructivePotential":"Planetary surface strikes when powered by the Odinforce.","range":"Melee and galactic-accuracy throws.","combatApplications":"Royal command, energy cannon, polearm combat.","weaknesses":"Output depends on wielder's Odinforce connection.","feats":"Slew Frost Giants; matched Hela briefly.","historicalUses":"Symbol of Asgardian sovereignty across millennia.","enhancements":"Synergizes with Odinforce.","battles":"Battle of Jotunheim, Ragnarok (MCU).","storyArcs":"Thor (2011), Thor: Ragnarok, Fear Itself.","relatedWeapons":["mjolnir","stormbreaker"],"versions":["Earth-616 Odinforce Spear","MCU Bifrost Key Spear"],"characterLinks":[{"charId":"thor","relationship":"Successor Owner","continuity":"Earth-616 & MCU","variant":"All-Father / Odinforce Thor","note":"Inherited royal spear."},{"charId":"loki","relationship":"Temporary Wielder","continuity":"MCU (Earth-199999)","variant":"Base Loki","note":"Claimed during Odinsleep."}]},{"id":"soul_gem_adam","name":"Karmic Staff & Soul Gem Bond","aliases":["Soul Gem","Warlock's Gem"],"universe":"Marvel","continuity":"Earth-616","importance":89,"categories":["Magical Weapons","Legendary Artifacts","Energy Sources and Power Devices"],"creator":"High Evolutionary (staff) / Cosmic Singularity (Soul Gem)","firstAppearance":"Marvel Premiere #1 (1972)","status":"Active","origin":"Soul Gem placed on Adam Warlock's brow by the High Evolutionary to stabilize him.","process":"Natural sentient cosmic gem bonded to a genetically engineered savior.","material":"Living golden cosmic jewel","purpose":"Manipulating and storing souls within Soulworld.","history":"Central to Adam Warlock's battles against Magus, Thanos, and the Infinity Watch.","originalOwner":"High Evolutionary","previousWielders":["Adam Warlock","Magus","Thanos"],"currentOwner":"Dispersed / Soulworld tied","transfers":"Shared with Infinity Watch before Infinity Wars.","primaryAbilities":"Soul absorption, pocket dimension Soulworld, astral manipulation.","specialProperties":"Predatory hunger for souls if unchecked.","enchantments":"Deep psychic bond with Adam Warlock.","offense":"Rips souls out of living targets instantly.","defense":"Shields wielder's soul from possession and death.","destructivePotential":"Can absorb cosmic populations into Soulworld.","range":"Cosmic soul detection.","combatApplications":"Neutralizing immortals, resurrecting allies.","weaknesses":"Can turn on wielder or trap allies inside Soulworld.","feats":"Absorbed Thanos's essence; contained Magus.","historicalUses":"Defined Marvel's 1970s–1990s cosmic sagas.","enhancements":"Unites with other five gems into Infinity Gauntlet.","battles":"Warlock vs. Magus, Infinity Gauntlet.","storyArcs":"The Magus Saga, Infinity Watch.","relatedWeapons":["infinity_stones","infinity_gauntlet"],"versions":["Earth-616 Soul Gem & Karmic Staff"],"characterLinks":[{"charId":"adam_warlock","relationship":"Primary Host","continuity":"Earth-616","variant":"Soul Gem Messiah","note":"Iconic wielder bonded to the gem."},{"charId":"magus","relationship":"Dark Future Wielder","continuity":"Earth-7528","variant":"Universal Church Patriarch","note":"Corrupted future self tied to gem."}]},{"id":"lasso_of_truth","name":"Lasso of Truth","aliases":["Golden Perfect","Lasso of Hestia"],"universe":"DC","continuity":"Prime Earth / New Earth / DCEU","importance":97,"categories":["Magical Weapons","Legendary Artifacts","Melee Weapons"],"creator":"Hephaestus (Golden Girdle of Gaea)","firstAppearance":"All Star Comics #8 (1941)","status":"Active","origin":"Forged by Hephaestus as a divine instrument of absolute truth.","process":"Olympian smithing infused with the Fires of Hestia.","material":"Unbreakable golden divine cord","purpose":"Compelling absolute honesty, breaking illusions, and binding foes.","history":"Wielded by Diana of Themyscira across almost every DC continuity since 1941.","originalOwner":"Olympian Gods / Gaea","previousWielders":["Wonder Woman","Donna Troy"],"currentOwner":"Wonder Woman (Diana)","transfers":"Bound to Diana's spirit; rarely broken.","primaryAbilities":"Forces truth, restores lost memories, dispels mind control and magic illusions.","specialProperties":"Indestructible under conventional force.","enchantments":"Fires of Hestia burn away falsehood.","offense":"Captures and restrains Kryptonian- and god-tier threats.","defense":"Deflects spells and psychological corruption.","destructivePotential":"Utility-focused divine restraint and truth purge.","range":"Elastic infinite reach.","combatApplications":"Grappling, whipping, truth interrogation.","weaknesses":"Broken briefly when universal truth collapsed (Golden Perfect).","feats":"Bound Superman, Martian Manhunter, and Ares.","historicalUses":"Cornerstone symbol of Wonder Woman and Justice League.","enhancements":"Golden Armor anti-crisis pairings.","battles":"Wonder Woman vs. Ares, Trinity vs. Doomsday.","storyArcs":"The Golden Perfect, Infinite Crisis, Wonder Woman (2017).","relatedWeapons":["ww_shield_bracelet","godkiller_sword"],"versions":["Post-Crisis / Prime Earth Lasso","DCEU Golden Lasso","Flashpoint Lasso"],"characterLinks":[{"charId":"wonder_woman","relationship":"Primary Owner","continuity":"Prime Earth / DCEU","variant":"Base Wonder Woman","note":"Signature divine artifact."}]},{"id":"green_lantern_ring","name":"Green Lantern Power Ring","aliases":["GL Ring","Ring of Willpower"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":99,"categories":["Cosmic Weapons","Technological Equipment","Energy Sources and Power Devices","Ranged Weapons","Mobility Equipment"],"creator":"Guardians of the Universe (Oa)","firstAppearance":"Showcase #22 (1959)","status":"Active (3,600+ Sector Corps)","origin":"Semi-sentient Oan weapon channeling the green light of willpower.","process":"Engineered tapping the Central Power Battery on Oa.","material":"Solidified emerald Oan energy construct","purpose":"Universal peacekeeping, spaceflight, and hard-light creation.","history":"Wielded by Sector 2814 Lanterns including Hal Jordan and Kyle Rayner.","originalOwner":"Guardians of the Universe","previousWielders":["Abin Sur","Hal Jordan","Kyle Rayner","Sinestro (formerly)"],"currentOwner":"Hal Jordan / Active Corps","transfers":"Automatically seeks a fearless successor upon bearer's death.","primaryAbilities":"Hard-light constructs limited only by willpower, FTL flight, forcefields.","specialProperties":"Detects beings capable of overcoming great fear.","enchantments":"Oan programming restricts lethal force unless lifted.","offense":"Planetary-to-star-level energy blasts and construct weaponry.","defense":"Passive life-support bubble surviving supernovas and vacuum.","destructivePotential":"Sector-wide energy output.","range":"Galactic traversal and multi-kilometer constructs.","combatApplications":"Sniping, shields, containment, scanning.","weaknesses":"Finite charge requiring Lantern recharge; historical yellow impurity.","feats":"Contained collapsing stars; overpowered Parallax-tier entities.","historicalUses":"Maintained order across 3,600 space sectors for billions of years.","enhancements":"Ion entity, Blue Lantern supercharge (200%), White Lantern mastery.","battles":"Sinestro Corps War, Blackest Night, War of the Green Lanterns.","storyArcs":"Green Lantern: Rebirth, Sinestro Corps War, Blackest Night.","relatedWeapons":["yellow_lantern_ring","white_lantern_ring","black_lantern_ring","infinity_gauntlet"],"versions":["Silver Age (Yellow Impurity)","Modern Corps Ring"],"characterLinks":[{"charId":"green_lantern","relationship":"Primary Owner","continuity":"Prime Earth / New Earth","variant":"Base Green Lantern","note":"Signature cosmic willpower weapon."},{"charId":"sinestro","relationship":"Former Wielder","continuity":"New Earth","variant":"Green Lantern of Korugar (Pre-Fall)","note":"Wielded before forging the Yellow Ring."}]},{"id":"mother_box","name":"Mother Box","aliases":["Living Computer","Father Box"],"universe":"DC","continuity":"Prime Earth / DCEU","importance":96,"categories":["Technological Equipment","Cosmic Weapons","Transformative Objects","Energy Sources and Power Devices"],"creator":"Himon (New Genesis)","firstAppearance":"Forever People #1 (1971)","status":"Active","origin":"Living supercomputers bonded with their users and powered by the Source.","process":"Organic-technological synthesis from Element X.","material":"Living Tenth Metal / Source circuitry","purpose":"Boom Tube teleportation, healing, life support, matter restructuring.","history":"Integral to New Gods; fused into Victor Stone to create Cyborg; three formed the Unity in DCEU.","originalOwner":"New Genesis / Himon","previousWielders":["Orion","Mister Miracle","Big Barda","Cyborg"],"currentOwner":"Cyborg / New Gods","transfers":"Permanently integrated into Cyborg in New 52 / DCEU.","primaryAbilities":"Boom Tube opening, matter rearranging, cellular healing, empathy.","specialProperties":"Self-aware and fiercely loyal.","enchantments":"Connected directly to the Source.","offense":"Matter disruption and energy redirection.","defense":"Resists psychic probing, calms Orion's rage, heals fatal injuries.","destructivePotential":"Planetary terraforming when three unite (DCEU).","range":"Multiversal Boom Tubes.","combatApplications":"Instant extraction, field repair, technology hacking.","weaknesses":"Can be desynchronized by Speed Force or brute force (DCEU).","feats":"Rebuilt Victor Stone; resurrected Superman (DCEU).","historicalUses":"Backbone of New Genesis vs. Apokolips war.","enhancements":"Apokoliptian Father Box counterparts.","battles":"Justice League vs. Steppenwolf, Final Crisis, Darkseid War.","storyArcs":"Jack Kirby's Fourth World, Justice League (New 52).","relatedWeapons":["mobius_chair","anti_life_equation"],"versions":["New Genesis Mother Box","Apokoliptian Father Box","DCEU Unity Triad"],"characterLinks":[{"charId":"cyborg","relationship":"Integrated Host","continuity":"New 52 / DCEU","variant":"Mother Box Cyborg","note":"Fused with Mother Box."},{"charId":"orion","relationship":"Primary User","continuity":"Fourth World","variant":"Jack Kirby's Dog of War","note":"Calms Apokoliptian rage."},{"charId":"mister_miracle","relationship":"Primary User","continuity":"Fourth World","variant":"Kirby Classic Escape Artist","note":"Used for impossible escapes."},{"charId":"big_barda","relationship":"Primary User","continuity":"Fourth World","variant":"Female Furies Captain","note":"Wields Mother Box in JLA."}]},{"id":"helmet_of_fate","name":"Helmet of Fate","aliases":["Helm of Nabu"],"universe":"DC","continuity":"Prime Earth / New Earth / DCEU","importance":95,"categories":["Magical Weapons","Legendary Artifacts","Armor and Protective Equipment","Transformative Objects"],"creator":"Nabu the Wise (Lord of Order)","firstAppearance":"More Fun Comics #55 (1940)","status":"Active","origin":"Ancient Mesopotamian golden helmet housing the spirit and magic of Nabu.","process":"Divinely enchanted metal bound to the Tower of Fate.","material":"Mystical ancient gold","purpose":"Bestowing the powers of a Lord of Order upon a mortal host.","history":"Passed through Kent Nelson, Hector Hall, and Khalid Nassour across generations.","originalOwner":"Nabu","previousWielders":["Kent Nelson","Hector Hall","Khalid Nassour","Zatanna (briefly)"],"currentOwner":"Khalid Nassour / Kent Nelson","transfers":"Selects its own host willingly.","primaryAbilities":"High-tier sorcery, flight, teleportation, chronokinesis, illusion weaving.","specialProperties":"Shares consciousness with Nabu.","enchantments":"Protects host against physical injury and psychic intrusion.","offense":"Matches Spectre-adjacent magic users and Sabbac (DCEU).","defense":"Mystic armor and astral immunity.","destructivePotential":"Universal magic threat when unrestrained.","range":"Multiversal astral and spell range.","combatApplications":"Cloning, energy projection, portal seals.","weaknesses":"Removal reverts host to human; friction with Nabu's will.","feats":"Battled the Spectre, Trigon, and Sabbac.","historicalUses":"Cornerstone magical sentinel of the JSA.","enhancements":"Paired with Amulet of Anubis and Cloak of Destiny.","battles":"JSA vs. Sabbac, JLD vs. Upside-Down Man.","storyArcs":"The Witching Hour, Dark Nights: Metal, Black Adam (2022).","relatedWeapons":["spear_of_destiny","eye_of_agamotto"],"versions":["Post-Crisis Helm","Khalid Nassour Prime Earth","DCEU Nabu Helmet"],"characterLinks":[{"charId":"doctor_fate","relationship":"Primary Host","continuity":"Prime Earth / DCEU","variant":"Lord of Order (Kent Nelson)","note":"Iconic wearer."},{"charId":"doctor_fate","relationship":"Successor Host","continuity":"Prime Earth","variant":"Khalid Nassour","note":"Current Prime Earth Doctor Fate."},{"charId":"zatanna","relationship":"Temporary User","continuity":"Justice League Dark","variant":"Zatanna (Prime Earth)","note":"Donned helm in emergencies."}]},{"id":"godkiller_sword","name":"Godkiller Sword","aliases":["The Godkiller"],"universe":"DC","continuity":"Prime Earth / DCEU","importance":88,"categories":["Melee Weapons","Magical Weapons","Cosmic Weapons"],"creator":"Hephaestus","firstAppearance":"Deathstroke #7 (2014); Wonder Woman (2017)","status":"Active (Comics); Destroyed by Ares (DCEU)","origin":"Forged by Hephaestus specifically to slay Olympian gods and immortals.","process":"Divine smithing capable of morphing and absorbing kinetic strikes.","material":"Divine Olympian alloy","purpose":"Assassinating immortal deities.","history":"Loaned to Deathstroke in Prime Earth; destroyed by Ares in DCEU.","originalOwner":"Hephaestus","previousWielders":["Deathstroke","Wonder Woman (DCEU)"],"currentOwner":"Hephaestus / Deathstroke","transfers":"Shattered in Diana's fight with Ares (2017).","primaryAbilities":"Absorbs opposing force, adapts shape, severs immortality.","specialProperties":"Self-animates to counter incoming deity blows.","enchantments":"Anti-god edge bypassing divine regeneration.","offense":"Capable of wounding Superman and slaying Titans.","defense":"Automatic parrying and energy absorption.","destructivePotential":"God-slaying precision.","range":"Melee blade.","combatApplications":"Duels against immortals.","weaknesses":"Shattered by supreme deity magic (Ares DCEU).","feats":"Used by Deathstroke to fight Superman and slay Lapetus.","historicalUses":"Central weapon of Deathstroke (2014) and Wonder Woman (2017).","enhancements":"None.","battles":"Deathstroke vs. Lapetus, Wonder Woman vs. Ares.","storyArcs":"Deathstroke: Godkiller, Wonder Woman (2017).","relatedWeapons":["lasso_of_truth","all_black_necrosword"],"versions":["Prime Earth Morphing Blade","DCEU Sword (Destroyed)"],"characterLinks":[{"charId":"deathstroke","relationship":"Notable Wielder","continuity":"Prime Earth","variant":"Godkiller Deathstroke","note":"Commissioned by Hephaestus."},{"charId":"wonder_woman","relationship":"Temporary Wielder","continuity":"DCEU","variant":"Base Wonder Woman","note":"Carried into WWI before Ares shattered it."}]},{"id":"trident_of_atlantis","name":"Trident of Atlantis","aliases":["Trident of Poseidon","Trident of Atlan"],"universe":"DC","continuity":"Prime Earth / DCEU","importance":91,"categories":["Melee Weapons","Magical Weapons","Legendary Artifacts"],"creator":"Poseidon (Comics) / King Atlan (DCEU)","firstAppearance":"Aquaman New 52 #1 (2011)","status":"Active","origin":"Royal three-pronged trident forged from Atlantean steel and enchanted by Poseidon.","process":"Divine ocean smithing granting authority over the Seven Seas.","material":"Enchanted Atlantean steel / Poseidon gold","purpose":"Weapon and scepter of the rightful King of Atlantis.","history":"Passed from King Atlan/Poseidon to Arthur Curry (Aquaman).","originalOwner":"Poseidon / King Atlan","previousWielders":["Poseidon","King Atlan","Orm","Aquaman"],"currentOwner":"Aquaman (Arthur Curry)","transfers":"Claimed from the Karathen in DCEU.","primaryAbilities":"Command of ocean currents, storms, lightning, marine life, piercing strikes.","specialProperties":"Absolute command over all marine creatures (DCEU).","enchantments":"Indestructible; shatters magic barriers.","offense":"Pierced Darkseid's chest and Steppenwolf's armor.","defense":"Deflects magic and kinetic energy.","destructivePotential":"Tsunami generation and planetary oceanic shifts.","range":"Melee polearm and aquatic/storm projection.","combatApplications":"Undersea warfare, deity piercing, tidal command.","weaknesses":"Loses authority if seized by legitimate royal challenger in some arcs.","feats":"Shattered Orm's trident; pierced Darkseid.","historicalUses":"Defended Atlantis across millennia.","enhancements":"Waterbearer Hand mystic upgrades.","battles":"Battle of the Brine, JL vs. Steppenwolf.","storyArcs":"Throne of Atlantis, Aquaman (2018).","relatedWeapons":["lasso_of_truth","mjolnir"],"versions":["Prime Earth Trident of Poseidon","DCEU Trident of Atlan"],"characterLinks":[{"charId":"aquaman","relationship":"Primary Owner","continuity":"Prime Earth / DCEU","variant":"DCEU King of Atlantis","note":"Signature royal trident."}]},{"id":"kryptonite_weapons","name":"Kryptonite Weapons & Arsenal","aliases":["Kryptonite Spear","Kryptonite Ring","Metallo Heart"],"universe":"DC","continuity":"Prime Earth / New Earth / DCEU","importance":92,"categories":["Melee Weapons","Ranged Weapons","Technological Equipment","Energy Sources and Power Devices"],"creator":"Lex Luthor, Batman, & adversaries","firstAppearance":"Superman #61 (1949)","status":"Active (strictly regulated)","origin":"Radioactive fragments from Krypton engineered into bullets, spears, gas, and cores.","process":"Refined and aerosolized into anti-Kryptonian tactical weapons.","material":"Green Kryptonite (plus Gold, Red, Blue isotopes)","purpose":"Neutralizing, weakening, or killing Kryptonians.","history":"Employed by Lex Luthor, Batman (contingency), and Metallo (chest core).","originalOwner":"Various (Krypton remnants)","previousWielders":["Lex Luthor","Batman","Metallo"],"currentOwner":"Batman (contingency) / Lex Luthor","transfers":"Entrusted by Superman to Batman as a safeguard.","primaryAbilities":"Rapidly drains yellow-sun radiation from Kryptonians.","specialProperties":"Multiple color isotopes produce distinct biological effects.","enchantments":"None (radioactive biology).","offense":"Allows mortal heroes/villains to match Superman.","defense":"Deters Kryptonian assault.","destructivePotential":"Lethal to Kryptonians; long-term carcinogenic risk to humans.","range":"Melee spear to bullets and gas clouds.","combatApplications":"Ambush neutralization, power-suit core.","weaknesses":"Lead blocks radiation; ineffective against non-Kryptonians.","feats":"Batman's Kryptonite Spear slew Doomsday (BvS).","historicalUses":"Defining strategic counterweight in Superman lore.","enhancements":"Aerosol grenades and beam rifles.","battles":"Batman v Superman (2016), Superman vs. Metallo.","storyArcs":"The Dark Knight Returns, Kryptonite Nevermore.","relatedWeapons":["lex_warsuit","batman_utility_belt"],"versions":["Green Kryptonite Spear (BvS)","Lex Luthor Ring","Metallo Chest Core"],"characterLinks":[{"charId":"batman","relationship":"Custodian / User","continuity":"Prime Earth & DCEU","variant":"Base Batman (Bruce Wayne)","note":"Last-resort contingency."},{"charId":"lex_luthor","relationship":"Primary Manufacturer","continuity":"Prime Earth / New Earth","variant":"Warsuit Lex Luthor","note":"Integrated into warsuit."},{"charId":"metallo","relationship":"Cybernetic Core","continuity":"New Earth / Prime Earth","variant":"Base Metallo (John Corben)","note":"Powered by a Kryptonite heart."},{"charId":"superman","relationship":"Primary Weakness","continuity":"All Continuities","variant":"Base Superman","note":"Lethally vulnerable to green Kryptonite."}]},{"id":"anti_life_equation","name":"Anti-Life Equation","aliases":["The Equation","Darkseid's Grail"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":100,"categories":["Cosmic Weapons","Transformative Objects","Legendary Artifacts"],"creator":"Fundamental mathematical truth of existence","firstAppearance":"Forever People #5 (1971)","status":"Active / Sought by Darkseid","origin":"Mathematical proof proving free will is meaningless, subjugating all sentient life.","process":"Metaphysical cognitive formula assembled across the multiverse.","material":"Abstract cosmic equation","purpose":"Complete eradication of free will and universal domination.","history":"Unleashed during Final Crisis to enslave billions across Earth.","originalOwner":"None (Cosmic Law)","previousWielders":["Darkseid","Anti-Life Entity"],"currentOwner":"Darkseid (partial/full depending on crisis)","transfers":"Encoded briefly in mortals' minds and Apokoliptian broadcasts.","primaryAbilities":"Instant total mind-control and free-will erasure across planets.","specialProperties":"Operates on mathematical certainty, bypassing psychic shields.","enchantments":"Self-propagating cognitive virus.","offense":"Enslaves gods, heroes, and entire universes instantly.","defense":"Defeats conventional willpower.","destructivePotential":"Total multiversal free-will collapse.","range":"Multiversal broadcast.","combatApplications":"Mass enslavement, turning allies against heroes.","weaknesses":"Countered by Life Equation, White Lantern energy, or Miracle Machine.","feats":"Enslaved billions in Final Crisis.","historicalUses":"Central macguffin of Fourth World and Final Crisis.","enhancements":"Paired with Darkseid's Omega Effect.","battles":"Final Crisis, Rock of Ages.","storyArcs":"Final Crisis, Fourth World, Cosmic Odyssey.","relatedWeapons":["mother_box","mobius_chair"],"versions":["Fourth World Formula","Final Crisis Broadcast","DCEU Earth-Carved Equation"],"characterLinks":[{"charId":"darkseid","relationship":"Primary Seeker / Wielder","continuity":"Prime Earth / New Earth","variant":"Anti-Life Equation Darkseid","note":"Wields in Final Crisis."},{"charId":"anti_life_entity","relationship":"Embodiment","continuity":"New Earth","variant":"Cosmic Odyssey Predator","note":"Living predator tied to equation."},{"charId":"mister_miracle","relationship":"Counter-Vessel","continuity":"Fourth World","variant":"Alpha Effect / Final Escape","note":"Historically tied to bearing the equation."}]},{"id":"ww_shield_bracelet","name":"Bracelets of Submission & Shield","aliases":["Aegis Bracelets","Amazonian Shield"],"universe":"DC","continuity":"Prime Earth / DCEU","importance":88,"categories":["Shields and Defensive Equipment","Armor and Protective Equipment"],"creator":"Hephaestus (remnants of Zeus's Aegis)","firstAppearance":"All Star Comics #8 (1941)","status":"Active","origin":"Forged from remnants of Zeus's invincible shield Aegis.","process":"Olympian divine metallurgy.","material":"Aegis alloy / Amazonian steel","purpose":"Bullet/beam deflection, shockwaves, curbing berserk fury.","history":"Worn permanently by Wonder Woman; paired with etched shield in modern/DCEU warfare.","originalOwner":"Zeus / Amazons","previousWielders":["Hippolyta","Wonder Woman"],"currentOwner":"Wonder Woman","transfers":"Removing them unleashes Diana's God-mode fury (New 52).","primaryAbilities":"Deflects Omega Beams, bullets, explosions; releases shockwaves.","specialProperties":"Acts as power limiter for uncontrolled godly rage.","enchantments":"Virtually indestructible divine shielding.","offense":"Concussive shockwave blasts.","defense":"Blocked Doomsday's heat vision and Superman's punches.","destructivePotential":"City-block shockwave arcs.","range":"Close-quarters defense / mid-range shockwave.","combatApplications":"Projectile parrying, heavy blocking.","weaknesses":"Removing them risks collateral fury.","feats":"Deflected Darkseid's Omega Beams and Doomsday's blasts.","historicalUses":"Signature visual icon of Wonder Woman.","enhancements":"Summons Zeus's lightning swords in New 52.","battles":"Trinity vs. Doomsday (BvS), Wonder Woman vs. Ares.","storyArcs":"New 52 Wonder Woman, Batman v Superman.","relatedWeapons":["lasso_of_truth","cap_shield"],"versions":["Prime Earth Aegis Bracelets","DCEU Bracelets & Shield"],"characterLinks":[{"charId":"wonder_woman","relationship":"Primary Owner","continuity":"Prime Earth / DCEU","variant":"Base Wonder Woman","note":"Iconic defensive bracelets and shield."}]},{"id":"yellow_lantern_ring","name":"Yellow Power Ring (Sinestro Corps)","aliases":["Qwardian Ring","Ring of Fear"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":91,"categories":["Cosmic Weapons","Energy Sources and Power Devices","Ranged Weapons"],"creator":"Weaponers of Qward (for Sinestro)","firstAppearance":"Green Lantern #7 (1961)","status":"Active","origin":"Antimatter-forged ring tapping the yellow light of fear.","process":"Built in the Antimatter Universe of Qward.","material":"Qwardian antimatter crystal","purpose":"Harnessing fear to create lethal constructs.","history":"Created by Sinestro after exile from the Green Lantern Corps.","originalOwner":"Thaal Sinestro","previousWielders":["Sinestro","Scarecrow (briefly)"],"currentOwner":"Sinestro / Sinestro Corps","transfers":"Selects beings capable of instilling great fear.","primaryAbilities":"Fear-fueled constructs, space flight, lethal force enabled.","specialProperties":"Thrives directly on opponents' fear.","enchantments":"No lethal-force inhibitor.","offense":"Devastating lethal constructs and fear blasts.","defense":"Energy shielding and space survival.","destructivePotential":"Sector-wide war capacity.","range":"Galactic.","combatApplications":"Psychological terror warfare.","weaknesses":"Drained by Blue Lantern hope light and fearless willpower.","feats":"Invaded Oa and Earth during Sinestro Corps War.","historicalUses":"Built primary rival corps to Green Lanterns.","enhancements":"Parallax entity possession.","battles":"Sinestro Corps War, Blackest Night.","storyArcs":"Sinestro Corps War, Fear State.","relatedWeapons":["green_lantern_ring","white_lantern_ring"],"versions":["Qwardian Sinestro Ring","Yellow Lantern Scarecrow Ring"],"characterLinks":[{"charId":"sinestro","relationship":"Creator & Primary Owner","continuity":"Prime Earth / New Earth","variant":"Yellow Lantern Corps Leader","note":"Engineered his own rival Corps."},{"charId":"scarecrow","relationship":"Temporary Deputy","continuity":"Blackest Night","variant":"Yellow Lantern Scarecrow","note":"Deputized for mastery of fear."}]},{"id":"white_lantern_ring","name":"White Lantern Ring","aliases":["Ring of Life"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":95,"categories":["Cosmic Weapons","Transformative Objects","Energy Sources and Power Devices"],"creator":"The Life Entity","firstAppearance":"Blackest Night #7 (2010)","status":"Active / Rare","origin":"Pure white light uniting all seven colors of the emotional spectrum.","process":"Manifested by the Life Entity to counter Nekron.","material":"Solidified white light of creation","purpose":"Resurrecting the dead and mastering all emotional powers.","history":"First worn in Blackest Night; later mastered fully by Kyle Rayner.","originalOwner":"The Life Entity","previousWielders":["Sinestro","Hal Jordan","Deadman","Kyle Rayner"],"currentOwner":"Dispersed / Kyle Rayner lineage","transfers":"Only wielded by mastering all seven emotions.","primaryAbilities":"Resurrection, reality healing, all 7 emotional powers.","specialProperties":"Directly counters Black Lantern death magic.","enchantments":"Driven by the Life Entity's will.","offense":"Overwhelms Nekron and Black Lantern armies.","defense":"Near-absolute shielding and regeneration.","destructivePotential":"Universal restoration.","range":"Cosmic.","combatApplications":"Mass resurrection, spectrum-shifting counters.","weaknesses":"Demands extraordinary emotional mastery.","feats":"Ended Blackest Night; resurrected twelve heroes.","historicalUses":"Saved DC Universe from total death.","enhancements":"Source Wall traversal.","battles":"Blackest Night Finale, Brightest Day.","storyArcs":"Blackest Night, Brightest Day.","relatedWeapons":["green_lantern_ring","black_lantern_ring","yellow_lantern_ring"],"versions":["Blackest Night White Ring","Kyle Rayner Mastered Ring"],"characterLinks":[{"charId":"green_lantern","relationship":"Master Wielder","continuity":"Prime Earth / New Earth","variant":"White Lantern (Kyle Rayner)","note":"Mastered all seven emotions."},{"charId":"deadman","relationship":"Resurrected Wielder","continuity":"Brightest Day","variant":"White Lantern Deadman","note":"Key conduit during Brightest Day."}]},{"id":"black_lantern_ring","name":"Black Power Ring","aliases":["Ring of Death"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":91,"categories":["Cosmic Weapons","Magical Weapons","Transformative Objects"],"creator":"Nekron / Scar","firstAppearance":"Green Lantern #43 (2009)","status":"Contained / Inactive","origin":"Forged from the black light of death tethered to Anti-Monitor's corpse.","process":"Reanimates corpses by downloading memories.","material":"Dark crystallized death-energy","purpose":"Extinguishing all life and emotional light.","history":"Unleashed by Black Hand and Nekron during Blackest Night.","originalOwner":"Nekron","previousWielders":["Black Hand","Nekron"],"currentOwner":"Nekron / Inactive","transfers":"Seeks corpses or previously resurrected heroes.","primaryAbilities":"Corpse reanimation, emotional feeding, flight.","specialProperties":"Requires combined dual light or white light to destroy.","enchantments":"Driven by Nekron's necromantic tether.","offense":"Psychological warfare resurrecting loved ones.","defense":"Regenerates undead vessels instantly.","destructivePotential":"Universal extinction threat.","range":"Galactic.","combatApplications":"Undead swarm tactics.","weaknesses":"Destroyed by Green + second color, or White Light.","feats":"Converted nearly the entire DC Universe temporarily.","historicalUses":"Central threat of Blackest Night.","enhancements":"Black Hand serves as living tether.","battles":"Blackest Night.","storyArcs":"Blackest Night.","relatedWeapons":["white_lantern_ring","green_lantern_ring"],"versions":["Blackest Night Corps Ring"],"characterLinks":[{"charId":"nekron","relationship":"Creator / Sovereign","continuity":"New Earth / Prime Earth","variant":"Blackest Night Sovereign","note":"Master of Black Lantern Corps."},{"charId":"black_hand","relationship":"Living Tether","continuity":"New Earth / Prime Earth","variant":"First Black Lantern","note":"Physical anchor summoning rings."}]},{"id":"mobius_chair","name":"Mobius Chair","aliases":["Metron's Chair"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":96,"categories":["Mobility Equipment","Technological Equipment","Cosmic Weapons","Energy Sources and Power Devices"],"creator":"Mobius (Anti-Monitor)","firstAppearance":"New Gods #1 (1971)","status":"Active","origin":"Omniscient time-space vessel created by Mobius and later claimed by Metron.","process":"Tenth Metal / Fourth World cosmic engineering.","material":"Impervious cosmic alloy","purpose":"Infinite travel and instant access to universal knowledge.","history":"Seized temporarily by Batman (Darkseid War) and Wally West (fused with Dr. Manhattan's power).","originalOwner":"Mobius (Anti-Monitor)","previousWielders":["Metron","Batman","Wally West"],"currentOwner":"Metron / Active","transfers":"Responds to extraordinary intellect or cosmic power.","primaryAbilities":"Near-omniscience, multiversal teleportation, shields, time travel.","specialProperties":"Answers any direct question truthfully.","enchantments":"Addicts mortals obsessed with knowing everything.","offense":"Repulsor beams and cosmic erasure threats.","defense":"Survives planetary explosions effortlessly.","destructivePotential":"Universal information and spatial leverage.","range":"Multiversal & temporal.","combatApplications":"Total foresight, instant repositioning.","weaknesses":"Addicting to wielder; requires cosmic power to displace.","feats":"Revealed Three Jokers secret; carried Manhattan-powered Wally West.","historicalUses":"Observed every Crisis in DC history.","enhancements":"Dr. Manhattan energy fusion.","battles":"Darkseid War, Death Metal.","storyArcs":"Darkseid War, Flash Forward, Death Metal.","relatedWeapons":["mother_box","anti_life_equation"],"versions":["Metron's Classic Chair","Batman God of Knowledge","Wally West Manhattan Chair"],"characterLinks":[{"charId":"anti_monitor","relationship":"Creator","continuity":"New Earth / Prime Earth","variant":"Mobius (Darkseid War)","note":"Original architect."},{"charId":"batman","relationship":"Temporary Wielder","continuity":"Darkseid War","variant":"Base Batman (Bruce Wayne)","note":"Became God of Knowledge briefly."},{"charId":"flash","relationship":"Temporary Wielder","continuity":"Death Metal","variant":"Mobius Chair Wally West","note":"Absorbed Dr. Manhattan's power."}]},{"id":"batman_utility_belt","name":"Batman's Utility Belt","aliases":["The Utility Belt"],"universe":"DC","continuity":"All Continuities","importance":88,"categories":["Technological Equipment","Ranged Weapons","Mobility Equipment"],"creator":"Bruce Wayne (WayneTech)","firstAppearance":"Detective Comics #29 (1939)","status":"Active","origin":"Modular tactical harness engineered to counter every conceivable threat without superpowers.","process":"Custom WayneTech miniaturized gadgets, explosives, and grapple systems.","material":"Reinforced Kevlar / titanium alloy pouches","purpose":"Tactical combat, forensics, traversal, containment.","history":"Carried by Bruce Wayne and every Bat-family ally across media.","originalOwner":"Bruce Wayne","previousWielders":["Bruce Wayne","Dick Grayson","Jason Todd","Cassandra Cain"],"currentOwner":"Bruce Wayne","transfers":"Security-locked against tampering.","primaryAbilities":"Batarangs, grapnel gun, smoke pellets, EMPs, freeze capsules, Kryptonite pouch.","specialProperties":"Tailored dynamically before every mission.","enchantments":"None (peak human engineering).","offense":"Tactical explosives, sonic emitters, electric batarangs.","defense":"Shock defenses, decoy flares, smoke retreats.","destructivePotential":"City-block precision tactical tools.","range":"Melee to mid-range projectiles and grapple.","combatApplications":"Stealth, crowd control, contingency deployment.","weaknesses":"Finite payload; relies on prep against cosmic threats.","feats":"Enabled Batman to outmaneuver Justice League-tier foes repeatedly.","historicalUses":"Most iconic non-superpowered gadget set in comics.","enhancements":"Specialized armor integration.","battles":"Virtually every Batman confrontation.","storyArcs":"Tower of Babel, Knightfall, Dark Knight Trilogy.","relatedWeapons":["kryptonite_weapons","web_shooters"],"versions":["Prime Earth Modular Belt","Nolanverse Belt","Arkham Series Belt"],"characterLinks":[{"charId":"batman","relationship":"Creator & Primary Owner","continuity":"All Continuities","variant":"Base Batman (Bruce Wayne)","note":"Essential gadget harness."},{"charId":"nightwing","relationship":"Legacy User","continuity":"Prime Earth","variant":"Blüdhaven Protector","note":"Trained on WayneTech gear."}]},{"id":"spear_of_destiny","name":"Spear of Destiny","aliases":["Lance of Longinus"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":85,"categories":["Magical Weapons","Legendary Artifacts","Melee Weapons"],"creator":"Ancient Roman forge","firstAppearance":"Weird War Tales #50 (1976)","status":"Active / Vaulted","origin":"Mystical relic granting power over nations and control of mystical heroes.","process":"Historical artifact amplified by centuries of belief.","material":"Ancient iron/steel relic","purpose":"Controlling magical beings and rewriting destiny.","history":"Created a barrier blocking JSA/Superman from Axis Europe in WWII.","originalOwner":"Unknown","previousWielders":["Adolf Hitler","Doctor Fate (containment)"],"currentOwner":"Containment / Dispersed","transfers":"Frequently contested in WWII/time-travel arcs.","primaryAbilities":"Mind-control of mystical beings, reality rewriting (Arrowverse), barrier projection.","specialProperties":"Weakens even the Spectre.","enchantments":"Bound to fate and mortal blood.","offense":"Pierces magical defenses.","defense":"Nation-spanning mystic borders.","destructivePotential":"Reality-rewriting with ancient rituals.","range":"Melee / continental magic aura.","combatApplications":"Strategic anti-hero barrier.","weaknesses":"Countered by unified divine/JSA artifacts.","feats":"Held off Superman and JSA from entering Axis Europe.","historicalUses":"Golden-age WWII lore anchor.","enhancements":"None.","battles":"JSA WWII campaigns.","storyArcs":"All-Star Squadron, Legends of Tomorrow.","relatedWeapons":["helmet_of_fate","darkhold"],"versions":["DC Comics WWII Relic","Arrowverse Spear"],"characterLinks":[{"charId":"the_spectre","relationship":"Affected Entity","continuity":"New Earth","variant":"Jim Corrigan","note":"Vulnerable to the Spear's field."},{"charId":"doctor_fate","relationship":"Custodian","continuity":"New Earth","variant":"Lord of Order","note":"Helped contain its influence."}]},{"id":"nth_metal","name":"Nth Metal","aliases":["Element IX","Thanagarian Metal"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":88,"categories":["Magical Weapons","Armor and Protective Equipment","Mobility Equipment","Energy Sources and Power Devices"],"creator":"Thanagarian cosmic mineral","firstAppearance":"Flash Comics #1 (1940)","status":"Active","origin":"Rare alien metal from Thanagar defying gravity and disrupting magic.","process":"Smelted into wings, maces, belts, and armor.","material":"Extraterrestrial Nth Metal","purpose":"Flight, enhanced strength, healing, magic disruption.","history":"Signature material of Hawkman, Hawkgirl, and Dark Nights: Metal.","originalOwner":"Thanagar","previousWielders":["Hawkman","Deathstroke (armor)"],"currentOwner":"Hawkman / Justice League","transfers":"Used in multiversal gateways during Metal.","primaryAbilities":"Gravity negation, anti-magic mace strikes, wound healing.","specialProperties":"Responds to willpower and mental state.","enchantments":"Connected to Dark Multiverse forging metals.","offense":"Disrupts demons, ghosts, and magic beings.","defense":"Exceptional durability against blunt and energy strikes.","destructivePotential":"City-block to multiversal gate catalyst.","range":"Melee mace / flight.","combatApplications":"Anti-magic warfare, aerial combat.","weaknesses":"Tainted variants link to Dark Multiverse.","feats":"Anchored Earth against Dark Multiverse alongside Tenth Metal.","historicalUses":"Cornerstone of Hawkman's reincarnation cycle.","enhancements":"Tenth Metal (Element X) escalation.","battles":"Dark Nights: Metal, JSA campaigns.","storyArcs":"Dark Nights: Metal, Hawkman (2018).","relatedWeapons":["helmet_of_fate","godkiller_sword"],"versions":["Classic Thanagarian Nth Metal","Deathstroke Nth Armor"],"characterLinks":[{"charId":"deathstroke","relationship":"Armor User","continuity":"New 52 / Prime Earth","variant":"The Terminator","note":"Wore Nth Metal armor briefly."},{"charId":"black_adam","relationship":"Crossover","continuity":"Dark Nights: Metal","variant":"Ruler of Kahndaq","note":"Interacted with Nth Metal relics."}]},{"id":"lex_warsuit","name":"Lex Luthor's Warsuit","aliases":["Apokoliptian Warsuit"],"universe":"DC","continuity":"Prime Earth / New Earth","importance":86,"categories":["Armor and Protective Equipment","Technological Equipment","Ranged Weapons"],"creator":"Lex Luthor (LexCorp)","firstAppearance":"Action Comics #544 (1983)","status":"Active","origin":"Powered combat armor built to fight Superman on equal footing.","process":"LexCorp engineering + Apokoliptian circuitry + Kryptonite emitters.","material":"Reinforced alien-earth alloy","purpose":"Closing the physical gap against Kryptonians.","history":"Refined from classic purple-and-green suit to New 52 League armor.","originalOwner":"Lex Luthor","previousWielders":["Lex Luthor"],"currentOwner":"Lex Luthor","transfers":"None.","primaryAbilities":"Flight, superhuman strength, forcefields, Kryptonite beams.","specialProperties":"Modular anti-Superman biological counters.","enchantments":"None (pure hyper-tech).","offense":"Kryptonite radiation beams, plasma cannons.","defense":"Deflects heat vision and Kryptonian punches.","destructivePotential":"City-block structural damage.","range":"Melee to mid-range energy beams.","combatApplications":"Heavy anti-Superman dueling.","weaknesses":"Exposed head plate (classic); battery reliance.","feats":"Traded blows directly with Superman.","historicalUses":"Signature villain silhouette.","enhancements":"Superman-emblem League variant.","battles":"Lex Luthor vs. Superman, Forever Evil.","storyArcs":"Forever Evil, Justice League (New 52).","relatedWeapons":["kryptonite_weapons","iron_man_armor"],"versions":["Classic Purple-Green Warsuit","New 52 JL Suit"],"characterLinks":[{"charId":"lex_luthor","relationship":"Creator & Primary Owner","continuity":"Prime Earth / New Earth","variant":"Warsuit Lex Luthor","note":"Iconic powered armor."}]},{"id":"cosmic_armor_thought","name":"Thought Robot (Cosmic Armor)","aliases":["CAS","Cosmic Armor Superman"],"universe":"DC","continuity":"Final Crisis (Monitor Sphere)","importance":99,"categories":["Armor and Protective Equipment","Cosmic Weapons","Transformative Objects"],"creator":"Dax Novu (Original Monitor)","firstAppearance":"Final Crisis: Superman Beyond #1 (2008)","status":"Damaged / Resting in Monitor Sphere","origin":"Colossal meta-narrative robot sculpted from Divine Metal and powered by Superman and Ultraman.","process":"Built to defend the entire DC Multiverse from Mandrakk.","material":"Living Divine Metal / Pure Thought","purpose":"Adapting instantly to defeat any narrative threat.","history":"Activated once during Final Crisis: Superman Beyond.","originalOwner":"Dax Novu / Monitors","previousWielders":["Superman & Ultraman"],"currentOwner":"Monitor Sphere","transfers":"Single activation.","primaryAbilities":"Instant reactive evolution, narrative awareness, multiversal heat vision.","specialProperties":"Adapts to overpower any threat it faces.","enchantments":"Driven by the literal concept of Heroism.","offense":"Overpowered Mandrakk.","defense":"Holds the multiverse in its palm.","destructivePotential":"Outerversal / Meta-narrative scale.","range":"Entire DC Multiverse.","combatApplications":"Last-resort defender of existence.","weaknesses":"Severely damaged defeating Mandrakk.","feats":"Defeated Mandrakk at the edge of existence.","historicalUses":"Peak cosmic-scale artifact in DC Comics.","enhancements":"None.","battles":"Thought Robot vs. Mandrakk.","storyArcs":"Final Crisis: Superman Beyond.","relatedWeapons":["mobius_chair","ultimate_nullifier"],"versions":["Final Crisis Thought Robot"],"characterLinks":[{"charId":"superman","relationship":"Pilot (Primary Half)","continuity":"Final Crisis","variant":"Cosmic Armor Superman (Thought Robot)","note":"Provided heroic will."},{"charId":"mandrakk","relationship":"Opposed Threat","continuity":"Final Crisis","variant":"Dax Novu","note":"Threat defeated by Thought Robot."}]},{"id":"odm_gear","name":"Omni-Directional Mobility Gear (ODM Gear)","aliases":["3D Maneuver Gear"],"universe":"Attack on Titan","continuity":"Paradis Military (S1–S4)","importance":100,"categories":["Mobility Equipment","Technological Equipment","Melee Weapons"],"creator":"Paradis Engineers (Iceburst Stone propulsion)","firstAppearance":"Attack on Titan Ch. 1 / Ep. 1","status":"Active (S4 Black Uniform Model)","origin":"High-pressure gas-propelled harness with grappling hooks enabling 3D aerial movement.","process":"Compressed Iceburst Stone gas powers twin grapple winches and side jets.","material":"Steel wire, iron canisters, Ultrahard Steel scabbards","purpose":"Bridging the height/speed gap between humans and Titans.","history":"Standard military issue for Survey Corps, Garrison, and Military Police; evolved in Year 854.","originalOwner":"Eldian Military (Paradis)","previousWielders":["Levi Ackerman","Mikasa Ackerman","Eren Yeager","Erwin Smith","Hange Zoë"],"currentOwner":"Survey Corps / Final Alliance","transfers":"Captured briefly by Marley for study.","primaryAbilities":"High-speed 3D aerial swinging, directional snaps, twin blade reload.","specialProperties":"Ackermans push its G-force potential beyond normal humans.","enchantments":"None (pure physics).","offense":"Pairs with Ultrahard Steel blades or Thunder Spears.","defense":"Extreme agility evasion against Titans.","destructivePotential":"Tactical anti-Titan mobility.","range":"Grapple cables extend dozens of meters.","combatApplications":"Forest ambush, urban combat, nape decapitation runs.","weaknesses":"Useless on flat open plains without anchors; finite gas.","feats":"Enabled Levi to solo Beast Titan and 30+ Pure Titans.","historicalUses":"Backbone of humanity's survival behind the Walls.","enhancements":"S4 black-suit Thunder-Spear-compatible chassis.","battles":"Battle of Trost, Shiganshina, Raid on Liberio, Heaven and Earth.","storyArcs":"All Attack on Titan arcs.","relatedWeapons":["anti_personnel_odm","titan_slaying_blades","thunder_spears","iceburst_stone"],"versions":["Standard Classic ODM Gear","S4 Black Suit Upgraded Gear"],"characterLinks":[{"charId":"aot_levi_ackerman","relationship":"Master User","continuity":"Attack on Titan","variant":"Base Levi Ackerman","note":"Humanity's strongest ODM combatant."},{"charId":"aot_mikasa_ackerman","relationship":"Master User","continuity":"Attack on Titan","variant":"Base Mikasa Ackerman","note":"Top 104th graduate."},{"charId":"aot_eren_yeager","relationship":"Standard User","continuity":"Attack on Titan","variant":"Base Eren Yeager","note":"Human scout operations."},{"charId":"aot_erwin_smith","relationship":"Commander User","continuity":"Attack on Titan","variant":"Erwin Smith","note":"Led long-distance formations."},{"charId":"aot_hange_zoe","relationship":"Commander User","continuity":"Attack on Titan","variant":"Hange Zoë","note":"Perfected ODM tactics."},{"charId":"aot_armin_arlert","relationship":"Standard User","continuity":"Attack on Titan","variant":"Survey Corps Strategist (Human)","note":"Trost and Shiganshina battles."}]},{"id":"anti_personnel_odm","name":"Anti-Personnel ODM Gear","aliases":["Interior Squad Gear","Kenny's Gear"],"universe":"Attack on Titan","continuity":"Paradis Interior MP (S3–S4)","importance":88,"categories":["Mobility Equipment","Ranged Weapons","Technological Equipment"],"creator":"Interior First MP Squad Engineers","firstAppearance":"Attack on Titan Ch. 57 / S3 Ep. 1","status":"Active (Integrated into S4 Survey Corps)","origin":"Modified ODM rig replacing swords with twin breech-loading scattershot guns.","process":"Rear-mounted anchor cables keep arms free to aim twin firearms.","material":"Steel frame, Iceburst gas, dual hand-cannons","purpose":"Fighting human ODM users rather than Titans.","history":"Developed by Kenny Ackerman's squad; adapted by Survey Corps for Liberio.","originalOwner":"First Interior Squad","previousWielders":["Kenny Ackerman","Jean Kirstein","Connie Springer"],"currentOwner":"Survey Corps / Yeagerists","transfers":"Adopted across Paradis after S3 Uprising.","primaryAbilities":"High-speed aerial gunplay, scattershot suppression.","specialProperties":"Slimmer lower hip silhouette than blade scabbards.","enchantments":"None.","offense":"Devastating close-to-mid-range firepower vs. humans.","defense":"Superior aerial fire mobility.","destructivePotential":"Anti-human suppression; weak vs. Titan armor.","range":"Firearm range + cable mobility.","combatApplications":"Urban ambush, counter-ODM dogfights.","weaknesses":"Slow reload cycle; ineffective against Armored Titan.","feats":"Suppressed Marley defenders during Raid on Liberio.","historicalUses":"Redefined human-vs-human warfare inside the Walls.","enhancements":"Upgraded rapid-action breech mechanisms in S4.","battles":"Uprising Ambush, Crystal Cavern, Raid on Liberio.","storyArcs":"Royal Government Arc, Marley Arc.","relatedWeapons":["odm_gear","thunder_spears","marley_rifle"],"versions":["Kenny Squad Original Rig","S4 Survey Corps Rig"],"characterLinks":[{"charId":"aot_kenny_ackerman","relationship":"Primary Commander","continuity":"Attack on Titan","variant":"Kenny Ackerman","note":"Led the Anti-Personnel Squad."},{"charId":"aot_jean_kirstein","relationship":"S4 User","continuity":"Attack on Titan","variant":"Jean Kirstein","note":"Used in Liberio."},{"charId":"aot_connie_springer","relationship":"S4 User","continuity":"Attack on Titan","variant":"Connie Springer","note":"Used in Liberio."}]},{"id":"thunder_spears","name":"Thunder Spears","aliases":["Anti-Armor Rockets"],"universe":"Attack on Titan","continuity":"Paradis Military (S3–S4)","importance":93,"categories":["Ranged Weapons","Technological Equipment"],"creator":"Hange Zoë & Survey Corps Engineers","firstAppearance":"Attack on Titan Ch. 76 / S3 Ep. 14","status":"Active","origin":"Arm-mounted explosive rocket lances built to crack Armored Titan plates.","process":"Propelled spike embeds into target and detonates via trigger pin wire.","material":"Hardened steel spike + gunpowder warhead","purpose":"Penetrating Titan hardening and armored targets.","history":"Debuted at Shiganshina; became standard heavy ordnance in S4.","originalOwner":"Survey Corps","previousWielders":["Mikasa Ackerman","Hange Zoë","Levi Ackerman","Floch Forster"],"currentOwner":"Alliance / Yeagerists","transfers":"Mass-produced by Yeagerists by Year 854.","primaryAbilities":"Delayed explosive armor-piercing detonation.","specialProperties":"Shreds Armored Titan plates and War Hammer structures.","enchantments":"None.","offense":"Shattered Armored Titan jaw/neck; blew open War Hammer cable.","defense":"None (hazardous blast radius to user).","destructivePotential":"High localized explosive yield.","range":"Mid-range rocket shot with tether detonation.","combatApplications":"Armor cracking, bunker busting.","weaknesses":"Dangerous close blast radius; limited carry count.","feats":"Defeated Armored Titan at Shiganshina; nearly killed Zeke Yeager.","historicalUses":"First handheld weapon reliably beating armored shifters.","enhancements":"Upgraded trigger pins and mass-mounted racks in S4.","battles":"Battle of Shiganshina, Raid on Liberio, Heaven and Earth.","storyArcs":"Return to Shiganshina, Marley Arc, War for Paradis.","relatedWeapons":["odm_gear","titan_slaying_blades","anti_titan_artillery"],"versions":["S3 Shiganshina Prototype","S4 Mass-Production Warhead"],"characterLinks":[{"charId":"aot_mikasa_ackerman","relationship":"Primary User","continuity":"Attack on Titan","variant":"Final Alliance Slayer (Thunder Spears)","note":"Decisive hits on Reiner and War Hammer."},{"charId":"aot_hange_zoe","relationship":"Developer / User","continuity":"Attack on Titan","variant":"Hange Zoë","note":"Oversaw development."},{"charId":"aot_levi_ackerman","relationship":"Tactical User","continuity":"Attack on Titan","variant":"Scarred Veteran (Final Alliance)","note":"Used rig on Zeke Yeager."},{"charId":"aot_floch_forster","relationship":"Yeagerist User","continuity":"Attack on Titan","variant":"Floch Forster","note":"Led Yeagerist squads at the Port."}]},{"id":"titan_slaying_blades","name":"Ultrahard Steel Blades","aliases":["Titan-Slaying Swords","Snap-Off Blades"],"universe":"Attack on Titan","continuity":"Paradis Military (S1–S4)","importance":92,"categories":["Melee Weapons","Technological Equipment"],"creator":"Paradis Foundry (Iron Bamboo)","firstAppearance":"Attack on Titan Ch. 1 / Ep. 1","status":"Active","origin":"Segmented razor-thin steel blades crafted to sever Titan napes.","process":"Scored snap lines allow dull blades to snap off and reload instantaneously.","material":"Ultrahard steel alloy","purpose":"High-speed nape excision against Pure Titans.","history":"Standard melee weapon carried with ODM gear for over a century.","originalOwner":"Eldian Military","previousWielders":["Levi Ackerman","Mikasa Ackerman","Eren Yeager"],"currentOwner":"Survey Corps / Final Alliance","transfers":"None.","primaryAbilities":"Extremely sharp, lightweight, instant scabbard reload.","specialProperties":"Snap-off segments prevent slowing mid-air.","enchantments":"None.","offense":"Slices cleanly through Titan tendons, eyes, and napes.","defense":"Minimal parrying capability.","destructivePotential":"Surgical flesh-severing precision.","range":"Melee dual blades.","combatApplications":"Blinding attacks, ankle hamstrings, nape kills.","weaknesses":"Brittle against hardened crystal/armor.","feats":"Enabled Levi to carve through 30+ Pure Titans in the Giant Forest.","historicalUses":"Primary killer of Pure Titans before Thunder Spears.","enhancements":"None (consumable munitions).","battles":"Trost, Giant Forest, Utgard Castle, Shiganshina.","storyArcs":"All Survey Corps battles.","relatedWeapons":["odm_gear","thunder_spears","iceburst_stone"],"versions":["Standard Paradis Issue Blade"],"characterLinks":[{"charId":"aot_levi_ackerman","relationship":"Master Swordsman","continuity":"Attack on Titan","variant":"Base Levi Ackerman","note":"Reverse-grip spinning mastery."},{"charId":"aot_mikasa_ackerman","relationship":"Master Swordsman","continuity":"Attack on Titan","variant":"Base Mikasa Ackerman","note":"Elite dual-blade precision."},{"charId":"aot_eren_yeager","relationship":"Standard User","continuity":"Attack on Titan","variant":"Base Eren Yeager","note":"Used extensively in S1–S2."}]},{"id":"titan_serum","name":"Titan Serum","aliases":["Titan Spinal Fluid Injection"],"universe":"Attack on Titan","continuity":"Paradis & Marley","importance":96,"categories":["Transformative Objects","Other Special Equipment"],"creator":"Harvested Titan spinal fluid","firstAppearance":"Attack on Titan Ch. 66 / S3","status":"Active / Rare","origin":"Extracted Titan shifter spinal fluid transforming Subjects of Ymir into Pure Titans.","process":"Extracted directly from the spine of a living shifter or Pure Titan.","material":"Bio-active Titan spinal fluid","purpose":"Creating Pure Titans or passing on one of the Nine Titans.","history":"Used in Serum Bowl choice between Armin Arlert and Erwin Smith.","originalOwner":"Royal Family / Marley","previousWielders":["Grisha Yeager","Kenny Ackerman","Levi Ackerman","Rod Reiss"],"currentOwner":"Depleted (Paradis box emptied on Armin)","transfers":"Entrusted by Kenny to Levi; injected into Armin.","primaryAbilities":"Instant Pure Titan transformation for Subjects of Ymir.","specialProperties":"Zeke's royal fluid lies dormant until triggered by his scream.","enchantments":"Connected via Paths to Ymir Fritz.","offense":"Weaponized as airborne paratrooper drops (Fort Slava).","defense":"Allows mortally wounded Eldians to inherit a shifter and heal.","destructivePotential":"City-destroying Titan swarms.","range":"Direct injection or ingestion (Zeke's wine).","combatApplications":"Succession inheritance, surprise drops.","weaknesses":"Evaporates quickly on air exposure; Eldians only.","feats":"Saved Armin Arlert (inherited Colossal Titan).","historicalUses":"Shaped the cycle of Titan succession.","enhancements":"Armored serum vial.","battles":"Battle of Shiganshina (Serum Bowl), Fort Slava.","storyArcs":"Uprising, Return to Shiganshina, Marley Arc.","relatedWeapons":["hardening_serum"],"versions":["Standard Syringe","Zeke's Royal Wine","Marley Batch"],"characterLinks":[{"charId":"aot_levi_ackerman","relationship":"Decision Holder","continuity":"Attack on Titan","variant":"Base Levi Ackerman","note":"Held final syringe during Serum Bowl."},{"charId":"aot_armin_arlert","relationship":"Recipient","continuity":"Attack on Titan","variant":"Colossal Titan & 15th Commander","note":"Injected to inherit Colossal Titan."},{"charId":"aot_grisha_yeager","relationship":"Injector","continuity":"Attack on Titan","variant":"Grisha Yeager","note":"Injected Eren Yeager."},{"charId":"aot_zeke_yeager","relationship":"Biological Source","continuity":"Attack on Titan","variant":"Zeke Yeager","note":"Royal spinal fluid triggered by scream."}]},{"id":"anti_titan_artillery","name":"Anti-Titan Artillery","aliases":["Armor-Piercing Cannon"],"universe":"Attack on Titan","continuity":"Marley & Mid-East Forces (S4)","importance":89,"categories":["Ranged Weapons","Technological Equipment"],"creator":"Mid-East Allied Forces / Marley","firstAppearance":"Attack on Titan Ch. 91 / S4 Ep. 1","status":"Active","origin":"100mm+ armor-piercing cannons built to end Marley's century-long Titan dominance.","process":"Industrial steel artillery firing AP shells.","material":"Industrial steel, smokeless propellant","purpose":"Shattering Armored Titan plates at range.","history":"Debuted at Fort Slava, shattering Reiner's armor.","originalOwner":"Mid-East Allied Forces","previousWielders":["Mid-East Forces","Marley Garrison","Alliance"],"currentOwner":"Global Militaries","transfers":"Captured/reversed by Marley.","primaryAbilities":"High-velocity armor-piercing bombardment.","specialProperties":"Reliably pierces Armored Titan shielding.","enchantments":"None.","offense":"Nearly killed Reiner Braun in one volley.","defense":"Heavy fortified gun emplacements.","destructivePotential":"Severe anti-Titan fortress ordnance.","range":"Long-range artillery.","combatApplications":"Fortress defense, railgun suppression.","weaknesses":"Slow traverse speed against nimble ODM/Jaw Titans.","feats":"Proved human tech had caught up to the Nine Titans.","historicalUses":"Accelerated Marley's push for the Founding Titan.","enhancements":"Armored train-mounted heavy cannons.","battles":"Battle of Fort Slava, Raid on Liberio.","storyArcs":"Marley Arc.","relatedWeapons":["thunder_spears","marley_rifle"],"versions":["Fort Slava Railway Cannon","Liberio Mobile Field Gun"],"characterLinks":[{"charId":"aot_theo_magath","relationship":"Commander / User","continuity":"Attack on Titan","variant":"Theo Magath","note":"Fired Anti-Titan artillery in Shiganshina."},{"charId":"aot_pieck_finger","relationship":"Mounted Platform","continuity":"Attack on Titan","variant":"Pieck Finger","note":"Cart Titan carried cannon turret."},{"charId":"aot_gabi_braun","relationship":"Anti-Titan Rifle User","continuity":"Attack on Titan","variant":"Gabi Braun","note":"Decapitated Eren with anti-Titan rifle."}]},{"id":"flare_guns_aot","name":"Long-Distance Acoustic Flare Guns","aliases":["Signal Flares"],"universe":"Attack on Titan","continuity":"Paradis Survey Corps","importance":75,"categories":["Other Special Equipment","Technological Equipment"],"creator":"Paradis Military Engineers","firstAppearance":"Attack on Titan Ch. 22 / S1","status":"Active","origin":"Color-coded smoke signal pistols devised for silent coordination outside the Walls.","process":"Chemical smoke rounds launched vertically for miles.","material":"Steel flare tube + chemical canisters","purpose":"Red (Titan), Black (Abnormal), Green (Route), Yellow (Abort).","history":"Enabled Erwin's Long-Distance Enemy Scouting Formation.","originalOwner":"Survey Corps","previousWielders":["Erwin Smith","Survey Corps scouts"],"currentOwner":"Survey Corps","transfers":"None.","primaryAbilities":"Miles-wide visual signaling without radios.","specialProperties":"Color-coded tactical network.","enchantments":"None.","offense":"Minimal.","defense":"Saves lives via early warning.","destructivePotential":"Negligible.","range":"High-altitude sky visibility.","combatApplications":"Squad formation shifts, ambush alerts.","weaknesses":"Visible to intelligent enemies.","feats":"Enabled decades of successful scouting expeditions.","historicalUses":"Cornerstone of Erwin Smith's tactics.","enhancements":"None.","battles":"57th Exterior Scouting Mission.","storyArcs":"Female Titan Arc.","relatedWeapons":["odm_gear"],"versions":["Standard Color-Coded Smoke Pistol"],"characterLinks":[{"charId":"aot_erwin_smith","relationship":"Tactical Architect","continuity":"Attack on Titan","variant":"Erwin Smith","note":"Built Scouting Formation around flares."}]},{"id":"hardening_serum","name":"Armor Hardening Serum","aliases":["Armored Bottle"],"universe":"Attack on Titan","continuity":"Paradis (S3)","importance":82,"categories":["Transformative Objects","Other Special Equipment"],"creator":"Reiss Royal Family","firstAppearance":"Attack on Titan Ch. 66 / S3","status":"Consumed (Single Known Vial)","origin":"Rare bottled Titan spinal fluid labeled 'Armor' found in Rod Reiss's bag.","process":"Orally ingested immediately prior to Titan shifting.","material":"Specialized crystal-hardening fluid","purpose":"Granting permanent crystal hardening ability.","history":"Swallowed by Eren Yeager to shield the Survey Corps from the collapsing crystal cavern.","originalOwner":"Reiss Family","previousWielders":["Rod Reiss","Eren Yeager"],"currentOwner":"Consumed","transfers":"Permanent physiological upgrade retained by Eren.","primaryAbilities":"Instant diamond-hard Titan crystal shielding.","specialProperties":"Allowed Eren to seal Wall Maria's outer gate.","enchantments":"Connected via Paths.","offense":"Hardened knuckle punches cracking Armored Titan plates.","defense":"Saved Survey Corps from collapsing cavern.","destructivePotential":"Armor-piercing punches.","range":"Self-body.","combatApplications":"Sealing breached walls, boxing Reiner.","weaknesses":"Heavy stamina draw.","feats":"Sealed Wall Maria permanently.","historicalUses":"Allowed Paradis to reclaim Shiganshina.","enhancements":"Complemented by War Hammer hardening.","battles":"Crystal Cavern Collapse, Battle of Shiganshina.","storyArcs":"Uprising, Return to Shiganshina.","relatedWeapons":["titan_serum"],"versions":["Reiss 'Armor' Bottle"],"characterLinks":[{"charId":"aot_eren_yeager","relationship":"Consumer","continuity":"Attack on Titan","variant":"Attack Titan (104th Survey Corps Era)","note":"Gained hardening ability."},{"charId":"aot_rod_reiss","relationship":"Original Custodian","continuity":"Attack on Titan","variant":"Rod Reiss","note":"Kept inside royal bag."}]},{"id":"marley_rifle","name":"Marleyan Bolt-Action & Anti-Titan Rifle","aliases":["Gabi's Anti-Titan Rifle"],"universe":"Attack on Titan","continuity":"Marley & Global Militaries (S4)","importance":80,"categories":["Ranged Weapons","Technological Equipment"],"creator":"Marleyan Industrial Arsenals","firstAppearance":"Attack on Titan Ch. 91 / S4 Ep. 1","status":"Active","origin":"WWI-era bolt-action rifles paired with oversized anti-Titan breech rifles.","process":"Mass-produced steel barrels firing heavy brass slugs.","material":"Steel barrel, wood stock, heavy brass cartridges","purpose":"Modern infantry combat and anti-shifter sniping.","history":"Sasha sniped guards in Liberio; Gabi decapitated Eren with an anti-Titan rifle.","originalOwner":"Marleyan Military","previousWielders":["Gabi Braun","Sasha Blouse","Colt Grice"],"currentOwner":"Global Militaries","transfers":"Captured and used by Paradis scouts.","primaryAbilities":"High-velocity ballistic piercing.","specialProperties":"Heavy recoil on anti-Titan variant.","enchantments":"None.","offense":"Decapitated human Eren Yeager from long range.","defense":"None.","destructivePotential":"Anti-personnel to anti-Titan-neck precision.","range":"Long-distance marksman range.","combatApplications":"Sniper ambush, trench warfare.","weaknesses":"Heavy recoil, slow bolt reload.","feats":"Severed Eren Yeager's head during S4 Shiganshina.","historicalUses":"Iconic weapon of Gabi Braun's arc.","enhancements":"None.","battles":"Fort Slava, Raid on Liberio, Battle of Shiganshina (S4).","storyArcs":"Marley Arc, War for Paradis.","relatedWeapons":["anti_titan_artillery","anti_personnel_odm"],"versions":["Standard Infantry Rifle","Heavy Anti-Titan Rifle"],"characterLinks":[{"charId":"aot_gabi_braun","relationship":"Notable Marksman","continuity":"Attack on Titan","variant":"Gabi Braun","note":"Fired anti-Titan rifle at Eren."},{"charId":"aot_sasha_blouse","relationship":"Marksman","continuity":"Attack on Titan","variant":"Sasha Blouse","note":"Expert scout sniper in Liberio."}]},{"id":"iceburst_stone","name":"Iceburst Stone","aliases":["Bursting Ice Rock"],"universe":"Attack on Titan","continuity":"Paradis Island Exclusive","importance":84,"categories":["Energy Sources and Power Devices","Other Special Equipment"],"creator":"Natural mineral unique to Paradis","firstAppearance":"Attack on Titan Ch. 107 / S4","status":"Active (Strategic Resource)","origin":"Rare geological crystal sublimating into ultra-high-pressure gas at room temperature.","process":"Mined underground and compressed into ODM gas canisters.","material":"Volatile crystallized mineral","purpose":"Powering ODM Gear and aviation (Azumabito flying boat).","history":"Coveted by Marley and Hizuru as Paradis's greatest economic leverage.","originalOwner":"Paradis Island","previousWielders":["Eldian Military","Azumabito Clan"],"currentOwner":"Paradis / Hizuru","transfers":"Secretly traded by Kiyomi Azumabito.","primaryAbilities":"Ultra-dense compressed gas propulsion.","specialProperties":"Only naturally occurs on Paradis Island.","enchantments":"None.","offense":"Fuel enabling ODM aerial attacks.","defense":"Fuel enabling airship evasion.","destructivePotential":"Explosive when ruptured under high heat.","range":"Fuel source.","combatApplications":"Propulsion energy for ODM Gear and flying boats.","weaknesses":"Geographically scarce outside Paradis.","feats":"Made ODM Gear and the flying boat possible.","historicalUses":"Central geopolitical motive behind Hizuru alliance.","enhancements":"None.","battles":"Port Battle (Flying Boat fuel race).","storyArcs":"War for Paradis.","relatedWeapons":["odm_gear","titan_slaying_blades"],"versions":["Raw Iceburst Crystal","Compressed Gas Canister"],"characterLinks":[{"charId":"aot_kiyomi_azumabito","relationship":"Trade Broker","continuity":"Attack on Titan","variant":"Kiyomi Azumabito","note":"Brokered Hizuru alliance around Iceburst Stone."},{"charId":"aot_onyankopon","relationship":"Aviation Pilot","continuity":"Attack on Titan","variant":"Onyankopon","note":"Piloted the Iceburst-powered flying boat."}]}];
+const _v401Idx = { built: false, byId: {}, byCharId: {}, universes: [], categories: [], continuities: [], charIds: [] };
+const _v401State = { subView: 'browse', activeId: 'mjolnir', cmpA: 'mjolnir', cmpB: 'stormbreaker' };
+const _v401Presets = [
+  { label: 'Mjolnir vs. Stormbreaker', a: 'mjolnir', b: 'stormbreaker' },
+  { label: 'Cap Shield vs. Godkiller', a: 'cap_shield', b: 'godkiller_sword' },
+  { label: 'Infinity Gauntlet vs. Anti-Life', a: 'infinity_gauntlet', b: 'anti_life_equation' },
+  { label: 'Green Lantern Ring vs. Yellow Ring', a: 'green_lantern_ring', b: 'yellow_lantern_ring' },
+  { label: 'ODM Gear vs. Thunder Spears', a: 'odm_gear', b: 'thunder_spears' }
+];
+
+function _v401Esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function _v401BuildIndexes() {
+  _v401Idx.byId = {};
+  _v401Idx.byCharId = {};
+  const uSet = new Set(), cSet = new Set(), contSet = new Set(), chSet = new Set();
+  for (let i = 0; i < WEAPONS_CODEX.length; i++) {
+    const w = WEAPONS_CODEX[i];
+    _v401Idx.byId[w.id] = w;
+    if (w.universe) uSet.add(w.universe);
+    if (w.continuity) contSet.add(w.continuity);
+    (w.categories || []).forEach(cat => cSet.add(cat));
+    (w.characterLinks || []).forEach(cl => {
+      const cid = typeof cl === 'string' ? cl : cl.charId;
+      if (!cid) return;
+      chSet.add(cid);
+      if (!_v401Idx.byCharId[cid]) _v401Idx.byCharId[cid] = [];
+      _v401Idx.byCharId[cid].push({ weapon: w, relation: (cl && cl.relation) || 'Associated', variant: (cl && cl.variant) || '' });
+    });
+  }
+  _v401Idx.universes = Array.from(uSet).sort();
+  _v401Idx.categories = Array.from(cSet).sort();
+  _v401Idx.continuities = Array.from(contSet).sort();
+  _v401Idx.charIds = Array.from(chSet).sort();
+  _v401Idx.built = true;
+}
+
+function _v401CharName(cid) {
+  if (typeof CHARACTERS !== 'undefined' && Array.isArray(CHARACTERS)) {
+    const found = CHARACTERS.find(c => c.id === cid);
+    if (found) return found.name;
+  }
+  return cid;
+}
+
+function _v401UniClass(u) {
+  if (u === 'Marvel') return 'vc401-b-marvel';
+  if (u === 'DC') return 'vc401-b-dc';
+  if (u === 'Attack on Titan') return 'vc401-b-aot';
+  return '';
+}
+
+function _v401PopulateControls() {
+  if (!_v401Idx.built) _v401BuildIndexes();
+  const kpiEl = document.getElementById('vc401_kpis');
+  if (kpiEl) {
+    const mCnt = WEAPONS_CODEX.filter(w => w.universe === 'Marvel').length;
+    const dCnt = WEAPONS_CODEX.filter(w => w.universe === 'DC').length;
+    const aCnt = WEAPONS_CODEX.filter(w => w.universe === 'Attack on Titan').length;
+    kpiEl.innerHTML = [
+      ['Total Entries', WEAPONS_CODEX.length],
+      ['Marvel', mCnt],
+      ['DC', dCnt],
+      ['Attack on Titan', aCnt],
+      ['Categories', _v401Idx.categories.length],
+      ['Linked Chars', _v401Idx.charIds.length]
+    ].map(([l, v]) => `<div class="vc401-kpi"><div class="vc401-kpi-val">${_v401Esc(v)}</div><div class="vc401-kpi-lbl">${_v401Esc(l)}</div></div>`).join('');
+  }
+  const fill = (id, allLabel, items, labelFn) => {
+    const el = document.getElementById(id);
+    if (!el || el.dataset.v401Populated === '1') return;
+    el.innerHTML = `<option value="All">${_v401Esc(allLabel)}</option>` +
+      items.map(it => `<option value="${_v401Esc(it)}">${_v401Esc(labelFn ? labelFn(it) : it)}</option>`).join('');
+    el.dataset.v401Populated = '1';
+  };
+  fill('vc401_filterUni', `All Universes (${_v401Idx.universes.length})`, _v401Idx.universes);
+  fill('vc401_filterCat', `All Categories (${_v401Idx.categories.length})`, _v401Idx.categories);
+  fill('vc401_filterChar', `All Linked Characters (${_v401Idx.charIds.length})`, _v401Idx.charIds, cid => _v401CharName(cid));
+  fill('vc401_filterCont', `All Continuities (${_v401Idx.continuities.length})`, _v401Idx.continuities);
+
+  const cmpOpts = WEAPONS_CODEX.slice().sort((a, b) => (b.importance || 0) - (a.importance || 0))
+    .map(w => `<option value="${_v401Esc(w.id)}">${_v401Esc(w.name)} (${_v401Esc(w.universe)})</option>`).join('');
+  const cA = document.getElementById('vc401_cmpA');
+  const cB = document.getElementById('vc401_cmpB');
+  if (cA && cA.dataset.v401Populated !== '1') { cA.innerHTML = cmpOpts; cA.value = _v401State.cmpA; cA.dataset.v401Populated = '1'; }
+  if (cB && cB.dataset.v401Populated !== '1') { cB.innerHTML = cmpOpts; cB.value = _v401State.cmpB; cB.dataset.v401Populated = '1'; }
+
+  const pEl = document.getElementById('vc401_presets');
+  if (pEl && pEl.dataset.v401Populated !== '1') {
+    pEl.innerHTML = _v401Presets.map((p, i) =>
+      `<button type="button" class="vc401-preset-btn" onclick="window._v401ApplyPreset(${i})">${_v401Esc(p.label)}</button>`
+    ).join('');
+    pEl.dataset.v401Populated = '1';
+  }
+}
+
+function _v401ApplyPreset(idx) {
+  const p = _v401Presets[idx];
+  if (!p) return;
+  _v401State.cmpA = p.a;
+  _v401State.cmpB = p.b;
+  const cA = document.getElementById('vc401_cmpA');
+  const cB = document.getElementById('vc401_cmpB');
+  if (cA) cA.value = p.a;
+  if (cB) cB.value = p.b;
+  _v401SetSubView('compare');
+  _v401RenderCompare();
+}
+
+function _v401ResetFilters() {
+  const s = document.getElementById('vc401_search'); if (s) s.value = '';
+  ['vc401_filterUni', 'vc401_filterCat', 'vc401_filterChar', 'vc401_filterCont'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = 'All';
+  });
+  const so = document.getElementById('vc401_sort'); if (so) so.value = 'imp';
+  _v401RenderGrid();
+}
+
+function _v401SetSubView(sv) {
+  _v401State.subView = sv;
+  const bp = document.getElementById('vc401_browsePanel');
+  const dp = document.getElementById('vc401_detailPanel');
+  const cp = document.getElementById('vc401_comparePanel');
+  if (bp) bp.style.display = sv === 'browse' ? 'block' : 'none';
+  if (dp) dp.style.display = sv === 'detail' ? 'block' : 'none';
+  if (cp) cp.style.display = sv === 'compare' ? 'block' : 'none';
+  const tb = document.getElementById('vc401_tabBrowse');
+  const td = document.getElementById('vc401_tabDetail');
+  const tc = document.getElementById('vc401_tabCompare');
+  if (tb) tb.classList.toggle('active', sv === 'browse');
+  if (td) td.classList.toggle('active', sv === 'detail');
+  if (tc) tc.classList.toggle('active', sv === 'compare');
+  if (sv === 'detail') _v401OpenWeapon(_v401State.activeId, false);
+  if (sv === 'compare') _v401RenderCompare();
+}
+
+function _v401RenderWeaponsView() {
+  _v401PopulateControls();
+  _v401RenderGrid();
+  if (_v401State.subView === 'detail') _v401OpenWeapon(_v401State.activeId, false);
+  if (_v401State.subView === 'compare') _v401RenderCompare();
+}
+
+function _v401RenderGrid() {
+  if (!_v401Idx.built) _v401BuildIndexes();
+  const q = ((document.getElementById('vc401_search') || {}).value || '').trim().toLowerCase();
+  const uni = (document.getElementById('vc401_filterUni') || {}).value || 'All';
+  const cat = (document.getElementById('vc401_filterCat') || {}).value || 'All';
+  const ch = (document.getElementById('vc401_filterChar') || {}).value || 'All';
+  const cont = (document.getElementById('vc401_filterCont') || {}).value || 'All';
+  const sort = (document.getElementById('vc401_sort') || {}).value || 'imp';
+
+  let list = WEAPONS_CODEX.filter(w => {
+    if (uni !== 'All' && w.universe !== uni) return false;
+    if (cat !== 'All' && !(w.categories || []).includes(cat)) return false;
+    if (cont !== 'All' && w.continuity !== cont) return false;
+    if (ch !== 'All' && !(w.characterLinks || []).some(cl => (typeof cl === 'string' ? cl : cl.charId) === ch)) return false;
+    if (q) {
+      const hay = [
+        w.name, (w.aliases || []).join(' '), w.universe, w.continuity,
+        (w.categories || []).join(' '), w.creator, w.material, w.currentOwner,
+        w.originalOwner, (w.previousWielders || []).join(' '), w.primaryAbilities,
+        w.origin, w.history
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+  else if (sort === 'uni') list.sort((a, b) => a.universe.localeCompare(b.universe) || a.name.localeCompare(b.name));
+  else list.sort((a, b) => (b.importance || 0) - (a.importance || 0) || a.name.localeCompare(b.name));
+
+  const cntEl = document.getElementById('vc401_count');
+  if (cntEl) cntEl.textContent = `Showing ${list.length} of ${WEAPONS_CODEX.length} entries`;
+
+  const grid = document.getElementById('vc401_grid');
+  if (!grid) return;
+  if (!list.length) {
+    grid.innerHTML = `<div class="vc401-empty">No weapons or artifacts match your current filters. Click <strong>Reset</strong> to restore all ${WEAPONS_CODEX.length} entries.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(w => `
+    <article class="vc401-card" data-weapon-id="${_v401Esc(w.id)}">
+      <div class="vc401-card-top">
+        <div>
+          <h3 class="vc401-card-title">${_v401Esc(w.name)}</h3>
+          ${(w.aliases && w.aliases.length) ? `<div class="vc401-card-alias">${_v401Esc(w.aliases.join(' • '))}</div>` : ''}
+        </div>
+        <span class="vc401-badge vc401-b-imp">★ ${_v401Esc(w.importance || 0)}</span>
+      </div>
+      <div class="vc401-badges">
+        <span class="vc401-badge ${_v401UniClass(w.universe)}">${_v401Esc(w.universe)}</span>
+        <span class="vc401-badge">${_v401Esc(w.continuity)}</span>
+        ${(w.categories || []).slice(0, 2).map(c => `<span class="vc401-badge">${_v401Esc(c)}</span>`).join('')}
+      </div>
+      <div class="vc401-card-meta">
+        <div><strong>Creator:</strong> ${_v401Esc(w.creator)}</div>
+        <div><strong>Owner:</strong> ${_v401Esc(w.currentOwner)}</div>
+        <div><strong>Material:</strong> ${_v401Esc(w.material)}</div>
+        <div><strong>First Seen:</strong> ${_v401Esc(w.firstAppearance)}</div>
+      </div>
+      <div class="vc401-card-actions">
+        <button type="button" class="vc401-btn" onclick="window._v401OpenWeapon('${_v401Esc(w.id)}', true)">Open Dossier</button>
+        <button type="button" class="vc401-btn vc401-btn-sec" onclick="window._v401StageCompare('${_v401Esc(w.id)}')">Compare</button>
+      </div>
+    </article>
+  `).join('');
+}
+
+function _v401StageCompare(wid) {
+  if (_v401State.cmpA !== wid) {
+    _v401State.cmpB = _v401State.cmpA;
+    _v401State.cmpA = wid;
+  }
+  const cA = document.getElementById('vc401_cmpA');
+  const cB = document.getElementById('vc401_cmpB');
+  if (cA) cA.value = _v401State.cmpA;
+  if (cB) cB.value = _v401State.cmpB;
+  _v401SetSubView('compare');
+}
+
+function _v401SubCard(num, title, bodyHtml) {
+  return `<div class="vc400-sub-card"><div class="vc400-sub-title"><span class="vc400-sub-num">${_v401Esc(num)}</span> ${_v401Esc(title)}</div><div class="vc400-sub-body">${bodyHtml}</div></div>`;
+}
+
+function _v401SecGroup(numeral, title, cardsHtml) {
+  return `<div class="vc400-sec-group"><div class="vc400-sec-hdr"><span class="vc400-sec-title">${_v401Esc(numeral)}. ${_v401Esc(title)}</span></div><div class="vc400-sub-grid">${cardsHtml}</div></div>`;
+}
+
+function _v401OpenWeapon(wid, switchView) {
+  if (!_v401Idx.built) _v401BuildIndexes();
+  const w = _v401Idx.byId[wid] || WEAPONS_CODEX[0];
+  if (!w) return;
+  _v401State.activeId = w.id;
+  if (switchView) {
+    if (typeof window.showView === 'function') window.showView('weapons');
+    _v401SetSubView('detail');
+    return;
+  }
+  const dp = document.getElementById('vc401_detailPanel');
+  if (!dp) return;
+
+  const charBtns = (w.characterLinks || []).map(cl => {
+    const cid = typeof cl === 'string' ? cl : cl.charId;
+    const rel = (cl && cl.relation) ? ` • ${cl.relation}` : '';
+    const vStr = (cl && cl.variant) ? ` (${cl.variant})` : '';
+    return `<button type="button" class="vc401-link-chip" onclick="window.openCharacter('${_v401Esc(cid)}')">${_v401Esc(_v401CharName(cid))}${_v401Esc(rel)}${_v401Esc(vStr)}</button>`;
+  }).join('');
+
+  const relBtns = (w.relatedWeapons || []).map(rid => {
+    const rw = _v401Idx.byId[rid];
+    const label = rw ? `${rw.name} (${rw.universe})` : rid;
+    return `<button type="button" class="vc401-link-chip" onclick="window._v401OpenWeapon('${_v401Esc(rid)}', true)">⚔ ${_v401Esc(label)}</button>`;
+  }).join('');
+
+  const sec1 = _v401SecGroup('I', 'Identity & Classification',
+    _v401SubCard('01', 'Overview & Status', `<p>${_v401Esc(w.name)} — <strong>${_v401Esc(w.status)}</strong></p><p><strong>Aliases:</strong> ${_v401Esc((w.aliases || []).join(', ') || 'None')}</p><p><strong>First Appearance:</strong> ${_v401Esc(w.firstAppearance)}</p>`) +
+    _v401SubCard('02', 'Universe & Categories', `<p><strong>Universe:</strong> ${_v401Esc(w.universe)} (${_v401Esc(w.continuity)})</p><p><strong>Categories:</strong> ${_v401Esc((w.categories || []).join(' • '))}</p><p><strong>Importance Rating:</strong> ${_v401Esc(w.importance)}/100</p>`)
+  );
+  const sec2 = _v401SecGroup('II', 'Creation, Material & History',
+    _v401SubCard('03', 'Origin & Purpose', `<p>${_v401Esc(w.origin)}</p><p><strong>Purpose:</strong> ${_v401Esc(w.purpose)}</p>`) +
+    _v401SubCard('04', 'Forging Process & Material', `<p><strong>Creator:</strong> ${_v401Esc(w.creator)}</p><p><strong>Process:</strong> ${_v401Esc(w.process)}</p><p><strong>Material:</strong> ${_v401Esc(w.material)}</p>`) +
+    _v401SubCard('05', 'Canonical History', `<p>${_v401Esc(w.history)}</p>`)
+  );
+  const sec3 = _v401SecGroup('III', 'Ownership & Wielder Lineage',
+    _v401SubCard('06', 'Ownership Chain', `<p><strong>Original Owner:</strong> ${_v401Esc(w.originalOwner)}</p><p><strong>Current Owner:</strong> ${_v401Esc(w.currentOwner)}</p><p><strong>Previous Wielders:</strong> ${_v401Esc((w.previousWielders || []).join(', ') || 'None recorded')}</p><p><strong>Notable Transfers:</strong> ${_v401Esc(w.transfers)}</p>`)
+  );
+  const sec4 = _v401SecGroup('IV', 'Capabilities, Combat & Weaknesses',
+    _v401SubCard('07', 'Abilities & Enchantments', `<p><strong>Primary Abilities:</strong> ${_v401Esc(w.primaryAbilities)}</p><p><strong>Special Properties:</strong> ${_v401Esc(w.specialProperties)}</p><p><strong>Enchantments / Tech:</strong> ${_v401Esc(w.enchantments)}</p>`) +
+    _v401SubCard('08', 'Combat Profile & Weaknesses', `<p><strong>Offense:</strong> ${_v401Esc(w.offense)}</p><p><strong>Defense:</strong> ${_v401Esc(w.defense)}</p><p><strong>Destructive Potential:</strong> ${_v401Esc(w.destructivePotential)}</p><p><strong>Range:</strong> ${_v401Esc(w.range)}</p><p><strong>Applications:</strong> ${_v401Esc(w.combatApplications)}</p><p><strong>Weaknesses:</strong> ${_v401Esc(w.weaknesses)}</p>`)
+  );
+  const sec5 = _v401SecGroup('V', 'Feats, Battles, Versions & Connections',
+    _v401SubCard('09', 'Feats, Battles & Story Arcs', `<p><strong>Notable Feats:</strong> ${_v401Esc(w.feats)}</p><p><strong>Historical Uses:</strong> ${_v401Esc(w.historicalUses)}</p><p><strong>Enhancements:</strong> ${_v401Esc(w.enhancements)}</p><p><strong>Major Battles:</strong> ${_v401Esc(w.battles)}</p><p><strong>Key Arcs:</strong> ${_v401Esc(w.storyArcs)}</p><p><strong>Versions:</strong> ${_v401Esc(w.versions)}</p>`) +
+    _v401SubCard('10', 'Linked Characters & Related Equipment', `<p><strong>Connected Characters &amp; Variants:</strong></p><div class="vc401-link-grid">${charBtns || 'None'}</div><p style="margin-top:10px;"><strong>Related Weapons &amp; Artifacts:</strong></p><div class="vc401-link-grid">${relBtns || 'None'}</div>`)
+  );
+
+  dp.innerHTML = `
+    <div class="vc401-detail-hdr">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="vc401-eyebrow">${_v401Esc(w.universe)} • ${_v401Esc(w.continuity)} • 10-Section Weapon Dossier</div>
+          <h3 class="vc401-title" style="margin-bottom:4px;">${_v401Esc(w.name)}</h3>
+          <div class="vc401-badges">
+            <span class="vc401-badge ${_v401UniClass(w.universe)}">${_v401Esc(w.universe)}</span>
+            <span class="vc401-badge vc401-b-imp">Importance ${_v401Esc(w.importance)}/100</span>
+            ${(w.categories || []).map(c => `<span class="vc401-badge">${_v401Esc(c)}</span>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="vc401-btn vc401-btn-sec" onclick="window._v401StageCompare('${_v401Esc(w.id)}')">⚖ Compare Weapon</button>
+          <button type="button" class="vc401-btn" onclick="window._v401SetSubView('browse')">← Back to Archive</button>
+        </div>
+      </div>
+    </div>
+    ${sec1}${sec2}${sec3}${sec4}${sec5}
+  `;
+}
+
+function _v401RenderCompare() {
+  if (!_v401Idx.built) _v401BuildIndexes();
+  const cA = document.getElementById('vc401_cmpA');
+  const cB = document.getElementById('vc401_cmpB');
+  const a = _v401Idx.byId[(cA && cA.value) || _v401State.cmpA] || WEAPONS_CODEX[0];
+  const b = _v401Idx.byId[(cB && cB.value) || _v401State.cmpB] || WEAPONS_CODEX[1];
+  const out = document.getElementById('vc401_cmpOutput');
+  if (!out || !a || !b) return;
+  _v401State.cmpA = a.id;
+  _v401State.cmpB = b.id;
+  const rows = [
+    ['Universe & Continuity', `${a.universe} (${a.continuity})`, `${b.universe} (${b.continuity})`],
+    ['Categories', (a.categories || []).join(', '), (b.categories || []).join(', ')],
+    ['Importance Rating', `${a.importance}/100`, `${b.importance}/100`],
+    ['Creator', a.creator, b.creator],
+    ['Material / Composition', a.material, b.material],
+    ['Current Owner', a.currentOwner, b.currentOwner],
+    ['Primary Abilities', a.primaryAbilities, b.primaryAbilities],
+    ['Offense', a.offense, b.offense],
+    ['Defense', a.defense, b.defense],
+    ['Destructive Potential', a.destructivePotential, b.destructivePotential],
+    ['Effective Range', a.range, b.range],
+    ['Weaknesses / Limits', a.weaknesses, b.weaknesses],
+    ['Key Feats', a.feats, b.feats]
+  ];
+  const sameUni = a.universe === b.universe;
+  const ctxNote = `Contextual Assessment (No Universal Winner): ${a.name} (${a.universe}) excels within ${a.range.toLowerCase()} engagements using ${(a.material || 'its core medium')}, whereas ${b.name} (${b.universe}) brings distinct ${b.combatApplications.toLowerCase()} advantages. ${sameUni ? 'Both originate in the same universe, enabling direct lore-based trade-offs.' : 'Because these artifacts span different continuities and physical laws, effectiveness depends heavily on battlefield rules, wielder mastery, and tactical objective rather than a single universal score.'}`;
+  out.innerHTML = `
+    <div class="vc401-detail-hdr" style="margin-bottom:12px;">
+      <div class="vc401-eyebrow">Contextual Side-by-Side Analysis</div>
+      <p style="margin:4px 0 0;font-size:13.5px;color:#e2e8f0;line-height:1.5;">${_v401Esc(ctxNote)}</p>
+    </div>
+    <div class="vc401-cmp-table-wrap">
+      <table class="vc401-cmp-table">
+        <thead><tr><th class="vc401-cmp-dim">Dimension</th><th>${_v401Esc(a.name)}</th><th>${_v401Esc(b.name)}</th></tr></thead>
+        <tbody>${rows.map(([d, va, vb]) => `<tr><td class="vc401-cmp-dim">${_v401Esc(d)}</td><td>${_v401Esc(va)}</td><td>${_v401Esc(vb)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function _v401RenderCharWeaponsSection(charId) {
+  if (!_v401Idx.built) _v401BuildIndexes();
+  const list = _v401Idx.byCharId[charId] || [];
+  if (!list.length) return '';
+  return `<div class="vc401-char-sec" data-char-weapons="${_v401Esc(charId)}">
+    <div class="vc401-char-sec-hdr">
+      <span class="vc401-char-sec-title">⚔ Signature Weapons &amp; Artifacts (${list.length})</span>
+      <button type="button" class="vc401-btn vc401-btn-sec" style="min-height:32px;padding:4px 10px;font-size:11.5px;" onclick="window.showView('weapons')">Open Weapons Codex</button>
+    </div>
+    <div class="vc401-link-grid">
+      ${list.map(item => `<button type="button" class="vc401-link-chip" onclick="window._v401OpenWeapon('${_v401Esc(item.weapon.id)}', true)">⚔ ${_v401Esc(item.weapon.name)}${item.relation ? ' • ' + _v401Esc(item.relation) : ''}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
+window.WEAPONS_CODEX = WEAPONS_CODEX;
+window._v401BuildIndexes = _v401BuildIndexes;
+window._v401RenderWeaponsView = _v401RenderWeaponsView;
+window._v401RenderGrid = _v401RenderGrid;
+window._v401ResetFilters = _v401ResetFilters;
+window._v401SetSubView = _v401SetSubView;
+window._v401OpenWeapon = _v401OpenWeapon;
+window._v401StageCompare = _v401StageCompare;
+window._v401ApplyPreset = _v401ApplyPreset;
+window._v401RenderCompare = _v401RenderCompare;
+window._v401RenderCharWeaponsSection = _v401RenderCharWeaponsSection;
+
+
+window.openCharacter = openCharacter;
+window.showView = showView;
+
 function showView(name) {
   document.getElementById('vc_rosterView').style.display = name === 'roster' ? 'block' : 'none';
   document.getElementById('vc_detailView').style.display = name === 'detail' ? 'block' : 'none';
@@ -61466,6 +62429,11 @@ function showView(name) {
   const sv = document.getElementById('vc_studioView');
   if (sv) sv.style.display = name === 'studio' ? 'block' : 'none';
   const bv = document.getElementById('vc_baseView');
+  const wv = document.getElementById('vc_weaponsView');
+  if (wv) wv.style.display = name === 'weapons' ? 'block' : 'none';
+  const wb = document.getElementById('vc_navWeaponsBtn');
+  if (wb) wb.classList.toggle('active', name === 'weapons');
+  if (name === 'weapons' && typeof _v401RenderWeaponsView === 'function') _v401RenderWeaponsView();
   if (bv) bv.style.display = name === 'base' ? 'block' : 'none';
   const bb = document.getElementById('vc_navBaseBtn');
   if (bb) bb.classList.toggle('active', name === 'base');
@@ -61586,26 +62554,46 @@ function renderVariantCard(v, showCharName = false) {
     </div>
     <div class="v-body">
       <div class="power-bar" title="Power rating: ${esc(v.tierScore)}/100"><div class="power-fill" style="width:${Number(v.tierScore) || 50}%"></div></div>
-      <div class="story-grid">
-        <div class="story-box">
-          <h4>⚡ How They Got It</h4>
-          <p>${esc(v.how)}</p>
+      <section class="vc400-sec-group" style="--vc400-accent:#facc15;">
+        <div class="vc400-sec-hdr">
+          <h4 class="vc400-sec-title">I. Origin &amp; Story</h4>
+          <span class="vc400-sec-count">3 sections</span>
         </div>
-        <div class="story-box">
-          <h4>🎯 Why They Got It</h4>
-          <p>${esc(v.why)}</p>
+        <div class="story-grid" style="margin-bottom:0;">
+          <div class="story-box">
+            <h4>⚡ How They Got It</h4>
+            <p>${esc(v.how)}</p>
+          </div>
+          <div class="story-box">
+            <h4>🎯 Why They Got It</h4>
+            <p>${esc(v.why)}</p>
+          </div>
+          <div class="story-box full">
+            <h4>📖 The Full Story</h4>
+            <p>${esc(v.story)}</p>
+          </div>
         </div>
-        <div class="story-box full">
-          <h4>📖 The Full Story</h4>
-          <p>${esc(v.story)}</p>
+      </section>
+      <section class="vc400-sec-group" style="--vc400-accent:#38bdf8;">
+        <div class="vc400-sec-hdr">
+          <h4 class="vc400-sec-title">II. Arsenal, Powers &amp; Legacy</h4>
+          <span class="vc400-sec-count">3 sections</span>
         </div>
-      </div>
-      <div class="v-meta-row">
-        <div class="m-item"><div class="lbl">Key Artifacts / Weapons</div><div class="val">${esc(v.artifacts)}</div></div>
-        <div class="m-item"><div class="lbl">Signature Powers &amp; Feats</div><div class="val">${esc(v.powers)}</div></div>
-        <div class="m-item"><div class="lbl">Outcome / Legacy</div><div class="val">${esc(v.outcome)}</div></div>
-      </div>
-      ${extHtml}
+        <div class="v-meta-row" style="border-top:none;padding-top:0;">
+          <div class="m-item"><div class="lbl">Key Artifacts / Weapons</div><div class="val">${esc(v.artifacts)}</div></div>
+          <div class="m-item"><div class="lbl">Signature Powers &amp; Feats</div><div class="val">${esc(v.powers)}</div></div>
+          <div class="m-item"><div class="lbl">Outcome / Legacy</div><div class="val">${esc(v.outcome)}</div></div>
+        </div>
+      </section>
+      ${extItems.length ? `<section class="vc400-sec-group" style="--vc400-accent:#34d399;">
+        <div class="vc400-sec-hdr">
+          <h4 class="vc400-sec-title">III. Detailed Dossier Breakdown</h4>
+          <span class="vc400-sec-count">${extItems.length} ${extItems.length === 1 ? 'section' : 'sections'}</span>
+        </div>
+        <div class="vc400-sub-grid cols-4">
+          ${extItems.map(([lbl, val]) => `<article class="vc400-sub-card"><div class="vc400-sub-lbl">${esc(lbl)}</div><div class="vc400-sub-body">${esc(val)}</div></article>`).join('')}
+        </div>
+      </section>` : ''}
     </div>
     </div>
   </article>`;
@@ -61961,6 +62949,7 @@ function openCharacter(id) {
     </div>` : ''}
     <div class="variant-list">
       ${_renderEncyclopediaDossier(ch)}
+      ${(typeof _v401RenderCharWeaponsSection === "function") ? _v401RenderCharWeaponsSection(ch.id) : ""}
     ${vars.map(v => (`<div style="margin-bottom:6px;display:flex;gap:6px;align-items:center;">${v.isBaseVariant?'<span class="vc396-base-badge">★ BASE</span>':'<span class="vc396-cls-badge">'+esc(v.classification||v.variantType||'Variant')+'</span>'}</div>` + renderVariantCard({ ...v, charIcon: ch.icon, charName: ch.name, charImageUrl: ch.imageUrl, publisher: pub }, false))).join('')}
     </div>
   `;
@@ -68898,10 +69887,21 @@ function openAotGuideModal(){
 }
 function filterTitanSections(query){
   var q = String(query||'').trim().toLowerCase();
-  var cards = document.querySelectorAll('#vc_aotGuideBody [data-sec-card]');
-  cards.forEach(function(el){
-    var hay = (el.getAttribute('data-sec-text')||'').toLowerCase();
-    el.style.display = (!q || hay.indexOf(q) !== -1) ? '' : 'none';
+  var groups = document.querySelectorAll('#vc_aotGuideBody .vc400-sec-group');
+  groups.forEach(function(grp){
+    var visibleCount = 0;
+    var cards = grp.querySelectorAll('[data-sec-card]');
+    cards.forEach(function(el){
+      var hay = (el.getAttribute('data-sec-text')||'').toLowerCase();
+      var show = (!q || hay.indexOf(q) !== -1);
+      el.style.display = show ? 'inline-block' : 'none';
+      if(show) visibleCount++;
+    });
+    grp.style.display = (!q || visibleCount > 0) ? '' : 'none';
+    var badge = grp.querySelector('.vc400-sec-count');
+    if(badge){
+      badge.textContent = visibleCount + ' ' + (visibleCount === 1 ? 'section' : 'sections');
+    }
   });
 }
 function openTitanProfile(titanId){
@@ -68932,15 +69932,19 @@ function openTitanProfile(titanId){
       var key = pair[0], label = pair[1];
       var text = d[key] || '';
       var hay = _aotEsc((label + ' ' + text).replace(/"/g,''));
-      return '<div data-sec-card="1" data-sec-text="'+hay+'" style="background:#111827;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:15px;">' +
-        '<div style="font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:'+g.color+';font-weight:800;margin-bottom:7px;">'+_aotEsc(label)+'</div>' +
-        '<div style="font-size:13px;line-height:1.62;color:#e2e8f0;">'+_aotFmtText(text)+'</div>' +
-      '</div>';
+      return '<article class="vc400-sub-card" data-sec-card="1" data-sec-text="'+hay+'">' +
+        '<div class="vc400-sub-lbl">'+_aotEsc(label)+'</div>' +
+        '<div class="vc400-sub-body">'+_aotFmtText(text)+'</div>' +
+      '</article>';
     }).join('');
-    return '<div id="vc_titanGrp_'+gi+'" style="margin-bottom:18px;">' +
-      '<h4 style="margin:0 0 10px;font-size:14px;font-weight:900;color:'+g.color+';letter-spacing:.5px;border-left:3px solid '+g.color+';padding-left:10px;">'+g.title+'</h4>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;">'+secCards+'</div>' +
-    '</div>';
+    var cntLabel = slice.length + ' ' + (slice.length === 1 ? 'section' : 'sections');
+    return '<section id="vc_titanGrp_'+gi+'" class="vc400-sec-group" style="--vc400-accent:'+g.color+';">' +
+      '<div class="vc400-sec-hdr">' +
+        '<h4 class="vc400-sec-title">'+g.title+'</h4>' +
+        '<span class="vc400-sec-count">'+cntLabel+'</span>' +
+      '</div>' +
+      '<div class="vc400-sub-grid">'+secCards+'</div>' +
+    '</section>';
   }).join('');
   b.innerHTML =
     '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">' +
