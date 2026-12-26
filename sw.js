@@ -33,21 +33,18 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate for HTML/navigation: instant load from device cache, silent update in background
+  // Network-first for HTML/navigation so newly uploaded versions appear immediately (cache fallback offline)
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
-      caches.match(req).then(cached => {
-        const networkFetch = fetch(req)
-          .then(res => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-            }
-            return res;
-          })
-          .catch(() => cached || caches.match('./index.html'));
-        return cached || networkFetch;
-      })
+      fetch(req, { cache: 'no-store' })
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then(c => c || caches.match('./index.html')))
     );
     return;
   }
