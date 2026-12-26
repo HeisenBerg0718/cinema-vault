@@ -1196,6 +1196,7 @@ details.vc-act.act-ep .vc-act-num { color: #38bdf8; }
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn active" id="navRosterBtn" type="button">📖 Characters</button>
         <button class="btn" id="navCompareBtn" type="button">⚔️ Compare 2 Variants</button>
+        <button class="btn" id="vc_navStudioBtn" type="button">🌌 Multiverse Studio</button>
       </div>
     </div>
   </header>
@@ -1271,6 +1272,17 @@ details.vc-act.act-ep .vc-act-num { color: #38bdf8; }
         <button class="chip" type="button" data-cond="prep">1 Week Prep</button>
         <button class="chip" type="button" data-cond="neutral">Neutral Battlefield</button>
       </div>
+      <div id="battleMount"></div>
+      <div class="cmp-grid" id="cmpMount"></div>
+    </section>
+
+    <!-- MULTIVERSE STUDIO VIEW (v395) -->
+    <section id="vc_studioView" style="display:none;">
+      <div class="hero">
+        <div class="hero-tag">Vault • v395 Command Center &amp; Multi-Mode Arena</div>
+        <h1>Multiverse Studio</h1>
+        <p>Team Battles, Battle Royale, Interactive Tournaments, Crossover Events, Faction Builder, Objective Editor, and Multiverse Analytics — all in one dedicated workspace.</p>
+      </div>
       <div id="vc_v390Dash"></div>
       <div id="vc_modeBar" class="vc-mode-bar" role="tablist" aria-label="Multiverse Battle Modes" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px;padding:8px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);">
         <button class="chip active" type="button" data-v388-mode="solo" role="tab" aria-selected="true">⚔️ Solo Battle</button>
@@ -1280,8 +1292,6 @@ details.vc-act.act-ep .vc-act-num { color: #38bdf8; }
         <button class="chip" type="button" data-v388-mode="crossover" role="tab" aria-selected="false">🌌 Crossover Events</button>
       </div>
       <div id="vc_v388Root" style="display:none;margin-bottom:14px;"></div>
-      <div id="battleMount"></div>
-      <div class="cmp-grid" id="cmpMount"></div>
     </section>
   </main>
 
@@ -28869,6 +28879,25 @@ function showView(name) {
   document.getElementById('vc_rosterView').style.display = name === 'roster' ? 'block' : 'none';
   document.getElementById('vc_detailView').style.display = name === 'detail' ? 'block' : 'none';
   document.getElementById('vc_compareView').style.display = name === 'compare' ? 'block' : 'none';
+  const sv = document.getElementById('vc_studioView');
+  if (sv) sv.style.display = name === 'studio' ? 'block' : 'none';
+  const sb = document.getElementById('vc_navStudioBtn');
+  if (sb) sb.classList.toggle('active', name === 'studio');
+  if (name === 'compare') {
+    const bm = document.getElementById('vc_battleMount') || document.getElementById('battleMount');
+    const sc = document.querySelector('.cmp-conds');
+    if (bm) bm.style.display = '';
+    if (sc) sc.style.display = '';
+  }
+  if (name === 'studio') {
+    const r = document.getElementById('vc_v388Root');
+    if (r) r.style.display = 'block';
+    if (typeof _v388State !== 'undefined' && _v388State.mode === 'solo') {
+      if (typeof _v388SetMode === 'function') _v388SetMode('team');
+    } else if (typeof _v388SetMode === 'function' && typeof _v388State !== 'undefined') {
+      _v388SetMode(_v388State.mode || 'team');
+    }
+  }
   document.getElementById('vc_navRosterBtn').classList.toggle('active', name === 'roster' || name === 'detail');
   document.getElementById('vc_navCompareBtn').classList.toggle('active', name === 'compare');
   if (name === 'compare') renderCompare();
@@ -31878,6 +31907,7 @@ document.getElementById('vc_srcFilter').addEventListener('change', e => {
 document.getElementById('vc_searchInput').addEventListener('input', renderRoster);
 document.getElementById('vc_navRosterBtn').addEventListener('click', () => showView('roster'));
 document.getElementById('vc_navCompareBtn').addEventListener('click', () => showView('compare'));
+const _vcNavStudioEl = document.getElementById('vc_navStudioBtn'); if (_vcNavStudioEl) _vcNavStudioEl.addEventListener('click', () => showView('studio'));
 document.getElementById('vc_backRosterBtn').addEventListener('click', () => showView('roster'));
 document.getElementById('vc_prevCharBtn').addEventListener('click', () => {
   const list = filteredChars.length ? filteredChars : CHARACTERS;
@@ -32605,10 +32635,21 @@ function _v388SetMode(mode) {
     if (soloMount) soloMount.style.display = '';
     if (soloConds) soloConds.style.display = '';
     if (v388Root) v388Root.style.display = 'none';
+    if (typeof showView === 'function') {
+      const sv = document.getElementById('vc_studioView');
+      if (sv && sv.style.display === 'block') showView('compare');
+    }
   } else {
     if (soloMount) soloMount.style.display = 'none';
     if (soloConds) soloConds.style.display = 'none';
-    if (v388Root) { v388Root.style.display = 'block'; _v388RenderPanel(); }
+    if (v388Root) {
+      v388Root.style.display = 'block';
+      if (mode === 'tournament' && typeof window._v394RenderWorkspace === 'function') {
+        window._v394RenderWorkspace();
+      } else {
+        _v388RenderPanel();
+      }
+    }
   }
 }
 
@@ -33734,12 +33775,13 @@ function _v390RenderDashboard() {
   host.innerHTML = `<div class="vc390-cmd-center">
     <div class="vc390-cmd-head">
       <div>
-        <div class="vc390-eyebrow">MULTIVERSE COMMAND CENTER • v393</div>
+        <div class="vc390-eyebrow">MULTIVERSE COMMAND CENTER • v395</div>
         <div class="vc390-title">Unified Encyclopedia &amp; Five-Mode Simulation Studio</div>
       </div>
       <div class="vc390-quick-btns">
         <button class="chip" type="button" onclick="window._v390OpenBuilder();">🧩 Faction Builder</button>
         <button class="chip" type="button" onclick="window._v390OpenObjectiveEditor();">🎯 Objective Editor</button>
+          <button id="vc395CmdAnalyticsBtn" type="button" class="vc390-act-btn" onclick="if(window._v395RenderAnalytics)window._v395RenderAnalytics();">📊 Analytics</button>
       </div>
     </div>
     <div class="vc390-kpi-row">
@@ -33770,7 +33812,8 @@ function _v390RenderBuilderModal() {
     const key = `${v.charId || v.id}::${v.name}`;
     const u = _v390UniBadge(v.publisher);
     const beh = (typeof _v389InferBehavior === 'function') ? _v389InferBehavior(v) : { alignment: 'Hero', role: 'Striker' };
-    const img = v.image ? `<img src="${_v390Esc(v.image)}" alt="${_v390Esc(v.charName)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="vc390-img-fb" style="display:none;">${_v390Esc((v.charName||'?')[0])}</div>` : `<div class="vc390-img-fb">${_v390Esc((v.charName||'?')[0])}</div>`;
+    const _vImg = v.imageUrl || v.charImageUrl || v.image || '';
+    const img = _vImg ? `<img src="${_v390Esc(_vImg)}" alt="${_v390Esc(v.charName)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="vc390-img-fb" style="display:none;">${_v390Esc((v.charName||'?')[0])}</div>` : `<div class="vc390-img-fb">${_v390Esc((v.charName||'?')[0])}</div>`;
     return `<div class="vc390-card" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${_v390Esc(key)}');">
       <div class="vc390-card-img">${img}</div>
       <div class="vc390-card-body">
@@ -33802,7 +33845,7 @@ function _v390RenderBuilderModal() {
   root.innerHTML = `<div class="vc390-studio-panel">
     <div class="vc390-studio-head">
       <div>
-        <div style="font-weight:900;font-size:15px;">🧩 Interactive Character, Faction &amp; Objective Studio (v393)</div>
+        <div style="font-weight:900;font-size:15px;">🧩 Interactive Character, Faction &amp; Objective Studio (v395)</div>
         <div style="font-size:11.5px;opacity:.8;">Drag &amp; drop on desktop or use touch-friendly + Add controls on mobile. Connected directly to canonical IDs.</div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -34805,7 +34848,7 @@ if (typeof _v390RenderDashboard === 'function') {
       const chCount = _v393Store.championships.length;
       const trCount = _v393Store.tournaments.length;
       const rkCount = Object.keys(_v393Store.rankings).length;
-      host.innerHTML += `<div id="vc_v393ChampStrip" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;padding:6px 10px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);font-size:11px;color:#fde68a;"><b>🏆 Championship Hub (v393):</b> <span>${trCount} tournament(s)</span> • <span>${chCount} title(s)</span> • <span>${rkCount} ranked variant(s)</span></div>`;
+      host.innerHTML += `<div id="vc_v393ChampStrip" onclick="if(window._v388SetMode)window._v388SetMode('tournament');" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;padding:6px 10px;border-radius:8px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);font-size:11px;color:#fde68a;"><b>🏆 Championship Hub (v395):</b> <span>${trCount} tournament(s)</span> • <span>${chCount} title(s)</span> • <span>${rkCount} ranked variant(s)</span></div>`;
     }
   };
 }
@@ -36022,6 +36065,9 @@ if (typeof window !== 'undefined') {
   window._v395GetRankings = _v395GetRankings;
   window._v395ExportJson = _v395ExportJson;
   window._v395ExportCsv = _v395ExportCsv;
+    window.AOT_TITAN_POWERS = typeof AOT_TITAN_POWERS !== 'undefined' ? AOT_TITAN_POWERS : [];
+  window.AOT_TITAN_CLASSIFICATIONS = typeof AOT_TITAN_CLASSIFICATIONS !== 'undefined' ? AOT_TITAN_CLASSIFICATIONS : [];
+  window.AOT_INHERITANCE_GRAPH = typeof AOT_INHERITANCE_GRAPH !== 'undefined' ? AOT_INHERITANCE_GRAPH : null;
   window._v395RenderAnalytics = _v395RenderAnalytics;
 }
 
