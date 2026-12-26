@@ -63141,8 +63141,8 @@ function _v405WeaponArt(w, mode) {
   const uTag = w.universe === 'Marvel' ? 'M' : (w.universe === 'DC' ? 'DC' : 'AoT');
   const body = _v405IconBody(w, c1, c2, c3, uid);
   const imgUrl = w.imageUrl || '';
-  const svgStyle = imgUrl ? ' style="display:none;"' : '';
-  const svg = `<svg viewBox="0 0 120 120" class="vc405-svg"${svgStyle} role="img" aria-label="${_v401Esc(w.name)} fallback" xmlns="http://www.w3.org/2000/svg">
+  const svgCls = imgUrl ? 'vc405-svg vc405-svg-hidden' : 'vc405-svg';
+  const svg = `<svg viewBox="0 0 120 120" class="${svgCls}"  role="img" aria-label="${_v401Esc(w.name)} fallback" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="g_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="${c1}"/>
@@ -63160,7 +63160,7 @@ function _v405WeaponArt(w, mode) {
     <text x="96" y="105" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" font-weight="800" fill="${c3}">${uTag}</text>
   </svg>`;
   const photo = imgUrl
-    ? `<img class="vc405-photo" src="${_v401Esc(imgUrl)}" alt="${_v401Esc(w.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';">`
+    ? `<img class="vc405-photo" src="${_v401Esc(imgUrl)}" alt="${_v401Esc(w.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('vc405-svg-hidden');">`
     : '';
   return `<div class="vc405-art vc405-art-${mode || 'card'}" style="border-color:${c1}66;">${photo}${svg}</div>`;
 }
@@ -72305,7 +72305,8 @@ window._calcTitanCompleteness = _calcTitanCompleteness;
 
 /* --- Vault • v405 Offline Bespoke SVG Weapon & Artifact Artwork --- */
 #view-variants .vc405-art, .vc405-art { flex-shrink: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
-#view-variants .vc405-svg, .vc405-svg { width: 100% !important; height: 100% !important; display: block !important; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)) !important; }
+#view-variants .vc405-svg, .vc405-svg { width: 100% !important; height: 100% !important; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)) !important; }
+#view-variants .vc405-svg-hidden, .vc405-svg-hidden { display: none !important; }
 #view-variants .vc405-art-card, .vc405-art-card { width: 68px !important; height: 68px !important; border-radius: 12px !important; }
 #view-variants .vc405-art-hero, .vc405-art-hero { width: 124px !important; height: 124px !important; border-radius: 16px !important; }
 #view-variants .vc405-art-sub, .vc405-art-sub { width: 52px !important; height: 52px !important; border-radius: 10px !important; }

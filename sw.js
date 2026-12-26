@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v406-real-weapon-imgs';
+const CACHE_NAME = 'absolute-cinema-v406-photo-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
