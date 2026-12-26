@@ -5702,7 +5702,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
 
 <section id="vc_weaponsView" style="display:none;" aria-label="Weapons and Artifacts Codex">
   <div class="vc401-hero">
-    <div class="vc401-eyebrow">Vault • v404 • Global Equipment Encyclopedia</div>
+    <div class="vc401-eyebrow">Vault • v405 • Illustrated Equipment Encyclopedia</div>
     <h2 class="vc401-title">⚔ Weapons, Artifacts &amp; Equipment Codex</h2>
     <p class="vc401-sub">An independent encyclopedia cataloging canonical weapons, mystical artifacts, armor, cosmic devices, and military gear across Marvel, DC, and Attack on Titan — bidirectionally linked to characters, variants, and related equipment.</p>
     <div class="vc401-kpis" id="vc401_kpis"></div>
@@ -62767,9 +62767,12 @@ function _v401RenderGrid() {
   grid.innerHTML = list.map(w => `
     <article class="vc401-card" data-weapon-id="${_v401Esc(w.id)}">
       <div class="vc401-card-top">
-        <div>
-          <h3 class="vc401-card-title">${_v401Esc(w.name)}</h3>
-          ${(w.aliases && w.aliases.length) ? `<div class="vc401-card-alias">${_v401Esc(w.aliases.join(' • '))}</div>` : ''}
+        <div class="vc405-card-head-row">
+          ${_v405WeaponArt(w, 'card')}
+          <div>
+            <h3 class="vc401-card-title">${_v401Esc(w.name)}</h3>
+            ${(w.aliases && w.aliases.length) ? `<div class="vc401-card-alias">${_v401Esc(w.aliases.join(' • '))}</div>` : ''}
+          </div>
         </div>
         <span class="vc401-badge vc401-b-imp">★ ${_v401Esc(w.importance || 0)}</span>
       </div>
@@ -62824,6 +62827,340 @@ function _v403Sec(numeral, title, cards) {
   const colCls = n === 1 ? 'cols-1' : (n === 2 ? 'cols-2' : (n === 3 ? 'cols-3' : 'cols-auto'));
   return `<section class="vc403-sec" data-card-count="${n}"><div class="vc403-sec-hdr"><h4 class="vc403-sec-title">${_v401Esc(numeral)}. ${_v401Esc(title)}</h4><span class="vc403-sec-badge">${n} ${n === 1 ? 'Card' : 'Cards'}</span></div><div class="vc403-grid ${colCls}">${valid.join('')}</div></section>`;
 }
+
+
+// === Vault • v405: 100% Offline Bespoke SVG Weapon & Artifact Art Engine (All 224 Entries) ===
+function _v405Hash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function _v405Palette(w) {
+  const id = (w.id || '').toLowerCase();
+  const u = w.universe || 'Marvel';
+  // Exact canonical color palettes for signature items
+  const exact = {
+    space_stone: ['#38bdf8', '#1d4ed8', '#e0f2fe'],
+    tesseract: ['#38bdf8', '#0284c7', '#bae6fd'],
+    mind_stone: ['#facc15', '#ca8a04', '#fef9c3'],
+    reality_stone: ['#ef4444', '#991b1b', '#fecaca'],
+    power_stone: ['#a855f7', '#6b21a8', '#f3e8ff'],
+    time_stone: ['#22c55e', '#15803d', '#dcfce7'],
+    eye_of_agamotto: ['#22c55e', '#ca8a04', '#dcfce7'],
+    soul_stone: ['#fb923c', '#c2410c', '#ffedd5'],
+    infinity_stones: ['#f5c542', '#7c3aed', '#38bdf8'],
+    infinity_gauntlet: ['#f5c542', '#b45309', '#fef08a'],
+    mjolnir: ['#93c5fd', '#475569', '#e0f2fe'],
+    stormbreaker: ['#38bdf8', '#78350f', '#bae6fd'],
+    captain_america_shield: ['#ef4444', '#1d4ed8', '#f8fafc'],
+    iron_man_armor: ['#ef4444', '#f59e0b', '#38bdf8'],
+    iron_man_hulkbuster: ['#dc2626', '#d97706', '#fef08a'],
+    iron_man_bleeding_edge: ['#ef4444', '#eab308', '#38bdf8'],
+    iron_man_endo_sym: ['#cbd5e1', '#38bdf8', '#f8fafc'],
+    iron_man_mk85: ['#dc2626', '#f5c542', '#38bdf8'],
+    web_shooters: ['#ef4444', '#94a3b8', '#f8fafc'],
+    cerebro: ['#60a5fa', '#1e3a8a', '#dbeafe'],
+    all_black_necrosword: ['#dc2626', '#111827', '#991b1b'],
+    darkhold: ['#b91c1c', '#1f2937', '#fca5a5'],
+    cloak_of_levitation: ['#dc2626', '#7f1d1d', '#f5c542'],
+    green_lantern_ring: ['#22c55e', '#15803d', '#bbf7d0'],
+    red_lantern_ring: ['#ef4444', '#7f1d1d', '#fecaca'],
+    blue_lantern_ring: ['#3b82f6', '#1e3a8a', '#bfdbfe'],
+    orange_lantern_battery: ['#f97316', '#9a3412', '#fed7aa'],
+    indigo_power_staff: ['#818cf8', '#3730a3', '#e0e7ff'],
+    star_sapphire_ring: ['#ec4899', '#831843', '#fbcfe8'],
+    sinestro_corps_ring: ['#facc15', '#a16207', '#fef08a'],
+    lasso_of_truth: ['#f5c542', '#b45309', '#fef08a'],
+    helmet_of_fate: ['#f5c542', '#a16207', '#38bdf8'],
+    mother_box: ['#f97316', '#f5c542', '#fef08a'],
+    mobius_chair: ['#38bdf8', '#334155', '#e0f2fe'],
+    anti_life_equation: ['#ef4444', '#18181b', '#f87171'],
+    batarangs: ['#94a3b8', '#1e293b', '#f5c542'],
+    batmobile: ['#64748b', '#0f172a', '#f59e0b'],
+    kryptonite_weapons: ['#4ade80', '#166534', '#dcfce7'],
+    metallo_kryptonite_heart: ['#4ade80', '#14532d', '#bbf7d0'],
+    trident_of_poseidon: ['#f5c542', '#0284c7', '#fef08a'],
+    odm_gear: ['#94a3b8', '#334155', '#38bdf8'],
+    anti_personnel_odm: ['#cbd5e1', '#1e293b', '#f97316'],
+    thunder_spears: ['#f97316', '#475569', '#fef08a'],
+    titan_serum: ['#facc15', '#0284c7', '#fef08a'],
+    hardening_serum: ['#38bdf8', '#1e3a8a', '#e0f2fe'],
+    anti_titan_artillery: ['#94a3b8', '#3f3f46', '#f59e0b'],
+  };
+  if (exact[id]) return exact[id];
+  const h = _v405Hash(id + u);
+  const marvelPal = [['#ef4444','#991b1b','#fca5a5'],['#f59e0b','#92400e','#fde68a'],['#a855f7','#581c87','#e9d5ff'],['#38bdf8','#0369a1','#bae6fd'],['#ec4899','#831843','#fbcfe8']];
+  const dcPal = [['#3b82f6','#1e3a8a','#bfdbfe'],['#f5c542','#92400e','#fef08a'],['#22c55e','#14532d','#bbf7d0'],['#6366f1','#312e81','#c7d2fe'],['#f43f5e','#881337','#fecdd3']];
+  const aotPal = [['#cbd5e1','#334155','#f59e0b'],['#a8a29e','#44403c','#fbbf24'],['#94a3b8','#1e293b','#38bdf8'],['#d97706','#78350f','#fef08a']];
+  const pool = u === 'Marvel' ? marvelPal : (u === 'DC' ? dcPal : aotPal);
+  return pool[h % pool.length];
+}
+
+function _v405IconBody(w, c1, c2, c3, uid) {
+  const id = (w.id || '').toLowerCase();
+  const nm = (w.name || '').toLowerCase();
+  const cats = (w.categories || []).join(' ').toLowerCase();
+
+  // --- LAYER 1: Dedicated Hand-Crafted Flagship SVGs ---
+  if (id === 'infinity_stones') {
+    const pts = [[60,24,'#38bdf8'],[90,42,'#facc15'],[90,78,'#ef4444'],[60,96,'#a855f7'],[30,78,'#22c55e'],[30,42,'#fb923c']];
+    return `<polygon points="60,24 90,42 90,78 60,96 30,78 30,42" fill="none" stroke="rgba(245,197,66,0.55)" stroke-width="1.8"/>
+      <circle cx="60" cy="60" r="14" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      ${pts.map(([x,y,col]) => `<line x1="60" y1="60" x2="${x}" y2="${y}" stroke="${col}" stroke-opacity="0.45" stroke-width="1.4"/><polygon points="${x},${y-11} ${x+9},${y} ${x},${y+11} ${x-9},${y}" fill="${col}" stroke="#fff" stroke-width="1.2"/>`).join('')}`;
+  }
+  if (['space_stone','mind_stone','reality_stone','power_stone','time_stone','soul_stone'].includes(id)) {
+    return `<circle cx="60" cy="60" r="36" fill="none" stroke="${c1}" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <polygon points="60,18 88,46 78,94 42,94 32,46" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <polygon points="60,26 78,48 70,84 50,84 42,48" fill="${c3}" fill-opacity="0.28"/>
+      <line x1="60" y1="18" x2="60" y2="94" stroke="#fff" stroke-opacity="0.4" stroke-width="1.2"/>
+      <line x1="32" y1="46" x2="88" y2="46" stroke="#fff" stroke-opacity="0.4" stroke-width="1.2"/>`;
+  }
+  if (id === 'infinity_gauntlet') {
+    return `<path d="M40,98 L40,62 L34,54 L34,36 L42,36 L42,48 L46,48 L46,28 L54,28 L54,48 L58,48 L58,24 L66,24 L66,48 L70,48 L70,29 L78,29 L78,52 L85,46 L90,52 L80,68 L80,98 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>
+      <circle cx="42" cy="54" r="4.2" fill="#a855f7" stroke="#fff" stroke-width="1"/>
+      <circle cx="52" cy="52" r="4.2" fill="#38bdf8" stroke="#fff" stroke-width="1"/>
+      <circle cx="62" cy="52" r="4.2" fill="#ef4444" stroke="#fff" stroke-width="1"/>
+      <circle cx="72" cy="54" r="4.2" fill="#fb923c" stroke="#fff" stroke-width="1"/>
+      <circle cx="81" cy="62" r="4" fill="#22c55e" stroke="#fff" stroke-width="1"/>
+      <circle cx="60" cy="70" r="7" fill="#facc15" stroke="#fff" stroke-width="1.5"/>`;
+  }
+  if (id === 'tesseract' || id === 'cosmic_cube') {
+    return `<polygon points="60,20 94,38 94,80 60,98 26,80 26,38" fill="url(#g_${uid})" fill-opacity="0.85" stroke="${c3}" stroke-width="2.2"/>
+      <polyline points="26,38 60,56 94,38" fill="none" stroke="${c3}" stroke-width="2"/>
+      <line x1="60" y1="56" x2="60" y2="98" stroke="${c3}" stroke-width="2"/>
+      <polygon points="60,36 78,46 78,70 60,80 42,70 42,46" fill="${c3}" fill-opacity="0.35" stroke="#fff" stroke-width="1.2"/>`;
+  }
+  if (id === 'mjolnir') {
+    return `<path d="M22,30 L98,30 L94,64 L26,64 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <line x1="34" y1="30" x2="34" y2="64" stroke="${c3}" stroke-opacity="0.5" stroke-width="1.5"/>
+      <line x1="86" y1="30" x2="86" y2="64" stroke="${c3}" stroke-opacity="0.5" stroke-width="1.5"/>
+      <rect x="54" y="64" width="12" height="34" rx="3" fill="#78350f" stroke="#d97706" stroke-width="1.6"/>
+      <path d="M54,98 Q60,110 66,98" fill="none" stroke="#d97706" stroke-width="2"/>
+      <polyline points="18,22 30,36 22,42 36,56" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+      <polyline points="102,22 90,36 98,42 84,56" fill="none" stroke="#38bdf8" stroke-width="2.2"/>`;
+  }
+  if (id === 'stormbreaker') {
+    return `<path d="M24,24 Q14,46 28,68 L54,58 L54,32 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <polygon points="66,32 92,34 96,56 66,58" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <path d="M56,22 C54,48 64,74 58,104" fill="none" stroke="#92400e" stroke-width="8" stroke-linecap="round"/>
+      <path d="M56,22 C54,48 64,74 58,104" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 5"/>`;
+  }
+  if (id === 'captain_america_shield') {
+    return `<circle cx="60" cy="60" r="40" fill="#dc2626" stroke="#f8fafc" stroke-width="2"/>
+      <circle cx="60" cy="60" r="31" fill="#f8fafc"/>
+      <circle cx="60" cy="60" r="23" fill="#dc2626"/>
+      <circle cx="60" cy="60" r="15" fill="#1d4ed8"/>
+      <polygon points="60,47 63.5,56 73,56 65.5,61.5 68.5,71 60,65 51.5,71 54.5,61.5 47,56 56.5,56" fill="#f8fafc"/>`;
+  }
+  if (id.startsWith('iron_man') || id === 'ironheart_armor' || id === 'iron_spider_armor') {
+    return `<polygon points="60,18 96,39 96,81 60,102 24,81 24,39" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <circle cx="60" cy="60" r="22" fill="#0f172a" stroke="${c3}" stroke-width="2.5"/>
+      <polygon points="60,42 76,72 44,72" fill="${c3}" fill-opacity="0.85" stroke="#fff" stroke-width="1.6"/>
+      <circle cx="60" cy="60" r="7" fill="#fff"/>`;
+  }
+  if (id === 'web_shooters') {
+    return `<circle cx="60" cy="60" r="38" fill="none" stroke="${c3}" stroke-opacity="0.35" stroke-width="1.3"/>
+      <circle cx="60" cy="60" r="24" fill="none" stroke="${c3}" stroke-opacity="0.5" stroke-width="1.3"/>
+      <line x1="60" y1="20" x2="60" y2="100" stroke="${c3}" stroke-opacity="0.45" stroke-width="1.3"/>
+      <line x1="20" y1="60" x2="100" y2="60" stroke="${c3}" stroke-opacity="0.45" stroke-width="1.3"/>
+      <line x1="32" y1="32" x2="88" y2="88" stroke="${c3}" stroke-opacity="0.45" stroke-width="1.3"/>
+      <line x1="88" y1="32" x2="32" y2="88" stroke="${c3}" stroke-opacity="0.45" stroke-width="1.3"/>
+      <rect x="44" y="48" width="32" height="24" rx="5" fill="url(#g_${uid})" stroke="#fff" stroke-width="2"/>
+      <circle cx="60" cy="60" r="5" fill="#fff"/>`;
+  }
+  if (id === 'cerebro') {
+    return `<circle cx="60" cy="60" r="38" fill="none" stroke="${c1}" stroke-width="2.2"/>
+      <ellipse cx="60" cy="60" rx="38" ry="15" fill="none" stroke="${c3}" stroke-opacity="0.6" stroke-width="1.4"/>
+      <ellipse cx="60" cy="60" rx="15" ry="38" fill="none" stroke="${c3}" stroke-opacity="0.6" stroke-width="1.4"/>
+      <line x1="42" y1="42" x2="78" y2="78" stroke="#f5c542" stroke-width="4" stroke-linecap="round"/>
+      <line x1="78" y1="42" x2="42" y2="78" stroke="#f5c542" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  if (id === 'eye_of_agamotto') {
+    return `<path d="M20,60 Q60,22 100,60 Q60,98 20,60 Z" fill="url(#g_${uid})" stroke="#f5c542" stroke-width="3"/>
+      <circle cx="60" cy="60" r="16" fill="#15803d" stroke="#bbf7d0" stroke-width="2"/>
+      <polygon points="60,47 71,60 60,73 49,60" fill="#4ade80" stroke="#fff" stroke-width="1.4"/>`;
+  }
+  if (id.includes('lantern_ring') || id === 'sinestro_corps_ring' || id === 'star_sapphire_ring' || id === 'legion_flight_ring') {
+    return `<circle cx="60" cy="64" r="28" fill="none" stroke="url(#g_${uid})" stroke-width="10"/>
+      <circle cx="60" cy="36" r="16" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <circle cx="60" cy="36" r="7" fill="none" stroke="#fff" stroke-width="2.2"/>
+      <line x1="50" y1="26" x2="70" y2="26" stroke="#fff" stroke-width="2"/>
+      <line x1="50" y1="46" x2="70" y2="46" stroke="#fff" stroke-width="2"/>`;
+  }
+  if (id === 'lasso_of_truth') {
+    return `<ellipse cx="60" cy="54" rx="32" ry="20" fill="none" stroke="#f5c542" stroke-width="5"/>
+      <ellipse cx="60" cy="54" rx="22" ry="12" fill="none" stroke="#fef08a" stroke-width="2.5"/>
+      <path d="M60,74 C60,88 76,92 86,98" fill="none" stroke="#f5c542" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="60" cy="74" r="5" fill="#fef08a"/>`;
+  }
+  if (id === 'helmet_of_fate') {
+    return `<path d="M32,88 L32,48 C32,24 88,24 88,48 L88,88 L68,98 L60,78 L52,98 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <polygon points="40,56 54,60 44,64" fill="#0f172a"/>
+      <polygon points="80,56 66,60 76,64" fill="#0f172a"/>
+      <circle cx="60" cy="38" r="6" fill="none" stroke="#fff" stroke-width="2"/>
+      <line x1="60" y1="44" x2="60" y2="62" stroke="#fff" stroke-width="2"/>
+      <line x1="53" y1="50" x2="67" y2="50" stroke="#fff" stroke-width="2"/>`;
+  }
+  if (id === 'mother_box') {
+    return `<rect x="30" y="24" width="60" height="72" rx="8" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.4"/>
+      <circle cx="60" cy="52" r="14" fill="#0f172a" stroke="#fef08a" stroke-width="2"/>
+      <circle cx="60" cy="52" r="6" fill="#fef08a"/>
+      <line x1="38" y1="78" x2="82" y2="78" stroke="#fef08a" stroke-width="2.2"/>
+      <line x1="44" y1="86" x2="76" y2="86" stroke="#fef08a" stroke-width="1.8"/>`;
+  }
+  if (id === 'mobius_chair') {
+    return `<path d="M34,26 L86,26 L82,66 L94,66 L94,82 L26,82 L26,66 L38,66 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <path d="M42,88 Q60,104 78,88" fill="none" stroke="#38bdf8" stroke-width="3"/>
+      <circle cx="60" cy="46" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>`;
+  }
+  if (id === 'anti_life_equation') {
+    return `<circle cx="60" cy="60" r="38" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 3"/>
+      <path d="M38,84 L50,84 L50,74 C40,68 38,44 60,44 C82,44 80,68 70,74 L70,84 L82,84" fill="none" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="60" cy="30" r="4" fill="#fca5a5"/>`;
+  }
+  if (id === 'batarangs') {
+    return `<path d="M16,44 Q38,38 50,52 L56,40 L60,48 L64,40 L70,52 Q82,38 104,44 Q90,62 76,74 Q66,64 60,78 Q54,64 44,74 Q30,62 16,44 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>`;
+  }
+  if (id === 'odm_gear' || id === 'odm_gas_propulsion_unit') {
+    return `<rect x="24" y="34" width="16" height="54" rx="4" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>
+      <rect x="80" y="34" width="16" height="54" rx="4" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>
+      <circle cx="60" cy="62" r="16" fill="#0f172a" stroke="${c3}" stroke-width="2.4"/>
+      <circle cx="60" cy="62" r="6" fill="${c3}"/>
+      <line x1="20" y1="22" x2="54" y2="54" stroke="#f8fafc" stroke-width="3"/>
+      <line x1="100" y1="22" x2="66" y2="54" stroke="#f8fafc" stroke-width="3"/>`;
+  }
+  if (id === 'anti_personnel_odm') {
+    return `<rect x="22" y="42" width="32" height="14" rx="3" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>
+      <rect x="66" y="42" width="32" height="14" rx="3" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>
+      <path d="M26,56 L22,74 L32,74 L36,56 Z M94,56 L98,74 L88,74 L84,56 Z" fill="#475569" stroke="${c3}" stroke-width="1.6"/>
+      <line x1="48" y1="30" x2="72" y2="30" stroke="#f97316" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+  }
+  if (id === 'thunder_spears') {
+    return `<polygon points="98,22 76,34 86,44" fill="#f97316" stroke="#fef08a" stroke-width="2"/>
+      <line x1="24" y1="96" x2="82" y2="38" stroke="url(#g_${uid})" stroke-width="9" stroke-linecap="round"/>
+      <line x1="24" y1="96" x2="82" y2="38" stroke="${c3}" stroke-width="2"/>
+      <path d="M22,98 Q14,82 28,70" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="3 3"/>`;
+  }
+  if (id.includes('serum') || id.includes('wine') || id.includes('toxin')) {
+    return `<rect x="52" y="20" width="16" height="8" rx="2" fill="#cbd5e1"/>
+      <rect x="46" y="32" width="28" height="48" rx="5" fill="#0f172a" stroke="${c3}" stroke-width="2.2"/>
+      <rect x="49" y="50" width="22" height="27" rx="3" fill="url(#g_${uid})"/>
+      <line x1="60" y1="80" x2="60" y2="104" stroke="#f8fafc" stroke-width="2.5"/>
+      <line x1="44" y1="32" x2="76" y2="32" stroke="#cbd5e1" stroke-width="3"/>`;
+  }
+  if (id.includes('kryptonite')) {
+    return `<polygon points="60,16 82,42 74,98 46,98 38,42" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <polygon points="36,50 48,66 42,96 26,84" fill="#22c55e" stroke="${c3}" stroke-width="1.6"/>
+      <polygon points="84,50 72,66 78,96 94,84" fill="#22c55e" stroke="${c3}" stroke-width="1.6"/>`;
+  }
+
+  // --- LAYER 2: 18 Rich Archetype Silhouettes for Every Remaining Entry (Guaranteed 224/224) ---
+  if (/sword|blade|katana|dagger|knife|sai|cutlass|excalibur|muramasa|soulsword|hofund|godkiller|necrosword|ebony/.test(id + ' ' + nm)) {
+    return `<polygon points="60,14 68,28 65,78 55,78 52,28" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>
+      <line x1="60" y1="18" x2="60" y2="76" stroke="#fff" stroke-opacity="0.5" stroke-width="1.4"/>
+      <rect x="40" y="76" width="40" height="7" rx="3" fill="#f5c542" stroke="#fff" stroke-width="1.2"/>
+      <rect x="56" y="83" width="8" height="18" rx="2" fill="#475569" stroke="${c3}" stroke-width="1.4"/>
+      <circle cx="60" cy="103" r="4.5" fill="#f5c542"/>`;
+  }
+  if (/hammer|mace|axe|flail/.test(id + ' ' + nm)) {
+    return `<rect x="30" y="24" width="60" height="28" rx="6" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <rect x="55" y="52" width="10" height="50" rx="3" fill="#78350f" stroke="${c3}" stroke-width="1.6"/>`;
+  }
+  if (/spear|trident|staff|rod|wand|cane|glaive|lance|pike|scepter/.test(id + ' ' + nm)) {
+    return `<line x1="60" y1="24" x2="60" y2="104" stroke="${c3}" stroke-width="5" stroke-linecap="round"/>
+      <polygon points="60,12 72,34 60,28 48,34" fill="url(#g_${uid})" stroke="#fff" stroke-width="1.6"/>
+      <circle cx="60" cy="38" r="7" fill="url(#g_${uid})" stroke="${c3}" stroke-width="1.6"/>`;
+  }
+  if (/shield|aegis|bracelet/.test(id + ' ' + nm)) {
+    return `<path d="M60,18 L94,30 L90,68 C88,86 74,98 60,104 C46,98 32,86 30,68 L26,30 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.4"/>
+      <path d="M60,30 L82,38 L79,66 C78,78 69,87 60,92 C51,87 42,78 41,66 L38,38 Z" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="1.5"/>`;
+  }
+  if (/bow|arrow|quiver|crossbow/.test(id + ' ' + nm)) {
+    return `<path d="M38,22 Q86,60 38,98" fill="none" stroke="url(#g_${uid})" stroke-width="6" stroke-linecap="round"/>
+      <line x1="38" y1="22" x2="38" y2="98" stroke="${c3}" stroke-width="1.6"/>
+      <line x1="22" y1="60" x2="96" y2="60" stroke="#f8fafc" stroke-width="3"/>
+      <polygon points="100,60 88,53 91,60 88,67" fill="${c1}"/>`;
+  }
+  if (/gun|rifle|pistol|cannon|blaster|artillery|turret|battery|carbine|flare|nullifier/.test(id + ' ' + nm)) {
+    return `<rect x="20" y="44" width="76" height="18" rx="4" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>
+      <rect x="86" y="48" width="16" height="10" rx="2" fill="${c3}"/>
+      <path d="M30,62 L24,86 L40,86 L46,62 Z" fill="#334155" stroke="${c3}" stroke-width="1.6"/>
+      <circle cx="56" cy="53" r="4" fill="#fff"/>`;
+  }
+  if (/armor|suit|habit|exo|costume|cloak|cape|wings|harness/.test(id + ' ' + nm) || cats.includes('armor')) {
+    return `<path d="M40,26 L60,20 L80,26 L94,44 L82,56 L78,94 L42,94 L38,56 L26,44 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <polygon points="60,36 72,52 60,68 48,52" fill="#0f172a" stroke="${c3}" stroke-width="1.8"/>`;
+  }
+  if (/helmet|helm|crown|mask|visor|cowl/.test(id + ' ' + nm)) {
+    return `<path d="M30,80 L30,52 C30,24 90,24 90,52 L90,80 L72,92 L60,78 L48,92 Z" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <rect x="40" y="54" width="40" height="8" rx="4" fill="#0f172a" stroke="${c3}" stroke-width="1.4"/>`;
+  }
+  if (/ring|amulet|gem|ruby|band|stone|crystal|heart|medallion|chakra|orb|star/.test(id + ' ' + nm)) {
+    return `<circle cx="60" cy="60" r="34" fill="none" stroke="${c1}" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="4 4"/>
+      <polygon points="60,22 86,48 76,90 44,90 34,48" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <circle cx="60" cy="58" r="10" fill="#fff" fill-opacity="0.35"/>`;
+  }
+  if (/book|grimoire|contract|tarot|scroll|diary|journal|cards/.test(id + ' ' + nm)) {
+    return `<rect x="28" y="22" width="64" height="76" rx="5" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <line x1="38" y1="22" x2="38" y2="98" stroke="#fff" stroke-opacity="0.45" stroke-width="2"/>
+      <polygon points="64,42 74,60 64,78 54,60" fill="none" stroke="#fef08a" stroke-width="2"/>`;
+  }
+  if (/jet|ship|car|van|cycle|glider|boat|train|locomotive|helicarrier|quinjet|blackbird|board|hog|satellite|watchtower|bug/.test(id + ' ' + nm) || cats.includes('vehicle')) {
+    return `<polygon points="60,18 96,74 74,70 60,96 46,70 24,74" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <line x1="60" y1="28" x2="60" y2="82" stroke="#fff" stroke-opacity="0.5" stroke-width="2"/>`;
+  }
+  if (/chain|whip|hook|lasso|net/.test(id + ' ' + nm)) {
+    return `<path d="M26,88 C26,44 94,76 94,32" fill="none" stroke="url(#g_${uid})" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="26" cy="88" r="7" fill="${c3}"/>
+      <polygon points="94,20 104,36 84,36" fill="${c1}" stroke="#fff" stroke-width="1.5"/>`;
+  }
+  if (/claw|gauntlet|fist|glove/.test(id + ' ' + nm)) {
+    return `<path d="M36,24 L42,96 M60,18 L60,96 M84,24 L78,96" stroke="url(#g_${uid})" stroke-width="7" stroke-linecap="round"/>
+      <path d="M36,24 L42,96 M60,18 L60,96 M84,24 L78,96" stroke="#fff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  if (/bomb|grenade|mine|pumpkin/.test(id + ' ' + nm)) {
+    return `<circle cx="60" cy="64" r="30" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2.2"/>
+      <rect x="52" y="24" width="16" height="12" rx="3" fill="#475569" stroke="${c3}" stroke-width="1.6"/>
+      <circle cx="60" cy="64" r="10" fill="#fef08a"/>`;
+  }
+  // Default high-craft Cosmic / Arcane / Tech Artifact Emblem
+  return `<polygon points="60,18 96,39 96,81 60,102 24,81 24,39" fill="none" stroke="${c1}" stroke-width="2.2"/>
+    <circle cx="60" cy="60" r="24" fill="url(#g_${uid})" stroke="${c3}" stroke-width="2"/>
+    <polygon points="60,42 74,60 60,78 46,60" fill="#0f172a" stroke="#fff" stroke-width="1.6"/>
+    <circle cx="60" cy="60" r="5" fill="#fff"/>`;
+}
+
+function _v405WeaponArt(w, mode) {
+  if (!w) return '';
+  const [c1, c2, c3] = _v405Palette(w);
+  const uid = _v405Hash((w.id || 'x') + (mode || 'm')) % 999999;
+  const uTag = w.universe === 'Marvel' ? 'M' : (w.universe === 'DC' ? 'DC' : 'AoT');
+  const body = _v405IconBody(w, c1, c2, c3, uid);
+  const svg = `<svg viewBox="0 0 120 120" class="vc405-svg" role="img" aria-label="${_v401Esc(w.name)} illustration" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+      <radialGradient id="bg_${uid}" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="${c1}" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#0b1120" stop-opacity="0.95"/>
+      </radialGradient>
+    </defs>
+    <rect x="2" y="2" width="116" height="116" rx="14" fill="url(#bg_${uid})" stroke="${c1}" stroke-opacity="0.5" stroke-width="1.8"/>
+    <circle cx="60" cy="60" r="46" fill="none" stroke="${c3}" stroke-opacity="0.14" stroke-width="1"/>
+    ${body}
+    <rect x="82" y="94" width="28" height="16" rx="5" fill="rgba(15,23,42,0.88)" stroke="${c1}" stroke-opacity="0.65" stroke-width="1"/>
+    <text x="96" y="105" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" font-weight="800" fill="${c3}">${uTag}</text>
+  </svg>`;
+  return `<div class="vc405-art vc405-art-${mode || 'card'}">${svg}</div>`;
+}
+window._v405WeaponArt = _v405WeaponArt;
+
 
 function _v404AuditDepthQuality(w) {
   if (!w) return { score: 0, tier: 'Needs Deeper Research', abilCount: 0, featCount: 0, ledgerCount: 0 };
@@ -62921,7 +63258,8 @@ function _v401OpenWeapon(wid, switchView) {
       const btn = (sc.linkedId && _v401Idx.byId[sc.linkedId])
         ? `<div style="margin-top:8px;"><button type="button" class="vc401-link-chip" onclick="window._v401OpenWeapon('${_v401Esc(sc.linkedId)}', true)">📖 Open Full Individual Dossier →</button></div>`
         : '';
-      return `<div class="vc404-subcomp-card"><h4>${_v401Esc(sc.title)}</h4><p>${_v401Esc(sc.summary)}</p>${btn}</div>`;
+      const subW = (sc.linkedId && _v401Idx.byId[sc.linkedId]) || { id: sc.linkedId || sc.title, name: sc.title, universe: w.universe, categories: w.categories };
+      return `<div class="vc404-subcomp-card"><div class="vc405-subcomp-hdr">${_v405WeaponArt(subW, 'sub')}<h4>${_v401Esc(sc.title)}</h4></div><p>${_v401Esc(sc.summary)}</p>${btn}</div>`;
     }).join('');
     subCompHtml = `<details class="vc404-collapse" open><summary>Component &amp; Individual Sub-Record Deep Breakdown (${w.subComponents.length} Components)</summary><div class="vc404-subcomp-grid">${subItems}</div></details>`;
   }
@@ -62989,7 +63327,9 @@ function _v401OpenWeapon(wid, switchView) {
   dp.innerHTML = `
     <div class="vc401-detail-hdr">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
-        <div>
+        <div class="vc405-hero-left">
+          ${_v405WeaponArt(w, 'hero')}
+          <div>
           <div class="vc401-eyebrow">${_v401Esc(w.universe)} • ${_v401Esc(w.continuity)} • 10-Chapter Encyclopedia Dossier</div>
           <h3 class="vc401-title" style="margin-bottom:6px;">${_v401Esc(w.name)}</h3>
           <div class="vc401-badges" style="margin-top:8px;">
@@ -62998,6 +63338,7 @@ function _v401OpenWeapon(wid, switchView) {
             <span class="vc401-badge depth">${_v401Esc(dq.tier)} • ${dq.score}/100</span>
             ${(w.categories || []).map(c => `<span class="vc401-badge">${_v401Esc(c)}</span>`).join('')}
           </div>
+        </div>
         </div>
         <div class="vc401-detail-actions">
           <button type="button" class="vc401-btn vc401-btn-sec" onclick="window._v401StageCompare('${_v401Esc(w.id)}')">⚖ Compare Weapon</button>
@@ -63037,6 +63378,25 @@ function _v401RenderCompare() {
   const sameUni = a.universe === b.universe;
   const ctxNote = `Contextual Assessment (No Universal Winner): ${a.name} (${a.universe}) excels within ${a.range.toLowerCase()} engagements using ${(a.material || 'its core medium')}, whereas ${b.name} (${b.universe}) brings distinct ${b.combatApplications.toLowerCase()} advantages. ${sameUni ? 'Both originate in the same universe, enabling direct lore-based trade-offs.' : 'Because these artifacts span different continuities and physical laws, effectiveness depends heavily on battlefield rules, wielder mastery, and tactical objective rather than a single universal score.'}`;
   out.innerHTML = `
+    <div class="vc405-cmp-versus">
+      <div class="vc405-cmp-side">
+        ${_v405WeaponArt(a, 'cmp')}
+        <div>
+          <div class="vc401-eyebrow">${_v401Esc(a.universe)} • Importance ${_v401Esc(a.importance)}/100</div>
+          <h3 class="vc401-title" style="font-size:1.15rem;margin:2px 0 4px;">${_v401Esc(a.name)}</h3>
+          <div style="font-size:0.8rem;color:#94a3b8;">${_v401Esc(a.continuity)}</div>
+        </div>
+      </div>
+      <div class="vc405-cmp-vs-pill">VS</div>
+      <div class="vc405-cmp-side right">
+        ${_v405WeaponArt(b, 'cmp')}
+        <div>
+          <div class="vc401-eyebrow">${_v401Esc(b.universe)} • Importance ${_v401Esc(b.importance)}/100</div>
+          <h3 class="vc401-title" style="font-size:1.15rem;margin:2px 0 4px;">${_v401Esc(b.name)}</h3>
+          <div style="font-size:0.8rem;color:#94a3b8;">${_v401Esc(b.continuity)}</div>
+        </div>
+      </div>
+    </div>
     <div class="vc401-detail-hdr" style="margin-bottom:12px;">
       <div class="vc401-eyebrow">Contextual Side-by-Side Analysis</div>
       <p style="margin:4px 0 0;font-size:13.5px;color:#e2e8f0;line-height:1.5;">${_v401Esc(ctxNote)}</p>
@@ -71884,6 +72244,27 @@ window._calcTitanCompleteness = _calcTitanCompleteness;
 #view-variants .vc404-role-badge, .vc404-role-badge { display: inline-block !important; padding: 2px 7px !important; border-radius: 6px !important; font-size: 0.7rem !important; font-weight: 800 !important; text-transform: uppercase !important; background: rgba(245,197,66,0.18) !important; color: #f5c542 !important; margin-right: 6px !important; }
 #view-variants .vc404-meta-dim, .vc404-meta-dim { font-size: 0.78rem !important; color: #94a3b8 !important; }
 #view-variants .vc404-ledger-ctx, .vc404-ledger-ctx { margin-top: 4px !important; font-size: 0.83rem !important; color: #cbd5e1 !important; line-height: 1.45 !important; }
+
+
+
+/* --- Vault • v405 Offline Bespoke SVG Weapon & Artifact Artwork --- */
+#view-variants .vc405-art, .vc405-art { flex-shrink: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+#view-variants .vc405-svg, .vc405-svg { width: 100% !important; height: 100% !important; display: block !important; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)) !important; }
+#view-variants .vc405-art-card, .vc405-art-card { width: 68px !important; height: 68px !important; border-radius: 12px !important; }
+#view-variants .vc405-art-hero, .vc405-art-hero { width: 124px !important; height: 124px !important; border-radius: 16px !important; }
+#view-variants .vc405-art-sub, .vc405-art-sub { width: 52px !important; height: 52px !important; border-radius: 10px !important; }
+#view-variants .vc405-art-cmp, .vc405-art-cmp { width: 96px !important; height: 96px !important; border-radius: 14px !important; }
+#view-variants .vc405-card-head-row, .vc405-card-head-row { display: flex !important; align-items: center !important; gap: 12px !important; }
+#view-variants .vc405-hero-left, .vc405-hero-left { display: flex !important; align-items: center !important; gap: 18px !important; flex-wrap: wrap !important; }
+#view-variants .vc405-subcomp-hdr, .vc405-subcomp-hdr { display: flex !important; align-items: center !important; gap: 12px !important; margin-bottom: 8px !important; }
+#view-variants .vc405-cmp-versus, .vc405-cmp-versus { display: grid !important; grid-template-columns: 1fr auto 1fr !important; gap: 16px !important; align-items: center !important; margin-bottom: 14px !important; padding: 16px 20px !important; border-radius: 14px !important; background: rgba(15,23,42,0.82) !important; border: 1px solid rgba(245,197,66,0.28) !important; }
+#view-variants .vc405-cmp-side, .vc405-cmp-side { display: flex !important; align-items: center !important; gap: 14px !important; }
+#view-variants .vc405-cmp-side.right, .vc405-cmp-side.right { flex-direction: row-reverse !important; text-align: right !important; }
+#view-variants .vc405-cmp-vs-pill, .vc405-cmp-vs-pill { padding: 8px 14px !important; border-radius: 999px !important; background: rgba(245,197,66,0.16) !important; border: 1px solid rgba(245,197,66,0.5) !important; color: #f5c542 !important; font-weight: 900 !important; font-size: 1rem !important; letter-spacing: 0.08em !important; }
+@media (max-width: 720px) {
+  #view-variants .vc405-cmp-versus, .vc405-cmp-versus { grid-template-columns: 1fr !important; text-align: center !important; }
+  #view-variants .vc405-cmp-side, #view-variants .vc405-cmp-side.right, .vc405-cmp-side, .vc405-cmp-side.right { flex-direction: column !important; text-align: center !important; }
+}
 
 </style>
 
