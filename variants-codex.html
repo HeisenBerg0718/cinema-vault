@@ -1783,7 +1783,8 @@ window._v399AuditBaseQuality = _v399AuditBaseQuality;
 window._v399RenderQualityStrip = _v399RenderQualityStrip;
 
 window._v398InvalidateCaches = _v398InvalidateCaches;
-window._v398Debounce = _v398Debounce;
+function _v398Debounce(fn, delay) { let t = null; return function() { const args = arguments, ctx = this; clearTimeout(t); t = setTimeout(() => fn.apply(ctx, args), delay); }; }
+  window._v398Debounce = _v398Debounce;
 window._v398CancelBaseDebounce = _v398CancelBaseDebounce;
 window._v398DebouncedBaseRender = _v398DebouncedBaseRender;
 window._v398ImmediateBaseRender = _v398ImmediateBaseRender;
