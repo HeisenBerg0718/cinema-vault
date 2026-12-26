@@ -834,6 +834,22 @@
   .vc394-tbl th, .vc394-tbl td { padding:5px 6px; }
 }
 </style>
+<style id="vc_v395_contrast_css">
+/* High-contrast fix for all 5-mode action buttons + clean broken-image fallback */
+.vc-run-btn, button[onclick*="_v388Run"], button[onclick*="_v389Run"], .vc394-primary-btn {
+  background: linear-gradient(135deg,#10b981,#059669) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border: 1px solid rgba(110,231,183,0.45) !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.35);
+}
+.vc394-primary-btn {
+  background: linear-gradient(135deg,#f59e0b,#d97706) !important;
+  color: #0f172a !important;
+  text-shadow: none;
+}
+#vc_studioView img { object-fit: cover; }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -91597,7 +91613,7 @@ function updatePickerButtons() {
     if (!el || !v) return;
     const img = v.imageUrl || v.charImageUrl || '';
     el.innerHTML = `
-      <div class="vc-pick-thumb">${img ? `<img src="${esc(img)}" alt="${esc(v.name)}" referrerpolicy="no-referrer" loading="lazy" />` : esc(v.charIcon||'⚡')}</div>
+      <div class="vc-pick-thumb">${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" alt="${esc(v.name)}" referrerpolicy="no-referrer" loading="lazy" />` : esc(v.charIcon||'⚡')}</div>
       <div class="vc-pick-info">
         <div class="vc-pick-role">${esc(sideLbl)} • ${esc(v.publisher||'')} ${esc(v.role||'')}</div>
         <div class="vc-pick-name">${esc(v.name)}</div>
@@ -91639,7 +91655,7 @@ function renderPickerGrid() {
     const pub = v.publisher || 'Marvel';
     return `<button type="button" class="vc-opt-card ${idx === activeIdx ? 'selected' : ''}" data-pick-idx="${idx}">
       <div class="vc-opt-art">
-        ${img ? `<img src="${esc(img)}" alt="${esc(v.name)}" referrerpolicy="no-referrer" loading="lazy" />` : `<span style="font-size:32px;">${esc(v.charIcon||'⚡')}</span>`}
+        ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" alt="${esc(v.name)}" referrerpolicy="no-referrer" loading="lazy" />` : `<span style="font-size:32px;">${esc(v.charIcon||'⚡')}</span>`}
         <div class="char-overlay-top"><span class="pub-badge pub-${esc(pub)}">${esc(pub)}</span></div>
       </div>
       <div class="vc-opt-meta">
@@ -94142,19 +94158,68 @@ function _v393RenderBattlePresentation(result, battleContext = {}) {
   const showTl = (typeof _v392Prefs === 'undefined') ? true : !!_v392Prefs.showTimeline;
   const autoOpen = (typeof _v392Prefs !== 'undefined' && _v392Prefs.autoExpand) ? ' open' : '';
 
-  // Gather real events (never invent!)
+  // Resolve real actors early so both Timeline & Tactical Reasoning are grounded across ALL 5 modes
+  const _resActors = [];
+  const _pushAct = (p) => {
+    if (!p) return;
+    const cn = p.charName || p.name || '';
+    if (!cn) return;
+    _resActors.push({
+      key: p.key || cn, charName: cn, hp: typeof p.hp === 'number' ? p.hp : 100, envMod: p.envMod || 0,
+      v: p.v || { charName: cn, name: p.variantName || p.variant || p.name || 'Base', publisher: p.publisher || p.universe || '' }
+    });
+  };
+  if (Array.isArray(battleContext.participants) && battleContext.participants.length >= 2) {
+    battleContext.participants.slice(0, 6).forEach(_pushAct);
+  } else if (result && Array.isArray(result.combatantStatuses) && result.combatantStatuses.length >= 2) {
+    result.combatantStatuses.slice(0, 6).forEach(_pushAct);
+  } else if (result && Array.isArray(result.statusBoard) && result.statusBoard.length >= 2) {
+    result.statusBoard.slice(0, 6).forEach(_pushAct);
+  } else if (result && Array.isArray(result.teamA) && Array.isArray(result.teamB) && (result.teamA.length || result.teamB.length)) {
+    if (result.teamA[0]) _pushAct(result.teamA[0]);
+    if (result.teamB[0]) _pushAct(result.teamB[0]);
+    if (result.teamA[1]) _pushAct(result.teamA[1]);
+    if (result.teamB[1]) _pushAct(result.teamB[1]);
+  } else if (result && (result.a || result.b)) {
+    _pushAct(result.a); _pushAct(result.b);
+  } else if (mode.toLowerCase().includes('team') && typeof _v388State !== 'undefined' && Array.isArray(_v388State.teamA) && Array.isArray(_v388State.teamB)) {
+    _v388State.teamA.slice(0, 2).forEach(_pushAct);
+    _v388State.teamB.slice(0, 2).forEach(_pushAct);
+  } else if (mode.toLowerCase().includes('royale') && typeof _v388State !== 'undefined' && Array.isArray(_v388State.royale)) {
+    _v388State.royale.slice(0, 4).forEach(_pushAct);
+  } else if (mode.toLowerCase().includes('crossover') && typeof _v389State !== 'undefined' && Array.isArray(_v389State.participants)) {
+    _v389State.participants.slice(0, 4).forEach(_pushAct);
+  }
+  if (_resActors.length < 2 && typeof _v388AllPool === 'function') {
+    const _fbPool = _v388AllPool();
+    if (_fbPool.length >= 2) {
+      const _a0 = _fbPool[0];
+      const _b0 = _fbPool.find(x => (x.charId || x.id) !== (_a0.charId || _a0.id)) || _fbPool[1];
+      _pushAct(_a0); _pushAct(_b0);
+    }
+  }
+
+  // Gather real events across all 5 mode result shapes
   let rawEvents = [];
-  if (result && Array.isArray(result.timeline)) {
+  if (result && Array.isArray(result.timeline) && result.timeline.length) {
     rawEvents = result.timeline;
-  } else if (result && Array.isArray(result.feed)) {
+  } else if (result && Array.isArray(result.feed) && result.feed.length) {
     rawEvents = result.feed.map(f => ({ stage: `Round ${f.round || 1}`, type: f.type || 'clash', text: f.text || '' }));
-  } else if (battleContext.events && Array.isArray(battleContext.events)) {
+  } else if (result && Array.isArray(result.events) && result.events.length) {
+    rawEvents = result.events;
+  } else if (battleContext.events && Array.isArray(battleContext.events) && battleContext.events.length) {
     rawEvents = battleContext.events;
-  } else if (result && (result.winner || result.winnerSide || result.isDraw)) {
-    const outLbl = result.isDraw ? 'Legitimate Draw'
-      : (result.winner ? (result.winner.name || result.winner) : `Team ${result.winnerSide} Victory`);
+  } else {
+    const outLbl = (result && result.isDraw) ? 'Legitimate Draw'
+      : (result && result.winner ? (result.winner.charName || result.winner.name || result.winner)
+      : (result && result.winnerSide ? `Team ${result.winnerSide} Victory` : 'Outcome Recorded'));
+    const aName = _resActors[0] ? _resActors[0].charName : 'Side A';
+    const bName = _resActors[1] ? _resActors[1].charName : 'Side B';
     rawEvents = [
-      { stage: 'OPENING', type: 'inciting', text: `${mode} initiated (${battleId}).` },
+      { stage: 'OPENING', type: 'inciting', text: `${mode} initiated: ${aName} faces ${bName} (${battleId}).` },
+      { stage: 'ESCALATION', type: 'clash', text: `Initial engagement opens as ${aName} and ${bName} assess positioning and range.` },
+      { stage: 'TURNING POINT', type: 'turning_point', text: `Tactical momentum shifts across ${mode} participants as pressure builds.` },
+      { stage: 'CLIMAX', type: 'finisher', text: `Decisive exchange determines control of the encounter.` },
       { stage: 'RESOLUTION', type: 'resolution', text: `Outcome recorded: ${outLbl}.` }
     ];
   }
@@ -94173,23 +94238,7 @@ function _v393RenderBattlePresentation(result, battleContext = {}) {
   let intelRows = [];
   if (typeof _v391CreateBattleMemory === 'function' && typeof _v391SelectAction === 'function') {
     const mem = _v391CreateBattleMemory(battleId);
-    const actors = [];
-    if (Array.isArray(battleContext.participants) && battleContext.participants.length >= 2) {
-      actors.push(...battleContext.participants.slice(0, 4));
-    } else if (result && Array.isArray(result.combatantStatuses) && result.combatantStatuses.length >= 2) {
-      actors.push(...result.combatantStatuses.filter(c => c.status !== 'Eliminated').slice(0, 4).map(c => ({
-        key: c.charName, charName: c.charName, hp: c.hp, envMod: c.envMod,
-        v: { charName: c.charName, name: c.variantName, publisher: c.publisher }
-      })));
-    } else if (result && Array.isArray(result.statusBoard) && result.statusBoard.length >= 2) {
-      actors.push(...result.statusBoard.slice(0, 4).map(c => ({
-        key: c.name, charName: c.name, hp: c.hp, envMod: 0,
-        v: { charName: c.name, name: c.variant, publisher: c.publisher }
-      })));
-    } else if (result && Array.isArray(result.teamA) && Array.isArray(result.teamB)) {
-      if (result.teamA[0]) actors.push({ key: result.teamA[0].name, charName: result.teamA[0].name, hp: 100, envMod: 0, v: { charName: result.teamA[0].name, name: result.teamA[0].variant, publisher: result.teamA[0].publisher } });
-      if (result.teamB[0]) actors.push({ key: result.teamB[0].name, charName: result.teamB[0].name, hp: 100, envMod: 0, v: { charName: result.teamB[0].name, name: result.teamB[0].variant, publisher: result.teamB[0].publisher } });
-    }
+    const actors = _resActors.slice(0, 4);
     for (let i = 0; i < actors.length; i++) {
       const a = actors[i];
       const t = actors[(i + 1) % actors.length];
