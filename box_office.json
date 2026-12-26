@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T04:24:36Z",
+  "updated_at": "2026-12-26T04:14:53Z",
   "sources": [
     "Wikipedia API",
     "TMDB API",
@@ -33,7 +33,7 @@
       "budgetUsd": 250.0,
       "domInrCr": 34.4,
       "domUsd": 4.05,
-      "wwUsd": 251.7,
+      "wwUsd": 258.8,
       "day1": "India Net: ₹29.0 Cr (Day 6 Live)",
       "verdict": "In Run",
       "source": "Wikipedia Auto-Sync"
