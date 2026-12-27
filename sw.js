@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v418-16-weapons-shelf-back-nav';
+const CACHE_NAME = 'absolute-cinema-v418-17-compare-ui-2suit-shelf';
 const CORE_ASSETS = [
   './',
   './index.html',
