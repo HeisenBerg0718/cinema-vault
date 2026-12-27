@@ -6055,6 +6055,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
         <button class="btn" id="vc_navCompareBtn" type="button">⚔️ Compare 2 Variants</button>
         <button class="btn" id="vc_navBaseBtn" type="button">🏛 Base Variants</button>
         <button class="btn" id="vc_navWeaponsBtn" type="button" onclick="window.showView('weapons')">⚔ Weapons</button>
+        <button class="btn" id="vc_navSuitsBtn" type="button" onclick="window.showView('suits')">🛡️ Suit Vault</button>
         <button class="btn" id="vc_navAtlasBtn" type="button" onclick="window.showView('atlas')">🌍 Multiverse Atlas</button>
         <button class="btn" id="vc_navMediaVerseBtn" type="button" onclick="window.showView('mediaverse')">🌐 MediaVerse</button>
         <button class="btn" id="vc_navStudioBtn" type="button">🌌 Multiverse Studio</button>
@@ -6256,17 +6257,33 @@ button[onclick*="_v388SimulateBattleRoyale"] {
 </section>
 
 
+<section id="vc_suitsView" style="display:none;" aria-label="Suit Vault">
+  <div class="vc401-hero">
+    <div class="vc401-eyebrow">Vault • v418.23 • Frozen 190-Suit Armor &amp; Costume Vault</div>
+    <h2 class="vc401-title">🛡️ Suit Vault</h2>
+    <p class="vc401-sub">Dedicated armor, exosuit, and tactical costume archive across Marvel, DC, and Attack on Titan — browse all 190 suits, inspect full suit dossiers, or compare any 2 suits side-by-side.</p>
+    <div class="vc401-kpis" id="vc423_suitKpis"></div>
+  </div>
+  <div class="vc401-subnav" id="vc423_suitSubnav">
+    <button type="button" class="vc401-tab active" id="vc423_suitTabBrowse" data-vc423-action="suit-subview" data-subview="browse">🛡️ Browse Suit Vault</button>
+    <button type="button" class="vc401-tab" id="vc423_suitTabDossier" data-vc423-action="suit-subview" data-subview="dossier">📜 Suit Dossier</button>
+    <button type="button" class="vc401-tab" id="vc423_suitTabCompare" data-vc423-action="suit-subview" data-subview="compare">⚖️ Compare 2 Suits</button>
+    <button type="button" class="vc401-tab" id="vc423_suitBackRoster" data-vc423-action="suit-back-roster">← Back to Characters</button>
+  </div>
+  <div id="vc423_suitBrowsePanel"></div>
+  <div id="vc423_suitDossierPanel" style="display:none;"></div>
+  <div id="vc423_suitComparePanel" style="display:none;"></div>
+</section>
 <section id="vc_atlasView" style="display:none;" aria-label="Multiverse Atlas"></section>
 <section id="vc_weaponsView" style="display:none;" aria-label="Weapons and Artifacts Codex">
   <div class="vc401-hero">
-    <div class="vc401-eyebrow">Vault • v417 • Suit Vault & 300-Entry Equipment Encyclopedia</div>
+    <div class="vc401-eyebrow">Vault • v418.23 • Weapons, Artifacts &amp; Equipment Encyclopedia</div>
     <h2 class="vc401-title">⚔ Weapons, Artifacts &amp; Equipment Codex</h2>
-    <p class="vc401-sub">An independent encyclopedia cataloging canonical weapons, mystical artifacts, armor, cosmic devices, and military gear across Marvel, DC, and Attack on Titan — bidirectionally linked to characters, variants, and related equipment.</p>
+    <p class="vc401-sub">An independent encyclopedia cataloging canonical weapons, mystical artifacts, cosmic devices, and tactical gear across Marvel, DC, and Attack on Titan — bidirectionally linked to characters, variants, and related equipment (suits &amp; armors now live in their own top-level Suit Vault).</p>
     <div class="vc401-kpis" id="vc401_kpis"></div>
   </div>
   <div class="vc401-subnav">
     <button type="button" class="vc401-tab active" id="vc401_tabBrowse" onclick="window._v401SetSubView('browse')">📚 Browse Archive</button>
-    <button type="button" class="vc401-tab" id="vc401_tabSuits" onclick="window._v401SetSubView('suits')">🛡️ Suit Vault</button>
     <button type="button" class="vc401-tab" id="vc401_tabDetail" onclick="window._v401SetSubView('detail')">📜 Weapon Dossier</button>
     <button type="button" class="vc401-tab" id="vc401_tabCompare" onclick="window._v401SetSubView('compare')">⚖ Compare 2 Weapons</button>
     <button type="button" class="vc401-tab" id="vc401_tabAudit" onclick="window._v401SetSubView('audit')">📊 Completeness Audit</button>
@@ -6291,36 +6308,16 @@ button[onclick*="_v388SimulateBattleRoyale"] {
   </div>
   <div id="vc401_detailPanel" style="display:none;"></div>
   <div id="vc401_comparePanel" style="display:none;">
-        <div class="vc418-cmp-shell" id="vc418_cmpShelfWrap">
-      <input type="hidden" id="vc401_cmpA" value="">
-      <input type="hidden" id="vc401_cmpB" value="">
-      <div class="vc418-slot-bar">
-        <button type="button" class="vc418-slot-card active-target-a" id="vc418_slotA" onclick="window._v418SetTargetSlot('A')"></button>
-        <div class="vc418-slot-actions">
-          <button type="button" class="vc418-swap-btn" onclick="window._v418SwapCompare()" title="Swap Fighter A and Fighter B">⇄</button>
-          <button type="button" class="vc418-rand-btn" id="vc418_randBtn" onclick="window._v418PickRandomPair()">
-            <span class="vc418-dice-icon" id="vc418_diceIcon">🎲</span>
-            <span>Pick Random Pair</span>
-          </button>
+        <div class="vc41819-cmp-bar-wrap" id="vc423_weaponCmpWrap">
+      <input type="hidden" id="vc401_cmpA" value="mjolnir">
+      <input type="hidden" id="vc401_cmpB" value="stormbreaker">
+      <div class="vc41819-pick-bar">
+        <button type="button" class="vc41819-pick-btn" id="vc423_weaponPickA" data-vc423-action="open-weapon-picker" data-side="A" aria-label="Select Weapon 1"></button>
+        <div class="vc41819-vs-mid">
+          <button type="button" class="vc41819-swap-btn" data-vc423-action="swap-weapons" title="Swap Weapon 1 and Weapon 2" aria-label="Swap Weapons">⇄</button>
+          <button type="button" class="vc41819-rand-btn" data-vc423-action="random-weapons" title="Pick a random pair of weapons">🎲 Random</button>
         </div>
-        <button type="button" class="vc418-slot-card" id="vc418_slotB" onclick="window._v418SetTargetSlot('B')"></button>
-      </div>
-      <div class="vc418-shelf-toolbar">
-        <input type="search" id="vc418_shelfSearch" class="vc418-shelf-search" placeholder="Search weapons, suits, armor, owners..." oninput="window._v418RenderCompareShelf()">
-        <div class="vc418-shelf-pills" id="vc418_shelfPills">
-          <button type="button" class="vc418-shelf-pill active" data-filter="All" onclick="window._v418SetShelfFilter('All')">All</button>
-          <button type="button" class="vc418-shelf-pill" data-filter="Marvel" onclick="window._v418SetShelfFilter('Marvel')">Marvel</button>
-          <button type="button" class="vc418-shelf-pill" data-filter="DC" onclick="window._v418SetShelfFilter('DC')">DC</button>
-          <button type="button" class="vc418-shelf-pill" data-filter="Attack on Titan" onclick="window._v418SetShelfFilter('Attack on Titan')">AoT</button>
-          <button type="button" class="vc418-shelf-pill" data-filter="Suits" onclick="window._v418SetShelfFilter('Suits')">🛡️ Suits &amp; Armor</button>
-          <button type="button" class="vc418-shelf-pill" data-filter="Weapons" onclick="window._v418SetShelfFilter('Weapons')">⚔️ Weapons</button>
-        </div>
-        <div class="vc418-shelf-hint" id="vc418_shelfHint">Tap a card to set <strong class="a">Slot A</strong></div>
-      </div>
-      <div class="vc418-shelf-wrap">
-        <button type="button" class="vc418-shelf-arrow" onclick="window._v418ScrollShelf(-1)" aria-label="Scroll shelf left">‹</button>
-        <div class="vc418-shelf" id="vc418_cmpShelf"></div>
-        <button type="button" class="vc418-shelf-arrow" onclick="window._v418ScrollShelf(1)" aria-label="Scroll shelf right">›</button>
+        <button type="button" class="vc41819-pick-btn" id="vc423_weaponPickB" data-vc423-action="open-weapon-picker" data-side="B" aria-label="Select Weapon 2"></button>
       </div>
     </div>
     <div class="vc401-presets" id="vc401_presets"></div>
@@ -8164,29 +8161,53 @@ button[onclick*="_v388SimulateBattleRoyale"] {
       }
 
       // Auto-heal broken posters (e.g. if image.tmdb.org is throttled/blocked on an ISP) by falling back to non-TMDB CDNs
+      window.__proxyPosterCdn = function(url, w = 420) {
+        if (!url || url.includes('wsrv.nl') || url.includes('wikia.nocookie.net') || url.startsWith('data:')) return url;
+        return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${w}&output=webp&q=82`;
+      };
       window.__healBrokenPoster = async function(imgEl) {
-        if (!imgEl || imgEl.dataset.healed === '1') {
-          if (imgEl) imgEl.style.display = 'none';
+        if (!imgEl) return;
+        const curSrc = imgEl.src || '';
+        // Step 1: Instantly retry ISP-blocked TMDB / 429 Wikimedia / TVMaze / AniList URLs via Cloudflare-backed wsrv.nl Edge CDN
+        if (!imgEl.dataset.cdnProxied && curSrc && !curSrc.includes('wsrv.nl') && !curSrc.includes('wikia.nocookie.net') && curSrc.startsWith('http')) {
+          imgEl.dataset.cdnProxied = '1';
+          if (curSrc.includes('image.tmdb.org')) window.__tmdbImageBlocked = true;
+          const proxied = window.__proxyPosterCdn(curSrc, 420);
+          const tKey = (imgEl.dataset.posterTitle || '').toLowerCase();
+          if (tKey && state.posterCache[tKey] === curSrc) {
+            state.posterCache[tKey] = proxied;
+            try { saveState(); } catch (_) {}
+          }
+          imgEl.referrerPolicy = 'no-referrer';
+          imgEl.src = proxied;
+          return;
+        }
+        if (imgEl.dataset.healed === '1') {
+          imgEl.style.display = 'none';
           const fb = imgEl?.parentElement?.querySelector('.steelbook-fallback-title');
           if (fb) fb.classList.remove('hidden');
           return;
         }
-        if ((imgEl.src || '').includes('image.tmdb.org')) window.__tmdbImageBlocked = true;
+        if (curSrc.includes('image.tmdb.org')) window.__tmdbImageBlocked = true;
         imgEl.dataset.healed = '1';
         const title = imgEl.dataset.posterTitle || '';
         const type = imgEl.dataset.posterType || 'series';
         if (!title) { imgEl.style.display = 'none'; return; }
         try {
           const alt = await fetchKeylessPoster({ title, type }, true);
-          if (alt?.poster && alt.poster !== imgEl.src) {
-            state.posterCache[title.toLowerCase()] = alt.poster;
+          if (alt?.poster && alt.poster !== curSrc) {
+            const safeUrl = (alt.poster.includes('wikimedia.org') || alt.poster.includes('image.tmdb.org'))
+              ? window.__proxyPosterCdn(alt.poster, 420)
+              : alt.poster;
+            state.posterCache[title.toLowerCase()] = safeUrl;
             saveState();
-            imgEl.src = alt.poster;
+            imgEl.referrerPolicy = 'no-referrer';
+            imgEl.src = safeUrl;
             return;
           }
         } catch (e) {}
         imgEl.style.display = 'none';
-        const fb = imgEl.parentElement?.querySelector('.steelbook-fallback-title');
+        const fb = imgEl?.parentElement?.querySelector('.steelbook-fallback-title');
         if (fb) fb.classList.remove('hidden');
       };
 
@@ -63886,6 +63907,7 @@ function _v407GetVaultSuits() {
   }
   return out;
 }
+window._v407GetVaultSuits = _v407GetVaultSuits;
 
 function _v407SetSuitMode(mode) {
   window._v407SuitState.mode = mode || 'browse';
@@ -63906,12 +63928,16 @@ function _v407OnSuitSearch(val) {
 }
 window._v407OnSuitSearch = _v407OnSuitSearch;
 
-function _v407ApplySuitPreset(a, b, c) {
+function _v407ApplySuitPreset(a, b) {
   window._v407SuitState.mode = 'compare';
   window._v407SuitState.cmpA = a;
   window._v407SuitState.cmpB = b;
-  window._v407SuitState.cmpC = c || '';
-  window._v407RenderSuitVault();
+  window._v407SuitState.cmpC = '';
+  if (typeof window._v418ApplySuitPresetShelf === 'function') {
+    window._v418ApplySuitPresetShelf(a, b);
+  } else {
+    window._v407RenderSuitVault();
+  }
 }
 window._v407ApplySuitPreset = _v407ApplySuitPreset;
 
@@ -63953,71 +63979,12 @@ function _v407RenderSuitDossierExtra(w) {
 window._v407RenderSuitDossierExtra = _v407RenderSuitDossierExtra;
 
 function _v407RenderSuitCompareHtml(allSuits) {
-  const st = window._v407SuitState;
-  const byId = {};
-  allSuits.forEach(x => { byId[x.w.id] = x.w; });
-  const opts = allSuits.slice().sort((a,b) => a.w.name.localeCompare(b.w.name));
-  const mkOpts = (sel, allowEmpty) => (allowEmpty ? `<option value="">— Optional 3rd Suit —</option>` : '') +
-    opts.map(x => `<option value="${x.w.id}" ${sel===x.w.id?'selected':''}>${_v401Esc(x.w.name)} (${x.w.universe})</option>`).join('');
-
-  const selected = [byId[st.cmpA], byId[st.cmpB], st.cmpC ? byId[st.cmpC] : null].filter(Boolean);
-  const DIMS = [
-    ['durability', 'Durability'],
-    ['protection', 'Protection'],
-    ['mobility', 'Mobility'],
-    ['strengthEnhancement', 'Strength Enhancement'],
-    ['offense', 'Offensive Capability'],
-    ['defense', 'Defensive Capability'],
-    ['technology', 'Technology'],
-    ['energySystems', 'Energy Systems'],
-    ['adaptability', 'Adaptability'],
-    ['specialAbilities', 'Special Abilities'],
-    ['weaknesses', 'Weaknesses & Limits']
-  ];
-
-  const headers = selected.map(w => {
-    const art = typeof window._v405WeaponArt === 'function' ? window._v405WeaponArt(w, 'sub') : '';
-    return `<th style="text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid rgba(255,255,255,0.12);min-width:210px;">
-      <div style="display:flex;gap:8px;align-items:center;">
-        ${art}
-        <div>
-          <div style="color:#f8fafc;font-weight:700;font-size:0.9rem;">${_v401Esc(w.name)}</div>
-          <div style="color:#94a3b8;font-size:0.75rem;">${_v401Esc(w.suitClassification || w.universe)} • ${_v401Esc(w.continuity)}</div>
-          <button type="button" class="vc401-btn" style="margin-top:4px;padding:2px 8px;font-size:0.72rem;" onclick="window._v401OpenWeapon('${w.id}', true)">Open Dossier</button>
-        </div>
-      </div>
-    </th>`;
-  }).join('');
-
-  const rows = DIMS.map(([key, label]) => {
-    const cells = selected.map(w => {
-      const val = (w.suitAssessment && w.suitAssessment[key]) || w[key] || 'Not documented in canon.';
-      return `<td style="padding:9px 10px;border-bottom:1px solid rgba(255,255,255,0.07);font-size:0.83rem;line-height:1.45;color:#cbd5e1;vertical-align:top;">${_v401Esc(val)}</td>`;
-    }).join('');
-    return `<tr><th style="text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,0.07);color:#fbbf24;font-size:0.82rem;white-space:nowrap;vertical-align:top;background:rgba(255,255,255,0.02);">${label}</th>${cells}</tr>`;
-  }).join('');
-
-  return `<div style="background:rgba(15,23,42,0.65);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px;">
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <button type="button" class="vc401-link-chip" onclick="window._v407ApplySuitPreset('iron_man_mark_3','iron_man_mark_50','iron_man_mysterium_armor')">🤖 Iron Man Evolution (Mk III vs Mk L vs Mysterium)</button>
-      <button type="button" class="vc401-link-chip" onclick="window._v407ApplySuitPreset('spiderman_classic_suit','spiderman_symbiote_suit','spider_armor_mk4')">🕷️ Spider-Man (Classic vs Symbiote vs MK IV)</button>
-      <button type="button" class="vc401-link-chip" onclick="window._v407ApplySuitPreset('hellbat_armor','iron_man_mk85','batman_final_batsuit')">⚡ Apex Armors (Hellbat vs Mk 85 vs Final Batsuit)</button>
-      <button type="button" class="vc401-link-chip" onclick="window._v407ApplySuitPreset('aot_survey_corps_uniform','aot_s4_black_combat_suit','aot_marley_warrior_uniform')">⚔️ AoT (S1–3 Scout vs S4 Black vs Marley)</button>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:14px;">
-      <select class="vc401-input" onchange="window._v407UpdateSuitCmp('cmpA',this.value)">${mkOpts(st.cmpA, false)}</select>
-      <select class="vc401-input" onchange="window._v407UpdateSuitCmp('cmpB',this.value)">${mkOpts(st.cmpB, false)}</select>
-      <select class="vc401-input" onchange="window._v407UpdateSuitCmp('cmpC',this.value)">${mkOpts(st.cmpC, true)}</select>
-    </div>
-    <div style="font-size:0.78rem;color:#94a3b8;margin-bottom:8px;">Evidence-based qualitative comparison across 11 canonical dimensions (no arbitrary numeric power scores).</div>
-    <div style="overflow-x:auto;">
-      <table style="width:100%;border-collapse:collapse;">
-        <thead><tr><th style="padding:10px;border-bottom:1px solid rgba(255,255,255,0.12);text-align:left;color:#94a3b8;font-size:0.8rem;">Dimension</th>${headers}</tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-  </div>`;
+  if (typeof window._v418RenderSuitCompareShelf === 'function') {
+    return window._v418RenderSuitCompareShelf(allSuits);
+  }
+  return '<div style="padding:16px;color:#94a3b8;">Loading 2-Suit Visual Shelf...</div>';
 }
+window._v407RenderSuitCompareHtml = _v407RenderSuitCompareHtml;
 
 function _v407RenderSuitVault() {
   const el = document.getElementById('vc401_suitsPanel');
@@ -64049,8 +64016,8 @@ function _v407RenderSuitVault() {
       <div style="background:rgba(15,23,42,0.7);border:1px solid rgba(251,191,36,0.22);border-radius:14px;padding:14px;margin-bottom:14px;">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <div>
-            <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fbbf24;font-weight:700;">Suits &amp; Armor Codex • v417</div>
-            <h2 style="margin:2px 0 0;font-size:1.2rem;color:#f8fafc;">⚖️ Evidence-Based Multi-Suit Comparison</h2>
+            <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fbbf24;font-weight:700;">Suits &amp; Armor Codex • Vault v418.20</div>
+            <h2 style="margin:2px 0 0;font-size:1.2rem;color:#f8fafc;">⚖️ Evidence-Based Suit Comparison (2 Suits)</h2>
           </div>
           <div style="display:flex;gap:6px;">${modeBtns}</div>
         </div>
@@ -66797,9 +66764,9 @@ let _mvActiveLoads = 0;
 let _mvActiveWikiLoads = 0;
 let _mvLastWikiStart = 0;
 let _mvPumpTimer = null;
-const _MV_MAX_CONCURRENT = 6;
+const _MV_MAX_CONCURRENT = 12;
 const _MV_MAX_WIKI_CONCURRENT = 2;
-const _MV_WIKI_COOLDOWN_MS = 130;
+const _MV_WIKI_COOLDOWN_MS = 180;
 
 let _mvBgCanvas = null;
 let _mvBgCtx = null;
@@ -66902,14 +66869,34 @@ function _mvPrioritizePoster(id) {
   _mvPumpPosterQueue();
 }
 
+function _mvProxyUrl(url, width) {
+  if (!url || url.indexOf('wsrv.nl') !== -1 || url.indexOf('wikia.nocookie.net') !== -1) return url;
+  const w = width || 260;
+  return 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=' + w + '&output=webp&q=80';
+}
+
 function _mvStartPosterLoad(id, url) {
   if (!url || typeof Image === 'undefined') return;
   const existing = _mvImgCache[id];
   if (existing && (existing._ok || existing._loading)) return;
 
   const isWiki = _mvIsWikiUrl(url);
-  _mvActiveLoads++;
+  const prevTries = _mvRetryCount[id] || 0;
+  let loadUrl;
+  let usingRawWiki = false;
   if (isWiki) {
+    if (prevTries === 0 || prevTries === 2) {
+      loadUrl = _mvProxyUrl(url, 260);
+    } else {
+      loadUrl = url;
+      usingRawWiki = true;
+    }
+  } else {
+    loadUrl = (prevTries === 1 || prevTries === 3) ? _mvProxyUrl(url, 260) : url;
+  }
+
+  _mvActiveLoads++;
+  if (usingRawWiki) {
     _mvActiveWikiLoads++;
     _mvLastWikiStart = Date.now();
   }
@@ -66924,7 +66911,7 @@ function _mvStartPosterLoad(id, url) {
     if (!img._loading) return;
     img._loading = false;
     _mvActiveLoads = Math.max(0, _mvActiveLoads - 1);
-    if (isWiki) _mvActiveWikiLoads = Math.max(0, _mvActiveWikiLoads - 1);
+    if (usingRawWiki) _mvActiveWikiLoads = Math.max(0, _mvActiveWikiLoads - 1);
     _mvPumpPosterQueue();
   };
 
@@ -66950,10 +66937,10 @@ function _mvStartPosterLoad(id, url) {
           }
           _mvPumpPosterQueue();
         }
-      }, tries * 1800);
+      }, tries === 1 ? 350 : tries * 1400);
     }
   };
-  img.src = url;
+  img.src = loadUrl;
   _mvImgCache[id] = img;
 }
 
@@ -66970,8 +66957,8 @@ function _mvPumpPosterQueue() {
       _mvQueuedSet.delete(id);
       continue;
     }
-    const isWiki = _mvIsWikiUrl(url);
-    if (isWiki) {
+    const isRawWikiFallback = _mvIsWikiUrl(url) && ((_mvRetryCount[id] || 0) === 1 || (_mvRetryCount[id] || 0) === 3);
+    if (isRawWikiFallback) {
       if (_mvActiveWikiLoads >= _MV_MAX_WIKI_CONCURRENT) {
         scanned++;
         continue;
@@ -67268,11 +67255,13 @@ function _mvRenderDetailCard() {
     </div>`;
   }
 
-  const posterSrc = _mvPosterUrls[m.id] || m.poster || '';
+  const posterRaw = _mvPosterUrls[m.id] || m.poster || '';
+  const posterSrc = _mvIsWikiUrl(posterRaw) ? _mvProxyUrl(posterRaw, 520) : posterRaw;
+  const posterAltSrc = _mvIsWikiUrl(posterRaw) ? posterRaw : _mvProxyUrl(posterRaw, 520);
   card.innerHTML = `
     <div class="mv-dc-hero">
       <div class="mv-dc-poster-box">
-        ${posterSrc ? `<img src="${_mvEsc(posterSrc)}" referrerpolicy="no-referrer" alt="${_mvEsc(m.title)}">` : ''}
+        ${posterSrc ? `<img src="${_mvEsc(posterSrc)}" data-fb="${_mvEsc(posterAltSrc)}" referrerpolicy="no-referrer" alt="${_mvEsc(m.title)}" onerror="if(!this.dataset.swapped&&this.dataset.fb){this.dataset.swapped='1';this.src=this.dataset.fb;}">` : ''}
       </div>
       <div class="mv-dc-head-info">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
@@ -77143,7 +77132,7 @@ body {
 
   function _v418ThumbHtml(w) {
     if (w && w.imageUrl) {
-      return `<img src="${_v418Esc(w.imageUrl)}" alt="${_v418Esc(w.name)}" loading="lazy" onerror="this.style.display='none'">`;
+      return `<img src="${_v418Esc(w.imageUrl)}" referrerpolicy="no-referrer" alt="${_v418Esc(w.name)}" loading="lazy" onerror="this.style.display='none'">`;
     }
     return `<span style="font-size:20px;">${_v418IsSuit(w) ? '🛡️' : '⚔️'}</span>`;
   }
@@ -77978,66 +77967,502 @@ body {
   padding: 0 !important;
 }
 </style>
-<script id="vc41817_suit_compare_upgrade">
-/* Vault v418.17 — 2-Suit Head-to-Head Comparison Visual Shelf + Dice Randomizer */
-(function () {
-  if (window._v41817SuitCmpInit) return;
-  window._v41817SuitCmpInit = true;
+<style id="vc41819_suit_picker_css">
+/* Vault v418.21 — Battle-Arena-Style Suit Comparison Trigger Bar & Suit Picker Modal (Non-Collapsing Grid + Poster Healing) */
+.vc41819-pick-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+.vc41819-pick-trigger {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  background: #101018;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #f4f4f5;
+  transition: border-color 0.18s, transform 0.15s, background 0.18s, box-shadow 0.18s;
+}
+.vc41819-pick-trigger:hover {
+  transform: translateY(-1px);
+  background: #161622;
+}
+.vc41819-pick-trigger.side-a { border-left: 3px solid #f5c518; }
+.vc41819-pick-trigger.side-a:hover { border-color: rgba(245,197,24,0.65); }
+.vc41819-pick-trigger.side-b { border-left: 3px solid #38bdf8; }
+.vc41819-pick-trigger.side-b:hover { border-color: rgba(56,189,248,0.65); }
+.vc41819-pick-trigger.rolling-pulse {
+  box-shadow: 0 0 0 2px rgba(245,197,24,0.55);
+  border-color: #f5c518;
+}
+.vc41819-pick-thumb {
+  width: 50px;
+  height: 70px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #1a1a27;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.vc41819-pick-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.vc41819-pick-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.vc41819-pick-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5c518;
+}
+.vc41819-pick-trigger.side-b .vc41819-pick-kicker { color: #38bdf8; }
+.vc41819-pick-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc41819-pick-sub {
+  font-size: 12px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc41819-pick-chg {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e2e8f0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.vc41819-pick-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.vc41819-mid-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: #141420;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s, background 0.16s, transform 0.14s;
+}
+.vc41819-mid-btn:hover {
+  border-color: #f5c518;
+  color: #f5c518;
+  background: #1b1b2b;
+  transform: translateY(-1px);
+}
+.vc41819-mid-btn.rand-btn {
+  background: linear-gradient(135deg, rgba(245,197,24,0.16), rgba(56,189,248,0.14));
+  border-color: rgba(245,197,24,0.38);
+}
+.vc41819-mid-btn.vc418-rolling .vc41819-dice {
+  display: inline-block;
+  animation: vc41819DiceSpin 0.45s linear infinite;
+}
+@keyframes vc41819DiceSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
 
-  const _suitShelfState = {
-    targetSlot: 'A',
+/* Full-screen Battle-Arena-style Suit Picker Modal */
+.vc41819-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4,4,8,0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.vc41819-modal-backdrop.open { display: flex; }
+.vc41819-modal-panel {
+  width: 100%;
+  max-width: 1120px;
+  height: 86vh;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0c0c13;
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.85);
+}
+.vc41819-modal-head {
+  padding: 18px 22px 14px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.vc41819-modal-head h3 {
+  margin: 0;
+  font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  font-size: 28px;
+  color: #fff;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.vc41819-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.16s, color 0.16s;
+}
+.vc41819-modal-close:hover { border-color: #f5c518; color: #f5c518; }
+.vc41819-modal-tools {
+  padding: 12px 22px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: #0f0f17;
+}
+.vc41819-modal-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #09090f;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  outline: none;
+}
+.vc41819-modal-search:focus { border-color: #f5c518; }
+.vc41819-modal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vc41819-chip {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(255,255,255,0.04);
+  color: #cbd5e1;
+  border: 1px solid rgba(255,255,255,0.14);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.vc41819-chip:hover {
+  border-color: rgba(245,197,24,0.55);
+  color: #fff;
+}
+.vc41819-chip.active {
+  background: #f5c518;
+  color: #09090f;
+  border-color: #f5c518;
+  font-weight: 800;
+}
+.vc41819-modal-grid {
+  padding: 18px 22px 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 0%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: start;
+  gap: 14px;
+}
+.vc41819-opt-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  box-sizing: border-box;
+  text-align: left;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #13131d;
+  border: 1px solid rgba(255,255,255,0.09);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+  user-select: none;
+}
+.vc41819-opt-card:hover,
+.vc41819-opt-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #f5c518;
+  outline: none;
+}
+.vc41819-opt-card.selected {
+  border: 2px solid #f5c518;
+  box-shadow: 0 0 0 1px #f5c518;
+}
+.vc41819-opt-art {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  min-height: 220px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 50% 35%, #1a1b2b 0%, #0a0a10 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vc41819-opt-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.vc41819-pub-wrap {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+.vc41819-pub-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #dc2626;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+.vc41819-pub-badge.pub-dc { background: #2563eb; }
+.vc41819-pub-badge.pub-aot { background: #d97706; }
+.vc41819-slot-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #09090f;
+  background: #f5c518;
+}
+.vc41819-slot-pill.b { background: #38bdf8; }
+.vc41819-opt-meta {
+  padding: 9px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #13131d;
+  flex: 1 0 auto;
+  min-height: 80px;
+  box-sizing: border-box;
+}
+.vc41819-opt-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.vc41819-opt-char {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc41819-opt-tags {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+}
+.vc41819-opt-tier {
+  color: #f5c518;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc41819-opt-right {
+  color: #e2e8f0;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  .vc41819-pick-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .vc41819-pick-mid {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .vc41819-modal-backdrop { padding: 10px; }
+  .vc41819-modal-panel { height: 92vh; max-height: 92vh; border-radius: 14px; }
+  .vc41819-modal-head { padding: 14px 16px 12px; }
+  .vc41819-modal-head h3 { font-size: 22px; }
+  .vc41819-modal-tools { padding: 10px 16px; }
+  .vc41819-modal-grid {
+    padding: 12px 14px 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .vc41819-opt-card { min-height: 265px; }
+  .vc41819-opt-art { height: 185px; min-height: 185px; }
+}
+</style>
+<script id="vc41819_suit_picker_modal_upgrade">
+/* Vault v418.22 — Battle-Arena-Style Suit Comparison Picker Modal (190 Suits, Delegated Click Handlers, Zero Dropdowns) */
+(function () {
+  if (window._v41819SuitPickerInit) return;
+  window._v41819SuitPickerInit = true;
+
+  let _cachedAllSuits = [];
+  const _modalState = {
+    side: 'A',
     filter: 'All',
     query: '',
     rolling: false
   };
-  window._v418SuitShelfState = _suitShelfState;
+  window._v418SuitPickerState = _modalState;
 
   function _esc(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
+
+  window._v418HealSuitImg = window._v418HealSuitImg || function(img) {
+    if (!img) return;
+    const step = Number(img.getAttribute('data-heal') || '0');
+    const orig = img.getAttribute('data-orig') || img.src || '';
+    if (step === 0 && orig.indexOf('/scale-to-width-down/') !== -1) {
+      img.setAttribute('data-heal', '1');
+      img.src = orig.replace(/\/scale-to-width-down\/\d+/, '');
+      return;
+    }
+    if (step <= 1 && orig.indexOf('/revision/latest') !== -1) {
+      img.setAttribute('data-heal', '2');
+      img.src = orig.split('/revision/latest')[0] + '/revision/latest';
+      return;
+    }
+    img.onerror = null;
+    img.style.display = 'none';
+    const fb = document.createElement('span');
+    fb.style.cssText = 'font-size:28px;opacity:0.75;';
+    fb.textContent = '🛡️';
+    if (img.parentNode) img.parentNode.appendChild(fb);
+  };
 
   function _thumbHtml(w) {
     if (!w) return '';
     if (w.imageUrl) {
-      return `<img src="${_esc(w.imageUrl)}" alt="${_esc(w.name)}" loading="lazy">`;
+      const u = _esc(w.imageUrl);
+      return `<img src="${u}" data-orig="${u}" data-heal="0" referrerpolicy="no-referrer" decoding="async" alt="${_esc(w.name)}" loading="lazy" onerror="window._v418HealSuitImg(this)" />`;
     }
     if (typeof window._v405WeaponArt === 'function') {
       return window._v405WeaponArt(w, 'sub');
     }
-    return '<span style="font-size:18px;">🛡️</span>';
+    return '<span style="font-size:24px;">🛡️</span>';
   }
 
   function _getAllSuits() {
-    if (typeof window._v407GetVaultSuits === 'function') return window._v407GetVaultSuits();
-    if (typeof _v407GetVaultSuits === 'function') return _v407GetVaultSuits();
-    const list = (typeof WEAPONS_CODEX !== 'undefined' && Array.isArray(WEAPONS_CODEX)) ? WEAPONS_CODEX : (window.WEAPONS_CODEX || []);
-    return list.filter(w => w && (w.suitGroup || w.isSuit || /armor|suit|uniform|costume|cloak|mantle/i.test(w.category || '')))
+    if (typeof window._v407GetVaultSuits === 'function') {
+      const res = window._v407GetVaultSuits();
+      if (Array.isArray(res) && res.length) {
+        _cachedAllSuits = res;
+        return res;
+      }
+    }
+    if (_cachedAllSuits.length) return _cachedAllSuits;
+    const list = (typeof WEAPONS_CODEX !== 'undefined' && Array.isArray(WEAPONS_CODEX))
+      ? WEAPONS_CODEX
+      : (window.WEAPONS_CODEX || window.__WEAPONS_DATA__ || []);
+    return list
+      .filter(w => w && (w.suitGroup || w.isSuit || /armor|suit|uniform|costume|cloak|mantle/i.test(w.category || '')))
       .map(w => ({ w, group: w.suitGroup || (w.universe + ' Armors & Suits') }));
   }
 
-  function _getFilteredSuits(allSuits) {
-    const q = (_suitShelfState.query || '').trim().toLowerCase();
-    const f = _suitShelfState.filter || 'All';
-    return allSuits.filter(item => {
-      const w = item.w;
-      if (f === 'Marvel' && w.universe !== 'Marvel') return false;
-      if (f === 'DC' && w.universe !== 'DC') return false;
-      if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
-      if (f === 'Iron Man' && !(item.group || '').startsWith('Iron Man')) return false;
-      if (f === 'Spider-Man' && !(item.group || '').startsWith('Spider-Man')) return false;
-      if (f === 'Batman' && !(item.group || '').startsWith('Batman')) return false;
-      if (q) {
-        const hay = [w.name, w.universe, w.suitClassification, w.modelNumber, item.group, (w.primaryWielders || []).join(' ')].join(' ').toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }
-
   function _ensureTwoSuits(allSuits) {
-    if (!window._v407SuitState) window._v407SuitState = { mode: 'compare', group: 'All', query: '', cmpA: '', cmpB: '', cmpC: '' };
+    if (!window._v407SuitState) {
+      window._v407SuitState = { mode: 'compare', group: 'All', query: '', cmpA: '', cmpB: '', cmpC: '' };
+    }
     const st = window._v407SuitState;
-    st.cmpC = ''; // Strictly 2-suit head-to-head comparison
+    st.cmpC = '';
     const byId = {};
     allSuits.forEach(x => { byId[x.w.id] = x.w; });
     if (!st.cmpA || !byId[st.cmpA]) {
@@ -78048,6 +78473,184 @@ body {
         || (allSuits.find(x => x.w.id !== st.cmpA)?.w.id) || st.cmpA;
     }
     return { st, byId };
+  }
+
+  function _primaryWearer(w, group) {
+    if (Array.isArray(w.primaryWielders) && w.primaryWielders.length) return w.primaryWielders[0];
+    if (w.owner) return w.owner;
+    if (group && group.indexOf('—') !== -1) return group.split('—')[0].trim();
+    return w.universe || 'Multiverse';
+  }
+
+  function _shortCont(w) {
+    const c = String(w.continuity || w.source || '').trim();
+    if (!c) return w.universe || 'Canon';
+    if (/mcu|earth-199999/i.test(c)) return 'MCU';
+    if (/616|comics|prime earth|new 52|post-crisis|pre-crisis|manga/i.test(c)) return c.length > 22 ? 'Comics' : c;
+    return c.length > 22 ? c.slice(0, 21) + '…' : c;
+  }
+
+  function _shortTier(w, group) {
+    const raw = w.suitClassification || w.category || group || 'Suit';
+    return raw.length > 20 ? raw.slice(0, 19) + '…' : raw;
+  }
+
+  function _getFilteredSuits(allSuits) {
+    const q = (_modalState.query || '').trim().toLowerCase();
+    const f = _modalState.filter || 'All';
+    return allSuits.filter(item => {
+      const w = item.w;
+      const g = item.group || '';
+      const cont = String(w.continuity || w.source || '').toLowerCase();
+      if (f === 'Marvel' && w.universe !== 'Marvel') return false;
+      if (f === 'DC' && w.universe !== 'DC') return false;
+      if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
+      if (f === 'Iron Man' && !g.startsWith('Iron Man')) return false;
+      if (f === 'Spider-Man' && !g.startsWith('Spider-Man')) return false;
+      if (f === 'Batman' && !g.startsWith('Batman')) return false;
+      if (f === 'Comics' && !/comic|616|prime earth|new 52|post-crisis|pre-crisis|earth-0|earth-616|manga/i.test(cont)) return false;
+      if (f === 'MCU' && !/mcu|199999|cinematic|film|movie|dceu/i.test(cont)) return false;
+      if (q) {
+        const hay = [
+          w.name,
+          w.universe,
+          w.suitClassification,
+          w.category,
+          w.modelNumber,
+          w.continuity,
+          g,
+          (w.primaryWielders || []).join(' ')
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function _ensureModalDom() {
+    let modal = document.getElementById('vc41819_suitPickerModal');
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.id = 'vc41819_suitPickerModal';
+    modal.className = 'vc41819-modal-backdrop';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Select Suit');
+    modal.innerHTML = `
+      <div class="vc41819-modal-panel">
+        <div class="vc41819-modal-head">
+          <h3 id="vc41819_suitPickerTitle">SELECT SUIT 1</h3>
+          <button type="button" class="vc41819-modal-close" id="vc41819_suitPickerClose" data-vc418-action="close-picker" aria-label="Close">×</button>
+        </div>
+        <div class="vc41819-modal-tools">
+          <input type="search" class="vc41819-modal-search" id="vc41819_suitPickerSearch"
+            placeholder="Search by suit, wearer, universe, group, or continuity (e.g. Mark 50, Symbiote, Hellbat, MCU)..." />
+          <div class="vc41819-modal-chips" id="vc41819_suitPickerFilters">
+            <button type="button" class="vc41819-chip active" data-filter="All">All</button>
+            <button type="button" class="vc41819-chip" data-filter="Marvel">Marvel</button>
+            <button type="button" class="vc41819-chip" data-filter="DC">DC</button>
+            <button type="button" class="vc41819-chip" data-filter="Attack on Titan">Attack on Titan</button>
+            <button type="button" class="vc41819-chip" data-filter="Iron Man">Iron Man</button>
+            <button type="button" class="vc41819-chip" data-filter="Spider-Man">Spider-Man</button>
+            <button type="button" class="vc41819-chip" data-filter="Batman">Batman</button>
+            <button type="button" class="vc41819-chip" data-filter="Comics">Comics</button>
+            <button type="button" class="vc41819-chip" data-filter="MCU">MCU / Film</button>
+          </div>
+        </div>
+        <div class="vc41819-modal-grid" id="vc41819_suitPickerGrid"></div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) window._v418CloseSuitPickerModal();
+    });
+
+    const searchEl = document.getElementById('vc41819_suitPickerSearch');
+    if (searchEl) {
+      searchEl.addEventListener('input', function () {
+        _modalState.query = searchEl.value || '';
+        _renderSuitPickerGrid();
+      });
+    }
+
+    const filtersEl = document.getElementById('vc41819_suitPickerFilters');
+    if (filtersEl) {
+      filtersEl.addEventListener('click', function (e) {
+        const btn = e.target && e.target.closest ? e.target.closest('.vc41819-chip') : null;
+        if (!btn) return;
+        _modalState.filter = btn.getAttribute('data-filter') || 'All';
+        filtersEl.querySelectorAll('.vc41819-chip').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        _renderSuitPickerGrid();
+      });
+    }
+
+    return modal;
+  }
+
+  function _renderSuitPickerGrid() {
+    const grid = document.getElementById('vc41819_suitPickerGrid');
+    if (!grid) return;
+    const allSuits = _getAllSuits();
+    const { st } = _ensureTwoSuits(allSuits);
+    const activeId = _modalState.side === 'A' ? st.cmpA : st.cmpB;
+    const filtered = _getFilteredSuits(allSuits);
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:28px;text-align:center;color:#94a3b8;font-size:14px;">No matching suits found. Try a different search or filter.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(item => {
+      const w = item.w;
+      const isSelected = w.id === activeId;
+      const isA = w.id === st.cmpA;
+      const isB = w.id === st.cmpB;
+      const pubCls = w.universe === 'DC' ? 'pub-dc' : (w.universe === 'Attack on Titan' ? 'pub-aot' : '');
+      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe || 'MARVEL');
+      const slotPill = isA
+        ? '<span class="vc41819-slot-pill">SUIT 1</span>'
+        : (isB ? '<span class="vc41819-slot-pill b">SUIT 2</span>' : '');
+      const wearer = _primaryWearer(w, item.group);
+      const cont = _shortCont(w);
+      const tier = _shortTier(w, item.group);
+      const rightMeta = w.modelNumber ? String(w.modelNumber) : (w.universe === 'Attack on Titan' ? 'AoT' : w.universe || 'Suit');
+
+      return `<div role="button" tabindex="0" class="vc41819-opt-card${isSelected ? ' selected' : ''}" data-vc418-action="select-suit" data-suit-id="${_esc(w.id)}">
+        <div class="vc41819-opt-art">
+          ${_thumbHtml(w)}
+          <div class="vc41819-pub-wrap">
+            <span class="vc41819-pub-badge ${pubCls}">${_esc(pubLabel)}</span>
+            ${slotPill}
+          </div>
+        </div>
+        <div class="vc41819-opt-meta">
+          <div class="vc41819-opt-title">${_esc(w.name)}</div>
+          <div class="vc41819-opt-char">${_esc(wearer)} • ${_esc(cont)}</div>
+          <div class="vc41819-opt-tags">
+            <span class="vc41819-opt-tier">${_esc(tier)}</span>
+            <span class="vc41819-opt-right">${_esc(rightMeta)}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function _renderTriggerInner(side, w, allSuits) {
+    if (!w) return '';
+    const item = allSuits.find(x => x.w.id === w.id) || { w, group: '' };
+    const slotNum = side === 'A' ? 'Suit 1' : 'Suit 2';
+    const wearer = _primaryWearer(w, item.group);
+    const cont = _shortCont(w);
+    return `
+      <div class="vc41819-pick-thumb">${_thumbHtml(w)}</div>
+      <div class="vc41819-pick-info">
+        <div class="vc41819-pick-kicker">${slotNum} • ${_esc(w.universe || 'Multiverse')}</div>
+        <div class="vc41819-pick-name">${_esc(w.name)}</div>
+        <div class="vc41819-pick-sub">${_esc(wearer)} • ${_esc(_shortTier(w, item.group))} • ${_esc(cont)}</div>
+      </div>
+      <span class="vc41819-pick-chg">Browse ▾</span>`;
   }
 
   function _renderSuitTableHtml(allSuits) {
@@ -78069,8 +78672,8 @@ body {
 
     const headers = selected.map((w, idx) => {
       const badge = idx === 0
-        ? '<span class="vc418-slot-badge a" style="width:20px;height:20px;font-size:10px;margin-right:6px;">A</span>'
-        : '<span class="vc418-slot-badge b" style="width:20px;height:20px;font-size:10px;margin-right:6px;">B</span>';
+        ? '<span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#f5c518;color:#09090f;font-size:10px;font-weight:800;margin-right:6px;flex-shrink:0;">1</span>'
+        : '<span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#38bdf8;color:#09090f;font-size:10px;font-weight:800;margin-right:6px;flex-shrink:0;">2</span>';
       const art = typeof window._v405WeaponArt === 'function' ? window._v405WeaponArt(w, 'sub') : _thumbHtml(w);
       return `<th style="text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid rgba(255,255,255,0.12);min-width:240px;width:42%;">
         <div style="display:flex;gap:10px;align-items:center;">
@@ -78078,7 +78681,7 @@ body {
           <div>
             <div style="display:flex;align-items:center;color:#f8fafc;font-weight:700;font-size:0.92rem;">${badge}<span>${_esc(w.name)}</span></div>
             <div style="color:#94a3b8;font-size:0.76rem;margin-top:2px;">${_esc(w.suitClassification || w.universe)} • ${_esc(w.continuity || '')}</div>
-            <button type="button" class="vc401-btn" style="margin-top:6px;padding:4px 10px;font-size:0.74rem;" onclick="window._v401OpenWeapon('${_esc(w.id)}', true)">Open Dossier</button>
+            <button type="button" class="vc401-btn" style="margin-top:6px;padding:4px 10px;font-size:0.74rem;cursor:pointer;" data-vc418-action="open-dossier" data-suit-id="${_esc(w.id)}">Open Dossier</button>
           </div>
         </div>
       </th>`;
@@ -78102,63 +78705,17 @@ body {
       </div>`;
   }
 
-  function _updateSuitSlotsAndShelf(updateTable) {
+  function _refreshCompareUI(updateTable) {
     const allSuits = _getAllSuits();
     if (!allSuits.length) return;
     const { st, byId } = _ensureTwoSuits(allSuits);
     const a = byId[st.cmpA];
     const b = byId[st.cmpB];
 
-    const sA = document.getElementById('vc418_suitSlotA');
-    const sB = document.getElementById('vc418_suitSlotB');
-    if (sA && a) {
-      sA.classList.toggle('active-target-a', _suitShelfState.targetSlot === 'A');
-      sA.innerHTML = `
-        <span class="vc418-slot-badge a">A</span>
-        <div class="vc418-slot-thumb">${_thumbHtml(a)}</div>
-        <div class="vc418-slot-meta">
-          <div class="vc418-slot-name">${_esc(a.name)}</div>
-          <div class="vc418-slot-sub">${_esc(a.universe)} • ${_suitShelfState.targetSlot === 'A' ? 'Selecting...' : 'Tap to change'}</div>
-        </div>`;
-    }
-    if (sB && b) {
-      sB.classList.toggle('active-target-b', _suitShelfState.targetSlot === 'B');
-      sB.innerHTML = `
-        <span class="vc418-slot-badge b">B</span>
-        <div class="vc418-slot-thumb">${_thumbHtml(b)}</div>
-        <div class="vc418-slot-meta">
-          <div class="vc418-slot-name">${_esc(b.name)}</div>
-          <div class="vc418-slot-sub">${_esc(b.universe)} • ${_suitShelfState.targetSlot === 'B' ? 'Selecting...' : 'Tap to change'}</div>
-        </div>`;
-    }
-
-    const filtered = _getFilteredSuits(allSuits);
-    const hint = document.getElementById('vc418_suitShelfHint');
-    if (hint) {
-      const cls = _suitShelfState.targetSlot === 'A' ? 'a' : 'b';
-      hint.innerHTML = `${filtered.length} suits • Tap a card for <strong class="${cls}">Slot ${_suitShelfState.targetSlot}</strong>`;
-    }
-
-    const shelf = document.getElementById('vc418_suitCmpShelf');
-    if (shelf) {
-      if (!filtered.length) {
-        shelf.innerHTML = '<div style="padding:18px;color:#94a3b8;font-size:12.5px;">No matching suits found. Try clearing the search filter.</div>';
-      } else {
-        shelf.innerHTML = filtered.map(item => {
-          const w = item.w;
-          const isA = w.id === st.cmpA;
-          const isB = w.id === st.cmpB;
-          const cls = isA ? ' is-a' : (isB ? ' is-b' : '');
-          const tag = isA ? '<span class="vc418-shelf-tag a">A</span>' : (isB ? '<span class="vc418-shelf-tag b">B</span>' : '');
-          return `<button type="button" class="vc418-shelf-item${cls}" data-sid="${_esc(w.id)}" onclick="window._v418PickSuitFromShelf('${_esc(w.id)}')">
-            ${tag}
-            <div class="vc418-shelf-imgbox">${_thumbHtml(w)}</div>
-            <div class="vc418-shelf-title">${_esc(w.name)}</div>
-            <div class="vc418-shelf-uni">${_esc(w.universe)} • Suit</div>
-          </button>`;
-        }).join('');
-      }
-    }
+    const btnA = document.getElementById('vc41819_suitPickBtnA');
+    const btnB = document.getElementById('vc41819_suitPickBtnB');
+    if (btnA && a) btnA.innerHTML = _renderTriggerInner('A', a, allSuits);
+    if (btnB && b) btnB.innerHTML = _renderTriggerInner('B', b, allSuits);
 
     if (updateTable) {
       const tblWrap = document.getElementById('vc418_suitCmpTableWrap');
@@ -78166,205 +78723,1055 @@ body {
     }
   }
 
-  window._v418SetSuitTargetSlot = function (slot) {
-    _suitShelfState.targetSlot = slot === 'B' ? 'B' : 'A';
-    _updateSuitSlotsAndShelf(false);
-  };
-
-  window._v418OnSuitShelfSearch = function (val) {
-    _suitShelfState.query = val || '';
-    _updateSuitSlotsAndShelf(false);
-  };
-
-  window._v418SetSuitShelfFilter = function (f) {
-    _suitShelfState.filter = f || 'All';
-    document.querySelectorAll('#vc418_suitShelfPills .vc418-shelf-pill').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-filter') === _suitShelfState.filter);
-    });
-    _updateSuitSlotsAndShelf(false);
-  };
-
-  window._v418ScrollSuitShelf = function (dir) {
-    const shelf = document.getElementById('vc418_suitCmpShelf');
-    if (shelf) shelf.scrollBy({ left: dir * 440, behavior: 'smooth' });
-  };
-
-  window._v418PickSuitFromShelf = function (sid) {
-    if (!window._v407SuitState) return;
-    if (_suitShelfState.targetSlot === 'A') {
-      window._v407SuitState.cmpA = sid;
-      _suitShelfState.targetSlot = 'B';
-    } else {
-      window._v407SuitState.cmpB = sid;
-      _suitShelfState.targetSlot = 'A';
+  window._v418OpenSuitPickerModal = function (side) {
+    _modalState.side = side === 'B' ? 'B' : 'A';
+    const allSuits = _getAllSuits();
+    const modal = _ensureModalDom();
+    const title = document.getElementById('vc41819_suitPickerTitle');
+    if (title) {
+      title.textContent = _modalState.side === 'A'
+        ? `SELECT SUIT 1 (${allSuits.length} SUITS)`
+        : `SELECT SUIT 2 (${allSuits.length} SUITS)`;
     }
-    window._v407SuitState.cmpC = '';
-    _updateSuitSlotsAndShelf(true);
+    modal.classList.add('open');
+    _renderSuitPickerGrid();
+    const sEl = document.getElementById('vc41819_suitPickerSearch');
+    if (sEl && sEl.focus) setTimeout(() => sEl.focus(), 40);
+  };
+
+  window._v418CloseSuitPickerModal = function () {
+    const modal = document.getElementById('vc41819_suitPickerModal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window._v418SelectSuitFromModal = function (sid) {
+    if (!sid) return;
+    const allSuits = _getAllSuits();
+    const { st } = _ensureTwoSuits(allSuits);
+    if (_modalState.side === 'A') {
+      st.cmpA = sid;
+    } else {
+      st.cmpB = sid;
+    }
+    st.cmpC = '';
+    window._v418CloseSuitPickerModal();
+    _refreshCompareUI(true);
   };
 
   window._v418SwapSuitCompare = function () {
-    if (!window._v407SuitState) return;
-    const oldA = window._v407SuitState.cmpA;
-    const oldB = window._v407SuitState.cmpB;
-    window._v407SuitState.cmpA = oldB;
-    window._v407SuitState.cmpB = oldA;
-    window._v407SuitState.cmpC = '';
-    _updateSuitSlotsAndShelf(true);
+    const allSuits = _getAllSuits();
+    if (!allSuits.length) return;
+    const { st } = _ensureTwoSuits(allSuits);
+    const oldA = st.cmpA;
+    st.cmpA = st.cmpB;
+    st.cmpB = oldA;
+    st.cmpC = '';
+    _refreshCompareUI(true);
   };
 
   window._v418PickRandomSuitPair = function () {
-    if (_suitShelfState.rolling) return;
+    if (_modalState.rolling) return;
     const allSuits = _getAllSuits();
-    let pool = _getFilteredSuits(allSuits);
-    if (pool.length < 2) pool = allSuits;
-    if (pool.length < 2) return;
-
-    _suitShelfState.rolling = true;
+    if (allSuits.length < 2) return;
+    const { st } = _ensureTwoSuits(allSuits);
+    _modalState.rolling = true;
     if (typeof window._v418PlayDiceSound === 'function') window._v418PlayDiceSound();
 
     const btn = document.getElementById('vc418_suitRandBtn');
-    const sA = document.getElementById('vc418_suitSlotA');
-    const sB = document.getElementById('vc418_suitSlotB');
-    if (btn) {
-      btn.classList.remove('vc418-rolling');
-      void btn.offsetWidth;
-      btn.classList.add('vc418-rolling');
-    }
-    if (sA) sA.classList.add('rolling-pulse');
-    if (sB) sB.classList.add('rolling-pulse');
+    const bA = document.getElementById('vc41819_suitPickBtnA');
+    const bB = document.getElementById('vc41819_suitPickBtnB');
+    if (btn) btn.classList.add('vc418-rolling');
+    if (bA) bA.classList.add('rolling-pulse');
+    if (bB) bB.classList.add('rolling-pulse');
 
     function pickDistinct() {
-      const i1 = Math.floor(Math.random() * pool.length);
-      let i2 = Math.floor(Math.random() * (pool.length - 1));
+      const i1 = Math.floor(Math.random() * allSuits.length);
+      let i2 = Math.floor(Math.random() * (allSuits.length - 1));
       if (i2 >= i1) i2 += 1;
-      return [pool[i1].w, pool[i2].w];
+      return [allSuits[i1].w, allSuits[i2].w];
     }
 
     let step = 0;
-    const totalSteps = 8;
     const timer = setInterval(() => {
       step++;
       const [a, b] = pickDistinct();
-      window._v407SuitState.cmpA = a.id;
-      window._v407SuitState.cmpB = b.id;
-      window._v407SuitState.cmpC = '';
-      _updateSuitSlotsAndShelf(false);
+      st.cmpA = a.id;
+      st.cmpB = b.id;
+      st.cmpC = '';
+      _refreshCompareUI(false);
 
-      if (step >= totalSteps) {
+      if (step >= 8) {
         clearInterval(timer);
-        _suitShelfState.rolling = false;
+        _modalState.rolling = false;
         if (btn) btn.classList.remove('vc418-rolling');
-        if (sA) sA.classList.remove('rolling-pulse');
-        if (sB) sB.classList.remove('rolling-pulse');
-        _updateSuitSlotsAndShelf(true);
-        const shelf = document.getElementById('vc418_suitCmpShelf');
-        if (shelf) {
-          const cardA = shelf.querySelector(`[data-sid="${CSS.escape(a.id)}"]`);
-          if (cardA && typeof cardA.scrollIntoView === 'function') {
-            cardA.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-          }
-        }
+        if (bA) bA.classList.remove('rolling-pulse');
+        if (bB) bB.classList.remove('rolling-pulse');
+        _refreshCompareUI(true);
       }
     }, 75);
   };
 
-  window._v407ApplySuitPreset = function (a, b) {
-    if (!window._v407SuitState) window._v407SuitState = { mode: 'compare', group: 'All', query: '', cmpA: a, cmpB: b, cmpC: '' };
+  window._v418ApplySuitPresetShelf = function (a, b) {
+    if (!window._v407SuitState) {
+      window._v407SuitState = { mode: 'compare', group: 'All', query: '', cmpA: a, cmpB: b, cmpC: '' };
+    }
     window._v407SuitState.mode = 'compare';
     window._v407SuitState.cmpA = a;
     window._v407SuitState.cmpB = b;
     window._v407SuitState.cmpC = '';
-    if (document.getElementById('vc418_suitCmpShelf')) {
-      _updateSuitSlotsAndShelf(true);
+    if (document.getElementById('vc41819_suitPickBtnA')) {
+      _refreshCompareUI(true);
     } else if (typeof window._v407RenderSuitVault === 'function') {
       window._v407RenderSuitVault();
     }
   };
+  window._v407ApplySuitPreset = window._v418ApplySuitPresetShelf;
 
-  /* Override _v407RenderSuitCompareHtml to render the 2-Suit Visual Shelf + Dice Randomizer */
-  window._v407RenderSuitCompareHtml = function (allSuits) {
-    const { st } = _ensureTwoSuits(allSuits);
-    const f = _suitShelfState.filter || 'All';
-    const pills = [
-      ['All', 'All'],
-      ['Marvel', 'Marvel'],
-      ['DC', 'DC'],
-      ['Attack on Titan', 'AoT'],
-      ['Iron Man', '🤖 Iron Man'],
-      ['Spider-Man', '🕷️ Spider-Man'],
-      ['Batman', '🦇 Batman']
-    ].map(([val, lbl]) => `<button type="button" class="vc418-shelf-pill${f === val ? ' active' : ''}" data-filter="${_esc(val)}" onclick="window._v418SetSuitShelfFilter('${_esc(val)}')">${lbl}</button>`).join('');
+  /* Delegated click & keyboard handlers — works cleanly across mobile touch, Canvas, and strict CSP */
+  function _handleDelegatedAction(target) {
+    if (!target || typeof target.closest !== 'function') return false;
+    const el = target.closest('[data-vc418-action]');
+    if (!el) return false;
+    const action = el.getAttribute('data-vc418-action');
+    if (action === 'open-picker') {
+      window._v418OpenSuitPickerModal(el.getAttribute('data-side') || 'A');
+      return true;
+    }
+    if (action === 'swap') {
+      window._v418SwapSuitCompare();
+      return true;
+    }
+    if (action === 'random') {
+      window._v418PickRandomSuitPair();
+      return true;
+    }
+    if (action === 'preset') {
+      window._v407ApplySuitPreset(el.getAttribute('data-a') || '', el.getAttribute('data-b') || '');
+      return true;
+    }
+    if (action === 'select-suit') {
+      window._v418SelectSuitFromModal(el.getAttribute('data-suit-id') || '');
+      return true;
+    }
+    if (action === 'close-picker') {
+      window._v418CloseSuitPickerModal();
+      return true;
+    }
+    if (action === 'open-dossier') {
+      const sid = el.getAttribute('data-suit-id') || '';
+      if (sid && typeof window._v401OpenWeapon === 'function') {
+        window._v401OpenWeapon(sid, true);
+      }
+      return true;
+    }
+    return false;
+  }
 
-    setTimeout(() => _updateSuitSlotsAndShelf(false), 0);
+  document.addEventListener('click', function (e) {
+    _handleDelegatedAction(e.target);
+  });
 
-    return `
-      <div class="vc418-cmp-shell" id="vc418_suitCmpShelfWrap">
-        <div class="vc418-slot-bar">
-          <button type="button" class="vc418-slot-card active-target-a" id="vc418_suitSlotA" onclick="window._v418SetSuitTargetSlot('A')"></button>
-          <div class="vc418-slot-actions">
-            <button type="button" class="vc418-swap-btn" onclick="window._v418SwapSuitCompare()" title="Swap Suit A and Suit B">⇄</button>
-            <button type="button" class="vc418-rand-btn" id="vc418_suitRandBtn" onclick="window._v418PickRandomSuitPair()">
-              <span class="vc418-dice-icon" id="vc418_suitDiceIcon">🎲</span>
-              <span>Pick Random Pair</span>
-            </button>
-          </div>
-          <button type="button" class="vc418-slot-card" id="vc418_suitSlotB" onclick="window._v418SetSuitTargetSlot('B')"></button>
-        </div>
-        <div class="vc418-shelf-toolbar">
-          <input type="search" id="vc418_suitShelfSearch" class="vc418-shelf-search" placeholder="Search 190 suits, armor, models, owners..." value="${_esc(_suitShelfState.query)}" oninput="window._v418OnSuitShelfSearch(this.value)">
-          <div class="vc418-shelf-pills" id="vc418_suitShelfPills">${pills}</div>
-          <div class="vc418-shelf-hint" id="vc418_suitShelfHint">Tap a card for <strong class="a">Slot A</strong></div>
-        </div>
-        <div class="vc418-shelf-wrap">
-          <button type="button" class="vc418-shelf-arrow" onclick="window._v418ScrollSuitShelf(-1)" aria-label="Scroll suits left">‹</button>
-          <div class="vc418-shelf" id="vc418_suitCmpShelf"></div>
-          <button type="button" class="vc418-shelf-arrow" onclick="window._v418ScrollSuitShelf(1)" aria-label="Scroll suits right">›</button>
-        </div>
-      </div>
-      <div class="vc418-suit-presets">
-        <button type="button" class="vc401-link-chip" onclick="window._v407ApplySuitPreset('iron_man_mark_50','iron_man_mysterium_armor')">🤖 Iron Man: Mk L vs Mysterium</button>
-        <button type="button" class="vc401-link-chip" onclick="window._v407ApplySuitPreset('spiderman_classic_suit','spiderman_symbiote_suit')">🕷️ Spider-Man: Classic vs Symbiote</button>
-        <button type="button" class="vc401-link-chip" onclick="window._v407ApplySuitPreset('hellbat_armor','batman_final_batsuit')">⚡ Apex Armors: Hellbat vs Final Batsuit</button>
-        <button type="button" class="vc401-link-chip" onclick="window._v407ApplySuitPreset('aot_survey_corps_uniform','aot_s4_black_combat_suit')">⚔️ AoT: S1–3 Scout vs S4 Black</button>
-      </div>
-      <div id="vc418_suitCmpTableWrap" style="background:rgba(15,23,42,0.72);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:16px;">
-        ${_renderSuitTableHtml(allSuits)}
-      </div>`;
-  };
-
-  /* Ensure _v407RenderSuitVault calls window._v407RenderSuitCompareHtml and shows 2-Suit header */
-  if (typeof window._v407RenderSuitVault === 'function' && !window._v407RenderSuitVault._v41817Wrapped) {
-    const _origRenderVault = window._v407RenderSuitVault;
-    const _wrappedVault = function () {
-      const mode = (window._v407SuitState && window._v407SuitState.mode) || 'browse';
-      if (mode === 'compare') {
-        const el = document.getElementById('vc401_suitsPanel');
-        if (!el) return;
-        const allSuits = _getAllSuits();
-        const modeBtns = `
-          <button type="button" class="vc401-tab" onclick="window._v407SetSuitMode('browse')">🛡️ All Suits (${allSuits.length})</button>
-          <button type="button" class="vc401-tab active" onclick="window._v407SetSuitMode('compare')">⚖️ Suit Comparison</button>
-        `;
-        el.innerHTML = `
-          <div style="background:rgba(15,23,42,0.78);border:1px solid rgba(251,191,36,0.28);border-radius:14px;padding:14px 16px;margin-bottom:14px;">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-              <div>
-                <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fbbf24;font-weight:700;">Suits &amp; Armor Codex • Vault v418.17</div>
-                <h2 style="margin:2px 0 0;font-size:1.2rem;color:#f8fafc;">⚖️ Evidence-Based Suit Comparison (2 Suits)</h2>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">${modeBtns}</div>
-            </div>
-          </div>
-          ${window._v407RenderSuitCompareHtml(allSuits)}
-        `;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('vc41819_suitPickerModal');
+      if (modal && modal.classList.contains('open')) {
+        window._v418CloseSuitPickerModal();
         return;
       }
-      return _origRenderVault.apply(this, arguments);
-    };
-    _wrappedVault._v41817Wrapped = true;
-    window._v407RenderSuitVault = _wrappedVault;
-  }
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest) {
+      const card = e.target.closest('.vc41819-opt-card[data-vc418-action="select-suit"]');
+      if (card) {
+        e.preventDefault();
+        window._v418SelectSuitFromModal(card.getAttribute('data-suit-id') || '');
+      }
+    }
+  });
+
+  /* Synchronous Battle-Arena-Style Suit Comparison renderer (called directly by _v407RenderSuitCompareHtml) */
+  window._v418RenderSuitCompareShelf = function (allSuits) {
+    const suits = (Array.isArray(allSuits) && allSuits.length) ? allSuits : _getAllSuits();
+    if (suits.length) _cachedAllSuits = suits;
+    const { st, byId } = _ensureTwoSuits(suits);
+    const a = byId[st.cmpA];
+    const b = byId[st.cmpB];
+
+    return `
+      <div class="vc41819-pick-row" id="vc41819_suitPickRow">
+        <button type="button" class="vc41819-pick-trigger side-a" id="vc41819_suitPickBtnA" data-vc418-action="open-picker" data-side="A">
+          ${_renderTriggerInner('A', a, suits)}
+        </button>
+        <div class="vc41819-pick-mid">
+          <button type="button" class="vc41819-mid-btn" id="vc41819_suitSwapBtn" data-vc418-action="swap" title="Swap Suit 1 and Suit 2">⇄ Swap</button>
+          <button type="button" class="vc41819-mid-btn rand-btn" id="vc418_suitRandBtn" data-vc418-action="random">
+            <span class="vc41819-dice">🎲</span><span>Random</span>
+          </button>
+        </div>
+        <button type="button" class="vc41819-pick-trigger side-b" id="vc41819_suitPickBtnB" data-vc418-action="open-picker" data-side="B">
+          ${_renderTriggerInner('B', b, suits)}
+        </button>
+      </div>
+      <div class="vc418-suit-presets" style="margin-bottom:14px;">
+        <button type="button" class="vc401-link-chip" data-vc418-action="preset" data-a="iron_man_mark_50" data-b="iron_man_mysterium_armor">🤖 Iron Man: Mk L vs Mysterium</button>
+        <button type="button" class="vc401-link-chip" data-vc418-action="preset" data-a="spiderman_classic_suit" data-b="spiderman_symbiote_suit">🕷️ Spider-Man: Classic vs Symbiote</button>
+        <button type="button" class="vc401-link-chip" data-vc418-action="preset" data-a="hellbat_armor" data-b="batman_final_batsuit">⚡ Apex Armors: Hellbat vs Final Batsuit</button>
+        <button type="button" class="vc401-link-chip" data-vc418-action="preset" data-a="aot_survey_corps_uniform" data-b="aot_s4_black_combat_suit">⚔️ AoT: S1–3 Scout vs S4 Black</button>
+      </div>
+      <div id="vc418_suitCmpTableWrap" style="background:rgba(15,23,42,0.72);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:16px;">
+        ${_renderSuitTableHtml(suits)}
+      </div>`;
+  };
+  window._v407RenderSuitCompareHtml = window._v418RenderSuitCompareShelf;
 })();
 </script>
+
+<script id="vc41823-suit-nav-and-weapons-only">
+(function () {
+  if (window.__vc41823Installed) return;
+  window.__vc41823Installed = true;
+
+  function _esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function _isSuit(w) {
+    if (!w) return false;
+    if (typeof _v407ClassifySuitGroup === 'function') return Boolean(_v407ClassifySuitGroup(w));
+    return Boolean(w.suitGroup);
+  }
+  window._v423IsSuit = _isSuit;
+
+  function _getWeaponsOnly() {
+    const arr = (typeof WEAPONS_CODEX !== 'undefined' && Array.isArray(WEAPONS_CODEX))
+      ? WEAPONS_CODEX
+      : (Array.isArray(window.__WEAPONS_CODEX_DATA__) ? window.__WEAPONS_CODEX_DATA__ : []);
+    return arr.filter(w => !_isSuit(w));
+  }
+  window._v423GetWeaponsOnly = _getWeaponsOnly;
+
+  function _getSuitsOnly() {
+    if (typeof window._v407GetVaultSuits === 'function') return window._v407GetVaultSuits();
+    const arr = (typeof WEAPONS_CODEX !== 'undefined' && Array.isArray(WEAPONS_CODEX)) ? WEAPONS_CODEX : [];
+    return arr.filter(w => _isSuit(w)).map(w => ({ w, group: w.suitGroup || 'Suits & Armors' }));
+  }
+  window._v423GetSuitsOnly = _getSuitsOnly;
+
+  function _thumbHtml(w) {
+    if (typeof window._v405WeaponArt === 'function') {
+      try { return window._v405WeaponArt(w, 'card'); } catch (e) {}
+    }
+    return '<div style="width:48px;height:48px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:20px;">⚔️</div>';
+  }
+
+  function _shortCont(w) {
+    const c = String((w && (w.continuity || w.source)) || '').trim();
+    if (!c) return (w && w.universe) || 'Canon';
+    if (/mcu|earth-199999/i.test(c)) return 'MCU';
+    return c.length > 22 ? c.slice(0, 21) + '…' : c;
+  }
+
+  function _primaryCat(w) {
+    const cats = (w && Array.isArray(w.categories) && w.categories.length) ? w.categories : ['Weapon'];
+    const raw = String(cats[0]);
+    return raw.length > 22 ? raw.slice(0, 21) + '…' : raw;
+  }
+
+  const WEAPON_PRESETS = [
+    { label: 'Mjolnir vs. Stormbreaker', a: 'mjolnir', b: 'stormbreaker' },
+    { label: 'Cap Shield vs. Godkiller', a: 'cap_shield', b: 'godkiller_sword' },
+    { label: 'Infinity Stones vs. Anti-Life', a: 'infinity_stones', b: 'anti_life_equation' },
+    { label: 'Green Lantern Ring vs. Yellow Ring', a: 'green_lantern_ring', b: 'yellow_lantern_ring' },
+    { label: 'ODM Gear vs. Thunder Spears', a: 'odm_gear', b: 'thunder_spears' }
+  ];
+
+  // Ensure _v401Presets uses strictly non-suit weapons
+  if (typeof _v401Presets !== 'undefined' && Array.isArray(_v401Presets)) {
+    _v401Presets.length = 0;
+    WEAPON_PRESETS.forEach(p => _v401Presets.push(p));
+  }
+
+  // Suit Vault sub-view state
+  const _suitUiState = {
+    subView: 'browse', // 'browse' | 'dossier' | 'compare'
+    activeSuitId: ''
+  };
+  window._v423SuitUiState = _suitUiState;
+
+  // Weapon Picker Modal state (Armor-style Browse Modal for Compare 2 Weapons)
+  const _wpModalState = {
+    side: 'A',
+    query: '',
+    filter: 'All'
+  };
+
+  function _ensureTwoWeapons() {
+    const list = _getWeaponsOnly();
+    const byId = {};
+    list.forEach(w => { byId[w.id] = w; });
+    if (typeof _v401State === 'object' && _v401State) {
+      if (!byId[_v401State.cmpA]) _v401State.cmpA = byId['mjolnir'] ? 'mjolnir' : (list[0] ? list[0].id : '');
+      if (!byId[_v401State.cmpB] || _v401State.cmpB === _v401State.cmpA) {
+        _v401State.cmpB = (byId['stormbreaker'] && _v401State.cmpA !== 'stormbreaker')
+          ? 'stormbreaker'
+          : (list.find(w => w.id !== _v401State.cmpA) || list[0] || {}).id || '';
+      }
+      return { a: byId[_v401State.cmpA], b: byId[_v401State.cmpB], list, byId };
+    }
+    return { a: list[0], b: list[1], list, byId };
+  }
+
+  function _renderWeaponTrigger(side, w) {
+    if (!w) return '';
+    const slotNum = side === 'A' ? 'Weapon 1' : 'Weapon 2';
+    const owner = w.currentOwner || w.originalOwner || w.creator || 'Canonical Artifact';
+    const shortOwner = String(owner).length > 26 ? String(owner).slice(0, 25) + '…' : String(owner);
+    return `
+      <div class="vc41819-pick-thumb">${_thumbHtml(w)}</div>
+      <div class="vc41819-pick-info">
+        <div class="vc41819-pick-kicker">${slotNum} • ${_esc(w.universe || 'Multiverse')}</div>
+        <div class="vc41819-pick-name">${_esc(w.name)}</div>
+        <div class="vc41819-pick-sub">${_esc(shortOwner)} • ${_esc(_primaryCat(w))} • ${_esc(_shortCont(w))}</div>
+      </div>
+      <span class="vc41819-pick-chg">Browse ▾</span>`;
+  }
+
+  function _syncWeaponPickButtons() {
+    const { a, b } = _ensureTwoWeapons();
+    const cA = document.getElementById('vc401_cmpA');
+    const cB = document.getElementById('vc401_cmpB');
+    if (cA && a) cA.value = a.id;
+    if (cB && b) cB.value = b.id;
+    const btnA = document.getElementById('vc423_weaponPickA');
+    const btnB = document.getElementById('vc423_weaponPickB');
+    if (btnA && a) btnA.innerHTML = _renderWeaponTrigger('A', a);
+    if (btnB && b) btnB.innerHTML = _renderWeaponTrigger('B', b);
+  }
+
+  function _getFilteredWeapons(list) {
+    const q = (_wpModalState.query || '').trim().toLowerCase();
+    const f = _wpModalState.filter || 'All';
+    return list.filter(w => {
+      const cats = (w.categories || []).join(' ').toLowerCase();
+      const cont = String(w.continuity || '').toLowerCase();
+      if (f === 'Marvel' && w.universe !== 'Marvel') return false;
+      if (f === 'DC' && w.universe !== 'DC') return false;
+      if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
+      if (f === 'Cosmic' && !cats.includes('cosmic')) return false;
+      if (f === 'Artifacts' && !cats.includes('artifact') && !cats.includes('magical') && !cats.includes('mystic')) return false;
+      if (f === 'Melee' && !cats.includes('melee') && !cats.includes('blade') && !cats.includes('shield')) return false;
+      if (f === 'Tech' && !cats.includes('tech') && !cats.includes('energy') && !cats.includes('ranged') && !cats.includes('mobility')) return false;
+      if (f === 'Comics' && !/comic|616|prime earth|new 52|post-crisis|pre-crisis|earth-0|earth-616|manga/i.test(cont)) return false;
+      if (f === 'MCU' && !/mcu|199999|cinematic|film|movie|dceu/i.test(cont)) return false;
+      if (q) {
+        const hay = [
+          w.name, (w.aliases || []).join(' '), w.universe, w.continuity,
+          (w.categories || []).join(' '), w.creator, w.material,
+          w.currentOwner, w.originalOwner, w.primaryAbilities
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }).sort((x, y) => (y.importance || 0) - (x.importance || 0) || x.name.localeCompare(y.name));
+  }
+
+  function _ensureWeaponPickerModal() {
+    let modal = document.getElementById('vc423_weaponPickerModal');
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.id = 'vc423_weaponPickerModal';
+    modal.className = 'vc41819-modal-backdrop';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Select Weapon');
+    modal.innerHTML = `
+      <div class="vc41819-modal-panel">
+        <div class="vc41819-modal-head">
+          <h3 id="vc423_weaponPickerTitle">SELECT WEAPON 1</h3>
+          <button type="button" class="vc41819-modal-close" data-vc423-action="close-weapon-picker" aria-label="Close">×</button>
+        </div>
+        <div class="vc41819-modal-tools">
+          <input type="search" class="vc41819-modal-search" id="vc423_weaponPickerSearch"
+            placeholder="Search weapons, artifacts, wielders, materials, or universes (e.g. Mjolnir, Lasso, ODM Gear, Lantern Ring)..." />
+          <div class="vc41819-modal-chips" id="vc423_weaponPickerFilters">
+            <button type="button" class="vc41819-chip active" data-filter="All">All Weapons</button>
+            <button type="button" class="vc41819-chip" data-filter="Marvel">Marvel</button>
+            <button type="button" class="vc41819-chip" data-filter="DC">DC</button>
+            <button type="button" class="vc41819-chip" data-filter="Attack on Titan">Attack on Titan</button>
+            <button type="button" class="vc41819-chip" data-filter="Cosmic">Cosmic</button>
+            <button type="button" class="vc41819-chip" data-filter="Artifacts">Mystic &amp; Artifacts</button>
+            <button type="button" class="vc41819-chip" data-filter="Melee">Melee &amp; Shields</button>
+            <button type="button" class="vc41819-chip" data-filter="Tech">Energy &amp; Tech</button>
+            <button type="button" class="vc41819-chip" data-filter="Comics">Comics / Manga</button>
+            <button type="button" class="vc41819-chip" data-filter="MCU">MCU / Film</button>
+          </div>
+        </div>
+        <div class="vc41819-modal-grid" id="vc423_weaponPickerGrid"></div>
+      </div>`;
+    document.body.appendChild(modal);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) window._v423CloseWeaponPickerModal();
+    });
+
+    const searchEl = document.getElementById('vc423_weaponPickerSearch');
+    if (searchEl) {
+      searchEl.addEventListener('input', function () {
+        _wpModalState.query = searchEl.value || '';
+        _renderWeaponPickerGrid();
+      });
+    }
+
+    const filtersEl = document.getElementById('vc423_weaponPickerFilters');
+    if (filtersEl) {
+      filtersEl.addEventListener('click', function (e) {
+        const btn = e.target && e.target.closest ? e.target.closest('.vc41819-chip') : null;
+        if (!btn) return;
+        _wpModalState.filter = btn.getAttribute('data-filter') || 'All';
+        filtersEl.querySelectorAll('.vc41819-chip').forEach(b => b.classList.toggle('active', b === btn));
+        _renderWeaponPickerGrid();
+      });
+    }
+    return modal;
+  }
+
+  function _renderWeaponPickerGrid() {
+    const grid = document.getElementById('vc423_weaponPickerGrid');
+    if (!grid) return;
+    const { a, b, list } = _ensureTwoWeapons();
+    const activeId = _wpModalState.side === 'A' ? (a && a.id) : (b && b.id);
+    const filtered = _getFilteredWeapons(list);
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;padding:28px;text-align:center;color:#94a3b8;font-size:14px;">No matching weapons or artifacts found. Try another search or filter.</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(w => {
+      const isSelected = w.id === activeId;
+      const isA = a && w.id === a.id;
+      const isB = b && w.id === b.id;
+      const pubCls = w.universe === 'DC' ? 'pub-dc' : (w.universe === 'Attack on Titan' ? 'pub-aot' : '');
+      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe || 'MARVEL');
+      const slotPill = isA
+        ? '<span class="vc41819-slot-pill">WEAPON 1</span>'
+        : (isB ? '<span class="vc41819-slot-pill b">WEAPON 2</span>' : '');
+      const owner = w.currentOwner || w.originalOwner || w.creator || 'Canonical Artifact';
+      const shortOwner = String(owner).length > 24 ? String(owner).slice(0, 23) + '…' : String(owner);
+      return `<div role="button" tabindex="0" class="vc41819-opt-card${isSelected ? ' selected' : ''}" data-vc423-action="select-weapon" data-weapon-id="${_esc(w.id)}">
+        <div class="vc41819-opt-art">
+          ${_thumbHtml(w)}
+          <div class="vc41819-pub-wrap">
+            <span class="vc41819-pub-badge ${pubCls}">${_esc(pubLabel)}</span>
+            ${slotPill}
+          </div>
+        </div>
+        <div class="vc41819-opt-meta">
+          <div class="vc41819-opt-title">${_esc(w.name)}</div>
+          <div class="vc41819-opt-char">${_esc(shortOwner)} • ${_esc(_shortCont(w))}</div>
+          <div class="vc41819-opt-tags">
+            <span class="vc41819-opt-tier">${_esc(_primaryCat(w))}</span>
+            <span class="vc41819-opt-right">★ ${_esc(w.importance || 0)}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  window._v423OpenWeaponPickerModal = function (side) {
+    _wpModalState.side = side === 'B' ? 'B' : 'A';
+    _wpModalState.query = '';
+    _wpModalState.filter = 'All';
+    const modal = _ensureWeaponPickerModal();
+    const title = document.getElementById('vc423_weaponPickerTitle');
+    if (title) title.textContent = _wpModalState.side === 'B' ? 'SELECT WEAPON 2' : 'SELECT WEAPON 1';
+    const searchEl = document.getElementById('vc423_weaponPickerSearch');
+    if (searchEl) searchEl.value = '';
+    const filtersEl = document.getElementById('vc423_weaponPickerFilters');
+    if (filtersEl) {
+      filtersEl.querySelectorAll('.vc41819-chip').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === 'All');
+      });
+    }
+    _renderWeaponPickerGrid();
+    modal.classList.add('open');
+    setTimeout(() => { if (searchEl) searchEl.focus(); }, 30);
+  };
+
+  window._v423CloseWeaponPickerModal = function () {
+    const modal = document.getElementById('vc423_weaponPickerModal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window._v423SelectWeaponFromModal = function (wid) {
+    const { list, byId } = _ensureTwoWeapons();
+    if (!byId[wid]) return;
+    if (_wpModalState.side === 'B') {
+      if (_v401State.cmpA === wid) _v401State.cmpA = _v401State.cmpB;
+      _v401State.cmpB = wid;
+    } else {
+      if (_v401State.cmpB === wid) _v401State.cmpB = _v401State.cmpA;
+      _v401State.cmpA = wid;
+    }
+    window._v423CloseWeaponPickerModal();
+    window._v401RenderCompare();
+  };
+
+  window._v423SwapWeapons = function () {
+    const { a, b } = _ensureTwoWeapons();
+    if (!a || !b) return;
+    _v401State.cmpA = b.id;
+    _v401State.cmpB = a.id;
+    window._v401RenderCompare();
+  };
+
+  window._v423RandomWeapons = function () {
+    const list = _getWeaponsOnly();
+    if (list.length < 2) return;
+    const i1 = Math.floor(Math.random() * list.length);
+    let i2 = Math.floor(Math.random() * (list.length - 1));
+    if (i2 >= i1) i2 += 1;
+    _v401State.cmpA = list[i1].id;
+    _v401State.cmpB = list[i2].id;
+    window._v401RenderCompare();
+  };
+
+  // Override Weapons Codex controls to strictly filter to non-suit weapons (181)
+  window._v401PopulateControls = function () {
+    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
+    const wList = _getWeaponsOnly();
+    const uSet = new Set(), cSet = new Set(), contSet = new Set(), chSet = new Set();
+    wList.forEach(w => {
+      if (w.universe) uSet.add(w.universe);
+      if (w.continuity) contSet.add(w.continuity);
+      (w.categories || []).forEach(c => cSet.add(c));
+      (w.characterLinks || []).forEach(cl => chSet.add(typeof cl === 'string' ? cl : cl.charId));
+    });
+    const universes = Array.from(uSet).sort();
+    const categories = Array.from(cSet).sort();
+    const continuities = Array.from(contSet).sort();
+    const charIds = Array.from(chSet).sort();
+
+    const kpiEl = document.getElementById('vc401_kpis');
+    if (kpiEl) {
+      const mCnt = wList.filter(w => w.universe === 'Marvel').length;
+      const dCnt = wList.filter(w => w.universe === 'DC').length;
+      const aCnt = wList.filter(w => w.universe === 'Attack on Titan').length;
+      kpiEl.innerHTML = [
+        ['Weapons & Artifacts', wList.length],
+        ['Marvel', mCnt],
+        ['DC', dCnt],
+        ['Attack on Titan', aCnt],
+        ['Categories', categories.length],
+        ['Linked Chars', charIds.length]
+      ].map(([l, v]) => `<div class="vc401-kpi"><div class="vc401-kpi-val">${_esc(v)}</div><div class="vc401-kpi-lbl">${_esc(l)}</div></div>`).join('');
+    }
+
+    const fill = (id, allLabel, items, labelFn) => {
+      const el = document.getElementById(id);
+      if (!el || el.dataset.v423Populated === '1') return;
+      el.innerHTML = `<option value="All">${_esc(allLabel)}</option>` +
+        items.map(it => `<option value="${_esc(it)}">${_esc(labelFn ? labelFn(it) : it)}</option>`).join('');
+      el.dataset.v423Populated = '1';
+    };
+    fill('vc401_filterUni', `All Universes (${universes.length})`, universes);
+    fill('vc401_filterCat', `All Categories (${categories.length})`, categories);
+    fill('vc401_filterChar', `All Linked Characters (${charIds.length})`, charIds, cid => (typeof _v401CharName === 'function' ? _v401CharName(cid) : cid));
+    fill('vc401_filterCont', `All Continuities (${continuities.length})`, continuities);
+
+    const pEl = document.getElementById('vc401_presets');
+    if (pEl && pEl.dataset.v423Populated !== '1') {
+      pEl.innerHTML = WEAPON_PRESETS.map((p, i) =>
+        `<button type="button" class="vc401-preset-btn" data-vc423-action="weapon-preset" data-preset-idx="${i}">${_esc(p.label)}</button>`
+      ).join('');
+      pEl.dataset.v423Populated = '1';
+    }
+    _syncWeaponPickButtons();
+  };
+
+  window._v401RenderGrid = function () {
+    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
+    const wList = _getWeaponsOnly();
+    const q = ((document.getElementById('vc401_search') || {}).value || '').trim().toLowerCase();
+    const uni = (document.getElementById('vc401_filterUni') || {}).value || 'All';
+    const cat = (document.getElementById('vc401_filterCat') || {}).value || 'All';
+    const ch = (document.getElementById('vc401_filterChar') || {}).value || 'All';
+    const cont = (document.getElementById('vc401_filterCont') || {}).value || 'All';
+    const sort = (document.getElementById('vc401_sort') || {}).value || 'imp';
+
+    let list = wList.filter(w => {
+      if (uni !== 'All' && w.universe !== uni) return false;
+      if (cat !== 'All' && !(w.categories || []).includes(cat)) return false;
+      if (cont !== 'All' && w.continuity !== cont) return false;
+      if (ch !== 'All' && !(w.characterLinks || []).some(cl => (typeof cl === 'string' ? cl : cl.charId) === ch)) return false;
+      if (q) {
+        const hay = [
+          w.name, (w.aliases || []).join(' '), w.universe, w.continuity,
+          (w.categories || []).join(' '), w.creator, w.material, w.currentOwner,
+          w.originalOwner, (w.previousWielders || []).join(' '), w.primaryAbilities,
+          w.origin, w.history
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const _wCmp = (a, b) => {
+      if (sort === 'name') return a.name.localeCompare(b.name);
+      if (sort === 'uni') return a.universe.localeCompare(b.universe) || a.name.localeCompare(b.name);
+      return (b.importance || 0) - (a.importance || 0) || a.name.localeCompare(b.name);
+    };
+    if (q && typeof window._vcSearchScore === 'function') {
+      const _sc = w => window._vcSearchScore(q, w.name, w.aliases, [w.currentOwner, w.originalOwner].filter(Boolean).join(' '));
+      list.sort((a, b) => (_sc(a) - _sc(b)) || _wCmp(a, b));
+    } else {
+      list.sort(_wCmp);
+    }
+
+    const cntEl = document.getElementById('vc401_count');
+    if (cntEl) cntEl.textContent = `Showing ${list.length} of ${wList.length} weapons & artifacts`;
+
+    const grid = document.getElementById('vc401_grid');
+    if (!grid) return;
+    if (!list.length) {
+      grid.innerHTML = `<div class="vc401-empty">No weapons or artifacts match your current filters. Click <strong>Reset</strong> to restore all ${wList.length} weapons &amp; artifacts.</div>`;
+      return;
+    }
+    grid.innerHTML = list.map(w => `
+      <article class="vc401-card" data-weapon-id="${_esc(w.id)}">
+        <div class="vc401-card-top">
+          <div class="vc405-card-head-row">
+            ${_thumbHtml(w)}
+            <div>
+              <h3 class="vc401-card-title">${_esc(w.name)}</h3>
+              ${(w.aliases && w.aliases.length) ? `<div class="vc401-card-alias">${_esc(w.aliases.join(' • '))}</div>` : ''}
+            </div>
+          </div>
+          <span class="vc401-badge vc401-b-imp">★ ${_esc(w.importance || 0)}</span>
+        </div>
+        <div class="vc401-badges">
+          <span class="vc401-badge ${typeof _v401UniClass === 'function' ? _v401UniClass(w.universe) : ''}">${_esc(w.universe)}</span>
+          <span class="vc401-badge">${_esc(w.continuity)}</span>
+          ${(w.categories || []).slice(0, 2).map(c => `<span class="vc401-badge">${_esc(c)}</span>`).join('')}
+        </div>
+        <div class="vc401-card-meta">
+          <div><strong>Creator:</strong> ${_esc(w.creator)}</div>
+          <div><strong>Owner:</strong> ${_esc(w.currentOwner)}</div>
+          <div><strong>Material:</strong> ${_esc(w.material)}</div>
+          <div><strong>First Seen:</strong> ${_esc(w.firstAppearance)}</div>
+        </div>
+        <div class="vc401-card-actions">
+          <button type="button" class="vc401-btn" onclick="window._v401OpenWeapon('${_esc(w.id)}', true)">Open Dossier</button>
+          <button type="button" class="vc401-btn vc401-btn-sec" onclick="window._v401StageCompare('${_esc(w.id)}')">Compare</button>
+        </div>
+      </article>
+    `).join('');
+  };
+
+  // Preserve original _v401OpenWeapon renderer so we can reuse its rich dossier HTML for both Weapon Dossier and Suit Dossier
+  const _origOpenWeapon = window._v401OpenWeapon;
+  const _origSetSubView = window._v401SetSubView;
+  const _origRenderCompare = window._v401RenderCompare;
+
+  window._v401SetSubView = function (sv) {
+    if (sv === 'suits') {
+      if (typeof window.showView === 'function') window.showView('suits');
+      return;
+    }
+    if (typeof _origSetSubView === 'function') _origSetSubView(sv);
+    if (sv === 'compare') {
+      _syncWeaponPickButtons();
+    }
+  };
+
+  window._v401OpenWeapon = function (wid, switchView) {
+    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
+    const target = (_v401Idx && _v401Idx.byId && _v401Idx.byId[wid]) || null;
+    if (target && _isSuit(target)) {
+      // Suits ALWAYS open inside Suit Vault -> Suit Dossier, never inside Weapon Dossier
+      if (switchView) {
+        window._v423OpenSuitDossier(target.id, true);
+        return;
+      }
+      // If called while already in Weapon Dossier without switchView, fall back to a valid non-suit weapon
+      const wList = _getWeaponsOnly();
+      wid = wList[0] ? wList[0].id : wid;
+    } else if (!target) {
+      const wList = _getWeaponsOnly();
+      if (wList.length) wid = wList[0].id;
+    }
+    if (typeof _origOpenWeapon === 'function') _origOpenWeapon(wid, switchView);
+  };
+
+  window._v401StageCompare = function (wid) {
+    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
+    const target = (_v401Idx && _v401Idx.byId && _v401Idx.byId[wid]) || null;
+    if (target && _isSuit(target)) {
+      // Suits stage into Suit Vault -> Compare 2 Suits
+      if (window._v407SuitState) {
+        if (window._v407SuitState.cmpA !== wid) {
+          window._v407SuitState.cmpB = window._v407SuitState.cmpA;
+          window._v407SuitState.cmpA = wid;
+        }
+        window._v407SuitState.mode = 'compare';
+      }
+      _suitUiState.subView = 'compare';
+      if (typeof window.showView === 'function') window.showView('suits');
+      return;
+    }
+    if (_v401State.cmpA !== wid) {
+      _v401State.cmpB = _v401State.cmpA;
+      _v401State.cmpA = wid;
+    }
+    window._v401SetSubView('compare');
+    window._v401RenderCompare();
+  };
+
+  window._v401RenderCompare = function () {
+    _syncWeaponPickButtons();
+    if (typeof _origRenderCompare === 'function') _origRenderCompare();
+    _syncWeaponPickButtons();
+  };
+
+  window._v401RenderWeaponsView = function () {
+    window._v401PopulateControls();
+    window._v401RenderGrid();
+    if (_v401State.subView === 'suits') _v401State.subView = 'browse';
+    if (_v401State.subView === 'detail') window._v401OpenWeapon(_v401State.activeId, false);
+    if (_v401State.subView === 'compare') window._v401RenderCompare();
+  };
+
+  // Disable old horizontal shelf renderer so it can never re-inject or throw on missing DOM
+  window._v418RenderCompareShelf = function () {
+    _syncWeaponPickButtons();
+  };
+
+  // --- DEDICATED TOP-LEVEL SUIT VAULT VIEW (between Weapons & Multiverse Atlas) ---
+  function _renderSuitKpis(allSuits) {
+    const kpiEl = document.getElementById('vc423_suitKpis');
+    if (!kpiEl) return;
+    const mCnt = allSuits.filter(x => x.w.universe === 'Marvel').length;
+    const dCnt = allSuits.filter(x => x.w.universe === 'DC').length;
+    const aCnt = allSuits.filter(x => x.w.universe === 'Attack on Titan').length;
+    const groups = new Set(allSuits.map(x => x.group));
+    kpiEl.innerHTML = [
+      ['Total Suits', allSuits.length],
+      ['Marvel Suits', mCnt],
+      ['DC Suits', dCnt],
+      ['AoT Uniforms', aCnt],
+      ['Suit Vaults', groups.size]
+    ].map(([l, v]) => `<div class="vc401-kpi"><div class="vc401-kpi-val">${_esc(v)}</div><div class="vc401-kpi-lbl">${_esc(l)}</div></div>`).join('');
+  }
+
+  function _renderSuitDossierContent(suitId) {
+    const panel = document.getElementById('vc423_suitDossierPanel');
+    if (!panel) return;
+    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
+    const allSuits = _getSuitsOnly();
+    let item = allSuits.find(x => x.w.id === suitId) || allSuits[0];
+    if (!item) {
+      panel.innerHTML = '<div class="vc401-empty">No suits available.</div>';
+      return;
+    }
+    const w = item.w;
+    _suitUiState.activeSuitId = w.id;
+
+    // Render using the rich canonical dossier template inside #vc423_suitDossierPanel
+    const has = v => v !== undefined && v !== null && String(v).trim() !== '' && !(Array.isArray(v) && v.length === 0);
+    const p = (lbl, val) => has(val) ? `<p><strong>${_esc(lbl)}:</strong> ${_esc(Array.isArray(val) ? val.join(', ') : val)}</p>` : '';
+    const charBtns = (w.characterLinks || []).map(cl => {
+      const cid = typeof cl === 'string' ? cl : cl.charId;
+      const _r = cl && (cl.relation || cl.relationship);
+      const rel = _r ? ` • ${_r}` : '';
+      const vStr = (cl && cl.variant) ? ` (${cl.variant})` : '';
+      const cname = typeof _v401CharName === 'function' ? _v401CharName(cid) : cid;
+      return `<button type="button" class="vc401-link-chip" onclick="window.openCharacter('${_esc(cid)}')">${_esc(cname)}${_esc(rel)}${_esc(vStr)}</button>`;
+    }).join('');
+    const relBtns = (w.relatedWeapons || []).map(rid => {
+      const rw = _v401Idx && _v401Idx.byId && _v401Idx.byId[rid];
+      const label = rw ? `${rw.name} (${rw.universe})` : rid;
+      const isRelSuit = rw && _isSuit(rw);
+      return isRelSuit
+        ? `<button type="button" class="vc401-link-chip" data-vc423-action="open-suit-dossier" data-suit-id="${_esc(rid)}">🛡️ ${_esc(label)}</button>`
+        : `<button type="button" class="vc401-link-chip" onclick="window._v401OpenWeapon('${_esc(rid)}', true)">⚔️ ${_esc(label)}</button>`;
+    }).join('');
+    const suitExtra = typeof window._v407RenderSuitDossierExtra === 'function' ? window._v407RenderSuitDossierExtra(w) : '';
+    const artHtml = typeof window._v405WeaponArt === 'function' ? window._v405WeaponArt(w, 'detail') : _thumbHtml(w);
+
+    panel.innerHTML = `
+      <div class="vc401-detail-hdr">
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;">
+          <div style="display:flex;gap:14px;align-items:flex-start;flex:1;min-width:240px;">
+            ${artHtml}
+            <div>
+              <div class="vc401-eyebrow">${_esc(item.group)} • ${_esc(w.universe)} • ${_esc(w.continuity)}</div>
+              <h2 class="vc401-title" style="margin:4px 0 6px;">${_esc(w.name)}</h2>
+              ${(w.aliases && w.aliases.length) ? `<div class="vc401-card-alias" style="margin-bottom:8px;">${_esc(w.aliases.join(' • '))}</div>` : ''}
+              <div class="vc401-badges">
+                <span class="vc401-badge vc401-b-imp">★ ${_esc(w.importance || 0)}</span>
+                ${(w.categories || []).map(c => `<span class="vc401-badge">${_esc(c)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="vc401-btn" data-vc423-action="stage-suit-compare" data-suit-id="${_esc(w.id)}">⚖️ Compare This Suit</button>
+            <button type="button" class="vc401-btn vc401-btn-sec" data-vc423-action="suit-subview" data-subview="browse">← All Suits</button>
+          </div>
+        </div>
+      </div>
+      ${suitExtra}
+      <div class="vc401-detail-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px;">
+        <div class="vc401-detail-hdr">
+          <div class="vc401-eyebrow">Identity &amp; Provenance</div>
+          ${p('Original Owner / Wearer', w.originalOwner)}
+          ${p('Current Owner', w.currentOwner)}
+          ${p('Creator / Designer', w.creator)}
+          ${p('Material / Composition', w.material)}
+          ${p('First Appearance', w.firstAppearance)}
+          ${p('Origin', w.origin)}
+          ${p('History', w.history)}
+        </div>
+        <div class="vc401-detail-hdr">
+          <div class="vc401-eyebrow">Combat &amp; Capabilities</div>
+          ${p('Primary Abilities', w.primaryAbilities)}
+          ${p('Offense', w.offense)}
+          ${p('Defense', w.defense)}
+          ${p('Destructive Potential', w.destructivePotential)}
+          ${p('Effective Range', w.range)}
+          ${p('Weaknesses & Limits', w.weaknesses)}
+          ${p('Key Feats', w.feats)}
+        </div>
+      </div>
+      ${charBtns ? `<div class="vc401-detail-hdr" style="margin-top:14px;"><div class="vc401-eyebrow">Linked Characters</div><div class="vc403-chip-row" style="margin-top:8px;">${charBtns}</div></div>` : ''}
+      ${relBtns ? `<div class="vc401-detail-hdr" style="margin-top:14px;"><div class="vc401-eyebrow">Related Suits &amp; Equipment</div><div class="vc403-chip-row" style="margin-top:8px;">${relBtns}</div></div>` : ''}
+    `;
+  }
+
+  window._v423OpenSuitDossier = function (suitId, switchView) {
+    _suitUiState.activeSuitId = suitId;
+    _suitUiState.subView = 'dossier';
+    if (window._v407SuitState) window._v407SuitState.mode = 'browse';
+    if (switchView && typeof window.showView === 'function') {
+      window.showView('suits');
+      return;
+    }
+    window._v423RenderSuitVaultView();
+  };
+
+  window._v423SetSuitSubView = function (sv) {
+    _suitUiState.subView = sv || 'browse';
+    if (window._v407SuitState) {
+      window._v407SuitState.mode = (sv === 'compare') ? 'compare' : 'browse';
+    }
+    window._v423RenderSuitVaultView();
+  };
+
+  window._v423RenderSuitVaultView = function () {
+    const browseEl = document.getElementById('vc423_suitBrowsePanel');
+    const dossierEl = document.getElementById('vc423_suitDossierPanel');
+    const compareEl = document.getElementById('vc423_suitComparePanel');
+    if (!browseEl || !dossierEl || !compareEl) return;
+
+    const allSuits = _getSuitsOnly();
+    _renderSuitKpis(allSuits);
+
+    const sv = _suitUiState.subView || 'browse';
+    browseEl.style.display = sv === 'browse' ? 'block' : 'none';
+    dossierEl.style.display = sv === 'dossier' ? 'block' : 'none';
+    compareEl.style.display = sv === 'compare' ? 'block' : 'none';
+
+    const tb = document.getElementById('vc423_suitTabBrowse');
+    const td = document.getElementById('vc423_suitTabDossier');
+    const tc = document.getElementById('vc423_suitTabCompare');
+    if (tb) { tb.classList.toggle('active', sv === 'browse'); tb.textContent = `🛡️ Browse Suit Vault (${allSuits.length})`; }
+    if (td) td.classList.toggle('active', sv === 'dossier');
+    if (tc) tc.classList.toggle('active', sv === 'compare');
+
+    if (sv === 'dossier') {
+      _renderSuitDossierContent(_suitUiState.activeSuitId || (allSuits[0] && allSuits[0].w.id));
+      return;
+    }
+
+    if (sv === 'compare') {
+      if (window._v407SuitState) window._v407SuitState.mode = 'compare';
+      compareEl.innerHTML = typeof window._v418RenderSuitCompareShelf === 'function'
+        ? window._v418RenderSuitCompareShelf(allSuits)
+        : '<div class="vc401-empty">Loading 2-Suit Comparison...</div>';
+      return;
+    }
+
+    // Browse mode
+    const ORDER = [
+      'Iron Man — Hall of Armor',
+      'Spider-Man — Spider-Wardrobe',
+      'Batman — Batcave Suit Vault',
+      'Marvel Armors & Suits',
+      'DC Armors & Suits',
+      'Attack on Titan — Uniforms & Combat Gear'
+    ];
+    const counts = {};
+    ORDER.forEach(g => counts[g] = 0);
+    allSuits.forEach(item => { counts[item.group] = (counts[item.group] || 0) + 1; });
+    const activeGroup = (window._v407SuitState && window._v407SuitState.group) || 'All';
+    const q = (window._v407SuitState && window._v407SuitState.query) || '';
+
+    const chipsHtml = [`<button type="button" class="vc401-tab ${activeGroup === 'All' ? 'active' : ''}" onclick="window._v407SetSuitGroup('All')">All Vaults (${allSuits.length})</button>`]
+      .concat(ORDER.map(g => {
+        const icon = g.startsWith('Iron Man') ? '🤖' : g.startsWith('Spider-Man') ? '🕷️' : g.startsWith('Batman') ? '🦇' : g.startsWith('Marvel') ? '⚡' : g.startsWith('DC') ? '🌟' : '⚔️';
+        const shortLbl = g.split('—')[0].trim();
+        const safeG = g.replace(/'/g, "\\'");
+        return `<button type="button" class="vc401-tab ${activeGroup === g ? 'active' : ''}" onclick="window._v407SetSuitGroup('${safeG}')">${icon} ${shortLbl} (${counts[g] || 0})</button>`;
+      })).join('');
+
+    const filtered = allSuits.filter(item => {
+      if (activeGroup !== 'All' && item.group !== activeGroup) return false;
+      if (!q) return true;
+      const w = item.w;
+      const hay = [w.name, (w.aliases || []).join(' '), w.creator, w.material, w.originalOwner, w.universe, w.continuity, w.suitClassification || '', item.group].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+
+    const grouped = {};
+    ORDER.forEach(g => grouped[g] = []);
+    filtered.forEach(item => {
+      if (!grouped[item.group]) grouped[item.group] = [];
+      grouped[item.group].push(item.w);
+    });
+
+    let sectionsHtml = '';
+    ORDER.forEach(g => {
+      const list = grouped[g] || [];
+      if (!list.length) return;
+      list.sort((a, b) => (b.importance || 0) - (a.importance || 0) || a.name.localeCompare(b.name));
+      const cards = list.map(w => {
+        const art = typeof window._v405WeaponArt === 'function' ? window._v405WeaponArt(w, 72) : _thumbHtml(w);
+        const uCls = w.universe === 'Marvel' ? 'marvel' : (w.universe === 'DC' ? 'dc' : 'aot');
+        return `<div class="vc401-card" style="padding:12px;">
+          <div class="vc401-card-top" style="display:flex;gap:10px;align-items:flex-start;">
+            ${art}
+            <div style="flex:1;min-width:0;">
+              <h3 class="vc401-card-title" style="margin:0;font-size:0.95rem;">${_esc(w.name)}</h3>
+              <div class="vc401-alias" style="margin-top:2px;font-size:0.78rem;">${_esc(w.originalOwner)} • ${_esc(w.suitClassification || 'Suit')}</div>
+            </div>
+          </div>
+          <div class="vc401-pills" style="margin-top:8px;">
+            <span class="vc401-pill ${uCls}">${_esc(w.universe)}</span>
+            <span class="vc401-pill">${_esc(w.continuity)}</span>
+          </div>
+          <div class="vc401-meta" style="margin-top:8px;font-size:0.8rem;">
+            <div><strong>Material:</strong> ${_esc(w.material)}</div>
+            <div><strong>First Seen:</strong> ${_esc(w.firstAppearance)}</div>
+          </div>
+          <div class="vc401-card-actions" style="margin-top:10px;">
+            <button type="button" class="vc401-btn primary" data-vc423-action="open-suit-dossier" data-suit-id="${_esc(w.id)}">Open Dossier</button>
+            <button type="button" class="vc401-btn vc401-btn-sec" data-vc423-action="stage-suit-compare" data-suit-id="${_esc(w.id)}">Compare</button>
+          </div>
+        </div>`;
+      }).join('');
+      sectionsHtml += `
+        <div style="margin-bottom:20px;">
+          <h3 style="margin:0 0 10px;font-size:1.05rem;color:#fbbf24;display:flex;align-items:center;gap:8px;">
+            <span>${_esc(g)}</span>
+            <span style="font-size:0.78rem;color:#94a3b8;font-weight:600;">(${list.length})</span>
+          </h3>
+          <div class="vc401-grid">${cards}</div>
+        </div>`;
+    });
+
+    browseEl.innerHTML = `
+      <div class="vc401-toolbar" style="margin-bottom:14px;">
+        <input type="search" id="vc423_suitSearch" class="vc401-input" value="${_esc(q)}" placeholder="Search suits, armors, wearers, materials, or continuities..." oninput="window._v407OnSuitSearch(this.value)">
+        <span class="vc401-count">Showing ${filtered.length} of ${allSuits.length} suits</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">${chipsHtml}</div>
+      ${sectionsHtml || '<div class="vc401-empty">No suits match your current search.</div>'}
+    `;
+  };
+
+  // Redirect legacy _v407RenderSuitVault & _v407SetSuitMode into the new top-level Suit Vault view
+  window._v407RenderSuitVault = window._v423RenderSuitVaultView;
+  window._v407SetSuitMode = function (mode) {
+    _suitUiState.subView = (mode === 'compare') ? 'compare' : 'browse';
+    if (window._v407SuitState) window._v407SuitState.mode = mode || 'browse';
+    window._v423RenderSuitVaultView();
+  };
+
+  // Wrap window.showView so 'suits' is a first-class top-level view between Weapons and Multiverse Atlas
+  if (typeof window.showView === 'function' && !window.__vc41823ShowViewWrapped) {
+    const _origShowView = window.showView;
+    window.__vc41823ShowViewWrapped = true;
+    window.showView = function (name) {
+      const res = _origShowView.apply(this, arguments);
+      const sv = document.getElementById('vc_suitsView');
+      const sb = document.getElementById('vc_navSuitsBtn');
+      if (sv) sv.style.display = name === 'suits' ? 'block' : 'none';
+      if (sb) sb.classList.toggle('active', name === 'suits');
+      if (name === 'suits') {
+        window._v423RenderSuitVaultView();
+      }
+      return res;
+    };
+  }
+
+  // CSP-safe delegated click & keyboard listener for all v418.23 actions
+  function _handleV423Action(el) {
+    const act = el.getAttribute('data-vc423-action');
+    if (act === 'open-weapon-picker') {
+      window._v423OpenWeaponPickerModal(el.getAttribute('data-side') || 'A');
+    } else if (act === 'close-weapon-picker') {
+      window._v423CloseWeaponPickerModal();
+    } else if (act === 'select-weapon') {
+      window._v423SelectWeaponFromModal(el.getAttribute('data-weapon-id') || '');
+    } else if (act === 'swap-weapons') {
+      window._v423SwapWeapons();
+    } else if (act === 'random-weapons') {
+      window._v423RandomWeapons();
+    } else if (act === 'weapon-preset') {
+      const idx = parseInt(el.getAttribute('data-preset-idx') || '0', 10);
+      const p = WEAPON_PRESETS[idx];
+      if (p) {
+        _v401State.cmpA = p.a;
+        _v401State.cmpB = p.b;
+        window._v401RenderCompare();
+      }
+    } else if (act === 'suit-subview') {
+      window._v423SetSuitSubView(el.getAttribute('data-subview') || 'browse');
+    } else if (act === 'suit-back-roster') {
+      if (typeof window.showView === 'function') window.showView('roster');
+    } else if (act === 'open-suit-dossier') {
+      window._v423OpenSuitDossier(el.getAttribute('data-suit-id') || '', false);
+    } else if (act === 'stage-suit-compare') {
+      const sid = el.getAttribute('data-suit-id') || '';
+      if (sid && window._v407SuitState) {
+        if (window._v407SuitState.cmpA !== sid) {
+          window._v407SuitState.cmpB = window._v407SuitState.cmpA;
+          window._v407SuitState.cmpA = sid;
+        }
+        window._v407SuitState.mode = 'compare';
+      }
+      window._v423SetSuitSubView('compare');
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    const el = e.target && e.target.closest ? e.target.closest('[data-vc423-action]') : null;
+    if (!el) return;
+    e.preventDefault();
+    _handleV423Action(el);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      window._v423CloseWeaponPickerModal();
+      return;
+    }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target && e.target.closest ? e.target.closest('[data-vc423-action]') : null;
+    if (!el || el.tagName === 'BUTTON') return;
+    e.preventDefault();
+    _handleV423Action(el);
+  });
+})();
+</script>
+
 </body>
 </html>

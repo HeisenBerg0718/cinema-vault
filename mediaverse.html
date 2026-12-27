@@ -436,9 +436,9 @@ let _mvActiveLoads = 0;
 let _mvActiveWikiLoads = 0;
 let _mvLastWikiStart = 0;
 let _mvPumpTimer = null;
-const _MV_MAX_CONCURRENT = 6;
+const _MV_MAX_CONCURRENT = 12;
 const _MV_MAX_WIKI_CONCURRENT = 2;
-const _MV_WIKI_COOLDOWN_MS = 130;
+const _MV_WIKI_COOLDOWN_MS = 180;
 
 let _mvBgCanvas = null;
 let _mvBgCtx = null;
@@ -541,14 +541,36 @@ function _mvPrioritizePoster(id) {
   _mvPumpPosterQueue();
 }
 
+function _mvProxyUrl(url, width) {
+  if (!url || url.indexOf('wsrv.nl') !== -1 || url.indexOf('wikia.nocookie.net') !== -1) return url;
+  const w = width || 260;
+  return 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=' + w + '&output=webp&q=80';
+}
+
 function _mvStartPosterLoad(id, url) {
   if (!url || typeof Image === 'undefined') return;
   const existing = _mvImgCache[id];
   if (existing && (existing._ok || existing._loading)) return;
 
   const isWiki = _mvIsWikiUrl(url);
-  _mvActiveLoads++;
+  // Route Wikimedia through Cloudflare-backed wsrv.nl CDN by default (zero 429 rate-limits, ~15KB WebP)
+  // On retry #1, automatically swap between wsrv.nl proxy and direct origin URL
+  const prevTries = _mvRetryCount[id] || 0;
+  let loadUrl;
+  let usingRawWiki = false;
   if (isWiki) {
+    if (prevTries === 0 || prevTries === 2) {
+      loadUrl = _mvProxyUrl(url, 260);
+    } else {
+      loadUrl = url;
+      usingRawWiki = true;
+    }
+  } else {
+    loadUrl = (prevTries === 1 || prevTries === 3) ? _mvProxyUrl(url, 260) : url;
+  }
+
+  _mvActiveLoads++;
+  if (usingRawWiki) {
     _mvActiveWikiLoads++;
     _mvLastWikiStart = Date.now();
   }
@@ -563,7 +585,7 @@ function _mvStartPosterLoad(id, url) {
     if (!img._loading) return;
     img._loading = false;
     _mvActiveLoads = Math.max(0, _mvActiveLoads - 1);
-    if (isWiki) _mvActiveWikiLoads = Math.max(0, _mvActiveWikiLoads - 1);
+    if (usingRawWiki) _mvActiveWikiLoads = Math.max(0, _mvActiveWikiLoads - 1);
     _mvPumpPosterQueue();
   };
 
@@ -589,10 +611,10 @@ function _mvStartPosterLoad(id, url) {
           }
           _mvPumpPosterQueue();
         }
-      }, tries * 1800);
+      }, tries === 1 ? 350 : tries * 1400);
     }
   };
-  img.src = url;
+  img.src = loadUrl;
   _mvImgCache[id] = img;
 }
 
@@ -609,8 +631,8 @@ function _mvPumpPosterQueue() {
       _mvQueuedSet.delete(id);
       continue;
     }
-    const isWiki = _mvIsWikiUrl(url);
-    if (isWiki) {
+    const isRawWikiFallback = _mvIsWikiUrl(url) && ((_mvRetryCount[id] || 0) === 1 || (_mvRetryCount[id] || 0) === 3);
+    if (isRawWikiFallback) {
       if (_mvActiveWikiLoads >= _MV_MAX_WIKI_CONCURRENT) {
         scanned++;
         continue;
@@ -907,11 +929,13 @@ function _mvRenderDetailCard() {
     </div>`;
   }
 
-  const posterSrc = _mvPosterUrls[m.id] || m.poster || '';
+  const posterRaw = _mvPosterUrls[m.id] || m.poster || '';
+  const posterSrc = _mvIsWikiUrl(posterRaw) ? _mvProxyUrl(posterRaw, 520) : posterRaw;
+  const posterAltSrc = _mvIsWikiUrl(posterRaw) ? posterRaw : _mvProxyUrl(posterRaw, 520);
   card.innerHTML = `
     <div class="mv-dc-hero">
       <div class="mv-dc-poster-box">
-        ${posterSrc ? `<img src="${_mvEsc(posterSrc)}" referrerpolicy="no-referrer" alt="${_mvEsc(m.title)}">` : ''}
+        ${posterSrc ? `<img src="${_mvEsc(posterSrc)}" data-fb="${_mvEsc(posterAltSrc)}" referrerpolicy="no-referrer" alt="${_mvEsc(m.title)}" onerror="if(!this.dataset.swapped&&this.dataset.fb){this.dataset.swapped='1';this.src=this.dataset.fb;}">` : ''}
       </div>
       <div class="mv-dc-head-info">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
