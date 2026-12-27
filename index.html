@@ -598,6 +598,44 @@
     }
     .ac-dice-icon { display: inline-block; transform-origin: center; }
     .ac-dice-rolling { animation: acDiceTumble 0.62s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+
+/* === VAULT v418.13 COLLAPSIBLE CHAPTER CARDS, KV ROWS & CLICKABLE CHIPS === */
+.v418-ch-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 10px;padding:8px 12px;background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.22);border-radius:10px;}
+.v418-ch-toolbar-title{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8;}
+.v418-ch-toolbar-btns{display:flex;gap:6px;}
+.v418-ch-toggle-btn{background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);color:#7dd3fc;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;cursor:pointer;transition:background .15s;}
+.v418-ch-toggle-btn:hover{background:rgba(56,189,248,0.24);}
+.v418-ch-card{background:rgba(15,23,42,0.62);border:1px solid rgba(148,163,184,0.2);border-radius:12px;margin-bottom:10px;overflow:hidden;transition:border-color .18s;}
+.v418-ch-card[open]{border-color:rgba(56,189,248,0.42);background:rgba(15,23,42,0.82);}
+.v418-ch-summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;font-size:13.5px;font-weight:700;color:#f1f5f9;}
+.v418-ch-summary::-webkit-details-marker{display:none;}
+.v418-ch-num{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 6px;border-radius:6px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;}
+.v418-ch-name{flex:1;line-height:1.3;}
+.v418-ch-chev{flex-shrink:0;color:#94a3b8;font-size:12px;transition:transform .2s ease;}
+.v418-ch-card[open] .v418-ch-chev{transform:rotate(180deg);color:#38bdf8;}
+.v418-ch-body{padding:2px 14px 14px;border-top:1px solid rgba(148,163,184,0.14);}
+.v418-sub{margin-top:10px;}
+.v418-sub:first-child{margin-top:10px;}
+.v418-sub-hdr{font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#38bdf8;margin:0 0 6px;display:flex;align-items:center;gap:6px;}
+.v418-kv-list{display:flex;flex-direction:column;gap:5px;margin:4px 0 6px;}
+.v418-kv-row{display:grid;grid-template-columns:minmax(108px,155px) 1fr;gap:8px;padding:6px 9px;background:rgba(30,41,59,0.52);border-radius:8px;border:1px solid rgba(148,163,184,0.1);font-size:12.5px;line-height:1.45;}
+.v418-kv-k{color:#e2e8f0;font-weight:700;}
+.v418-kv-v{color:#cbd5e1;word-break:break-word;}
+.v418-bullets{margin:4px 0 6px;padding-left:18px;display:flex;flex-direction:column;gap:5px;}
+.v418-bullets li{font-size:12.5px;line-height:1.5;color:#cbd5e1;}
+.v418-bullets li strong{color:#f1f5f9;}
+.v418-chip-grid{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 4px;}
+.v418-loc-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.34);color:#e0f2fe;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;}
+.v418-loc-chip:hover{background:rgba(56,189,248,0.25);border-color:rgba(56,189,248,0.6);}
+.v418-loc-chip-tag{font-size:10.5px;font-weight:500;color:#7dd3fc;opacity:.9;}
+.v418-src-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.38);color:#a7f3d0;font-size:12px;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s;}
+.v418-src-chip:hover{background:rgba(16,185,129,0.24);border-color:rgba(16,185,129,0.68);color:#ecfdf5;}
+@media(max-width:560px){
+  .v418-kv-row{grid-template-columns:1fr;gap:2px;padding:7px 9px;}
+  .v418-ch-summary{padding:11px 12px;font-size:13px;}
+  .v418-ch-body{padding:2px 11px 12px;}
+}
+
 </style>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -63550,7 +63588,7 @@ function _v407RenderSuitCompareHtml(allSuits) {
   ];
 
   const headers = selected.map(w => {
-    const art = typeof window._v405WeaponArt === 'function' ? window._v405WeaponArt(w, 64) : '';
+    const art = typeof window._v405WeaponArt === 'function' ? window._v405WeaponArt(w, 'sub') : '';
     return `<th style="text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid rgba(255,255,255,0.12);min-width:210px;">
       <div style="display:flex;gap:8px;align-items:center;">
         ${art}
@@ -63782,68 +63820,29 @@ window._v408MatchModelGen = function(w, mg) {
   return true;
 };
 
-// Upgrade _v407RenderSuitVault with full v408 discovery filters, sort, and visual distinction
-window._v407RenderSuitVault = _v407RenderSuitVault = function() {
-  const el = document.getElementById('vc401_suitsPanel');
-  if (!el) return;
-  const allSuits = _v407GetVaultSuits();
-  const ORDER = [
-    'Iron Man — Hall of Armor',
-    'Spider-Man — Spider-Wardrobe',
-    'Batman — Batcave Suit Vault',
-    'Marvel Armors & Suits',
-    'DC Armors & Suits',
-    'Attack on Titan — Uniforms & Combat Gear'
-  ];
-  const counts = {};
-  ORDER.forEach(g => counts[g] = 0);
-  allSuits.forEach(item => { counts[item.group] = (counts[item.group] || 0) + 1; });
+// Upgrade _v407RenderSuitVault with full v408 discovery filters, sort, full-frame artwork & live search (Vault v418.14 fix)
+window._v418SuitCardArt = function(w) {
+  if (!w) return '';
+  const imgUrl = (w.imageUrl || '').trim();
+  const fallback = (typeof _v405WeaponArt === 'function') ? _v405WeaponArt(w, 'hero') : '';
+  if (!imgUrl) {
+    return `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#070d1a;">${fallback}</div>`;
+  }
+  const safeUrl = _v401Esc(imgUrl);
+  const safeAlt = _v401Esc(w.name || 'Suit');
+  return `
+    <div class="vc418-suit-media" style="position:relative;width:100%;height:100%;background:#070d1a;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+      <img src="${safeUrl}" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(0.38) saturate(1.25);transform:scale(1.16);pointer-events:none;" onerror="this.style.display='none';">
+      <img src="${safeUrl}" alt="${safeAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center;display:block;padding:8px;box-sizing:border-box;" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';">
+      <div style="display:none;position:relative;z-index:1;width:100%;height:100%;align-items:center;justify-content:center;">${fallback}</div>
+    </div>
+  `;
+};
 
-  const mode = (window._v407SuitState && window._v407SuitState.mode) || 'browse';
+window._v418ComputeFilteredSuits = function(allSuits) {
   const activeGroup = (window._v407SuitState && window._v407SuitState.group) || 'All';
   const q = ((window._v407SuitState && window._v407SuitState.query) || '').trim().toLowerCase();
   const f = window._v408SuitFilters || {};
-
-  const modeBtns = `
-    <button type="button" class="vc401-tab ${mode==='browse'?'active':''}" onclick="window._v407SetSuitMode('browse')">🛡️ All Suits (${allSuits.length})</button>
-    <button type="button" class="vc401-tab ${mode==='compare'?'active':''}" onclick="window._v407SetSuitMode('compare')">⚖️ Suit Comparison</button>
-  `;
-
-  if (mode === 'compare') {
-    el.innerHTML = `
-      <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:14px;margin-bottom:14px;">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <div>
-            <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fbbf24;font-weight:700;">Suits &amp; Armor Codex • Vault v408</div>
-            <h2 style="margin:2px 0 0;font-size:1.2rem;color:#f8fafc;">⚖️ Evidence-Based Multi-Suit Comparison (2 &amp; 3 Suits)</h2>
-          </div>
-          <div style="display:flex;gap:6px;">${modeBtns}</div>
-        </div>
-      </div>
-      ${_v407RenderSuitCompareHtml(allSuits)}
-    `;
-    return;
-  }
-
-  // Gather unique characters linked to suits
-  const charOptsMap = {};
-  allSuits.forEach(item => {
-    (item.w.characterLinks || []).forEach(cl => {
-      const cid = typeof cl === 'string' ? cl : cl.charId;
-      if (!cid) return;
-      const cObj = (typeof CHARACTERS !== 'undefined') ? CHARACTERS.find(x => x.id === cid) : null;
-      charOptsMap[cid] = cObj ? cObj.name : cid;
-    });
-  });
-  const charOpts = Object.entries(charOptsMap).sort((a,b) => a[1].localeCompare(b[1]));
-
-  const chipsHtml = [`<button type="button" class="vc401-tab ${activeGroup==='All'?'active':''}" onclick="window._v407SetSuitGroup('All')">All Vaults (${allSuits.length})</button>`]
-    .concat(ORDER.map(g => {
-      const icon = g.startsWith('Iron Man') ? '🤖' : g.startsWith('Spider-Man') ? '🕷️' : g.startsWith('Batman') ? '🦇' : g.startsWith('Marvel') ? '⚡' : g.startsWith('DC') ? '🌟' : '⚔️';
-      const shortLbl = g.split('—')[0].trim();
-      const safeG = g.replace(/'/g, "\\'");
-      return `<button type="button" class="vc401-tab ${activeGroup===g?'active':''}" onclick="window._v407SetSuitGroup('${safeG}')">${icon} ${shortLbl} (${counts[g]||0})</button>`;
-    })).join('');
 
   let filtered = allSuits.filter(item => {
     const w = item.w;
@@ -63880,37 +63879,124 @@ window._v407RenderSuitVault = _v407RenderSuitVault = function() {
   } else if (f.sortBy && f.sortBy !== 'default') {
     filtered.sort(_suitCmp);
   }
+  return filtered;
+};
 
-  const selStyle = 'background:rgba(15,23,42,0.88);color:#e2e8f0;border:1px solid rgba(148,163,184,0.28);border-radius:8px;padding:6px 10px;font-size:0.78rem;min-width:130px;';
-
-  const cardsHtml = filtered.map(item => {
+window._v418RenderSuitCardsHtml = function(filtered) {
+  if (!filtered || !filtered.length) {
+    return '<div style="grid-column:1/-1;padding:24px;text-align:center;color:#94a3b8;border:1px dashed rgba(148,163,184,0.25);border-radius:12px;">No suits match the active filters. Click Reset to view all dossiers.</div>';
+  }
+  return filtered.map(item => {
     const w = item.w;
     const isStd = window._v408IsStandardCostume(w);
     const typeBadge = isStd
-      ? '<span style="background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35);padding:2px 7px;border-radius:999px;font-size:0.68rem;font-weight:700;">👕 Standard Costume</span>'
-      : '<span style="background:rgba(251,191,36,0.16);color:#fcd34d;border:1px solid rgba(251,191,36,0.38);padding:2px 7px;border-radius:999px;font-size:0.68rem;font-weight:700;">🛡️ Specialized Armor</span>';
-    const artHtml = (typeof _v405WeaponArt === 'function') ? _v405WeaponArt(w, 'card') : '';
+      ? '<span style="background:rgba(2,6,23,0.82);backdrop-filter:blur(6px);color:#7dd3fc;border:1px solid rgba(56,189,248,0.45);padding:3px 8px;border-radius:999px;font-size:0.68rem;font-weight:700;">👕 Standard Costume</span>'
+      : '<span style="background:rgba(2,6,23,0.82);backdrop-filter:blur(6px);color:#fcd34d;border:1px solid rgba(251,191,36,0.48);padding:3px 8px;border-radius:999px;font-size:0.68rem;font-weight:700;">🛡️ Specialized Armor</span>';
+    const artHtml = window._v418SuitCardArt(w);
     const safeId = (w.id || '').replace(/'/g, "\\'");
     const previewText = (w.purpose || w.origin || '').slice(0, 128);
     return `
-      <div class="vc408-suit-card" onclick="window._v401OpenWeapon('${safeId}')" style="cursor:pointer;background:rgba(15,23,42,0.78);border:1px solid ${isStd?'rgba(56,189,248,0.22)':'rgba(251,191,36,0.24)'};border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform 0.18s ease,border-color 0.18s ease;">
-        <div style="height:175px;background:#020617;position:relative;overflow:hidden;">
+      <div class="vc408-suit-card" role="button" tabindex="0" onclick="window._v401OpenWeapon('${safeId}', true)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window._v401OpenWeapon('${safeId}', true);}" style="cursor:pointer;background:rgba(15,23,42,0.82);border:1px solid ${isStd?'rgba(56,189,248,0.24)':'rgba(251,191,36,0.26)'};border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform 0.18s ease,border-color 0.18s ease,box-shadow 0.18s ease;">
+        <div style="height:210px;background:#070d1a;position:relative;overflow:hidden;">
           ${artHtml}
-          <div style="position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap;">${typeBadge}</div>
-          <div style="position:absolute;bottom:8px;right:8px;background:rgba(2,6,23,0.82);color:#cbd5e1;padding:2px 7px;border-radius:6px;font-size:0.68rem;font-weight:600;">${w.universe || ''}</div>
+          <div style="position:absolute;top:8px;left:8px;z-index:2;display:flex;gap:4px;flex-wrap:wrap;pointer-events:none;">${typeBadge}</div>
+          <div style="position:absolute;bottom:8px;right:8px;z-index:2;background:rgba(2,6,23,0.86);backdrop-filter:blur(6px);border:1px solid rgba(148,163,184,0.25);color:#e2e8f0;padding:2px 8px;border-radius:6px;font-size:0.68rem;font-weight:700;pointer-events:none;">${_v401Esc(w.universe || '')}</div>
         </div>
         <div style="padding:12px;display:flex;flex-direction:column;gap:6px;flex:1;">
-          <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">${w.modelNumber || w.suitClassification || ''}</div>
-          <div style="font-size:0.96rem;font-weight:700;color:#f8fafc;line-height:1.25;">${w.name}</div>
-          <div style="font-size:0.75rem;color:#cbd5e1;line-height:1.4;">${previewText}${previewText.length>=128?'…':''}</div>
-          <div style="margin-top:auto;padding-top:8px;border-top:1px solid rgba(148,163,184,0.12);display:flex;justify-content:space-between;align-items:center;font-size:0.71rem;color:#94a3b8;">
-            <span>${w.continuity || ''}</span>
-            <span style="color:#fbbf24;font-weight:700;">Open Dossier →</span>
+          <div style="font-size:0.7rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.04em;">${_v401Esc(w.modelNumber || w.suitClassification || '')}</div>
+          <div style="font-size:0.96rem;font-weight:700;color:#f8fafc;line-height:1.25;">${_v401Esc(w.name)}</div>
+          <div style="font-size:0.75rem;color:#cbd5e1;line-height:1.4;">${_v401Esc(previewText)}${previewText.length>=128?'…':''}</div>
+          <div style="margin-top:auto;padding-top:8px;border-top:1px solid rgba(148,163,184,0.12);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.71rem;color:#94a3b8;">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${_v401Esc(w.continuity || '')}</span>
+            <span style="color:#fbbf24;font-weight:700;flex-shrink:0;">Open Dossier →</span>
           </div>
         </div>
       </div>
     `;
   }).join('');
+};
+
+window._v408OnSuitSearchInput = function(val) {
+  if (!window._v407SuitState) window._v407SuitState = { mode:'browse', group:'All', query:'' };
+  window._v407SuitState.query = val || '';
+  const allSuits = _v407GetVaultSuits();
+  const filtered = window._v418ComputeFilteredSuits(allSuits);
+  const grid = document.getElementById('vc408_suitGrid');
+  if (grid) {
+    grid.innerHTML = window._v418RenderSuitCardsHtml(filtered);
+  } else if (typeof _v407RenderSuitVault === 'function') {
+    _v407RenderSuitVault();
+  }
+  const rBtn = document.getElementById('vc408_resetBtn');
+  if (rBtn) rBtn.textContent = `Reset (${filtered.length}/${allSuits.length})`;
+};
+
+window._v407RenderSuitVault = _v407RenderSuitVault = function() {
+  const el = document.getElementById('vc401_suitsPanel');
+  if (!el) return;
+  const allSuits = _v407GetVaultSuits();
+  const ORDER = [
+    'Iron Man — Hall of Armor',
+    'Spider-Man — Spider-Wardrobe',
+    'Batman — Batcave Suit Vault',
+    'Marvel Armors & Suits',
+    'DC Armors & Suits',
+    'Attack on Titan — Uniforms & Combat Gear'
+  ];
+  const counts = {};
+  ORDER.forEach(g => counts[g] = 0);
+  allSuits.forEach(item => { counts[item.group] = (counts[item.group] || 0) + 1; });
+
+  const mode = (window._v407SuitState && window._v407SuitState.mode) || 'browse';
+  const activeGroup = (window._v407SuitState && window._v407SuitState.group) || 'All';
+  const rawQuery = (window._v407SuitState && window._v407SuitState.query) || '';
+  const f = window._v408SuitFilters || {};
+
+  const modeBtns = `
+    <button type="button" class="vc401-tab ${mode==='browse'?'active':''}" onclick="window._v407SetSuitMode('browse')">🛡️ All Suits (${allSuits.length})</button>
+    <button type="button" class="vc401-tab ${mode==='compare'?'active':''}" onclick="window._v407SetSuitMode('compare')">⚖️ Suit Comparison</button>
+  `;
+
+  if (mode === 'compare') {
+    el.innerHTML = `
+      <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(251,191,36,0.25);border-radius:14px;padding:14px;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:#fbbf24;font-weight:700;">Suits &amp; Armor Codex • Vault v408</div>
+            <h2 style="margin:2px 0 0;font-size:1.2rem;color:#f8fafc;">⚖️ Evidence-Based Multi-Suit Comparison (2 &amp; 3 Suits)</h2>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">${modeBtns}</div>
+        </div>
+      </div>
+      ${_v407RenderSuitCompareHtml(allSuits)}
+    `;
+    return;
+  }
+
+  // Gather unique characters linked to suits
+  const charOptsMap = {};
+  allSuits.forEach(item => {
+    (item.w.characterLinks || []).forEach(cl => {
+      const cid = typeof cl === 'string' ? cl : cl.charId;
+      if (!cid) return;
+      const cObj = (typeof CHARACTERS !== 'undefined') ? CHARACTERS.find(x => x.id === cid) : null;
+      charOptsMap[cid] = cObj ? cObj.name : cid;
+    });
+  });
+  const charOpts = Object.entries(charOptsMap).sort((a,b) => a[1].localeCompare(b[1]));
+
+  const chipsHtml = [`<button type="button" class="vc401-tab ${activeGroup==='All'?'active':''}" onclick="window._v407SetSuitGroup('All')">All Vaults (${allSuits.length})</button>`]
+    .concat(ORDER.map(g => {
+      const icon = g.startsWith('Iron Man') ? '🤖' : g.startsWith('Spider-Man') ? '🕷️' : g.startsWith('Batman') ? '🦇' : g.startsWith('Marvel') ? '⚡' : g.startsWith('DC') ? '🌟' : '⚔️';
+      const shortLbl = g.split('—')[0].trim();
+      const safeG = g.replace(/'/g, "\\'");
+      return `<button type="button" class="vc401-tab ${activeGroup===g?'active':''}" onclick="window._v407SetSuitGroup('${safeG}')">${icon} ${shortLbl} (${counts[g]||0})</button>`;
+    })).join('');
+
+  const filtered = window._v418ComputeFilteredSuits(allSuits);
+  const cardsHtml = window._v418RenderSuitCardsHtml(filtered);
+
+  const selStyle = 'background:rgba(15,23,42,0.92);color:#e2e8f0;border:1px solid rgba(148,163,184,0.3);border-radius:8px;padding:8px 10px;font-size:0.78rem;width:100%;min-width:0;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;';
 
   el.innerHTML = `
     <div style="background:rgba(15,23,42,0.75);border:1px solid rgba(251,191,36,0.24);border-radius:14px;padding:14px;margin-bottom:14px;">
@@ -63922,56 +64008,60 @@ window._v407RenderSuitVault = _v407RenderSuitVault = function() {
         <div style="display:flex;gap:6px;flex-wrap:wrap;">${modeBtns}</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${chipsHtml}</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;align-items:center;">
-        <input id="vc408_suitSearch" type="search" value="${(window._v407SuitState && window._v407SuitState.query)||''}" placeholder="🔍 Search suits, models, wearers..." oninput="window._v407SuitState.query=this.value;window._v407RenderSuitVault();" style="${selStyle}grid-column:span 2;min-width:180px;">
-        <select id="vc408_filterUniverse" onchange="window._v408SetSuitFilter('universe',this.value)" style="${selStyle}">
-          <option value="All" ${f.universe==='All'?'selected':''}>Universe: All</option>
-          <option value="Marvel" ${f.universe==='Marvel'?'selected':''}>Marvel</option>
-          <option value="DC" ${f.universe==='DC'?'selected':''}>DC</option>
-          <option value="Attack on Titan" ${f.universe==='Attack on Titan'?'selected':''}>Attack on Titan</option>
-        </select>
-        <select id="vc408_filterCharacter" onchange="window._v408SetSuitFilter('character',this.value)" style="${selStyle}">
-          <option value="All">Character: All (${charOpts.length})</option>
-          ${charOpts.map(([id,nm]) => `<option value="${id}" ${f.character===id?'selected':''}>${nm}</option>`).join('')}
-        </select>
-        <select id="vc408_filterClass" onchange="window._v408SetSuitFilter('classification',this.value)" style="${selStyle}">
-          <option value="All" ${f.classification==='All'?'selected':''}>Class: All Types</option>
-          <option value="Standard Costume" ${f.classification==='Standard Costume'?'selected':''}>👕 Standard Costume</option>
-          <option value="Specialized Armor" ${f.classification==='Specialized Armor'?'selected':''}>🛡️ Specialized Armor</option>
-          <option value="Tactical / Tech Suit" ${f.classification==='Tactical / Tech Suit'?'selected':''}>⚙️ Tactical / Tech</option>
-          <option value="Nanotech / Energy" ${f.classification==='Nanotech / Energy'?'selected':''}>✨ Nanotech / Energy</option>
-          <option value="Magical / Cosmic" ${f.classification==='Magical / Cosmic'?'selected':''}>🌌 Magical / Cosmic</option>
-          <option value="Military Uniform" ${f.classification==='Military Uniform'?'selected':''}>⚔️ Military Uniform</option>
-        </select>
-        <select id="vc408_filterContinuity" onchange="window._v408SetSuitFilter('continuity',this.value)" style="${selStyle}">
-          <option value="All" ${f.continuity==='All'?'selected':''}>Continuity: All</option>
-          <option value="Earth-616" ${f.continuity==='Earth-616'?'selected':''}>Earth-616</option>
-          <option value="MCU" ${f.continuity==='MCU'?'selected':''}>MCU (Earth-199999)</option>
-          <option value="Prime / New Earth" ${f.continuity==='Prime / New Earth'?'selected':''}>Prime / New Earth</option>
-          <option value="Multiverse / Film / Game" ${f.continuity==='Multiverse / Film / Game'?'selected':''}>Film / Game / Alt-Earth</option>
-          <option value="Attack on Titan" ${f.continuity==='Attack on Titan'?'selected':''}>Attack on Titan</option>
-        </select>
-        <select id="vc408_filterModelGen" onchange="window._v408SetSuitFilter('modelGen',this.value)" style="${selStyle}">
-          <option value="All" ${f.modelGen==='All'?'selected':''}>Generation: All</option>
-          <option value="Iron Man Marks" ${f.modelGen==='Iron Man Marks'?'selected':''}>Iron Man Marks</option>
-          <option value="Spider-Armors & Film" ${f.modelGen==='Spider-Armors & Film'?'selected':''}>Spider-Armors &amp; Film</option>
-          <option value="Bat-Armors & Vault" ${f.modelGen==='Bat-Armors & Vault'?'selected':''}>Bat-Armors &amp; Vault</option>
-          <option value="Panther Habits" ${f.modelGen==='Panther Habits'?'selected':''}>Panther Habits</option>
-          <option value="Kryptonian & Speedster" ${f.modelGen==='Kryptonian & Speedster'?'selected':''}>Kryptonian &amp; Speedster</option>
-          <option value="AoT Regiments" ${f.modelGen==='AoT Regiments'?'selected':''}>AoT Regiments</option>
-        </select>
-        <select id="vc408_sortBy" onchange="window._v408SetSuitFilter('sortBy',this.value)" style="${selStyle}">
-          <option value="default" ${f.sortBy==='default'?'selected':''}>Sort: Vault Order</option>
-          <option value="character" ${f.sortBy==='character'?'selected':''}>Sort: Character</option>
-          <option value="model" ${f.sortBy==='model'?'selected':''}>Sort: Model / Name</option>
-          <option value="universe" ${f.sortBy==='universe'?'selected':''}>Sort: Universe</option>
-          <option value="classification" ${f.sortBy==='classification'?'selected':''}>Sort: Classification</option>
-        </select>
-        <button type="button" onclick="window._v408ResetSuitFilters()" style="background:rgba(239,68,68,0.16);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);border-radius:8px;padding:6px 10px;font-size:0.78rem;cursor:pointer;font-weight:600;">Reset (${filtered.length}/${allSuits.length})</button>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input id="vc408_suitSearch" type="search" value="${rawQuery.replace(/"/g,'&quot;')}" placeholder="🔍 Search suits, models, wearers, continuity..." oninput="window._v408OnSuitSearchInput(this.value)" style="${selStyle}flex:1 1 240px;">
+          <button id="vc408_resetBtn" type="button" onclick="window._v408ResetSuitFilters()" style="background:rgba(239,68,68,0.16);color:#fca5a5;border:1px solid rgba(239,68,68,0.35);border-radius:8px;padding:8px 14px;font-size:0.78rem;cursor:pointer;font-weight:700;white-space:nowrap;flex-shrink:0;">Reset (${filtered.length}/${allSuits.length})</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;align-items:center;">
+          <select id="vc408_filterUniverse" onchange="window._v408SetSuitFilter('universe',this.value)" style="${selStyle}">
+            <option value="All" ${f.universe==='All'?'selected':''}>Universe: All</option>
+            <option value="Marvel" ${f.universe==='Marvel'?'selected':''}>Marvel</option>
+            <option value="DC" ${f.universe==='DC'?'selected':''}>DC</option>
+            <option value="Attack on Titan" ${f.universe==='Attack on Titan'?'selected':''}>Attack on Titan</option>
+          </select>
+          <select id="vc408_filterCharacter" onchange="window._v408SetSuitFilter('character',this.value)" style="${selStyle}">
+            <option value="All">Character: All (${charOpts.length})</option>
+            ${charOpts.map(([id,nm]) => `<option value="${_v401Esc(id)}" ${f.character===id?'selected':''}>${_v401Esc(nm)}</option>`).join('')}
+          </select>
+          <select id="vc408_filterClass" onchange="window._v408SetSuitFilter('classification',this.value)" style="${selStyle}">
+            <option value="All" ${f.classification==='All'?'selected':''}>Class: All Types</option>
+            <option value="Standard Costume" ${f.classification==='Standard Costume'?'selected':''}>👕 Standard Costume</option>
+            <option value="Specialized Armor" ${f.classification==='Specialized Armor'?'selected':''}>🛡️ Specialized Armor</option>
+            <option value="Tactical / Tech Suit" ${f.classification==='Tactical / Tech Suit'?'selected':''}>⚙️ Tactical / Tech</option>
+            <option value="Nanotech / Energy" ${f.classification==='Nanotech / Energy'?'selected':''}>✨ Nanotech / Energy</option>
+            <option value="Magical / Cosmic" ${f.classification==='Magical / Cosmic'?'selected':''}>🌌 Magical / Cosmic</option>
+            <option value="Military Uniform" ${f.classification==='Military Uniform'?'selected':''}>⚔️ Military Uniform</option>
+          </select>
+          <select id="vc408_filterContinuity" onchange="window._v408SetSuitFilter('continuity',this.value)" style="${selStyle}">
+            <option value="All" ${f.continuity==='All'?'selected':''}>Continuity: All</option>
+            <option value="Earth-616" ${f.continuity==='Earth-616'?'selected':''}>Earth-616</option>
+            <option value="MCU" ${f.continuity==='MCU'?'selected':''}>MCU (Earth-199999)</option>
+            <option value="Prime / New Earth" ${f.continuity==='Prime / New Earth'?'selected':''}>Prime / New Earth</option>
+            <option value="Multiverse / Film / Game" ${f.continuity==='Multiverse / Film / Game'?'selected':''}>Film / Game / Alt-Earth</option>
+            <option value="Attack on Titan" ${f.continuity==='Attack on Titan'?'selected':''}>Attack on Titan</option>
+          </select>
+          <select id="vc408_filterModelGen" onchange="window._v408SetSuitFilter('modelGen',this.value)" style="${selStyle}">
+            <option value="All" ${f.modelGen==='All'?'selected':''}>Generation: All</option>
+            <option value="Iron Man Marks" ${f.modelGen==='Iron Man Marks'?'selected':''}>Iron Man Marks</option>
+            <option value="Spider-Armors & Film" ${f.modelGen==='Spider-Armors & Film'?'selected':''}>Spider-Armors &amp; Film</option>
+            <option value="Bat-Armors & Vault" ${f.modelGen==='Bat-Armors & Vault'?'selected':''}>Bat-Armors &amp; Vault</option>
+            <option value="Panther Habits" ${f.modelGen==='Panther Habits'?'selected':''}>Panther Habits</option>
+            <option value="Kryptonian & Speedster" ${f.modelGen==='Kryptonian & Speedster'?'selected':''}>Kryptonian &amp; Speedster</option>
+            <option value="AoT Regiments" ${f.modelGen==='AoT Regiments'?'selected':''}>AoT Regiments</option>
+          </select>
+          <select id="vc408_sortBy" onchange="window._v408SetSuitFilter('sortBy',this.value)" style="${selStyle}">
+            <option value="default" ${f.sortBy==='default'?'selected':''}>Sort: Vault Order</option>
+            <option value="character" ${f.sortBy==='character'?'selected':''}>Sort: Character</option>
+            <option value="model" ${f.sortBy==='model'?'selected':''}>Sort: Model / Name</option>
+            <option value="universe" ${f.sortBy==='universe'?'selected':''}>Sort: Universe</option>
+            <option value="classification" ${f.sortBy==='classification'?'selected':''}>Sort: Classification</option>
+          </select>
+        </div>
       </div>
     </div>
-    <div class="vc408-suit-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-items:stretch;">
-      ${cardsHtml || '<div style="grid-column:1/-1;padding:24px;text-align:center;color:#94a3b8;">No suits match the active filters. Click Reset to view all dossiers.</div>'}
+    <div id="vc408_suitGrid" class="vc408-suit-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:stretch;">
+      ${cardsHtml}
     </div>
   `;
 };
@@ -64226,17 +64316,126 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
 
   function fmtChapterHtml(text) {
     const raw = String(text || '');
-    const blocks = raw.split(/\n\n+/).map(b => b.trim()).filter(Boolean);
-    return blocks.map(b => {
-      if (b.startsWith('• ') || b.includes('\n• ')) {
-        const items = b.split('\n').map(x => x.replace(/^•\s*/, '').trim()).filter(Boolean);
-        return `<ul class="v415-ch-list">${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+    if (!raw.trim()) return '';
+    // Build fast name -> id lookup for clickable connected-location chips
+    const locLookup = {};
+    if (Array.isArray(allLocs)) {
+      allLocs.forEach(l => {
+        if (!l || !l.name) return;
+        locLookup[l.name.toLowerCase()] = l.id;
+        const shortN = l.name.split('(')[0].trim().toLowerCase();
+        if (shortN && !locLookup[shortN]) locLookup[shortN] = l.id;
+      });
+    }
+
+    function splitIntoKeyValues(str) {
+      // Detect inline "Key: Value. Key2: Value2." or "Key: Value | Key2: Value2" patterns
+      const rx = /(?:^|(?:\.\s+|\|\s+))([A-Z][A-Za-z0-9 &/'\-]{2,42}):\s+/g;
+      const matches = [];
+      let m;
+      while ((m = rx.exec(str)) !== null) {
+        matches.push({ key: m[1].trim(), start: m.index, valStart: rx.lastIndex });
       }
-      const m = b.match(/^([A-Za-z0-9 &/\-—]+):\s+([\s\S]+)$/);
-      if (m && m[1].length <= 42) {
-        return `<p class="v412-ch-body"><strong style="color:#e2e8f0;">${esc(m[1])}:</strong> ${esc(m[2])}</p>`;
+      if (matches.length >= 2 || (matches.length === 1 && matches[0].start === 0)) {
+        const rows = [];
+        for (let i = 0; i < matches.length; i++) {
+          const cur = matches[i];
+          const end = i + 1 < matches.length ? matches[i + 1].start : str.length;
+          let val = str.slice(cur.valStart, end).trim().replace(/^[\.\|\s]+/, '').replace(/\s*\|$/, '').trim();
+          if (val) rows.push([cur.key, val]);
+        }
+        if (rows.length) return rows;
       }
-      return `<p class="v412-ch-body">${esc(b)}</p>`;
+      return null;
+    }
+
+    function renderProseAsBullets(str) {
+      // Split dense multi-sentence paragraphs into crisp short bullet points
+      const sents = str.split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/).map(s => s.trim()).filter(Boolean);
+      if (sents.length <= 1) {
+        return `<ul class="v418-bullets"><li>${esc(str)}</li></ul>`;
+      }
+      return `<ul class="v418-bullets">${sents.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+    }
+
+    function renderSubBody(lines, heading) {
+      const joined = lines.join('\n').trim();
+      if (!joined) return '';
+      const isConnSec = /Connected Territories|Confirmed Canonical|Cosmological Connections/i.test(heading || '');
+      const isRefSec = /Reference Links|Source Record/i.test(heading || '');
+
+      // Check if all/most lines are URLs (Source Reference chips)
+      const urlLines = lines.filter(l => /https?:\/\/\S+/.test(l));
+      if (urlLines.length && (isRefSec || urlLines.length === lines.length)) {
+        const chips = urlLines.map(l => {
+          const clean = l.replace(/^•\s*/, '').trim();
+          const um = clean.match(/(https?:\/\/[^\s\)]+)/);
+          if (!um) return '';
+          const url = um[1];
+          let label = clean.replace(url, '').replace(/[:—\-]+\s*$/, '').trim() || 'Reference Link';
+          return `<a class="v418-src-chip" href="${esc(url)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(label)} ↗</a>`;
+        }).filter(Boolean).join('');
+        const otherLines = lines.filter(l => !/https?:\/\/\S+/.test(l));
+        const otherHtml = otherLines.length ? renderSubBody(otherLines, '') : '';
+        return `${otherHtml}<div class="v418-chip-grid">${chips}</div>`;
+      }
+
+      // Check if Connected Locations section -> render compact clickable chips
+      if (isConnSec) {
+        const chips = lines.map(l => {
+          const clean = l.replace(/^•\s*/, '').trim();
+          if (!clean) return '';
+          if (/^No separately indexed/i.test(clean)) return '';
+          const tm = clean.match(/^(.+?)\s*\[([^\]]+)\]/);
+          const locName = (tm ? tm[1] : clean).replace(/\s*—\s*$/, '').trim();
+          const tag = tm ? tm[2].trim() : '';
+          const targetId = locLookup[locName.toLowerCase()] || locLookup[locName.split('(')[0].trim().toLowerCase()];
+          if (targetId) {
+            return `<button type="button" class="v418-loc-chip" onclick="window._v412OpenLocation('${esc(targetId)}')">${esc(locName)}${tag ? ` <span class="v418-loc-chip-tag">· ${esc(tag)}</span>` : ''}</button>`;
+          }
+          return `<span class="v418-loc-chip" style="cursor:default;opacity:.85;">${esc(locName)}${tag ? ` <span class="v418-loc-chip-tag">· ${esc(tag)}</span>` : ''}</span>`;
+        }).filter(Boolean).join('');
+        if (chips) return `<div class="v418-chip-grid">${chips}</div>`;
+      }
+
+      // Bullet list lines
+      if (lines.every(l => l.startsWith('• '))) {
+        const items = lines.map(l => l.replace(/^•\s*/, '').trim()).filter(Boolean);
+        return `<ul class="v418-bullets">${items.map(it => {
+          const km = it.match(/^([A-Za-z0-9 &/'\-—]{2,42}):\s+([\s\S]+)$/);
+          if (km) return `<li><strong>${esc(km[1])}:</strong> ${esc(km[2])}</li>`;
+          return `<li>${esc(it)}</li>`;
+        }).join('')}</ul>`;
+      }
+
+      // Mixed / paragraph lines: try Key-Value rows first, else concise bullets
+      const out = [];
+      lines.forEach(line => {
+        const clean = line.replace(/^•\s*/, '').trim();
+        if (!clean) return;
+        const kvs = splitIntoKeyValues(clean);
+        if (kvs) {
+          out.push(`<div class="v418-kv-list">${kvs.map(([k, v]) => `<div class="v418-kv-row"><span class="v418-kv-k">${esc(k)}</span><span class="v418-kv-v">${esc(v)}</span></div>`).join('')}</div>`);
+        } else {
+          out.push(renderProseAsBullets(clean));
+        }
+      });
+      return out.join('');
+    }
+
+    // Split by ▸ Subheadings
+    const parts = raw.split(/\n*(?=▸\s*)/).map(p => p.trim()).filter(Boolean);
+    return parts.map(part => {
+      if (part.startsWith('▸')) {
+        const lines = part.split('\n').map(x => x.trim()).filter(Boolean);
+        const heading = lines[0].replace(/^▸\s*/, '').trim();
+        const bodyLines = lines.slice(1);
+        const bodyHtml = renderSubBody(bodyLines, heading);
+        if (!bodyHtml) return '';
+        return `<div class="v418-sub"><div class="v418-sub-hdr">${esc(heading)}</div>${bodyHtml}</div>`;
+      }
+      const lines = part.split('\n').map(x => x.trim()).filter(Boolean);
+      return `<div class="v418-sub">${renderSubBody(lines, '')}</div>`;
     }).join('');
   }
 
@@ -65240,11 +65439,12 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
     ];
     if (allPlanets) {
       rows.push(
-        ['Star System & Galaxy', l => `${l.planetaryIntelligence.starSystem} (${l.planetaryIntelligence.galaxy})`],
-        ['Gravity & Atmosphere', l => `${l.planetaryIntelligence.gravity} | ${l.planetaryIntelligence.atmosphere}`],
-        ['Climate & Satellites', l => `${l.planetaryIntelligence.climate} | ${l.planetaryIntelligence.satellites}`],
-        ['Dominant Species', l => l.planetaryIntelligence.dominantSpecies],
-        ['Technology & Resources', l => `${l.planetaryIntelligence.techLevel} | ${l.planetaryIntelligence.naturalResources}`]
+        ['Classification', l => (l.planetaryIntelligence.planetaryIdentity && l.planetaryIntelligence.planetaryIdentity.classification) || l.locationType],
+        ['Galaxy & Star System', l => (l.planetaryIntelligence.planetaryIdentity && l.planetaryIntelligence.planetaryIdentity.galaxyStarSystem) || l.planetaryIntelligence.starSystem || '—'],
+        ['Gravity & Atmosphere', l => { const p = l.planetaryIntelligence.planetaryIdentity || l.planetaryIntelligence; return `${p.gravity || '—'} | ${p.atmosphere || '—'}`; }],
+        ['Climate & Satellites', l => { const p = l.planetaryIntelligence.planetaryIdentity || l.planetaryIntelligence; return `${p.temperatureClimate || p.climate || '—'} | ${p.satellites || '—'}`; }],
+        ['Civilizations & Species', l => l.planetaryIntelligence.civilizationIntelligence || l.planetaryIntelligence.dominantSpecies || l.inhabitants || '—'],
+        ['Technology & Resources', l => l.planetaryIntelligence.technologyAndDevelopment || [l.planetaryIntelligence.techLevel, l.planetaryIntelligence.naturalResources].filter(Boolean).join(' | ') || '—']
       );
     } else if (allCities) {
       rows.push(
@@ -65420,38 +65620,53 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
           ${locEvents.length ? `<a class="v415-toc-chip" href="#v416_loc_events">⏳ Events (${locEvents.length})</a>` : ''}
           ${locCosmic.length ? `<a class="v415-toc-chip" href="#v416_loc_cosmic">🪐 Cosmic (${locCosmic.length})</a>` : ''}
           ${locDim.length ? `<a class="v415-toc-chip" href="#v416_loc_dim">🌌 Dimensional (${locDim.length})</a>` : ''}
-          ${chapters.slice(0, 6).map((ch, i) => `<a class="v415-toc-chip" href="#v415_ch_${i}">${esc(ch.title.split('—')[0].trim())}</a>`).join('')}
+          ${chapters.slice(0, 6).map((ch, i) => `<a class="v415-toc-chip" href="#v415_ch_${i}" onclick="var el=document.getElementById('v415_ch_${i}');if(el)el.open=true;">${esc(ch.title.split('—')[0].trim())}</a>`).join('')}
         </div>
 
         <div class="v417-modal-body" style="padding:16px 22px 28px;">
           ${renderLocationDiscoverySection(loc)}
 
-          ${pi ? `
+          ${pi ? (() => {
+            const pid = pi.planetaryIdentity || pi;
+            const pRows = [
+              ['Classification', pid.classification],
+              ['Galaxy & Star System', pid.galaxyStarSystem || [pi.starSystem, pi.galaxy].filter(Boolean).join(' • ')],
+              ['Size & Composition', pid.sizeAndComposition],
+              ['Gravity', pid.gravity || pi.gravity],
+              ['Atmosphere', pid.atmosphere || pi.atmosphere],
+              ['Temperature & Climate', pid.temperatureClimate || pi.climate],
+              ['Rotation & Orbit', pid.rotationOrbit],
+              ['Natural Satellites', pid.satellites || pi.satellites],
+              ['Ecosystems & Biosphere', pid.ecosystems],
+              ['Differences from Earth', pid.earthDifferences],
+              ['Continents & Regions', pi.continentsAndRegions],
+              ['Civilizations & Species', pi.civilizationIntelligence || pi.dominantSpecies],
+              ['Power Structure', pi.powerStructure],
+              ['Technology & Resources', pi.technologyAndDevelopment || [pi.techLevel, pi.naturalResources].filter(Boolean).join(' • ')],
+              ['Planetary History', pi.planetaryHistory],
+              ['Current Status', loc.currentStatus]
+            ].filter(([, val]) => val && String(val).trim());
+            return `
             <div id="v415_planet_sci" class="v415-planet-panel">
               <div class="v412-ch-title" style="color:#38bdf8;">🪐 Planetary &amp; Astrophysical Intelligence</div>
               <div class="v415-kv-grid">
-                <div><strong>Star System:</strong> ${esc(pi.starSystem)}</div>
-                <div><strong>Galaxy:</strong> ${esc(pi.galaxy)}</div>
-                <div><strong>Gravity:</strong> ${esc(pi.gravity)}</div>
-                <div><strong>Atmosphere:</strong> ${esc(pi.atmosphere)}</div>
-                <div><strong>Climate:</strong> ${esc(pi.climate)}</div>
-                <div><strong>Satellites:</strong> ${esc(pi.satellites)}</div>
-                <div><strong>Dominant Species:</strong> ${esc(pi.dominantSpecies)}</div>
-                <div><strong>Tech Level:</strong> ${esc(pi.techLevel)}</div>
-                <div><strong>Natural Resources:</strong> ${esc(pi.naturalResources)}</div>
-                <div><strong>Current Status:</strong> ${esc(loc.currentStatus)}</div>
+                ${pRows.map(([lbl, val]) => `<div class="v415-kv-row"><strong>${esc(lbl)}:</strong> <span>${esc(val)}</span></div>`).join('')}
               </div>
-            </div>
-          ` : ''}
+            </div>`;
+          })() : ''}
 
-          ${si && si.fields ? `
+          ${si && si.fields ? (() => {
+            const siRows = Array.isArray(si.fields)
+              ? si.fields.map(item => (item && typeof item === 'object' ? [item.label || item.key || 'Detail', item.value ?? ''] : ['Detail', String(item)])).filter(([, val]) => val && String(val).trim())
+              : Object.entries(si.fields).map(([k, v]) => [k, (v && typeof v === 'object') ? (v.value ?? JSON.stringify(v)) : v]).filter(([, val]) => val && String(val).trim());
+            return siRows.length ? `
             <div class="v412-ch" style="border-color:rgba(129,140,248,0.34);">
-              <div class="v412-ch-title" style="color:#a5b4fc;">📊 ${esc(si.panelTitle || (loc.locationType + ' Intelligence'))}</div>
+              <div class="v412-ch-title" style="color:#a5b4fc;">📊 ${esc(si.profileCategory || si.panelTitle || (loc.locationType + ' Intelligence'))}</div>
               <div class="v415-kv-grid">
-                ${Object.entries(si.fields).map(([k, v]) => `<div><strong>${esc(k)}:</strong> ${esc(v)}</div>`).join('')}
+                ${siRows.map(([lbl, val]) => `<div class="v415-kv-row"><strong>${esc(lbl)}:</strong> <span>${esc(val)}</span></div>`).join('')}
               </div>
-            </div>
-          ` : ''}
+            </div>` : '';
+          })() : ''}
 
           ${locEvents.length ? `
             <div id="v416_loc_events" class="v412-ch">
@@ -65509,16 +65724,31 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
             <div class="v412-ch">
               <div class="v412-ch-title">⚔ Associated Weapons, Artifacts &amp; Suits (${items.length})</div>
               <div class="v412-chip-row">
-                ${items.map(iid => `<span class="v412-chip" onclick="document.getElementById('v412_atlas_modal').remove();if(typeof window._v401OpenWeapon==='function')window._v401OpenWeapon('${esc(iid)}')">${esc(getItemName(iid))}</span>`).join('')}
+                ${items.map(iid => `<span class="v412-chip" onclick="document.getElementById('v412_atlas_modal').remove();if(typeof window._v401OpenWeapon==='function')window._v401OpenWeapon('${esc(iid)}', true)">${esc(getItemName(iid))}</span>`).join('')}
               </div>
             </div>
           ` : ''}
 
-          ${chapters.map((ch, idx) => `
-            <div id="v415_ch_${idx}" class="v412-ch">
-              <div class="v412-ch-title">${esc(ch.title)}</div>
-              ${fmtChapterHtml(ch.content)}
+          ${chapters.length ? `
+            <div class="v418-ch-toolbar">
+              <span class="v418-ch-toolbar-title">📖 Dossier Chapters (${chapters.length})</span>
+              <div class="v418-ch-toolbar-btns">
+                <button type="button" class="v418-ch-toggle-btn" onclick="document.querySelectorAll('#v412_atlas_modal .v418-ch-card').forEach(d=>d.open=true)">Expand All</button>
+                <button type="button" class="v418-ch-toggle-btn" onclick="document.querySelectorAll('#v412_atlas_modal .v418-ch-card').forEach(d=>d.open=false)">Collapse All</button>
+              </div>
             </div>
+          ` : ''}
+          ${chapters.map((ch, idx) => `
+            <details id="v415_ch_${idx}" class="v418-ch-card" ${idx === 0 ? 'open' : ''}>
+              <summary class="v418-ch-summary">
+                <span class="v418-ch-num">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="v418-ch-name">${esc(ch.title)}</span>
+                <span class="v418-ch-chev">▾</span>
+              </summary>
+              <div class="v418-ch-body">
+                ${fmtChapterHtml(ch.content)}
+              </div>
+            </details>
           `).join('')}
         </div>
       </div>
@@ -75527,7 +75757,7 @@ window._calcTitanCompleteness = _calcTitanCompleteness;
 
 /* --- Vault • v417 Real Movie/Comic/Anime Weapon Photos --- */
 #view-variants .vc405-art, .vc405-art { overflow: hidden !important; background: #0b1120 !important; border: 1.5px solid rgba(245,197,66,0.35) !important; box-shadow: 0 6px 18px rgba(0,0,0,0.48) !important; }
-#view-variants .vc405-photo, .vc405-photo { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; display: block !important; }
+#view-variants .vc405-photo, .vc405-photo { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; display: block !important; background: #070d1a !important; }
 #view-variants .vc405-art-card, .vc405-art-card { width: 76px !important; height: 76px !important; border-radius: 12px !important; }
 #view-variants .vc405-art-hero, .vc405-art-hero { width: 146px !important; height: 146px !important; border-radius: 16px !important; }
 #view-variants .vc405-art-sub, .vc405-art-sub { width: 68px !important; height: 68px !important; border-radius: 10px !important; }
@@ -75605,6 +75835,35 @@ window._calcTitanCompleteness = _calcTitanCompleteness;
   transition: all 0.15s ease;
 }
 .v412-chip:hover { background: rgba(56,189,248,0.22); color: #fff; }
+.v415-planet-panel {
+  background: rgba(14, 24, 45, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.v415-kv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.v415-kv-row {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+.v415-kv-row strong {
+  color: #f1f5f9;
+  margin-right: 4px;
+}
+@media (min-width: 760px) {
+  .v415-kv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .v412-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 16px;

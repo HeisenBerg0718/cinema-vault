@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v418-11-github-split';
+const CACHE_NAME = 'absolute-cinema-v418-14-suit-vault-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
