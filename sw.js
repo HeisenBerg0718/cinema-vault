@@ -1,7 +1,8 @@
-const CACHE_NAME = 'absolute-cinema-v418-9-mediaverse-60fps';
+const CACHE_NAME = 'absolute-cinema-v418-11-github-split';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './atlas-data.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
