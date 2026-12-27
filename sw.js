@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v406-photo-fix';
+const CACHE_NAME = 'absolute-cinema-v415-places-planets-intelligence';
 const CORE_ASSETS = [
   './',
   './index.html',
