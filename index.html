@@ -2010,6 +2010,365 @@ button[onclick*="_v388SimulateBattleRoyale"] {
 }
 
 </style>
+<style id="vc418_16_styles">
+/* === VAULT v418.16: WEAPONS & ARMOR VISUAL SHELF, DICE RANDOMIZER & FLOATING BACK === */
+.vc418-floating-back {
+  position: fixed;
+  top: 68px;
+  left: 12px;
+  z-index: 9900;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  background: rgba(11, 17, 32, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, opacity 0.18s ease;
+}
+.vc418-floating-back:hover {
+  border-color: #f5c542;
+  background: rgba(24, 33, 56, 0.96);
+  color: #fde68a;
+  transform: translateY(-1px);
+}
+.vc418-floating-back:active { transform: scale(0.96); }
+.vc418-floating-back .vc418-back-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .vc418-floating-back { top: 60px; left: 8px; height: 34px; padding: 0 11px; font-size: 12px; }
+  .vc418-floating-back .vc418-back-sub { display: none; }
+}
+
+.vc418-cmp-shell {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.vc418-slot-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+@media (max-width: 720px) {
+  .vc418-slot-bar { grid-template-columns: 1fr; gap: 8px; }
+}
+.vc418-slot-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(148, 163, 184, 0.25);
+  background: rgba(11, 17, 32, 0.85);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  min-width: 0;
+}
+.vc418-slot-card:hover { border-color: rgba(245, 197, 66, 0.55); }
+.vc418-slot-card.active-target-a {
+  border-color: #f5c542;
+  box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.22), 0 6px 18px rgba(245, 197, 66, 0.12);
+}
+.vc418-slot-card.active-target-b {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22), 0 6px 18px rgba(56, 189, 248, 0.12);
+}
+.vc418-slot-card.rolling-pulse {
+  animation: vc418SlotPulse 0.18s ease-in-out infinite alternate;
+}
+@keyframes vc418SlotPulse {
+  from { transform: scale(0.985); border-color: #f5c542; }
+  to   { transform: scale(1.015); border-color: #38bdf8; }
+}
+.vc418-slot-badge {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+.vc418-slot-badge.a { background: #f5c542; color: #0b1120; }
+.vc418-slot-badge.b { background: #38bdf8; color: #0b1120; }
+.vc418-slot-thumb {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.vc418-slot-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+.vc418-slot-meta { min-width: 0; flex: 1; }
+.vc418-slot-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc418-slot-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc418-slot-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vc418-swap-btn {
+  height: 38px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vc418-swap-btn:hover { border-color: #f5c542; color: #fde68a; }
+
+.vc418-rand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 197, 66, 0.65);
+  background: linear-gradient(135deg, rgba(245, 197, 66, 0.22), rgba(234, 88, 12, 0.24));
+  color: #fef08a;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(245, 197, 66, 0.16);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.vc418-rand-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(245, 197, 66, 0.30);
+}
+.vc418-rand-btn:active { transform: scale(0.96); }
+.vc418-dice-icon {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+  transform-origin: center;
+}
+.vc418-rand-btn.vc418-rolling .vc418-dice-icon {
+  animation: vc418DiceTumble 0.62s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+@keyframes vc418DiceTumble {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); }
+  18%  { transform: translateY(-9px) rotate(130deg) scale(1.3); }
+  36%  { transform: translateY(2px) rotate(265deg) scale(0.92); }
+  55%  { transform: translateY(-6px) rotate(420deg) scale(1.18); }
+  75%  { transform: translateY(1px) rotate(580deg) scale(0.96); }
+  90%  { transform: translateY(-2px) rotate(695deg) scale(1.06); }
+  100% { transform: translateY(0) rotate(720deg) scale(1); }
+}
+
+.vc418-shelf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.vc418-shelf-search {
+  flex: 1 1 200px;
+  min-width: 160px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(11, 17, 32, 0.9);
+  color: #f8fafc;
+  font-size: 12.5px;
+  outline: none;
+}
+.vc418-shelf-search:focus { border-color: #f5c542; }
+.vc418-shelf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vc418-shelf-pill {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(30, 41, 59, 0.72);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.vc418-shelf-pill.active {
+  border-color: #f5c542;
+  background: rgba(245, 197, 66, 0.18);
+  color: #fde68a;
+}
+.vc418-shelf-hint {
+  font-size: 11.5px;
+  color: #94a3b8;
+  margin-left: auto;
+  font-weight: 600;
+}
+.vc418-shelf-hint strong.a { color: #f5c542; }
+.vc418-shelf-hint strong.b { color: #38bdf8; }
+
+.vc418-shelf-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vc418-shelf-arrow {
+  flex: 0 0 30px;
+  height: 68px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.vc418-shelf-arrow:hover { border-color: #f5c542; color: #fde68a; }
+@media (max-width: 640px) { .vc418-shelf-arrow { display: none; } }
+
+.vc418-shelf {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 4px 2px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 197, 66, 0.4) rgba(15, 23, 42, 0.4);
+  -webkit-overflow-scrolling: touch;
+}
+.vc418-shelf::-webkit-scrollbar { height: 6px; }
+.vc418-shelf::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); border-radius: 99px; }
+.vc418-shelf::-webkit-scrollbar-thumb { background: rgba(245, 197, 66, 0.45); border-radius: 99px; }
+
+.vc418-shelf-item {
+  position: relative;
+  flex: 0 0 132px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(148, 163, 184, 0.22);
+  background: rgba(11, 17, 32, 0.92);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.vc418-shelf-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 197, 66, 0.55);
+}
+.vc418-shelf-item.is-a {
+  border-color: #f5c542;
+  box-shadow: 0 0 0 1px rgba(245, 197, 66, 0.45), 0 6px 14px rgba(245, 197, 66, 0.14);
+}
+.vc418-shelf-item.is-b {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 6px 14px rgba(56, 189, 248, 0.14);
+}
+.vc418-shelf-imgbox {
+  width: 100%;
+  height: 76px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+}
+.vc418-shelf-imgbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.vc418-shelf-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 29px;
+}
+.vc418-shelf-uni {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vc418-shelf-tag {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+.vc418-shelf-tag.a { background: #f5c542; color: #0b1120; }
+.vc418-shelf-tag.b { background: #38bdf8; color: #0b1120; }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -2190,7 +2549,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v418.11</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v418.16</div>
         </div>
       </button>
 
@@ -5816,7 +6175,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
       <div style="background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(15,23,42,.95));border:1px solid rgba(250,204,21,.35);border-radius:16px;padding:18px;margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
-            <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#facc15;">Vault • v418.11 • Canonical Foundation</div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#facc15;">Vault • v418.16 • Canonical Foundation</div>
             <h2 style="margin:3px 0 0;font-size:22px;color:#f8fafc;">BASE VARIANTS — Standard Continuity Roster</h2>
           </div>
           <span id="vc_baseCountLbl" style="font-size:12px;font-weight:700;color:#fde68a;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.35);padding:5px 11px;border-radius:999px;">250 Canonical Base Variants</span>
@@ -5932,10 +6291,37 @@ button[onclick*="_v388SimulateBattleRoyale"] {
   </div>
   <div id="vc401_detailPanel" style="display:none;"></div>
   <div id="vc401_comparePanel" style="display:none;">
-    <div class="vc401-cmp-controls">
-      <select id="vc401_cmpA" class="vc401-select" style="flex:1 1 220px;max-width:none;" onchange="window._v401RenderCompare()"></select>
-      <span style="font-weight:900;color:#f5c542;">VS</span>
-      <select id="vc401_cmpB" class="vc401-select" style="flex:1 1 220px;max-width:none;" onchange="window._v401RenderCompare()"></select>
+        <div class="vc418-cmp-shell" id="vc418_cmpShelfWrap">
+      <input type="hidden" id="vc401_cmpA" value="">
+      <input type="hidden" id="vc401_cmpB" value="">
+      <div class="vc418-slot-bar">
+        <button type="button" class="vc418-slot-card active-target-a" id="vc418_slotA" onclick="window._v418SetTargetSlot('A')"></button>
+        <div class="vc418-slot-actions">
+          <button type="button" class="vc418-swap-btn" onclick="window._v418SwapCompare()" title="Swap Fighter A and Fighter B">⇄</button>
+          <button type="button" class="vc418-rand-btn" id="vc418_randBtn" onclick="window._v418PickRandomPair()">
+            <span class="vc418-dice-icon" id="vc418_diceIcon">🎲</span>
+            <span>Pick Random Pair</span>
+          </button>
+        </div>
+        <button type="button" class="vc418-slot-card" id="vc418_slotB" onclick="window._v418SetTargetSlot('B')"></button>
+      </div>
+      <div class="vc418-shelf-toolbar">
+        <input type="search" id="vc418_shelfSearch" class="vc418-shelf-search" placeholder="Search weapons, suits, armor, owners..." oninput="window._v418RenderCompareShelf()">
+        <div class="vc418-shelf-pills" id="vc418_shelfPills">
+          <button type="button" class="vc418-shelf-pill active" data-filter="All" onclick="window._v418SetShelfFilter('All')">All</button>
+          <button type="button" class="vc418-shelf-pill" data-filter="Marvel" onclick="window._v418SetShelfFilter('Marvel')">Marvel</button>
+          <button type="button" class="vc418-shelf-pill" data-filter="DC" onclick="window._v418SetShelfFilter('DC')">DC</button>
+          <button type="button" class="vc418-shelf-pill" data-filter="Attack on Titan" onclick="window._v418SetShelfFilter('Attack on Titan')">AoT</button>
+          <button type="button" class="vc418-shelf-pill" data-filter="Suits" onclick="window._v418SetShelfFilter('Suits')">🛡️ Suits &amp; Armor</button>
+          <button type="button" class="vc418-shelf-pill" data-filter="Weapons" onclick="window._v418SetShelfFilter('Weapons')">⚔️ Weapons</button>
+        </div>
+        <div class="vc418-shelf-hint" id="vc418_shelfHint">Tap a card to set <strong class="a">Slot A</strong></div>
+      </div>
+      <div class="vc418-shelf-wrap">
+        <button type="button" class="vc418-shelf-arrow" onclick="window._v418ScrollShelf(-1)" aria-label="Scroll shelf left">‹</button>
+        <div class="vc418-shelf" id="vc418_cmpShelf"></div>
+        <button type="button" class="vc418-shelf-arrow" onclick="window._v418ScrollShelf(1)" aria-label="Scroll shelf right">›</button>
+      </div>
     </div>
     <div class="vc401-presets" id="vc401_presets"></div>
     <div id="vc401_cmpOutput"></div>
@@ -5946,7 +6332,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
 
 <section id="vc_studioView" style="display:none;">
       <div class="hero">
-        <div class="hero-tag">Vault • v418.11 Command Center &amp; Multi-Mode Arena</div>
+        <div class="hero-tag">Vault • v418.16 Command Center &amp; Multi-Mode Arena</div>
         <h1>Multiverse Studio</h1>
         <p>Team Battles, Battle Royale, Interactive Tournaments, Crossover Events, Faction Builder, Objective Editor, and Multiverse Analytics — all in one dedicated workspace.</p>
       </div>
@@ -76715,6 +77101,485 @@ body {
 }
 
 </style>
+
+
+<button type="button" id="vc418_floatingBack" class="vc418-floating-back" onclick="window._v418GoBack()" aria-label="Back to previous page" title="Back to previous page"><span>← Back</span><span class="vc418-back-sub" id="vc418_backSub"></span></button>
+
+<script id="vc418_16_runtime">
+(function () {
+  'use strict';
+
+  /* =========================================================================
+   * VAULT v418.16 — WEAPONS & ARMOR VISUAL SHELF + DICE RANDOMIZER + BACK NAV
+   * ========================================================================= */
+
+  const _v418ShelfState = {
+    targetSlot: 'A',
+    filter: 'All',
+    rolling: false,
+    audioCtx: null
+  };
+
+  function _v418GetWeaponsList() {
+    if (typeof WEAPONS_CODEX !== 'undefined' && Array.isArray(WEAPONS_CODEX) && WEAPONS_CODEX.length) return WEAPONS_CODEX;
+    if (Array.isArray(window.__WEAPONS_CODEX_DATA__)) return window.__WEAPONS_CODEX_DATA__;
+    return [];
+  }
+
+  function _v418Esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function _v418IsSuit(w) {
+    if (!w) return false;
+    if (w.isSuit || w.suitMeta || w.suitProfile) return true;
+    const cats = (w.categories || []).join(' ').toLowerCase();
+    if (/suit|armor|armour|exosuit|symbiote|costume|batsuit|iron man/i.test(cats)) return true;
+    const nm = (w.name || '').toLowerCase();
+    return /\b(suit|armor|armour|batsuit|exosuit|mark\s+[ivx0-9]+|symbiote|nanotech)\b/i.test(nm);
+  }
+
+  function _v418ThumbHtml(w) {
+    if (w && w.imageUrl) {
+      return `<img src="${_v418Esc(w.imageUrl)}" alt="${_v418Esc(w.name)}" loading="lazy" onerror="this.style.display='none'">`;
+    }
+    return `<span style="font-size:20px;">${_v418IsSuit(w) ? '🛡️' : '⚔️'}</span>`;
+  }
+
+  function _v418GetFilteredShelfItems() {
+    const all = _v418GetWeaponsList();
+    const qEl = document.getElementById('vc418_shelfSearch');
+    const q = qEl ? qEl.value.trim().toLowerCase() : '';
+    const f = _v418ShelfState.filter;
+    return all.filter(w => {
+      if (f === 'Marvel' && w.universe !== 'Marvel') return false;
+      if (f === 'DC' && w.universe !== 'DC') return false;
+      if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
+      if (f === 'Suits' && !_v418IsSuit(w)) return false;
+      if (f === 'Weapons' && _v418IsSuit(w)) return false;
+      if (q) {
+        const hay = `${w.name || ''} ${w.universe || ''} ${w.currentOwner || ''} ${w.material || ''} ${(w.categories || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function _v418UpdateSlotCards() {
+    const list = _v418GetWeaponsList();
+    if (!list.length) return;
+    const cA = document.getElementById('vc401_cmpA');
+    const cB = document.getElementById('vc401_cmpB');
+    const idA = (cA && cA.value) || (typeof _v401State !== 'undefined' && _v401State.cmpA) || list[0].id;
+    const idB = (cB && cB.value) || (typeof _v401State !== 'undefined' && _v401State.cmpB) || (list[1] ? list[1].id : list[0].id);
+    if (cA && !cA.value) cA.value = idA;
+    if (cB && !cB.value) cB.value = idB;
+
+    const a = list.find(x => x.id === idA) || list[0];
+    const b = list.find(x => x.id === idB) || list[1] || list[0];
+
+    const sA = document.getElementById('vc418_slotA');
+    const sB = document.getElementById('vc418_slotB');
+    if (sA && a) {
+      sA.classList.toggle('active-target-a', _v418ShelfState.targetSlot === 'A');
+      sA.innerHTML = `
+        <span class="vc418-slot-badge a">A</span>
+        <div class="vc418-slot-thumb">${_v418ThumbHtml(a)}</div>
+        <div class="vc418-slot-meta">
+          <div class="vc418-slot-name">${_v418Esc(a.name)}</div>
+          <div class="vc418-slot-sub">${_v418Esc(a.universe)} • ${_v418ShelfState.targetSlot === 'A' ? 'Selecting...' : 'Tap to change'}</div>
+        </div>`;
+    }
+    if (sB && b) {
+      sB.classList.toggle('active-target-b', _v418ShelfState.targetSlot === 'B');
+      sB.innerHTML = `
+        <span class="vc418-slot-badge b">B</span>
+        <div class="vc418-slot-thumb">${_v418ThumbHtml(b)}</div>
+        <div class="vc418-slot-meta">
+          <div class="vc418-slot-name">${_v418Esc(b.name)}</div>
+          <div class="vc418-slot-sub">${_v418Esc(b.universe)} • ${_v418ShelfState.targetSlot === 'B' ? 'Selecting...' : 'Tap to change'}</div>
+        </div>`;
+    }
+    const hint = document.getElementById('vc418_shelfHint');
+    if (hint) {
+      const count = _v418GetFilteredShelfItems().length;
+      const cls = _v418ShelfState.targetSlot === 'A' ? 'a' : 'b';
+      hint.innerHTML = `${count} items • Tap a card for <strong class="${cls}">Slot ${_v418ShelfState.targetSlot}</strong>`;
+    }
+  }
+
+  window._v418RenderCompareShelf = function () {
+    const shelf = document.getElementById('vc418_cmpShelf');
+    if (!shelf) return;
+    const items = _v418GetFilteredShelfItems();
+    const cA = document.getElementById('vc401_cmpA');
+    const cB = document.getElementById('vc401_cmpB');
+    const idA = (cA && cA.value) || (typeof _v401State !== 'undefined' && _v401State.cmpA) || '';
+    const idB = (cB && cB.value) || (typeof _v401State !== 'undefined' && _v401State.cmpB) || '';
+
+    _v418UpdateSlotCards();
+
+    if (!items.length) {
+      shelf.innerHTML = '<div style="padding:18px;color:#94a3b8;font-size:12.5px;">No matching weapons or suits found. Try clearing the search filter.</div>';
+      return;
+    }
+
+    shelf.innerHTML = items.map(w => {
+      const isA = w.id === idA;
+      const isB = w.id === idB;
+      const cls = isA ? ' is-a' : (isB ? ' is-b' : '');
+      const tag = isA ? '<span class="vc418-shelf-tag a">A</span>' : (isB ? '<span class="vc418-shelf-tag b">B</span>' : '');
+      return `<button type="button" class="vc418-shelf-item${cls}" data-wid="${_v418Esc(w.id)}" onclick="window._v418PickFromShelf('${_v418Esc(w.id)}')">
+        ${tag}
+        <div class="vc418-shelf-imgbox">${_v418ThumbHtml(w)}</div>
+        <div class="vc418-shelf-title">${_v418Esc(w.name)}</div>
+        <div class="vc418-shelf-uni">${_v418Esc(w.universe)}${_v418IsSuit(w) ? ' • Suit' : ''}</div>
+      </button>`;
+    }).join('');
+  };
+
+  window._v418SetTargetSlot = function (slot) {
+    _v418ShelfState.targetSlot = slot === 'B' ? 'B' : 'A';
+    _v418UpdateSlotCards();
+  };
+
+  window._v418SetShelfFilter = function (f) {
+    _v418ShelfState.filter = f || 'All';
+    document.querySelectorAll('#vc418_shelfPills .vc418-shelf-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-filter') === _v418ShelfState.filter);
+    });
+    window._v418RenderCompareShelf();
+  };
+
+  window._v418ScrollShelf = function (dir) {
+    const shelf = document.getElementById('vc418_cmpShelf');
+    if (shelf) shelf.scrollBy({ left: dir * 420, behavior: 'smooth' });
+  };
+
+  window._v418PickFromShelf = function (wid) {
+    const cA = document.getElementById('vc401_cmpA');
+    const cB = document.getElementById('vc401_cmpB');
+    if (_v418ShelfState.targetSlot === 'A') {
+      if (cA) cA.value = wid;
+      if (typeof _v401State !== 'undefined') _v401State.cmpA = wid;
+      _v418ShelfState.targetSlot = 'B';
+    } else {
+      if (cB) cB.value = wid;
+      if (typeof _v401State !== 'undefined') _v401State.cmpB = wid;
+      _v418ShelfState.targetSlot = 'A';
+    }
+    if (typeof window._v401RenderCompare === 'function') window._v401RenderCompare();
+    else window._v418RenderCompareShelf();
+  };
+
+  window._v418SwapCompare = function () {
+    const cA = document.getElementById('vc401_cmpA');
+    const cB = document.getElementById('vc401_cmpB');
+    const oldA = (cA && cA.value) || (typeof _v401State !== 'undefined' && _v401State.cmpA);
+    const oldB = (cB && cB.value) || (typeof _v401State !== 'undefined' && _v401State.cmpB);
+    if (!oldA || !oldB) return;
+    if (cA) cA.value = oldB;
+    if (cB) cB.value = oldA;
+    if (typeof _v401State !== 'undefined') {
+      _v401State.cmpA = oldB;
+      _v401State.cmpB = oldA;
+    }
+    if (typeof window._v401RenderCompare === 'function') window._v401RenderCompare();
+  };
+
+  /* ---- Synthesized Web Audio Dice Rattle & Settle Sound ---- */
+  window._v418PlayDiceSound = function () {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      if (!_v418ShelfState.audioCtx) _v418ShelfState.audioCtx = new AC();
+      const ctx = _v418ShelfState.audioCtx;
+      if (ctx.state === 'suspended') ctx.resume();
+
+      const now = ctx.currentTime;
+      const hits = [0.00, 0.065, 0.135, 0.215, 0.315, 0.445, 0.56];
+      hits.forEach((offset, idx) => {
+        const t = now + offset;
+        const dur = 0.032;
+        const bufSize = Math.floor(ctx.sampleRate * dur);
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.28));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1100 + idx * 140 + (Math.random() * 260), t);
+        filter.Q.setValueAtTime(3.2, t);
+
+        const gain = ctx.createGain();
+        const vol = idx === hits.length - 1 ? 0.28 : (0.20 - idx * 0.015);
+        gain.gain.setValueAtTime(Math.max(0.06, vol), t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(t);
+
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(340 + (idx % 3) * 115 + Math.random() * 60, t);
+        osc.frequency.exponentialRampToValueAtTime(140, t + 0.028);
+        og.gain.setValueAtTime(idx === hits.length - 1 ? 0.18 : 0.11, t);
+        og.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+        osc.connect(og);
+        og.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.032);
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
+
+  /* ---- Pick Random Pair with Dice Animation & Sound ---- */
+  window._v418PickRandomPair = function () {
+    if (_v418ShelfState.rolling) return;
+    let pool = _v418GetFilteredShelfItems();
+    if (pool.length < 2) pool = _v418GetWeaponsList();
+    if (pool.length < 2) return;
+
+    _v418ShelfState.rolling = true;
+    window._v418PlayDiceSound();
+
+    const btn = document.getElementById('vc418_randBtn');
+    const sA = document.getElementById('vc418_slotA');
+    const sB = document.getElementById('vc418_slotB');
+    if (btn) {
+      btn.classList.remove('vc418-rolling');
+      void btn.offsetWidth;
+      btn.classList.add('vc418-rolling');
+    }
+    if (sA) sA.classList.add('rolling-pulse');
+    if (sB) sB.classList.add('rolling-pulse');
+
+    function pickDistinct() {
+      const i1 = Math.floor(Math.random() * pool.length);
+      let i2 = Math.floor(Math.random() * (pool.length - 1));
+      if (i2 >= i1) i2 += 1;
+      return [pool[i1], pool[i2]];
+    }
+
+    let step = 0;
+    const totalSteps = 8;
+    const timer = setInterval(() => {
+      step++;
+      const [a, b] = pickDistinct();
+      const cA = document.getElementById('vc401_cmpA');
+      const cB = document.getElementById('vc401_cmpB');
+      if (cA) cA.value = a.id;
+      if (cB) cB.value = b.id;
+      if (typeof _v401State !== 'undefined') {
+        _v401State.cmpA = a.id;
+        _v401State.cmpB = b.id;
+      }
+      _v418UpdateSlotCards();
+
+      if (step >= totalSteps) {
+        clearInterval(timer);
+        _v418ShelfState.rolling = false;
+        if (btn) btn.classList.remove('vc418-rolling');
+        if (sA) sA.classList.remove('rolling-pulse');
+        if (sB) sB.classList.remove('rolling-pulse');
+        if (typeof window._v401RenderCompare === 'function') window._v401RenderCompare();
+        else window._v418RenderCompareShelf();
+        const shelf = document.getElementById('vc418_cmpShelf');
+        if (shelf) {
+          const cardA = shelf.querySelector(`[data-wid="${CSS.escape(a.id)}"]`);
+          if (cardA && typeof cardA.scrollIntoView === 'function') {
+            cardA.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        }
+      }
+    }, 75);
+  };
+
+  /* ---- Hook _v401RenderCompare so presets & dossier links sync the visual shelf ---- */
+  function _v418HookCompare() {
+    if (typeof window._v401RenderCompare === 'function' && !window._v401RenderCompare._v418Wrapped) {
+      const origCmp = window._v401RenderCompare;
+      const wrapped = function () {
+        const res = origCmp.apply(this, arguments);
+        try { window._v418RenderCompareShelf(); } catch (e) {}
+        return res;
+      };
+      wrapped._v418Wrapped = true;
+      window._v401RenderCompare = wrapped;
+    }
+  }
+
+  /* =========================================================================
+   * PERMANENT FLOATING "← BACK" NAVIGATION HISTORY STACK
+   * ========================================================================= */
+  const _navStack = [];
+  let _isPopping = false;
+  window._vc418NavStack = _navStack;
+
+  const _viewLabels = {
+    roster: 'Characters',
+    detail: 'Character Dossier',
+    compare: 'Character Compare',
+    studio: 'Multiverse Studio',
+    base: 'Headquarters',
+    weapons: 'Weapons & Armor',
+    mediaverse: 'MediaVerse',
+    atlas: 'Multiverse Atlas',
+    'weapons:browse': 'Weapons Archive',
+    'weapons:suits': 'Suit Vault',
+    'weapons:detail': 'Weapon Dossier',
+    'weapons:compare': 'Compare Weapons',
+    'weapons:audit': 'Weapons Audit'
+  };
+
+  function _updateBackLabel() {
+    const sub = document.getElementById('vc418_backSub');
+    if (!sub) return;
+    if (_navStack.length >= 2) {
+      const prev = _navStack[_navStack.length - 2];
+      sub.textContent = prev.label ? `to ${prev.label}` : '';
+    } else {
+      sub.textContent = '';
+    }
+  }
+
+  function _pushNav(entry) {
+    if (_isPopping || !entry || !entry.key) return;
+    const top = _navStack[_navStack.length - 1];
+    if (top && top.key === entry.key) return;
+    _navStack.push(entry);
+    if (_navStack.length > 40) _navStack.shift();
+    _updateBackLabel();
+  }
+
+  window._v418GoBack = function () {
+    if (_navStack.length >= 2) {
+      _navStack.pop();
+      const target = _navStack[_navStack.length - 1];
+      _isPopping = true;
+      try {
+        if (target.type === 'topView' && typeof window.switchView === 'function') {
+          window.switchView(target.val);
+        } else if (target.type === 'showView' && typeof window.showView === 'function') {
+          window.showView(target.val);
+        } else if (target.type === 'weaponsSub') {
+          if (typeof window.showView === 'function') window.showView('weapons');
+          if (typeof window._v401SetSubView === 'function') window._v401SetSubView(target.val);
+        } else if (target.type === 'char' && typeof window.openCharacter === 'function') {
+          window.openCharacter(target.val);
+        } else if (target.type === 'loc' && typeof window._v412OpenLocation === 'function') {
+          if (typeof window.showView === 'function') window.showView('atlas');
+          window._v412OpenLocation(target.val);
+        }
+      } finally {
+        _isPopping = false;
+        _updateBackLabel();
+      }
+      return;
+    }
+    // Fallback when stack has <= 1 entry: return to Roster if inside a sub-view, else browser history
+    const wv = document.getElementById('vc_weaponsView');
+    const dv = document.getElementById('vc_detailView');
+    const av = document.getElementById('vc_atlasView');
+    const mvv = document.getElementById('vc_mediaverseView');
+    const sv = document.getElementById('vc_studioView');
+    const inSub = (wv && wv.style.display !== 'none') ||
+                  (dv && dv.style.display !== 'none') ||
+                  (av && av.style.display !== 'none') ||
+                  (mvv && mvv.style.display !== 'none') ||
+                  (sv && sv.style.display !== 'none');
+    if (inSub && typeof window.showView === 'function') {
+      window.showView('roster');
+    } else if (window.history && window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  function _v418HookNavigation() {
+    if (typeof window.showView === 'function' && !window.showView._v418Wrapped) {
+      const origShow = window.showView;
+      const wrapped = function (name) {
+        _pushNav({ type: 'showView', val: name, key: 'showView:' + name, label: _viewLabels[name] || name });
+        const res = origShow.apply(this, arguments);
+        if (name === 'weapons') {
+          setTimeout(() => { _v418HookCompare(); window._v418RenderCompareShelf(); }, 30);
+        }
+        return res;
+      };
+      wrapped._v418Wrapped = true;
+      window.showView = wrapped;
+    }
+
+    if (typeof window._v401SetSubView === 'function' && !window._v401SetSubView._v418Wrapped) {
+      const origSub = window._v401SetSubView;
+      const wrapped = function (sv) {
+        _pushNav({ type: 'weaponsSub', val: sv, key: 'weapons:' + sv, label: _viewLabels['weapons:' + sv] || sv });
+        const res = origSub.apply(this, arguments);
+        if (sv === 'compare') {
+          setTimeout(() => { _v418HookCompare(); window._v418RenderCompareShelf(); }, 10);
+        }
+        return res;
+      };
+      wrapped._v418Wrapped = true;
+      window._v401SetSubView = wrapped;
+    }
+
+    if (typeof window.openCharacter === 'function' && !window.openCharacter._v418Wrapped) {
+      const origChar = window.openCharacter;
+      const wrapped = function (id) {
+        _pushNav({ type: 'char', val: id, key: 'char:' + id, label: 'Character' });
+        return origChar.apply(this, arguments);
+      };
+      wrapped._v418Wrapped = true;
+      window.openCharacter = wrapped;
+    }
+
+    if (typeof window._v412OpenLocation === 'function' && !window._v412OpenLocation._v418Wrapped) {
+      const origLoc = window._v412OpenLocation;
+      const wrapped = function (id) {
+        _pushNav({ type: 'loc', val: id, key: 'loc:' + id, label: 'Location' });
+        return origLoc.apply(this, arguments);
+      };
+      wrapped._v418Wrapped = true;
+      window._v412OpenLocation = wrapped;
+    }
+
+    // Seed initial root entry
+    if (_navStack.length === 0) {
+      _pushNav({ type: 'showView', val: 'roster', key: 'showView:roster', label: 'Characters' });
+    }
+  }
+
+  function _v418Boot() {
+    _v418HookCompare();
+    _v418HookNavigation();
+    if (document.getElementById('vc418_cmpShelf')) {
+      window._v418RenderCompareShelf();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', _v418Boot);
+  } else {
+    _v418Boot();
+  }
+  setTimeout(_v418Boot, 400);
+})();
+</script>
 
 </body>
 </html>

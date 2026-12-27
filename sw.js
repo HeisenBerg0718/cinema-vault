@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v418-15-github-split-fix';
+const CACHE_NAME = 'absolute-cinema-v418-16-weapons-shelf-back-nav';
 const CORE_ASSETS = [
   './',
   './index.html',
