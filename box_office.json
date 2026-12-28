@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T04:20:15Z",
+  "updated_at": "2026-12-28T04:33:35Z",
   "sources": [
     "Wikipedia API",
     "TMDB API",
@@ -33,7 +33,7 @@
       "budgetUsd": 250.0,
       "domInrCr": 34.4,
       "domUsd": 4.05,
-      "wwUsd": 287.0,
+      "wwUsd": 349.0,
       "day1": "India Net: ₹29.0 Cr (Day 6 Live)",
       "verdict": "In Run",
       "source": "Wikipedia Auto-Sync"
@@ -47,7 +47,7 @@
       "lang": "Hindi",
       "budgetInrCr": 2000.0,
       "domInrCr": 1250.88,
-      "wwInrCr": 1881.5,
+      "wwInrCr": 1882.06,
       "wwUsd": 210.33,
       "domUsd": 147.2,
       "day1": "In Run (India Gross)",
