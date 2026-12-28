@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v418-27-mediaverse-float-refresh-fix';
+const CACHE_NAME = 'absolute-cinema-v418-28-character-portraits-upgrade';
 const CORE_ASSETS = [
   './',
   './index.html',
