@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>Absolute Cinema • MediaVerse Fluid Water-Lens Wall (174 Titles)</title>
 <style>
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #040508; overflow: hidden; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #050507; overflow: hidden; }
 /* === Vault • v418.3: MEDIAVERSE ULTRA-DENSE MICRO-WALL 60FPS FLUID WATER-LENS WALL === */
 #vc_mediaverseView {
   position: fixed; inset: 0; z-index: 900;
-  background: #040508; overflow: hidden;
+  background: #050507; overflow: hidden;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: #f8fafc; user-select: none; -webkit-user-select: none;
   touch-action: none;
@@ -22,9 +22,9 @@
 #vc_mediaverseView.mv-ui-hover #mv_lensCanvas { cursor: default; }
 #mv_cursorDot {
   position: fixed; width: 9px; height: 9px; border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,.92); background: rgba(245,197,66,.35);
+  border: 1.5px solid rgba(255,255,255,.92); background: rgba(229, 9, 20,.35);
   pointer-events: none; z-index: 950; transform: translate(-50%,-50%);
-  box-shadow: 0 0 12px rgba(245,197,66,.45);
+  box-shadow: 0 0 12px rgba(229, 9, 20,.45);
   transition: opacity .15s ease;
 }
 #vc_mediaverseView.mv-modal-open #mv_cursorDot,
@@ -43,7 +43,7 @@
 }
 #mv_brand .dot {
   width: 7px; height: 7px; border-radius: 50%;
-  background: #f5c542; box-shadow: 0 0 10px #f5c542;
+  background: #e50914; box-shadow: 0 0 10px #e50914;
 }
 #mv_brand .mv-cnt {
   font-size: 10px; font-weight: 700; color: rgba(255,255,255,.6);
@@ -51,10 +51,10 @@
 }
 #mv_brand .mv-back-inline {
   border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08);
-  color: #fde68a; border-radius: 999px; padding: 3px 9px;
+  color: #fca5a5; border-radius: 999px; padding: 3px 9px;
   font-size: 10.5px; font-weight: 700; cursor: pointer;
 }
-#mv_brand .mv-back-inline:hover { background: rgba(245,197,66,.22); border-color: #f5c542; }
+#mv_brand .mv-back-inline:hover { background: rgba(229, 9, 20,.22); border-color: #e50914; }
 
 /* Minimal Top-Right Icon Toolbar */
 #mv_topBar {
@@ -72,8 +72,8 @@
   box-shadow: 0 6px 18px rgba(0,0,0,.5);
 }
 .mv-ibtn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.mv-ibtn:hover { background: rgba(245,197,66,.22); border-color: rgba(245,197,66,.7); color: #fde68a; transform: translateY(-1px); }
-.mv-ibtn.active { background: #f5c542; color: #09090d; border-color: #f5c542; }
+.mv-ibtn:hover { background: rgba(229, 9, 20,.22); border-color: rgba(229, 9, 20,.7); color: #fca5a5; transform: translateY(-1px); }
+.mv-ibtn.active { background: #e50914; color: #09090d; border-color: #e50914; }
 
 /* Smart Edge-Aware Floating Hover HUD (Never collides with top bar) */
 #mv_hoverHud {
@@ -104,9 +104,9 @@
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
   color: #f1f5f9;
 }
-.mv-pill-gold { background: rgba(245,197,66,.2); border-color: rgba(245,197,66,.52); color: #fde68a; }
-.mv-pill-green { background: rgba(16,185,129,.22); border-color: rgba(16,185,129,.55); color: #6ee7b7; }
-.mv-pill-cyan { background: rgba(56,189,248,.2); border-color: rgba(56,189,248,.5); color: #bae6fd; }
+.mv-pill-gold { background: rgba(229, 9, 20,.2); border-color: rgba(229, 9, 20,.52); color: #fca5a5; }
+.mv-pill-green { background: rgba(229, 9, 20,.22); border-color: rgba(229, 9, 20,.55); color: #fca5a5; }
+.mv-pill-cyan { background: rgba(229, 9, 20,.2); border-color: rgba(229, 9, 20,.5); color: #fecaca; }
 
 /* Floating Drawer Panel (Search / Filters / Grid / Collections / Providers) */
 #mv_drawer {
@@ -123,34 +123,34 @@
 #mv_drawer.wide { width: min(860px, calc(100vw - 28px)); }
 #mv_drawer.open { display: block; }
 .mv-dr-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.mv-dr-title { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #f5c542; }
+.mv-dr-title { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e50914; }
 .mv-inp, .mv-sel {
   width: 100%; min-height: 38px; padding: 7px 11px; border-radius: 9px;
   border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
   color: #fff; font-size: 13px; outline: none; margin-bottom: 8px;
 }
-.mv-inp:focus, .mv-sel:focus { border-color: #f5c542; }
-.mv-sel option { background: #0f172a; color: #fff; }
+.mv-inp:focus, .mv-sel:focus { border-color: #e50914; }
+.mv-sel option { background: #0e0e13; color: #fff; }
 .mv-list { display: flex; flex-direction: column; gap: 5px; max-height: 340px; overflow-y: auto; }
 .mv-row-item {
   padding: 8px 10px; border-radius: 9px; background: rgba(255,255,255,.05);
   border: 1px solid rgba(255,255,255,.07); cursor: pointer;
   display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px;
 }
-.mv-row-item:hover { background: rgba(245,197,66,.18); border-color: rgba(245,197,66,.4); }
+.mv-row-item:hover { background: rgba(229, 9, 20,.18); border-color: rgba(229, 9, 20,.4); }
 .mv-chip-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
 .mv-fchip {
   padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
   border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06);
   color: rgba(255,255,255,.86); cursor: pointer;
 }
-.mv-fchip.active { background: #f5c542; color: #09090d; border-color: #f5c542; }
+.mv-fchip.active { background: #e50914; color: #09090d; border-color: #e50914; }
 .mv-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .mv-mini-card {
   padding: 11px; border-radius: 11px; background: rgba(255,255,255,.05);
   border: 1px solid rgba(255,255,255,.12); cursor: pointer; display: flex; flex-direction: column; gap: 6px;
 }
-.mv-mini-card:hover { border-color: #f5c542; background: rgba(245,197,66,.1); }
+.mv-mini-card:hover { border-color: #e50914; background: rgba(229, 9, 20,.1); }
 
 /* Video-1 Inspired Sleek Floating Frosted Detail Card */
 #mv_detailCard {
@@ -189,7 +189,7 @@
   position: absolute; inset: 0; display: grid; place-items: center;
   font-size: 11.5px; font-weight: 800; color: #fff;
 }
-.mv-dc-tag { font-size: 12px; font-style: italic; color: #fde68a; margin: 6px 0 8px; }
+.mv-dc-tag { font-size: 12px; font-style: italic; color: #fca5a5; margin: 6px 0 8px; }
 .mv-dc-syn { font-size: 12.8px; line-height: 1.54; color: rgba(240,242,248,.88); margin: 8px 0 12px; }
 .mv-dc-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
 .mv-dc-mi { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 9px; padding: 6px 9px; font-size: 11.5px; color: #f1f5f9; }
@@ -202,18 +202,18 @@
   text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
 }
 .mv-btn:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.45); }
-.mv-btn.active { background: rgba(245,197,66,.26); border-color: #f5c542; color: #fde68a; }
+.mv-btn.active { background: rgba(229, 9, 20,.26); border-color: #e50914; color: #fca5a5; }
 .mv-btn.heart.active { background: rgba(244,63,94,.26); border-color: #fb7185; color: #fecdd3; }
-.mv-btn-imdb { border-color: rgba(245,197,24,.5); background: rgba(245,197,24,.15); color: #fde047; }
-.mv-btn-tmdb { border-color: rgba(56,189,248,.48); background: rgba(56,189,248,.14); color: #7dd3fc; }
+.mv-btn-imdb { border-color: rgba(229, 9, 20,.5); background: rgba(229, 9, 20,.15); color: #f87171; }
+.mv-btn-tmdb { border-color: rgba(229, 9, 20,.48); background: rgba(229, 9, 20,.14); color: #fca5a5; }
 .mv-dc-sec { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.11); }
-.mv-dc-sec-t { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #f5c542; margin-bottom: 6px; }
+.mv-dc-sec-t { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e50914; margin-bottom: 6px; }
 .mv-ep-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
 .mv-ep-btn {
   min-height: 30px; border-radius: 6px; font-size: 10.5px; font-weight: 700;
   border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); color: #e2e8f0; cursor: pointer;
 }
-.mv-ep-btn.watched { background: rgba(16,185,129,.26); border-color: #10b981; color: #a7f3d0; }
+.mv-ep-btn.watched { background: rgba(229, 9, 20,.26); border-color: #e50914; color: #a7f3d0; }
 
 #mv_hint {
   position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
@@ -225,7 +225,7 @@
 #mv_toast {
   position: fixed; bottom: 52px; left: 50%; transform: translateX(-50%) translateY(10px);
   z-index: 960; opacity: 0; pointer-events: none;
-  padding: 7px 15px; border-radius: 999px; background: #f5c542; color: #09090d;
+  padding: 7px 15px; border-radius: 999px; background: #e50914; color: #09090d;
   font-size: 12px; font-weight: 800; transition: opacity .2s, transform .2s;
 }
 #mv_toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -252,6 +252,82 @@
   #vc_mediaverseView { display: block !important; }
   #mv_backBtn { display: none; }
 </style>
+
+<style id="ac-v41825-red-black-global">
+/* === VAULT v418.25 — UNIFIED RED & BLACK CINEMA UI === */
+:root {
+  --ac-primary: #e50914 !important;
+  --ac-red: #e50914 !important;
+  --ac-red-bright: #ff1f2d !important;
+  --ac-red-soft: #fca5a5 !important;
+  --ac-gold: #e50914 !important;
+  --ac-accent: #e50914 !important;
+  --ac-bg: #050507 !important;
+  --ac-surface: #0e0e13 !important;
+  --ac-surface-2: #16161e !important;
+  --bg: #050507 !important;
+  --panel: #0e0e13 !important;
+  --panel-2: #16161e !important;
+  --panel-3: #1f1f29 !important;
+  --gold: #e50914 !important;
+  --red: #e50914 !important;
+  --blue: #e50914 !important;
+  --purple: #dc2626 !important;
+  --cyan: #e50914 !important;
+  --accent: #e50914 !important;
+}
+
+html, body {
+  background-color: #050507 !important;
+  color: #f4f4f5 !important;
+  accent-color: #e50914 !important;
+}
+
+::selection {
+  background: rgba(229, 9, 20, 0.42) !important;
+  color: #ffffff !important;
+}
+
+/* Unified Dark Scrollbars with Crimson Thumb */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08080b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 9, 20, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e50914;
+}
+
+/* Inputs, Selects & Focus Rings */
+input:focus, select:focus, textarea:focus {
+  border-color: #e50914 !important;
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.25) !important;
+  outline: none !important;
+}
+
+/* Active Tabs, Pills & Primary CTA Buttons */
+.tab.active, .nav-btn.active, .pill.active, .chip.active,
+.filter-btn.active, .vc-tab.active, .atlas-tab.active,
+.mv-pill.active, .mv-chip.active, .mv-cat-btn.active,
+.vc41819-mid-btn:hover, .vc41819-pick-trigger:hover {
+  border-color: rgba(229, 9, 20, 0.72) !important;
+  box-shadow: 0 0 14px rgba(229, 9, 20, 0.22) !important;
+}
+
+/* Cards, Drawers & Modals */
+.modal-content, .modal-card, .drawer, .mv-drawer, .mv-detail-card,
+.atlas-card, .atlas-dossier-card, .vc-card, .suit-card, .weapon-card {
+  background-color: #0e0e13;
+  border-color: rgba(229, 9, 20, 0.24);
+}
+</style>
+
 </head>
 <body>
 <section id="vc_mediaverseView" style="display:none;" aria-label="MediaVerse Fluid Water-Lens Wall">
@@ -353,14 +429,20 @@ let _mvCols = 48, _mvRows = 22;
 let _mvTiles = [];
 let _mvLastDrawn = [];
 
-function _mvBuildGrid(W, H) {
+let _mvShuffleCounter = 0;
+function _mvNextSeed() {
+  _mvShuffleCounter = (_mvShuffleCounter + 1) >>> 0;
+  return ((Date.now() ^ Math.floor(Math.random() * 0xffffffff) ^ (_mvShuffleCounter * 2654435761)) >>> 0) || 1;
+}
+
+function _mvBuildGrid(W, H, force) {
   const isMobile = W < 720;
   // Vault v418.9: Ultra-dense micro-poster ocean (~130x52 desktop, ~44x64 mobile) + O(1) tile-by-id lookup
   const pitchX = isMobile ? 8.8 : 9.6;
   const pitchY = Math.round(pitchX * 1.48);
   const cols = Math.max(34, Math.min(140, Math.round(W / pitchX)));
   const rows = Math.max(34, Math.min(78, Math.round(H / pitchY)));
-  if (cols === _mvCols && rows === _mvRows && _mvTiles.length === cols * rows) return;
+  if (!force && cols === _mvCols && rows === _mvRows && _mvTiles.length === cols * rows) return;
 
   _mvCols = cols;
   _mvRows = rows;
@@ -369,15 +451,17 @@ function _mvBuildGrid(W, H) {
 
   const N = MEDIAVERSE_CATALOG.length;
   const order = Array.from({ length: N }, (_, i) => i);
-  let seed = 41842026;
+  let seed = _mvNextSeed();
   for (let i = N - 1; i > 0; i--) {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     const j = seed % (i + 1);
     const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
   }
 
-  // Coprime 2D lattice stride (29 is coprime with 480) for rich, non-repeating dense distribution
-  const rowStride = 29;
+  // Random coprime 2D lattice stride (all coprime with 480) for a fresh poster arrangement every refresh
+  const coprimeStrides = [17, 19, 23, 29, 31, 37, 41, 43, 47, 53];
+  seed = (seed * 1664525 + 1013904223) >>> 0;
+  const rowStride = coprimeStrides[seed % coprimeStrides.length];
   _mvTiles = new Array(rows * cols);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
@@ -656,7 +740,15 @@ function _mvLoadRealPoster(id, url) {
   _mvPrioritizePoster(id);
 }
 
-function _mvPreloadAllPosters() {
+function _mvShuffleArr(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function _mvPreloadAllPosters(retryFailed) {
   const fastIds = [];
   const wikiIds = [];
   for (let i = 0; i < MEDIAVERSE_CATALOG.length; i++) {
@@ -665,10 +757,14 @@ function _mvPreloadAllPosters() {
     _mvPosterUrls[m.id] = m.poster;
     const ex = _mvImgCache[m.id];
     if (ex && (ex._ok || ex._loading)) continue;
+    if (retryFailed) {
+      delete _mvImgCache[m.id];
+      _mvRetryCount[m.id] = 0;
+    }
     if (_mvIsWikiUrl(m.poster)) wikiIds.push(m.id);
     else fastIds.push(m.id);
   }
-  const ordered = fastIds.concat(wikiIds);
+  const ordered = _mvShuffleArr(fastIds).concat(_mvShuffleArr(wikiIds));
   for (let i = 0; i < ordered.length; i++) {
     const id = ordered[i];
     if (!_mvQueuedSet.has(id)) {
@@ -695,7 +791,7 @@ function _mvBakeBackgroundCarpet(W, H, baseW, baseH, hasFilter, filterKey, isMob
     _mvBgCanvas.height = bh;
   }
   bctx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
-  bctx.fillStyle = '#040508';
+  bctx.fillStyle = '#050507';
   bctx.fillRect(0, 0, W, H);
 
   const cellW = W / _mvCols;
@@ -732,7 +828,7 @@ function _mvPatchBackgroundPosters(W, H, baseW, baseH, hasFilter) {
   const cellH = H / _mvRows;
   const halfW = baseW * 0.5;
   const halfH = baseH * 0.5;
-  bctx.fillStyle = '#040508';
+  bctx.fillStyle = '#050507';
   _mvDirtyPosterIds.forEach(id => {
     const tiles = _mvTilesById[id];
     const micro = _mvMicroAtlas[id];
@@ -1106,20 +1202,38 @@ function _mvFrame(ts) {
     patchedBg = true;
   }
 
-  // Idle state: throttle gentle 1-blit ocean drift to ~24fps to keep mobile GPU & battery ice-cold
-  if (alpha <= 0.005) {
-    if (!patchedBg && (ts - _mvLastIdleDraw < 42)) {
-      _mvState.rafId = requestAnimationFrame(_mvFrame);
-      return;
+  // Living 60fps water-wall floating ocean wave (strip-based sinusoidal swell, zero edge gaps)
+  const drawFloatingOcean = (tOcean, damp, baseAlpha) => {
+    const bgW = _mvBgCanvas.width;
+    const bgH = _mvBgCanvas.height;
+    const strips = isMobile ? 22 : 28;
+    const ampX = (isMobile ? 6.5 : 10.5) * damp;
+    const ampY = (isMobile ? 4.5 : 7.0) * damp;
+    const padX = Math.ceil(ampX * 1.65) + 4;
+    const padY = Math.ceil(ampY * 1.65) + 4;
+    const drawW = W + padX * 2;
+    const drawH = H + padY * 2;
+    const srcStripH = bgH / strips;
+    const dstStripH = drawH / strips;
+    const globalOx = Math.sin(tOcean * 0.42) * ampX * 0.55;
+    const globalOy = Math.cos(tOcean * 0.36) * ampY * 0.55;
+    ctx.globalAlpha = baseAlpha;
+    for (let i = 0; i < strips; i++) {
+      const sy = i * srcStripH;
+      const wx = Math.sin(tOcean * 0.95 + i * 0.36) * ampX + Math.cos(tOcean * 0.52 - i * 0.22) * (ampX * 0.45);
+      const wy = Math.cos(tOcean * 0.78 + i * 0.30) * ampY + Math.sin(tOcean * 0.44 + i * 0.18) * (ampY * 0.40);
+      const dx = -padX + globalOx + wx;
+      const dy = -padY + i * dstStripH + globalOy + wy;
+      ctx.drawImage(_mvBgCanvas, 0, sy, bgW, srcStripH + 1, dx, dy, drawW, dstStripH + 1.5);
     }
-    _mvLastIdleDraw = ts;
+    ctx.globalAlpha = 1;
+  };
+
+  if (alpha <= 0.005) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#040508';
+    ctx.fillStyle = '#050507';
     ctx.fillRect(0, 0, W, H);
-    const tIdle = _mvState.waterTime;
-    const ox = Math.sin(tIdle * 0.82) * (isMobile ? 1.4 : 1.9);
-    const oy = Math.cos(tIdle * 0.71) * (isMobile ? 1.6 : 2.2);
-    ctx.drawImage(_mvBgCanvas, ox, oy, W, H);
+    drawFloatingOcean(_mvState.waterTime, 1, 1);
     _mvLastDrawn = [];
     _mvState.hoveredTile = null;
     _mvUpdateHud(null, 0, 0, W, H);
@@ -1146,15 +1260,11 @@ function _mvFrame(ts) {
   const tWave = _mvState.waterTime;
   const easeA = 1 - Math.pow(1 - alpha, 2.2);
 
-  // Single opaque background blit (75% less GPU fill-rate than 4-layer alpha compositing!)
+  // Floating water-wall background ocean (smoothly damped while lens is active)
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#040508';
+  ctx.fillStyle = '#050507';
   ctx.fillRect(0, 0, W, H);
-  const ox = Math.sin(tWave * 0.82) * (isMobile ? 1.0 : 1.4) * (1 - 0.55 * easeA);
-  const oy = Math.cos(tWave * 0.71) * (isMobile ? 1.2 : 1.6) * (1 - 0.55 * easeA);
-  ctx.globalAlpha = 1 - 0.42 * easeA;
-  ctx.drawImage(_mvBgCanvas, ox, oy, W, H);
-  ctx.globalAlpha = 1;
+  drawFloatingOcean(tWave, 1 - 0.55 * easeA, 1 - 0.42 * easeA);
 
   // Tight, Steep Local Almond-Eye Warp (1 large hero + 1 medium ring + curved pinch ribbons)
   const cols = _mvCols, rows = _mvRows;
@@ -1196,7 +1306,7 @@ function _mvFrame(ts) {
     ctx.globalAlpha = 1;
   }
 
-  const rippleAmp = (isMobile ? 0.55 : 0.9) * easeA;
+  const rippleAmp = (isMobile ? 2.2 : 3.4) * easeA;
   const invUOut2 = 1 / (uOut * uOut);
   const invVOut2 = 1 / (vOut * vOut);
   const invBowX2 = 1 / (bowX * bowX);
@@ -1358,7 +1468,7 @@ function _mvFrame(ts) {
       ctx.fill();
     }
     _mvRoundedQuadPath(ctx, activeHero.q0x, activeHero.q0y, activeHero.q1x, activeHero.q1y, activeHero.q2x, activeHero.q2y, activeHero.q3x, activeHero.q3y, radCap);
-    ctx.fillStyle = '#040508';
+    ctx.fillStyle = '#050507';
     ctx.fill();
     if (!isMobile) { ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; }
     ctx.clip();
@@ -1509,8 +1619,8 @@ function _v402RenderMediaVerseView() {
   _mvState.lensActive = false;
   _mvState.lensAlpha = 0;
   _mvBindEvents();
-  _mvPreloadAllPosters();
-  _mvBuildGrid(window.innerWidth, window.innerHeight);
+  _mvPreloadAllPosters(false);
+  _mvBuildGrid(window.innerWidth, window.innerHeight, true);
   _mvState.lensX = _mvState.targetX = _mvState.restX = window.innerWidth * 0.5;
   _mvState.lensY = _mvState.targetY = _mvState.restY = window.innerHeight * 0.5;
   _mvState.lastTs = 0;
@@ -1535,7 +1645,9 @@ window._v402SetFilter = function(key, val) { _mvState[key] = val; _mvRenderDrawe
 window._v402ResetFilters = function() {
   _mvState.fCat = 'All'; _mvState.fLang = 'All'; _mvState.fGenre = 'All'; _mvState.fStatus = 'All'; _mvState.q = '';
   _mvCloseDetail(); _mvState.drawer = null; _mvRenderDrawer();
-  _mvToast('Water wall reset');
+  _mvBuildGrid(window.innerWidth, window.innerHeight, true);
+  _mvPreloadAllPosters(true);
+  _mvToast('Posters refreshed');
 };
 window._v402RandomPick = function() {
   const pool = MEDIAVERSE_CATALOG.filter(_mvMatches);
