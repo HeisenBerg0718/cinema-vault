@@ -6259,7 +6259,7 @@ button[onclick*="_v388SimulateBattleRoyale"] {
 
 <section id="vc_suitsView" style="display:none;" aria-label="Suit Vault">
   <div class="vc401-hero">
-    <div class="vc401-eyebrow">Vault • v418.23 • Frozen 190-Suit Armor &amp; Costume Vault</div>
+    <div class="vc401-eyebrow">Vault • v418.24 • Frozen 190-Suit Armor &amp; Costume Vault</div>
     <h2 class="vc401-title">🛡️ Suit Vault</h2>
     <p class="vc401-sub">Dedicated armor, exosuit, and tactical costume archive across Marvel, DC, and Attack on Titan — browse all 190 suits, inspect full suit dossiers, or compare any 2 suits side-by-side.</p>
     <div class="vc401-kpis" id="vc423_suitKpis"></div>
@@ -6308,16 +6308,32 @@ button[onclick*="_v388SimulateBattleRoyale"] {
   </div>
   <div id="vc401_detailPanel" style="display:none;"></div>
   <div id="vc401_comparePanel" style="display:none;">
-        <div class="vc41819-cmp-bar-wrap" id="vc423_weaponCmpWrap">
+        <div class="vc41819-cmp-bar-wrap" id="vc423_weaponCmpWrap" style="margin-bottom:14px;">
       <input type="hidden" id="vc401_cmpA" value="mjolnir">
       <input type="hidden" id="vc401_cmpB" value="stormbreaker">
-      <div class="vc41819-pick-bar">
-        <button type="button" class="vc41819-pick-btn" id="vc423_weaponPickA" data-vc423-action="open-weapon-picker" data-side="A" aria-label="Select Weapon 1"></button>
-        <div class="vc41819-vs-mid">
-          <button type="button" class="vc41819-swap-btn" data-vc423-action="swap-weapons" title="Swap Weapon 1 and Weapon 2" aria-label="Swap Weapons">⇄</button>
-          <button type="button" class="vc41819-rand-btn" data-vc423-action="random-weapons" title="Pick a random pair of weapons">🎲 Random</button>
+      <div class="vc41819-pick-row">
+        <button type="button" class="vc41819-pick-trigger side-a" id="vc423_weaponPickA" data-vc423-action="open-weapon-picker" data-side="A" aria-label="Select Weapon 1">
+          <div class="vc41819-pick-thumb">⚔️</div>
+          <div class="vc41819-pick-info">
+            <div class="vc41819-pick-kicker">Weapon 1 • Select</div>
+            <div class="vc41819-pick-name">Mjolnir</div>
+            <div class="vc41819-pick-sub">Tap to browse 181 weapons &amp; artifacts</div>
+          </div>
+          <span class="vc41819-pick-chg">Browse ▾</span>
+        </button>
+        <div class="vc41819-pick-mid">
+          <button type="button" class="vc41819-mid-btn" data-vc423-action="swap-weapons" title="Swap Weapon 1 and Weapon 2" aria-label="Swap Weapons">⇄ Swap</button>
+          <button type="button" class="vc41819-mid-btn rand-btn" data-vc423-action="random-weapons" title="Pick a random pair of weapons"><span class="vc41819-dice">🎲</span> Random</button>
         </div>
-        <button type="button" class="vc41819-pick-btn" id="vc423_weaponPickB" data-vc423-action="open-weapon-picker" data-side="B" aria-label="Select Weapon 2"></button>
+        <button type="button" class="vc41819-pick-trigger side-b" id="vc423_weaponPickB" data-vc423-action="open-weapon-picker" data-side="B" aria-label="Select Weapon 2">
+          <div class="vc41819-pick-thumb">🪓</div>
+          <div class="vc41819-pick-info">
+            <div class="vc41819-pick-kicker">Weapon 2 • Select</div>
+            <div class="vc41819-pick-name">Stormbreaker</div>
+            <div class="vc41819-pick-sub">Tap to browse 181 weapons &amp; artifacts</div>
+          </div>
+          <span class="vc41819-pick-chg">Browse ▾</span>
+        </button>
       </div>
     </div>
     <div class="vc401-presets" id="vc401_presets"></div>
@@ -64674,8 +64690,8 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
     if (!raw.trim()) return '';
     // Build fast name -> id lookup for clickable connected-location chips
     const locLookup = {};
-    if (Array.isArray(allLocs)) {
-      allLocs.forEach(l => {
+    if (Array.isArray(MULTIVERSE_ATLAS)) {
+      MULTIVERSE_ATLAS.forEach(l => {
         if (!l || !l.name) return;
         locLookup[l.name.toLowerCase()] = l.id;
         const shortN = l.name.split('(')[0].trim().toLowerCase();
@@ -67918,7 +67934,12 @@ function showView(name) {
   if (wv) wv.style.display = name === 'weapons' ? 'block' : 'none';
   const wb = document.getElementById('vc_navWeaponsBtn');
   if (wb) wb.classList.toggle('active', name === 'weapons');
-  if (name === 'weapons' && typeof _v401RenderWeaponsView === 'function') _v401RenderWeaponsView();
+  if (name === 'weapons' && typeof window._v401RenderWeaponsView === 'function') window._v401RenderWeaponsView();
+  const suitV = document.getElementById('vc_suitsView');
+  if (suitV) suitV.style.display = name === 'suits' ? 'block' : 'none';
+  const suitB = document.getElementById('vc_navSuitsBtn');
+  if (suitB) suitB.classList.toggle('active', name === 'suits');
+  if (name === 'suits' && typeof window._v423RenderSuitVaultView === 'function') window._v423RenderSuitVaultView();
   const av = document.getElementById('vc_atlasView');
   if (av) av.style.display = name === 'atlas' ? 'block' : 'none';
   const ab = document.getElementById('vc_navAtlasBtn');
@@ -75359,9 +75380,18 @@ if (typeof window !== 'undefined') {
 
 
 
+window._v401State = typeof _v401State !== 'undefined' ? _v401State : window._v401State;
+window._v401Idx = typeof _v401Idx !== 'undefined' ? _v401Idx : window._v401Idx;
+window._v401BuildIndexes = typeof _v401BuildIndexes !== 'undefined' ? _v401BuildIndexes : window._v401BuildIndexes;
+window._v401CharName = typeof _v401CharName !== 'undefined' ? _v401CharName : window._v401CharName;
+window._v401UniClass = typeof _v401UniClass !== 'undefined' ? _v401UniClass : window._v401UniClass;
+window._v401Presets = typeof _v401Presets !== 'undefined' ? _v401Presets : window._v401Presets;
+window._v407ClassifySuitGroup = typeof _v407ClassifySuitGroup !== 'undefined' ? _v407ClassifySuitGroup : window._v407ClassifySuitGroup;
+
 _v390RenderDashboard();
 
 renderRoster();
+if (typeof window.__vc41823ApplyHooks === 'function') window.__vc41823ApplyHooks();
   };
 })();
 </script>
@@ -75594,7 +75624,9 @@ window._calcTitanCompleteness = _calcTitanCompleteness;
 /* Overrides #view-variants * { margin: 0; padding: 0; } which previously crushed all spacing in index.html */
 
 #view-variants #vc_weaponsView,
-#vc_weaponsView {
+#vc_weaponsView,
+#view-variants #vc_suitsView,
+#vc_suitsView {
   max-width: 1380px !important;
   margin: 0 auto !important;
   padding: 20px 24px 48px !important;
@@ -76057,7 +76089,9 @@ window._calcTitanCompleteness = _calcTitanCompleteness;
 }
 @media (max-width: 640px) {
   #view-variants #vc_weaponsView,
-  #vc_weaponsView {
+  #vc_weaponsView,
+  #view-variants #vc_suitsView,
+  #vc_suitsView {
     padding: 14px 12px 36px !important;
   }
   #view-variants .vc403-grid.cols-2,
@@ -78936,7 +78970,7 @@ body {
 
   function _isSuit(w) {
     if (!w) return false;
-    if (typeof _v407ClassifySuitGroup === 'function') return Boolean(_v407ClassifySuitGroup(w));
+    if (typeof window._v407ClassifySuitGroup === 'function') return Boolean(window._v407ClassifySuitGroup(w));
     return Boolean(w.suitGroup);
   }
   window._v423IsSuit = _isSuit;
@@ -78985,9 +79019,11 @@ body {
   ];
 
   // Ensure _v401Presets uses strictly non-suit weapons
-  if (typeof _v401Presets !== 'undefined' && Array.isArray(_v401Presets)) {
-    _v401Presets.length = 0;
-    WEAPON_PRESETS.forEach(p => _v401Presets.push(p));
+  function _syncPresetsList() {
+    if (Array.isArray(window._v401Presets)) {
+      window._v401Presets.length = 0;
+      WEAPON_PRESETS.forEach(p => window._v401Presets.push(p));
+    }
   }
 
   // Suit Vault sub-view state
@@ -79008,14 +79044,14 @@ body {
     const list = _getWeaponsOnly();
     const byId = {};
     list.forEach(w => { byId[w.id] = w; });
-    if (typeof _v401State === 'object' && _v401State) {
-      if (!byId[_v401State.cmpA]) _v401State.cmpA = byId['mjolnir'] ? 'mjolnir' : (list[0] ? list[0].id : '');
-      if (!byId[_v401State.cmpB] || _v401State.cmpB === _v401State.cmpA) {
-        _v401State.cmpB = (byId['stormbreaker'] && _v401State.cmpA !== 'stormbreaker')
+    if (typeof window._v401State === 'object' && window._v401State) {
+      if (!byId[window._v401State.cmpA]) window._v401State.cmpA = byId['mjolnir'] ? 'mjolnir' : (list[0] ? list[0].id : '');
+      if (!byId[window._v401State.cmpB] || window._v401State.cmpB === window._v401State.cmpA) {
+        window._v401State.cmpB = (byId['stormbreaker'] && window._v401State.cmpA !== 'stormbreaker')
           ? 'stormbreaker'
-          : (list.find(w => w.id !== _v401State.cmpA) || list[0] || {}).id || '';
+          : (list.find(w => w.id !== window._v401State.cmpA) || list[0] || {}).id || '';
       }
-      return { a: byId[_v401State.cmpA], b: byId[_v401State.cmpB], list, byId };
+      return { a: byId[window._v401State.cmpA], b: byId[window._v401State.cmpB], list, byId };
     }
     return { a: list[0], b: list[1], list, byId };
   }
@@ -79206,11 +79242,11 @@ body {
     const { list, byId } = _ensureTwoWeapons();
     if (!byId[wid]) return;
     if (_wpModalState.side === 'B') {
-      if (_v401State.cmpA === wid) _v401State.cmpA = _v401State.cmpB;
-      _v401State.cmpB = wid;
+      if (window._v401State.cmpA === wid) window._v401State.cmpA = window._v401State.cmpB;
+      window._v401State.cmpB = wid;
     } else {
-      if (_v401State.cmpB === wid) _v401State.cmpB = _v401State.cmpA;
-      _v401State.cmpA = wid;
+      if (window._v401State.cmpB === wid) window._v401State.cmpB = window._v401State.cmpA;
+      window._v401State.cmpA = wid;
     }
     window._v423CloseWeaponPickerModal();
     window._v401RenderCompare();
@@ -79219,8 +79255,8 @@ body {
   window._v423SwapWeapons = function () {
     const { a, b } = _ensureTwoWeapons();
     if (!a || !b) return;
-    _v401State.cmpA = b.id;
-    _v401State.cmpB = a.id;
+    window._v401State.cmpA = b.id;
+    window._v401State.cmpB = a.id;
     window._v401RenderCompare();
   };
 
@@ -79230,14 +79266,17 @@ body {
     const i1 = Math.floor(Math.random() * list.length);
     let i2 = Math.floor(Math.random() * (list.length - 1));
     if (i2 >= i1) i2 += 1;
-    _v401State.cmpA = list[i1].id;
-    _v401State.cmpB = list[i2].id;
+    window._v401State.cmpA = list[i1].id;
+    window._v401State.cmpB = list[i2].id;
     window._v401RenderCompare();
   };
 
+  window.__vc41823ApplyHooks = function () {
+    if (window._v401RenderWeaponsView && window._v401RenderWeaponsView.__vc41823Applied) return;
+    _syncPresetsList();
   // Override Weapons Codex controls to strictly filter to non-suit weapons (181)
   window._v401PopulateControls = function () {
-    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
+    if (typeof window._v401BuildIndexes === 'function' && (!window._v401Idx || !window._v401Idx.built)) window._v401BuildIndexes();
     const wList = _getWeaponsOnly();
     const uSet = new Set(), cSet = new Set(), contSet = new Set(), chSet = new Set();
     wList.forEach(w => {
@@ -79275,7 +79314,7 @@ body {
     };
     fill('vc401_filterUni', `All Universes (${universes.length})`, universes);
     fill('vc401_filterCat', `All Categories (${categories.length})`, categories);
-    fill('vc401_filterChar', `All Linked Characters (${charIds.length})`, charIds, cid => (typeof _v401CharName === 'function' ? _v401CharName(cid) : cid));
+    fill('vc401_filterChar', `All Linked Characters (${charIds.length})`, charIds, cid => (typeof window._v401CharName === 'function' ? window._v401CharName(cid) : cid));
     fill('vc401_filterCont', `All Continuities (${continuities.length})`, continuities);
 
     const pEl = document.getElementById('vc401_presets');
@@ -79289,7 +79328,7 @@ body {
   };
 
   window._v401RenderGrid = function () {
-    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
+    if (typeof window._v401BuildIndexes === 'function' && (!window._v401Idx || !window._v401Idx.built)) window._v401BuildIndexes();
     const wList = _getWeaponsOnly();
     const q = ((document.getElementById('vc401_search') || {}).value || '').trim().toLowerCase();
     const uni = (document.getElementById('vc401_filterUni') || {}).value || 'All';
@@ -79349,7 +79388,7 @@ body {
           <span class="vc401-badge vc401-b-imp">★ ${_esc(w.importance || 0)}</span>
         </div>
         <div class="vc401-badges">
-          <span class="vc401-badge ${typeof _v401UniClass === 'function' ? _v401UniClass(w.universe) : ''}">${_esc(w.universe)}</span>
+          <span class="vc401-badge ${typeof window._v401UniClass === 'function' ? window._v401UniClass(w.universe) : ''}">${_esc(w.universe)}</span>
           <span class="vc401-badge">${_esc(w.continuity)}</span>
           ${(w.categories || []).slice(0, 2).map(c => `<span class="vc401-badge">${_esc(c)}</span>`).join('')}
         </div>
@@ -79384,8 +79423,8 @@ body {
   };
 
   window._v401OpenWeapon = function (wid, switchView) {
-    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
-    const target = (_v401Idx && _v401Idx.byId && _v401Idx.byId[wid]) || null;
+    if (typeof window._v401BuildIndexes === 'function' && (!window._v401Idx || !window._v401Idx.built)) window._v401BuildIndexes();
+    const target = (window._v401Idx && window._v401Idx.byId && window._v401Idx.byId[wid]) || null;
     if (target && _isSuit(target)) {
       // Suits ALWAYS open inside Suit Vault -> Suit Dossier, never inside Weapon Dossier
       if (switchView) {
@@ -79403,8 +79442,8 @@ body {
   };
 
   window._v401StageCompare = function (wid) {
-    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
-    const target = (_v401Idx && _v401Idx.byId && _v401Idx.byId[wid]) || null;
+    if (typeof window._v401BuildIndexes === 'function' && (!window._v401Idx || !window._v401Idx.built)) window._v401BuildIndexes();
+    const target = (window._v401Idx && window._v401Idx.byId && window._v401Idx.byId[wid]) || null;
     if (target && _isSuit(target)) {
       // Suits stage into Suit Vault -> Compare 2 Suits
       if (window._v407SuitState) {
@@ -79418,9 +79457,9 @@ body {
       if (typeof window.showView === 'function') window.showView('suits');
       return;
     }
-    if (_v401State.cmpA !== wid) {
-      _v401State.cmpB = _v401State.cmpA;
-      _v401State.cmpA = wid;
+    if (window._v401State.cmpA !== wid) {
+      window._v401State.cmpB = window._v401State.cmpA;
+      window._v401State.cmpA = wid;
     }
     window._v401SetSubView('compare');
     window._v401RenderCompare();
@@ -79435,9 +79474,9 @@ body {
   window._v401RenderWeaponsView = function () {
     window._v401PopulateControls();
     window._v401RenderGrid();
-    if (_v401State.subView === 'suits') _v401State.subView = 'browse';
-    if (_v401State.subView === 'detail') window._v401OpenWeapon(_v401State.activeId, false);
-    if (_v401State.subView === 'compare') window._v401RenderCompare();
+    if (window._v401State.subView === 'suits') window._v401State.subView = 'browse';
+    if (window._v401State.subView === 'detail') window._v401OpenWeapon(window._v401State.activeId, false);
+    if (window._v401State.subView === 'compare') window._v401RenderCompare();
   };
 
   // Disable old horizontal shelf renderer so it can never re-inject or throw on missing DOM
@@ -79465,7 +79504,7 @@ body {
   function _renderSuitDossierContent(suitId) {
     const panel = document.getElementById('vc423_suitDossierPanel');
     if (!panel) return;
-    if (typeof _v401BuildIndexes === 'function' && !_v401Idx.built) _v401BuildIndexes();
+    if (typeof window._v401BuildIndexes === 'function' && (!window._v401Idx || !window._v401Idx.built)) window._v401BuildIndexes();
     const allSuits = _getSuitsOnly();
     let item = allSuits.find(x => x.w.id === suitId) || allSuits[0];
     if (!item) {
@@ -79483,11 +79522,11 @@ body {
       const _r = cl && (cl.relation || cl.relationship);
       const rel = _r ? ` • ${_r}` : '';
       const vStr = (cl && cl.variant) ? ` (${cl.variant})` : '';
-      const cname = typeof _v401CharName === 'function' ? _v401CharName(cid) : cid;
+      const cname = typeof window._v401CharName === 'function' ? window._v401CharName(cid) : cid;
       return `<button type="button" class="vc401-link-chip" onclick="window.openCharacter('${_esc(cid)}')">${_esc(cname)}${_esc(rel)}${_esc(vStr)}</button>`;
     }).join('');
     const relBtns = (w.relatedWeapons || []).map(rid => {
-      const rw = _v401Idx && _v401Idx.byId && _v401Idx.byId[rid];
+      const rw = window._v401Idx && window._v401Idx.byId && window._v401Idx.byId[rid];
       const label = rw ? `${rw.name} (${rw.universe})` : rid;
       const isRelSuit = rw && _isSuit(rw);
       return isRelSuit
@@ -79696,10 +79735,9 @@ body {
   };
 
   // Wrap window.showView so 'suits' is a first-class top-level view between Weapons and Multiverse Atlas
-  if (typeof window.showView === 'function' && !window.__vc41823ShowViewWrapped) {
+  if (typeof window.showView === 'function' && !window.showView.__vc41823Wrapped) {
     const _origShowView = window.showView;
-    window.__vc41823ShowViewWrapped = true;
-    window.showView = function (name) {
+    const _wrappedShowView = function (name) {
       const res = _origShowView.apply(this, arguments);
       const sv = document.getElementById('vc_suitsView');
       const sb = document.getElementById('vc_navSuitsBtn');
@@ -79710,6 +79748,17 @@ body {
       }
       return res;
     };
+    _wrappedShowView.__vc41823Wrapped = true;
+    window.showView = _wrappedShowView;
+  }
+
+
+    if (window._v401RenderWeaponsView) window._v401RenderWeaponsView.__vc41823Applied = true;
+    _syncWeaponPickButtons();
+  };
+  // Apply immediately if Variants Codex already initialized (e.g. standalone), otherwise renderVariantsCodexView() will invoke it
+  if (typeof window.showView === 'function') {
+    window.__vc41823ApplyHooks();
   }
 
   // CSP-safe delegated click & keyboard listener for all v418.23 actions
@@ -79729,8 +79778,8 @@ body {
       const idx = parseInt(el.getAttribute('data-preset-idx') || '0', 10);
       const p = WEAPON_PRESETS[idx];
       if (p) {
-        _v401State.cmpA = p.a;
-        _v401State.cmpB = p.b;
+        window._v401State.cmpA = p.a;
+        window._v401State.cmpB = p.b;
         window._v401RenderCompare();
       }
     } else if (act === 'suit-subview') {

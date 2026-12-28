@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v418-23-suit-vault-nav-and-compare';
+const CACHE_NAME = 'absolute-cinema-v418-24-ui-fixes';
 const CORE_ASSETS = [
   './',
   './index.html',
