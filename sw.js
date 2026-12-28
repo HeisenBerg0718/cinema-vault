@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v419-the-boys-universe';
+const CACHE_NAME = 'absolute-cinema-v420-invincible-universe';
 const CORE_ASSETS = [
   './',
   './index.html',
