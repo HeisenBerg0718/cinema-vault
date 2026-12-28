@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v418-28-character-portraits-upgrade';
+const CACHE_NAME = 'absolute-cinema-v419-the-boys-universe';
 const CORE_ASSETS = [
   './',
   './index.html',

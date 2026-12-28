@@ -2789,6 +2789,7 @@ input:focus, select:focus, textarea:focus {
           <button class="chip" data-pub="Marvel" type="button">Marvel</button>
           <button class="chip" data-pub="DC" type="button">DC</button>
           <button class="chip" data-pub="Attack on Titan" type="button" style="border-color:rgba(229, 9, 20,.45);">⚔️ Attack on Titan</button>
+          <button class="chip" data-pub="The Boys" type="button" style="border-color:rgba(245, 158, 11,.55);">🦅 The Boys</button>
           <button class="chip" id="vc_aotGuideBtn" type="button" onclick="openAotGuideModal()" style="border-color:rgba(229, 9, 20,.45);color:#ef4444;">TITANS &amp; LORE</button>
           <button class="chip" data-saved="1" type="button">★ Saved</button>
         </div>
@@ -2865,6 +2866,7 @@ input:focus, select:focus, textarea:focus {
             <option value="Marvel">Marvel (104)</option>
             <option value="DC">DC (88)</option>
             <option value="Attack on Titan">Attack on Titan (58)</option>
+            <option value="The Boys">The Boys (32)</option>
           </select>
           <select id="vc_baseSort" onchange="window._v398ImmediateBaseRender()">
             <option value="az">Sort: A → Z</option>
@@ -2937,7 +2939,7 @@ input:focus, select:focus, textarea:focus {
   <div class="vc401-hero">
     <div class="vc401-eyebrow">Vault • v418.26 • Frozen 190-Suit Armor &amp; Costume Vault</div>
     <h2 class="vc401-title">🛡️ Suit Vault</h2>
-    <p class="vc401-sub">Dedicated armor, exosuit, and tactical costume archive across Marvel, DC, and Attack on Titan — browse all 190 suits, inspect full suit dossiers, or compare any 2 suits side-by-side.</p>
+    <p class="vc401-sub">Dedicated armor, exosuit, and tactical costume archive across Marvel, DC, Attack on Titan, and The Boys — browse all 208 suits (190 frozen v411 + 18 The Boys), inspect full suit dossiers, or compare any 2 suits side-by-side.</p>
     <div class="vc401-kpis" id="vc423_suitKpis"></div>
   </div>
   <div class="vc401-subnav" id="vc423_suitSubnav">
@@ -3534,6 +3536,7 @@ function _v401UniClass(u) {
   if (u === 'Marvel') return 'vc401-b-marvel';
   if (u === 'DC') return 'vc401-b-dc';
   if (u === 'Attack on Titan') return 'vc401-b-aot';
+  if (u === 'The Boys') return 'vc401-b-aot';
   return '';
 }
 
@@ -3549,6 +3552,7 @@ function _v401PopulateControls() {
       ['Marvel', mCnt],
       ['DC', dCnt],
       ['Attack on Titan', aCnt],
+    ['The Boys', WEAPONS_CODEX.filter(w => w.universe === 'The Boys').length],
       ['Categories', _v401Idx.categories.length],
       ['Linked Chars', _v401Idx.charIds.length]
     ].map(([l, v]) => `<div class="vc401-kpi"><div class="vc401-kpi-val">${_v401Esc(v)}</div><div class="vc401-kpi-lbl">${_v401Esc(l)}</div></div>`).join('');
@@ -3687,6 +3691,7 @@ function _v403RenderAuditDashboard() {
           <option value="Marvel">Marvel</option>
           <option value="DC">DC</option>
           <option value="Attack on Titan">Attack on Titan</option>
+            <option value="The Boys">The Boys</option>
         </select>
         <select id="vc403_auditStatus" class="vc401-select" onchange="window._v403FilterAudit()">
           <option value="All">All Audit Statuses</option>
@@ -4253,7 +4258,9 @@ function _v407ClassifySuitGroup(w) {
   if (id.includes('batman') || id.includes('hellbat')) return 'Batman — Batcave Suit Vault';
   if (w.universe === 'Marvel') return 'Marvel Armors & Suits';
   if (w.universe === 'DC') return 'DC Armors & Suits';
-  if (w.universe === 'Attack on Titan') return 'Attack on Titan — Uniforms & Combat Gear';
+  if (w.universe === 'Attack on Titan') return 'Attack on Titan — Uniforms & Combat Gear',
+    'The Boys — Vought Suits & Tactical Gear';
+  if (w.universe === 'The Boys') return 'The Boys — Vought Suits & Tactical Gear';
   return 'Other Suits & Armors';
 }
 
@@ -4355,7 +4362,8 @@ function _v407RenderSuitVault() {
     'Batman — Batcave Suit Vault',
     'Marvel Armors & Suits',
     'DC Armors & Suits',
-    'Attack on Titan — Uniforms & Combat Gear'
+    'Attack on Titan — Uniforms & Combat Gear',
+    'The Boys — Vought Suits & Tactical Gear'
   ];
   const counts = {};
   ORDER.forEach(g => counts[g] = 0);
@@ -4519,6 +4527,7 @@ window._v408MatchContinuity = function(w, contFilter) {
   if (contFilter === 'Prime / New Earth') return c.includes('prime earth') || c.includes('new earth') || c.includes('earth-0') || c.includes('earth-two');
   if (contFilter === 'Multiverse / Film / Game') return c.includes('earth-22') || c.includes('96283') || c.includes('120703') || c.includes('1048') || c.includes('90214') || c.includes('arkham') || c.includes('nolan') || c.includes('reeves') || c.includes('arrowverse') || c.includes('beyond') || c.includes('flashpoint') || c.includes('2099');
   if (contFilter === 'Attack on Titan') return (w.universe || '') === 'Attack on Titan' || c.includes('paradis') || c.includes('marley');
+  if (contFilter === 'The Boys') return (w.universe || '') === 'The Boys' || c.includes('vought') || c.includes('prime video') || c.includes('dynamite');
   return true;
 };
 
@@ -4655,7 +4664,8 @@ window._v407RenderSuitVault = _v407RenderSuitVault = function() {
     'Batman — Batcave Suit Vault',
     'Marvel Armors & Suits',
     'DC Armors & Suits',
-    'Attack on Titan — Uniforms & Combat Gear'
+    'Attack on Titan — Uniforms & Combat Gear',
+    'The Boys — Vought Suits & Tactical Gear'
   ];
   const counts = {};
   ORDER.forEach(g => counts[g] = 0);
@@ -4733,6 +4743,7 @@ window._v407RenderSuitVault = _v407RenderSuitVault = function() {
             <option value="Marvel" ${f.universe==='Marvel'?'selected':''}>Marvel</option>
             <option value="DC" ${f.universe==='DC'?'selected':''}>DC</option>
             <option value="Attack on Titan" ${f.universe==='Attack on Titan'?'selected':''}>Attack on Titan</option>
+          <option value="The Boys" ${f.universe==='The Boys'?'selected':''}>The Boys</option>
           </select>
           <select id="vc408_filterCharacter" onchange="window._v408SetSuitFilter('character',this.value)" style="${selStyle}">
             <option value="All">Character: All (${charOpts.length})</option>
@@ -4754,6 +4765,7 @@ window._v407RenderSuitVault = _v407RenderSuitVault = function() {
             <option value="Prime / New Earth" ${f.continuity==='Prime / New Earth'?'selected':''}>Prime / New Earth</option>
             <option value="Multiverse / Film / Game" ${f.continuity==='Multiverse / Film / Game'?'selected':''}>Film / Game / Alt-Earth</option>
             <option value="Attack on Titan" ${f.continuity==='Attack on Titan'?'selected':''}>Attack on Titan</option>
+          <option value="The Boys" ${f.continuity==='The Boys'?'selected':''}>The Boys</option>
           </select>
           <select id="vc408_filterModelGen" onchange="window._v408SetSuitFilter('modelGen',this.value)" style="${selStyle}">
             <option value="All" ${f.modelGen==='All'?'selected':''}>Generation: All</option>
@@ -5724,7 +5736,7 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
         <input class="v412-search" type="search" placeholder="Search 918 historical events, battles, locations, characters..." value="${esc(state.evSearch)}" oninput="window._v416SetEvFilter('evSearch',this.value)" />
         <select class="v412-select" onchange="window._v416SetEvFilter('evFranchise',this.value)">
           <option value="ALL">All Franchises</option>
-          ${['Marvel', 'DC', 'Attack on Titan'].map(f => `<option value="${esc(f)}" ${state.evFranchise === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}
+          ${['Marvel', 'DC', 'Attack on Titan', 'The Boys'].map(f => `<option value="${esc(f)}" ${state.evFranchise === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}
         </select>
         <select class="v412-select" onchange="window._v416SetEvFilter('evCategory',this.value)">
           <option value="ALL">All Event Categories (${cats.length})</option>
@@ -5866,7 +5878,7 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
         </select>
         <select class="v412-select" onchange="window._v416SetDimFilter('dimFranchise',this.value)">
           <option value="ALL">All Franchises</option>
-          ${['Marvel', 'DC', 'Attack on Titan'].map(f => `<option value="${esc(f)}" ${state.dimFranchise === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}
+          ${['Marvel', 'DC', 'Attack on Titan', 'The Boys'].map(f => `<option value="${esc(f)}" ${state.dimFranchise === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}
         </select>
         <select class="v412-select" onchange="window._v416SetDimFilter('dimConnType',this.value)">
           <option value="ALL">All Connection Types (${types.length})</option>
@@ -6032,7 +6044,7 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
             <div class="v412-schematic-hdr">
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <strong style="color:#fca5a5;">🕸 Hierarchy Relationship Schematic:</strong>
-                ${['Marvel', 'DC', 'Attack on Titan'].map(f => `<button type="button" class="v412-tab ${state.schematicFranchise === f ? 'active' : ''}" onclick="window._v412SetSchematicFranchise('${esc(f)}')">${esc(f)}</button>`).join('')}
+                ${['Marvel', 'DC', 'Attack on Titan', 'The Boys'].map(f => `<button type="button" class="v412-tab ${state.schematicFranchise === f ? 'active' : ''}" onclick="window._v412SetSchematicFranchise('${esc(f)}')">${esc(f)}</button>`).join('')}
               </div>
               <div style="display:flex;gap:6px;">
                 <button type="button" class="v412-btn v412-btn-sec" onclick="window._v412ZoomSchematic(1.2)">＋ Zoom In</button>
@@ -6052,7 +6064,7 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
         ${recentIds.length ? `<div class="v412-recent"><span>🕒 Recently Explored:</span>${recentIds.map(id => `<span class="v412-chip" onclick="window._v412OpenLocation('${esc(id)}')">${esc(byId[id].name)}</span>`).join('')}</div>` : ''}
 
         <div class="v412-tabs">
-          ${['ALL', 'Marvel', 'DC', 'Attack on Titan'].map(f => `<button type="button" class="v412-tab ${state.franchise === f ? 'active' : ''}" onclick="window._v412SetFilter('franchise','${esc(f)}')">${f === 'ALL' ? 'All Franchises (' + MULTIVERSE_ATLAS.length + ')' : esc(f) + ' (' + m.byFranchise[f] + ')'}</button>`).join('')}
+          ${['ALL', 'Marvel', 'DC', 'Attack on Titan', 'The Boys'].map(f => `<button type="button" class="v412-tab ${state.franchise === f ? 'active' : ''}" onclick="window._v412SetFilter('franchise','${esc(f)}')">${f === 'ALL' ? 'All Franchises (' + MULTIVERSE_ATLAS.length + ')' : esc(f) + ' (' + m.byFranchise[f] + ')'}</button>`).join('')}
         </div>
 
         <div class="v417-search-bar-row">
@@ -11687,7 +11699,7 @@ function _v388RenderPanel() {
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <input id="vc_teamSearch" type="text" placeholder="Search character or variant..." value="${_v388Esc(_v388State.search||'')}" oninput="_v388State.search=this.value;window._v388TeamRefreshPicker();" style="flex:1;min-width:200px;background:#0e0e13;color:#f8fafc;border:1px solid rgba(161, 161, 170,.35);border-radius:9px;padding:7px 10px;font-size:12px;outline:none;">
           <select id="vc_teamPubFilter" onchange="_v388State.filterPub=this.value;window._v388TeamRefreshPicker();" style="background:#0e0e13;color:#f8fafc;border:1px solid rgba(161, 161, 170,.35);border-radius:9px;padding:7px 10px;font-size:12px;outline:none;">
-            ${['All','Marvel','DC','Attack on Titan'].map(pub=>`<option value="${pub}" ${_v388State.filterPub===pub?'selected':''} style="background:#0e0e13;color:#f8fafc;">${pub==='All'?'All Universes':pub}</option>`).join('')}
+            ${['All','Marvel','DC','Attack on Titan','The Boys'].map(pub=>`<option value="${pub}" ${_v388State.filterPub===pub?'selected':''} style="background:#0e0e13;color:#f8fafc;">${pub==='All'?'All Universes':pub}</option>`).join('')}
           </select>
         </div>
         <div id="vc_teamPickerList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;max-height:260px;overflow-y:auto;padding-right:4px;">
@@ -16927,6 +16939,7 @@ body {
       if (f === 'Marvel' && w.universe !== 'Marvel') return false;
       if (f === 'DC' && w.universe !== 'DC') return false;
       if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
+      if (f === 'The Boys' && w.universe !== 'The Boys') return false;
       if (f === 'Suits' && !_v418IsSuit(w)) return false;
       if (f === 'Weapons' && _v418IsSuit(w)) return false;
       if (q) {
@@ -18289,6 +18302,7 @@ body {
       if (f === 'Marvel' && w.universe !== 'Marvel') return false;
       if (f === 'DC' && w.universe !== 'DC') return false;
       if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
+      if (f === 'The Boys' && w.universe !== 'The Boys') return false;
       if (f === 'Iron Man' && !g.startsWith('Iron Man')) return false;
       if (f === 'Spider-Man' && !g.startsWith('Spider-Man')) return false;
       if (f === 'Batman' && !g.startsWith('Batman')) return false;
@@ -18334,6 +18348,7 @@ body {
             <button type="button" class="vc41819-chip" data-filter="Marvel">Marvel</button>
             <button type="button" class="vc41819-chip" data-filter="DC">DC</button>
             <button type="button" class="vc41819-chip" data-filter="Attack on Titan">Attack on Titan</button>
+            <button type="button" class="vc41819-chip" data-filter="The Boys">The Boys</button>
             <button type="button" class="vc41819-chip" data-filter="Iron Man">Iron Man</button>
             <button type="button" class="vc41819-chip" data-filter="Spider-Man">Spider-Man</button>
             <button type="button" class="vc41819-chip" data-filter="Batman">Batman</button>
@@ -18392,7 +18407,7 @@ body {
       const isA = w.id === st.cmpA;
       const isB = w.id === st.cmpB;
       const pubCls = w.universe === 'DC' ? 'pub-dc' : (w.universe === 'Attack on Titan' ? 'pub-aot' : '');
-      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe || 'MARVEL');
+      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe === 'The Boys' ? 'THE BOYS' : (w.universe || 'MARVEL'));
       const slotPill = isA
         ? '<span class="vc41819-slot-pill">SUIT 1</span>'
         : (isB ? '<span class="vc41819-slot-pill b">SUIT 2</span>' : '');
@@ -18849,6 +18864,7 @@ body {
       if (f === 'Marvel' && w.universe !== 'Marvel') return false;
       if (f === 'DC' && w.universe !== 'DC') return false;
       if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
+      if (f === 'The Boys' && w.universe !== 'The Boys') return false;
       if (f === 'Cosmic' && !cats.includes('cosmic')) return false;
       if (f === 'Artifacts' && !cats.includes('artifact') && !cats.includes('magical') && !cats.includes('mystic')) return false;
       if (f === 'Melee' && !cats.includes('melee') && !cats.includes('blade') && !cats.includes('shield')) return false;
@@ -18890,6 +18906,7 @@ body {
             <button type="button" class="vc41819-chip" data-filter="Marvel">Marvel</button>
             <button type="button" class="vc41819-chip" data-filter="DC">DC</button>
             <button type="button" class="vc41819-chip" data-filter="Attack on Titan">Attack on Titan</button>
+            <button type="button" class="vc41819-chip" data-filter="The Boys">The Boys</button>
             <button type="button" class="vc41819-chip" data-filter="Cosmic">Cosmic</button>
             <button type="button" class="vc41819-chip" data-filter="Artifacts">Mystic &amp; Artifacts</button>
             <button type="button" class="vc41819-chip" data-filter="Melee">Melee &amp; Shields</button>
@@ -18944,7 +18961,7 @@ body {
       const isA = a && w.id === a.id;
       const isB = b && w.id === b.id;
       const pubCls = w.universe === 'DC' ? 'pub-dc' : (w.universe === 'Attack on Titan' ? 'pub-aot' : '');
-      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe || 'MARVEL');
+      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe === 'The Boys' ? 'THE BOYS' : (w.universe || 'MARVEL'));
       const slotPill = isA
         ? '<span class="vc41819-slot-pill">WEAPON 1</span>'
         : (isB ? '<span class="vc41819-slot-pill b">WEAPON 2</span>' : '');
@@ -19057,6 +19074,7 @@ body {
         ['Marvel', mCnt],
         ['DC', dCnt],
         ['Attack on Titan', aCnt],
+    ['The Boys', WEAPONS_CODEX.filter(w => w.universe === 'The Boys').length],
         ['Categories', categories.length],
         ['Linked Chars', charIds.length]
       ].map(([l, v]) => `<div class="vc401-kpi"><div class="vc401-kpi-val">${_esc(v)}</div><div class="vc401-kpi-lbl">${_esc(l)}</div></div>`).join('');
@@ -19402,7 +19420,8 @@ body {
       'Batman — Batcave Suit Vault',
       'Marvel Armors & Suits',
       'DC Armors & Suits',
-      'Attack on Titan — Uniforms & Combat Gear'
+      'Attack on Titan — Uniforms & Combat Gear',
+    'The Boys — Vought Suits & Tactical Gear'
     ];
     const counts = {};
     ORDER.forEach(g => counts[g] = 0);
