@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v418-24-ui-fixes';
+const CACHE_NAME = 'absolute-cinema-v418-27-mediaverse-float-refresh-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
