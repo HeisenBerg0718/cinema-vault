@@ -3125,67 +3125,532 @@ body:not(.ac-modal-open) {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.84);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #07080d;
     display: none;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 12px;
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+    overflow: hidden;
   }
   #vc_opModal.op-modal-bg.open { display: flex; }
-  @media (min-width: 640px) {
-    #vc_opModal.op-modal-bg { align-items: center; }
-  }
   #vc_opModal .op-modal {
     width: 100%;
-    max-width: 600px;
-    max-height: 88vh;
+    max-width: none;
+    height: 100%;
+    max-height: none;
     overflow-y: auto;
-    background: #0e1119;
-    border: 1px solid rgba(245, 185, 66, 0.35);
-    border-radius: 18px;
-    padding: 18px;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(245, 185, 66, 0.08), transparent 38%),
+      radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.06), transparent 35%),
+      #07080d;
+    border: none;
+    border-radius: 0;
+    padding: 0;
     color: #f3f4f6;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+  #vc_opModal .op-modal *,
+  #vc_opModal .op-modal *::before,
+  #vc_opModal .op-modal *::after {
+    box-sizing: border-box;
   }
   #vc_opModal .op-modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(8, 10, 16, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 12px clamp(16px, 3vw, 48px);
+    margin: 0;
+  }
+  #vc_opModal .op-modal-head-inner {
+    max-width: 1440px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 12px;
+    align-items: center;
+    gap: 14px;
+  }
+  #vc_opModal .op-modal-head-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  #vc_opModal .op-head-title-wrap {
+    min-width: 0;
+  }
+  #vc_opModal .op-head-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #vc_opModal .op-head-sub {
+    font-size: 11px;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   #vc_opModal .op-modal-close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.07);
     color: #fff;
     border-radius: 10px;
-    padding: 7px 12px;
-    font-size: 12px;
+    padding: 8px 15px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    transition: background .15s, border-color .15s;
   }
-  #vc_opModal .op-modal-img {
-    width: 100%;
-    max-height: 260px;
+  #vc_opModal .op-modal-close:hover {
+    background: rgba(245, 185, 66, 0.18);
+    border-color: rgba(245, 185, 66, 0.55);
+    color: #fde68a;
+  }
+  #vc_opModal .op-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(245, 185, 66, 0.14);
+    border: 1px solid rgba(245, 185, 66, 0.35);
+    color: #fcd34d;
+  }
+  #vc_opModal .op-page-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px clamp(16px, 3vw, 48px) 72px;
+  }
+  #vc_opModal .op-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    #vc_opModal .op-hero-grid {
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: 32px;
+    }
+    #vc_opModal .op-hero-art-col {
+      position: sticky;
+      top: 78px;
+    }
+  }
+  #vc_opModal .op-hero-art-frame {
+    background: linear-gradient(180deg, #0d111a 0%, #07090f 100%);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  }
+  @media (min-width: 960px) {
+    #vc_opModal .op-hero-art-frame {
+      min-height: 460px;
+      max-height: 640px;
+    }
+  }
+  #vc_opModal .op-hero-art-frame img {
+    max-height: 580px;
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
-    background: #07080d;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 12px;
+  }
+  #vc_opModal .op-hero-title {
+    margin: 10px 0 4px;
+    font-size: clamp(28px, 3.6vw, 44px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  #vc_opModal .op-hero-sub {
+    font-size: clamp(13px, 1.3vw, 15.5px);
+    color: #9ca3af;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  #vc_opModal .op-hero-tagline {
+    font-size: 14.5px;
+    font-style: italic;
+    color: #fcd34d;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    border-left: 3px solid #f5b942;
+    background: rgba(245, 185, 66, 0.06);
+    border-radius: 0 10px 10px 0;
+  }
+  #vc_opModal .op-hero-summary {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: #e5e7eb;
+  }
+  #vc_opModal .op-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  #vc_opModal .op-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #d1d5db;
+  }
+  #vc_opModal .op-var-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 10px;
+  }
+  #vc_opModal .op-var-btn {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #d1d5db;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  #vc_opModal .op-var-btn:hover {
+    border-color: rgba(245, 185, 66, 0.55);
+    color: #fff;
+  }
+  #vc_opModal .op-var-btn.active {
+    border-color: #f5b942;
+    background: rgba(245, 185, 66, 0.22);
+    color: #fde68a;
+    box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.25);
+  }
+  #vc_opModal .op-active-form-card {
+    margin-top: 12px;
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  #vc_opModal .op-active-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px 18px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: #e5e7eb;
+  }
+  @media (min-width: 720px) {
+    #vc_opModal .op-active-form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   #vc_opModal .op-kv-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 18px 0 0;
   }
   #vc_opModal .op-kv {
-    background: rgba(255, 255, 255, 0.035);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 11px 14px;
+  }
+  #vc_opModal .op-kv-k {
+    font-size: 10px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 700;
+  }
+  #vc_opModal .op-kv-v {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  #vc_opModal .op-section-heading {
+    margin: 34px 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #f5b942;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #vc_opModal .op-section-heading::after {
+    content: '';
+    flex: 1 1 auto;
+    height: 1px;
+    background: rgba(245, 185, 66, 0.22);
+  }
+  #vc_opModal .op-enc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 960px) {
+    #vc_opModal .op-enc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    #vc_opModal .op-enc-card.wide {
+      grid-column: 1 / -1;
+    }
+  }
+  #vc_opModal .op-enc-card {
+    background: rgba(16, 19, 28, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 14px 18px;
+  }
+  #vc_opModal .op-enc-card summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fde68a;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #vc_opModal .op-enc-card summary::-webkit-details-marker { display: none; }
+  #vc_opModal .op-enc-card summary::after {
+    content: '+';
+    font-size: 16px;
+    color: #9ca3af;
+    font-weight: 700;
+  }
+  #vc_opModal .op-enc-card[open] summary::after {
+    content: '−';
+  }
+  #vc_opModal .op-enc-card p {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.66;
+    color: #d1d5db;
+  }
+  #vc_opModal .op-related-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #vc_opModal .op-related-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    color: #f3f4f6;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  #vc_opModal .op-related-btn:hover {
+    border-color: rgba(245, 185, 66, 0.55);
+    background: rgba(245, 185, 66, 0.16);
+    color: #fde68a;
+  }
+
+  #vc_opModal .op-meters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin: 16px 0 6px;
+  }
+  #vc_opModal .op-meter-card {
+    background: rgba(16, 19, 28, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 14px;
+    padding: 11px 14px;
+  }
+  #vc_opModal .op-meter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  #vc_opModal .op-meter-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #9ca3af;
+  }
+  #vc_opModal .op-meter-val {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #fff;
+  }
+  #vc_opModal .op-meter-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-top: 7px;
+  }
+  #vc_opModal .op-meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+  #vc_opModal .op-meter-fill.full { background: linear-gradient(90deg, #10b981, #34d399); }
+  #vc_opModal .op-meter-fill.mid { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+  #vc_opModal .op-meter-fill.low { background: linear-gradient(90deg, #ef4444, #f87171); }
+  #vc_opModal .op-meter-sub {
+    margin-top: 5px;
+    font-size: 10.5px;
+    color: #9ca3af;
+    font-weight: 600;
+  }
+  #vc_opModal .op-chapter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 22px 0 8px;
+  }
+  #vc_opModal .op-chapter-link {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 185, 66, 0.28);
+    background: rgba(245, 185, 66, 0.08);
+    color: #fde68a;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  #vc_opModal .op-chapter-link:hover {
+    background: rgba(245, 185, 66, 0.2);
+    border-color: rgba(245, 185, 66, 0.6);
+  }
+  #vc_opModal .op-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding-right: 6px;
+  }
+  #vc_opModal .op-sec-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  #vc_opModal .op-sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 900;
+    background: rgba(245, 185, 66, 0.16);
+    border: 1px solid rgba(245, 185, 66, 0.35);
+    color: #fcd34d;
+    flex: 0 0 auto;
+  }
+  #vc_opModal .op-sec-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+  }
+  #vc_opModal .op-score-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  #vc_opModal .op-score-pill.s5 {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.42);
+    color: #6ee7b7;
+  }
+  #vc_opModal .op-score-pill.s4 {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.40);
+    color: #7dd3fc;
+  }
+  #vc_opModal .op-score-pill.s3 {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.38);
+    color: #fcd34d;
+  }
+  #vc_opModal .op-score-pill.low {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.42);
+    color: #fca5a5;
+  }
+  #vc_opModal .op-enc-kv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  #vc_opModal .op-enc-kv-item {
+    background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
     padding: 9px 11px;
   }
-  #vc_opModal .op-kv-k { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: .05em; }
-  #vc_opModal .op-kv-v { font-size: 12.5px; font-weight: 700; color: #fff; margin-top: 3px; }
+  #vc_opModal .op-enc-kv-k {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  #vc_opModal .op-enc-kv-v {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f3f4f6;
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  #vc_opModal .op-enc-card p + p { margin-top: 8px; }
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
@@ -8279,7 +8744,7 @@ body:not(.ac-modal-open) {
         { id: 'v_from', title: 'From', type: 'series', status: 'watched', year: 2022, rating: 8.5, runtimeHrs: 25, watchedSeasons: [1, 2, 3], genres: ['Mystery', 'Sci-Fi', 'Thriller'], director: 'John Griffin', cast: ['Harold Perrineau', 'Catalina Sandino Moreno'], quote: 'Nothing here is what it seems.', quoteChar: 'Boyd Stevens', synopsis: 'Unravel the mystery of a nightmarish town in middle America that traps all those who enter.', rewatches: 1, note: 'Addictive mystery box.', elo: 1155, palette: 1 },
         { id: 'v_furiosa', title: 'Furiosa: A Mad Max Saga', type: 'movie', status: 'watchlist', year: 2024, rating: 0, runtimeHrs: 2.5, genres: ['Action', 'Sci-Fi', 'Adventure'], director: 'George Miller', cast: ['Anya Taylor-Joy', 'Chris Hemsworth', 'Tom Burke'], quote: 'I want my childhood back.', quoteChar: 'Furiosa', synopsis: 'The origin story of renegade warrior Furiosa before her encounter and teamup with Mad Max.', rewatches: 0, note: 'Next up after Fury Road!', elo: 1150, palette: 2 },
         { id: 'v_fmab', title: 'Fullmetal Alchemist: Brotherhood', type: 'anime', status: 'watchlist', year: 2009, rating: 0, runtimeHrs: 26, genres: ['Action', 'Dark Fantasy', 'Adventure'], director: 'Yasuhiro Irie', cast: ['Romi Park', 'Rie Kugimiya'], quote: 'A lesson without pain is meaningless.', quoteChar: 'Edward Elric', synopsis: 'Two brothers search for a Philosopher Stone after an attempt to revive their deceased mother goes awry.', rewatches: 0, note: 'Top anime binge candidate.', elo: 1150, palette: 0 },
-        { id: 'v_doomsday', title: 'Avengers: Doomsday', type: 'movie', status: 'watched', year: 2026, rating: 7.5, runtimeHrs: 2.5, genres: ['Action', 'Sci-Fi', 'Adventure'], director: 'Anthony & Joe Russo', cast: ['Robert Downey Jr.', 'Tom Hiddleston', 'Pedro Pascal', 'Chris Hemsworth'], quote: 'The multiverse converges.', quoteChar: 'Doctor Doom', synopsis: 'Earth Mightiest Heroes, the Fantastic Four, and the X-Men collide against the rise of Doctor Doom (Dec 18, 2026).', rewatches: 0, note: 'Watched Dec 19, 2026. Felt rushed with no real Doctor Doom backstory; disliked major heroes captured off-screen.', elo: 1150, palette: 4 },
+        { id: 'v_doomsday', title: 'Avengers: Doomsday', type: 'movie', status: 'watchlist', year: 2026, rating: 0, runtimeHrs: 2.8, genres: ['Action', 'Sci-Fi', 'Adventure'], director: 'Anthony & Joe Russo', cast: ['Robert Downey Jr.', 'Tom Hiddleston', 'Pedro Pascal', 'Chris Hemsworth'], quote: 'The multiverse converges.', quoteChar: 'Doctor Doom', synopsis: 'Earth Mightiest Heroes, the Fantastic Four, and the X-Men collide against the rise of Doctor Doom (Dec 18, 2026).', rewatches: 0, note: 'Countdown locked for Dec 18, 2026!', elo: 1150, palette: 4 },
         { id: 'v_moneyheist', title: 'Money Heist', type: 'series', status: 'watched', year: 2017, rating: 9.0, runtimeHrs: 41.0, genres: ['Crime', 'Thriller', 'Drama'], director: 'Álex Pina', cast: ['Álvaro Morte', 'Úrsula Corberó', 'Pedro Alonso', 'Itziar Ituño'], quote: 'In this world, everything is governed by balance.', quoteChar: 'The Professor', synopsis: 'An unusual group of robbers attempt to carry out the most perfect robbery in Spanish history.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1220, palette: 0 },
         { id: 'v_railwaymen', title: 'The Railway Men', type: 'series', status: 'watched', year: 2023, rating: 8.8, runtimeHrs: 3.9, genres: ['Drama', 'History', 'Thriller'], director: 'Shiv Rawail', cast: ['Kay Kay Menon', 'R. Madhavan', 'Divyenndu', 'Babil Khan'], quote: 'Heroes don’t wait for orders when lives are on the line.', quoteChar: 'Iftekaar Siddiqui', synopsis: 'Unsung railway workers risk everything to save lives during the 1984 Bhopal gas tragedy.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1200, palette: 1 },
         { id: 'v_aliceborderland', title: 'Alice in Borderland', type: 'series', status: 'watched', year: 2020, rating: 8.8, runtimeHrs: 15.0, watchedSeasons: [1, 2], genres: ['Sci-Fi', 'Thriller', 'Action'], director: 'Shinsuke Sato', cast: ['Kento Yamazaki', 'Tao Tsuchiya', 'Nijiro Murakami'], quote: 'You have to play the game to stay alive.', quoteChar: 'Arisu', synopsis: 'Obsessed gamer Arisu and his friends are trapped in an abandoned Tokyo forced to compete in deadly games.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1205, palette: 2 },
@@ -8345,11 +8810,7 @@ body:not(.ac-modal-open) {
         { id: 'v_thorragnarok', title: 'Thor: Ragnarok', type: 'movie', status: 'watched', year: 2017, rating: 8.9, runtimeHrs: 2.2, genres: ['Action', 'Adventure', 'Comedy'], director: 'Taika Waititi', cast: ['Chris Hemsworth', 'Tom Hiddleston', 'Cate Blanchett', 'Mark Ruffalo'], quote: 'Asgard is not a place. Never was. This could be Asgard.', quoteChar: 'Odin', synopsis: 'Imprisoned on Sakaar, Thor must race against time to stop Hela and Ragnarok.', rewatches: 0, note: 'Added from Absolute Movies:2.', elo: 1220, palette: 4 },
         { id: 'v_civilwar', title: 'Captain America: Civil War', type: 'movie', status: 'watched', year: 2016, rating: 9.0, runtimeHrs: 2.5, genres: ['Action', 'Adventure', 'Sci-Fi'], director: 'Anthony & Joe Russo', cast: ['Chris Evans', 'Robert Downey Jr.', 'Scarlett Johansson', 'Sebastian Stan'], quote: 'I can do this all day.', quoteChar: 'Steve Rogers', synopsis: 'Political interference fractures the Avengers into two opposing factions.', rewatches: 0, note: 'Added from Absolute Movies:2.', elo: 1235, palette: 5 },
         { id: 'v_ffh', title: 'Spider-Man: Far From Home', type: 'movie', status: 'watched', year: 2019, rating: 8.5, runtimeHrs: 2.2, genres: ['Action', 'Adventure', 'Sci-Fi'], director: 'Jon Watts', cast: ['Tom Holland', 'Jake Gyllenhaal', 'Zendaya'], quote: 'Everywhere I go, I see his face.', quoteChar: 'Peter Parker', synopsis: 'On a European school trip, Peter Parker is recruited by Nick Fury to battle the Elementals.', rewatches: 0, note: 'Added from Absolute Movies:2.', elo: 1190, palette: 0 },
-        { id: 'v_drstrange2', title: 'Doctor Strange in the Multiverse of Madness', type: 'movie', status: 'watched', year: 2022, rating: 8.2, runtimeHrs: 2.1, genres: ['Action', 'Adventure', 'Fantasy'], director: 'Sam Raimi', cast: ['Benedict Cumberbatch', 'Elizabeth Olsen', 'Xochitl Gomez'], quote: 'Things just got out of hand.', quoteChar: 'Doctor Strange', synopsis: 'Doctor Strange journeys into the multiverse to protect America Chavez from the Scarlet Witch.', rewatches: 0, note: 'Added from Absolute Movies:2.', elo: 1170, palette: 1 },
-        { id: 'v_girlnextdoor', title: 'The Girl Next Door', type: 'movie', status: 'watched', year: 2004, rating: 0, runtimeHrs: 1.82, genres: ['Comedy', 'Romance'], director: 'Luke Greenfield', cast: ['Emile Hirsch', 'Elisha Cuthbert', 'Timothy Olyphant', 'Paul Dano'], quote: 'Is the juice worth the squeeze?', quoteChar: 'Kelly', synopsis: 'A straight-laced high school senior falls for his new neighbor, only to discover her unexpected past as an adult film star.', rewatches: 0, note: 'Watched Dec 19, 2026. Original English audio.', elo: 1100, palette: 2 },
-        { id: 'v_fall2022', title: 'Fall', type: 'movie', status: 'watched', year: 2022, rating: 7, runtimeHrs: 1.78, genres: ['Thriller', 'Survival'], director: 'Scott Mann', cast: ['Grace Caroline Currey', 'Virginia Gardner', 'Jeffrey Dean Morgan'], quote: 'If you are scared of dying, do not be scared of living.', quoteChar: 'Hunter', synopsis: 'Two best friends climb to the top of an abandoned 2,000-foot radio tower in the desert and find themselves stranded with no way down.', rewatches: 0, note: 'Watched Dec 20, 2026. Original English audio.', elo: 1120, palette: 3 },
-        { id: 'v_pushpa1', title: 'Pushpa: The Rise', type: 'movie', status: 'watched', year: 2021, rating: 0, runtimeHrs: 2.98, genres: ['Action', 'Crime', 'Drama'], director: 'Sukumar', cast: ['Allu Arjun', 'Rashmika Mandanna', 'Fahadh Faasil'], quote: 'Pushpa naam sunke flower samjhe kya? Fire hai main!', quoteChar: 'Pushpa Raj', synopsis: 'A daily-wage laborer rises through the ranks of a red sandalwood smuggling syndicate in the Seshachalam hills, making powerful enemies along the way.', rewatches: 0, note: 'Indian Cinema Vault.', elo: 1160, palette: 0 },
-        { id: 'v_rrr', title: 'RRR', type: 'movie', status: 'watched', year: 2022, rating: 0, runtimeHrs: 3.12, genres: ['Action', 'Drama', 'Historical'], director: 'S. S. Rajamouli', cast: ['N. T. Rama Rao Jr.', 'Ram Charan', 'Alia Bhatt', 'Ajay Devgn'], quote: 'Load, aim, shoot!', quoteChar: 'Alluri Sitarama Raju', synopsis: 'Two legendary Indian revolutionaries forge an unbreakable brotherhood in 1920s Delhi before discovering they stand on opposite sides of the British Raj.', rewatches: 0, note: 'Indian Cinema Vault.', elo: 1185, palette: 4 }
+        { id: 'v_drstrange2', title: 'Doctor Strange in the Multiverse of Madness', type: 'movie', status: 'watched', year: 2022, rating: 8.2, runtimeHrs: 2.1, genres: ['Action', 'Adventure', 'Fantasy'], director: 'Sam Raimi', cast: ['Benedict Cumberbatch', 'Elizabeth Olsen', 'Xochitl Gomez'], quote: 'Things just got out of hand.', quoteChar: 'Doctor Strange', synopsis: 'Doctor Strange journeys into the multiverse to protect America Chavez from the Scarlet Witch.', rewatches: 0, note: 'Added from Absolute Movies:2.', elo: 1170, palette: 1 }
       ];
 
       const CURATED_RECOMMENDATIONS = [
@@ -8535,7 +8996,7 @@ body:not(.ac-modal-open) {
       function mergeVaultSeedIfNeeded(pushCloud = false, basePayload = null) {
         if (IS_FRESH_MODE) return false;
         try {
-          const seedVer = 'v421_10_vault_sync';
+          const seedVer = 'v66_moctale_87';
           const alreadySeeded = localStorage.getItem('ac_vault_seed_ver') === seedVer;
           const deletedSet = getDeletedSeedTitlesSet();
           if (alreadySeeded) {
@@ -8546,18 +9007,6 @@ body:not(.ac-modal-open) {
           }
           const existingTitles = new Set((state.vault || []).map(v => (v.title || '').trim().toLowerCase()));
           let added = 0;
-          // Non-destructive upgrade for Avengers: Doomsday if still untouched watchlist entry
-          (state.vault || []).forEach(v => {
-            if ((v.title || '').trim().toLowerCase() === 'avengers: doomsday' && v.status === 'watchlist' && !Number(v.rating)) {
-              v.status = 'watched';
-              v.rating = 7.5;
-              v.runtimeHrs = 2.5;
-              if (!v.note || v.note.includes('Countdown locked')) {
-                v.note = 'Watched Dec 19, 2026. Felt rushed with no real Doctor Doom backstory; disliked major heroes captured off-screen.';
-              }
-              added++;
-            }
-          });
           DEFAULT_VAULT.forEach(dv => {
             const k = (dv.title || '').trim().toLowerCase();
             if (k && !existingTitles.has(k) && !deletedSet.has(k)) {
@@ -37928,6 +38377,7 @@ body:not(.ac-modal-open) {
         if (v.verifiedRuntimeLocked && Number.isFinite(Number(v.verifiedRuntimeHrs)) && Number(v.verifiedRuntimeHrs) > 0) {
           return Number(v.verifiedRuntimeHrs);
         }
+        const isMovie = v.type === 'movie';
         const sm = v.seasonMeta && typeof v.seasonMeta === 'object' ? v.seasonMeta : null;
         let epMins = 0;
         let epCount = 0;
@@ -37947,9 +38397,31 @@ body:not(.ac-modal-open) {
           });
         }
         const epHrs = epCount > 0 ? (epMins / 60) : 0;
-        if (epCount > 0 && v.type !== 'movie') return epHrs;
-        if (v.status === 'watched') return Number(v.runtimeHrs) || 2;
-        if (v.status === 'watching' && v.type !== 'movie' && Number(v.runtimeHrs) > 0) return Number(v.runtimeHrs);
+        if (epCount > 0 && !isMovie) return epHrs;
+
+        const storedHrs = Number(v.runtimeHrs);
+        const hasStoredHrs = Number.isFinite(storedHrs) && storedHrs > 0;
+
+        if (isMovie) {
+          if (v.status === 'watched') return hasStoredHrs ? storedHrs : 2.0;
+          return 0;
+        }
+
+        // Series / Anime / Cartoon
+        if (v.status === 'watched') {
+          if (hasStoredHrs) return storedHrs;
+          const seasons = Array.isArray(v.watchedSeasons) && v.watchedSeasons.length
+            ? v.watchedSeasons.length
+            : (Number(v.seasons) > 0 ? Number(v.seasons) : 1);
+          const epsPerSeason = (v.type === 'anime' || v.type === 'cartoon') ? 12 : 8;
+          const epMin = /taarak mehta/i.test(v.title || '') ? 21 : ((v.type === 'anime' || v.type === 'cartoon') ? 22 : 42);
+          return (seasons * epsPerSeason * epMin) / 60;
+        }
+
+        if (v.status === 'watching') {
+          // Never dump an entire show's runtime into Wrapped when 0 episodes are ticked
+          return 0;
+        }
         return 0;
       }
 
@@ -55269,6 +55741,31 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
             }
           }
 
+            // Case 3: Watched movie without runtimeHrs -> fetch exact TMDB movie runtime
+            else if (item.type === 'movie' && item.status === 'watched' && !item.verifiedRuntimeLocked && !(Number(item.runtimeHrs) > 0) && state.tmdbKey) {
+              try {
+                let mData = null;
+                if (item.tmdbId) {
+                  const r = await fetch(`https://api.themoviedb.org/3/movie/${item.tmdbId}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                  if (r.ok) mData = await r.json();
+                } else if (item.title) {
+                  const sr = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(state.tmdbKey)}&query=${encodeURIComponent(item.title)}`);
+                  if (sr.ok) {
+                    const sj = await sr.json();
+                    const mid = sj.results?.[0]?.id;
+                    if (mid) {
+                      const r = await fetch(`https://api.themoviedb.org/3/movie/${mid}?api_key=${encodeURIComponent(state.tmdbKey)}`);
+                      if (r.ok) mData = await r.json();
+                    }
+                  }
+                }
+                if (mData && Number(mData.runtime) > 0) {
+                  item.runtimeHrs = Number((Number(mData.runtime) / 60).toFixed(2));
+                }
+              } catch (_) {}
+            }
+          }
+
           saveState();
           renderWrappedView();
           const finalHrs = document.getElementById('wrapHoursCount')?.textContent || '';
@@ -63747,7 +64244,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=421.8"></script>
+<script src="onepiece-data.js?v=421.20"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
@@ -69345,7 +69842,7 @@ function _calcCharCompleteness(c) {
 }
 
 // === v364: PERMANENT DOSSIER DEPTH AUDIT & STRUCTURED FORMATTER ===
-const _ENC_BOILERPLATE_RE = /Operates within the \w+ durability bracket|Primary capabilities center on|Evolves across verified continuity eras from|One of the defining (Marvel|DC) figures bridging cosmic|Codex thematic summary line grounded in character voice/i;
+const _ENC_BOILERPLATE_RE = /Operates within the \w+ durability bracket|Primary capabilities center on|Evolves across verified continuity eras from|One of the defining (Marvel|DC) figures bridging cosmic|Codex thematic summary line grounded in character voice|Signature gear and armament:|Status in One Piece Manga Canon \(up to Elbaph Arc\):|Remembered as a vital pillar of/i;
 
 function _scoreProseDepth(txt) {
   const s = String(txt || '').trim();
@@ -69409,7 +69906,7 @@ function _calcDossierDepth(c) {
   };
 }
 
-const _EXC_EVIDENCE_RE = /(?:#\s*\d+|\bVol\.\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bMCU\b|\bDCEU\b|\bDCU\b|\bPre-Crisis\b|\bPost-Crisis\b|\bNew 52\b|\bRebirth\b|\bSilver Age\b|\bGolden Age\b|\bBronze Age\b|\bModern Age\b|\bSecret Wars\b|\bInfinity Gauntlet\b|\bCrisis on Infinite Earths\b|\bFinal Crisis\b|\bFlashpoint\b|\bHouse of M\b|\bCivil War\b|\bDark Nights\b|\bOmnibus\b|\bAnnual\b)/i;
+const _EXC_EVIDENCE_RE = /(?:#\s*\d+|\bVol\.\s*\d+|\bCh(?:apter)?\.?\s*\d+|\bEp(?:isode)?\.?\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bMCU\b|\bDCEU\b|\bDCU\b|\bPre-Crisis\b|\bPost-Crisis\b|\bNew 52\b|\bRebirth\b|\bSilver Age\b|\bGolden Age\b|\bBronze Age\b|\bModern Age\b|\bSecret Wars\b|\bInfinity Gauntlet\b|\bCrisis on Infinite Earths\b|\bFinal Crisis\b|\bFlashpoint\b|\bHouse of M\b|\bCivil War\b|\bDark Nights\b|\bOmnibus\b|\bAnnual\b)/i;
 const _EXC_CONTINUITY_RE = /\b(Earth-\d+|canon|mainline|616|Prime Earth|New Earth|Pre-Crisis|Post-Crisis|New 52|Rebirth|Ultimate|alternate|adaptation|MCU|DCEU|DCU|Elseworlds|What If|timeline|continuity)\b/i;
 
 function _scoreFieldExcellence(txt, fieldKey) {
@@ -69422,7 +69919,7 @@ function _scoreFieldExcellence(txt, fieldKey) {
   const sentences = s.split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.length > 20);
   const sentCount = sentences.length;
   const hasEvidence = _EXC_EVIDENCE_RE.test(s);
-  const evidenceHits = (s.match(/(?:#\s*\d+|\bVol\.\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bAnnual\b)/gi) || []).length;
+  const evidenceHits = (s.match(/(?:#\s*\d+|\bVol\.\s*\d+|\bCh(?:apter)?\.?\s*\d+|\bEp(?:isode)?\.?\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bAnnual\b)/gi) || []).length;
   const explainHits = (s.match(/\b(because|therefore|consequently|allowing|enables|forcing|resulting in|unlike|whereas|however|although|despite|meaning that|rather than|distinguish|consequence|significance|mechanically)\b/gi) || []).length;
   const hasContinuity = _EXC_CONTINUITY_RE.test(s);
   const uniqueSentRatio = sentCount > 0 ? (new Set(sentences.map(x => x.toLowerCase().slice(0, 60))).size / sentCount) : 0;
@@ -69446,7 +69943,7 @@ function _scoreVariantExcellence(v) {
   const powers = String(v.powers || (Array.isArray(v.abilities) ? v.abilities.join('. ') : '') || '').trim();
   const combined = [story, feats, powers].filter(Boolean).join(' ');
   const len = story.length + feats.length;
-  const evidenceHits = (combined.match(/(?:#\s*\d+|\bVol\.\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bMCU\b|\bDCEU\b|\bDCU\b|\bWhat If\b|\bElseworlds\b)/gi) || []).length;
+  const evidenceHits = (combined.match(/(?:#\s*\d+|\bVol\.\s*\d+|\bCh(?:apter)?\.?\s*\d+|\bEp(?:isode)?\.?\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bMCU\b|\bDCEU\b|\bDCU\b|\bWhat If\b|\bElseworlds\b)/gi) || []).length;
   const hasIdentity = Boolean(String(v.name || '').trim() && String(v.universe || v.era || '').trim());
   const hasDistinctFeats = feats.length >= 160;
   let score = 1;
@@ -82008,28 +82505,15 @@ body {
 
   function matchesCharacterType(item, typeId) {
     if (!typeId || typeId === 'All') return true;
-    var ct = String(item.characterType || item.category || '').toLowerCase();
-    var target = String(typeId).toLowerCase();
+    var ct = String(item.characterType || item.category || '').trim().toLowerCase();
+    if (!ct) return false;
+    var target = String(typeId).trim().toLowerCase();
     if (ct === target) return true;
     var types = getCharacterTypes();
-    var found = types.filter(function (t) { return t.id === typeId; })[0];
+    var found = types.filter(function (t) { return String(t.id).toLowerCase() === target; })[0];
     if (!found) return false;
-    var labelLow = found.label.toLowerCase();
-    if (ct && (ct.indexOf(labelLow) !== -1 || labelLow.indexOf(ct) !== -1)) return true;
-    var hay = [item.type, item.affiliation, item.subtitle, (item.tags || []).join(' ')].join(' ').toLowerCase();
-    var kwMap = {
-      pirates: ['pirate', 'straw hat', 'red hair', 'blackbeard', 'whitebeard', 'roger', 'heart pirates', 'kid pirates'],
-      marines: ['marine', 'admiral', 'vice admiral', 'fleet admiral', 'sword'],
-      emperors: ['yonko', 'emperor', 'four emperors'],
-      revolutionary: ['revolutionary'],
-      worldgov: ['world government', 'cipher pol', 'cp0', 'cp9', 'five elders', 'gorosei', 'imu'],
-      kingdoms: ['kingdom', 'royal', 'samurai', 'wano', 'alabasta', 'dressrosa', 'civilian', 'warrior']
-    };
-    var kws = kwMap[typeId] || [];
-    for (var i = 0; i < kws.length; i++) {
-      if (hay.indexOf(kws[i]) !== -1) return true;
-    }
-    return false;
+    var labelLow = String(found.label || '').trim().toLowerCase();
+    return Boolean(labelLow && ct === labelLow);
   }
   var CONTINUITIES = ['All', 'Manga Canon', 'Anime Adaptation', 'Both'];
 
@@ -82078,8 +82562,7 @@ body {
     m = document.createElement('div');
     m.id = 'vc_opModal';
     m.className = 'op-modal-bg';
-    m.innerHTML = '<div class="op-modal" role="dialog" aria-modal="true" aria-label="One Piece entry details"></div>';
-    m.addEventListener('click', function (e) { if (e.target === m) closeModal(); });
+    m.innerHTML = '<div class="op-modal" role="dialog" aria-modal="true" aria-label="One Piece character page"></div>';
     document.body.appendChild(m);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
     return m;
@@ -82088,6 +82571,7 @@ body {
   function closeModal() {
     var m = document.getElementById('vc_opModal');
     if (m) m.classList.remove('open');
+    document.body.style.overflow = '';
   }
 
   function openModal(item, mod) {
@@ -82098,20 +82582,85 @@ body {
     var comp = (hasEnc && typeof window._calcCharCompleteness === 'function')
       ? window._calcCharCompleteness(item)
       : (hasEnc ? { done: 25, total: 25, pct: 100 } : null);
+    var depth = (hasEnc && typeof window._calcDossierDepth === 'function')
+      ? window._calcDossierDepth(item)
+      : null;
+    var exc = (hasEnc && typeof window._calcDossierExcellence === 'function')
+      ? window._calcDossierExcellence(item)
+      : null;
+    var accent = item.accent || '#f5b942';
+
+    function pillCls(score, bp) {
+      if (bp) return 'low';
+      if (score >= 5) return 's5';
+      if (score === 4) return 's4';
+      if (score === 3) return 's3';
+      return 'low';
+    }
+    function meterCls(pct) {
+      return pct >= 85 ? 'full' : (pct >= 50 ? 'mid' : 'low');
+    }
+    function scorePillsForField(fieldKey) {
+      var out = [];
+      if (depth && depth.byField && depth.byField[fieldKey]) {
+        var df = depth.byField[fieldKey];
+        out.push('<span class="op-score-pill ' + pillCls(df.score, df.bp) + '">' + (df.bp ? 'Filler Flag' : ('Depth ' + df.score + '/5')) + '</span>');
+      }
+      if (exc && exc.byField && exc.byField[fieldKey]) {
+        var ef = exc.byField[fieldKey];
+        out.push('<span class="op-score-pill ' + pillCls(ef.score, ef.bp) + '">' + (ef.bp ? 'Template' : ('Exc ' + ef.score + '/5')) + '</span>');
+      }
+      return out.join('');
+    }
+    function statusPill(ok, okText, missText) {
+      return '<span class="op-score-pill ' + (ok ? 's5' : 'low') + '">' + esc(ok ? okText : missText) + '</span>';
+    }
+    function renderTextParagraphs(txt) {
+      var raw = String(txt || '').trim();
+      if (!raw) return '<p style="color:#9ca3af;font-style:italic;">Pending canon expansion.</p>';
+      return raw.split(/\n+/).map(function (ln) {
+        return '<p>' + esc(ln.trim()) + '</p>';
+      }).join('');
+    }
+    function renderMiniGrid(pairs) {
+      var valid = pairs.filter(function (p) { return p && p[1]; });
+      if (!valid.length) return '';
+      return '<div class="op-enc-kv">' + valid.map(function (p) {
+        return '<div class="op-enc-kv-item"><div class="op-enc-kv-k">' + esc(p[0]) + '</div><div class="op-enc-kv-v">' + esc(p[1]) + '</div></div>';
+      }).join('') + '</div>';
+    }
+    function secCard(num, title, innerHtml, pillsHtml, wide) {
+      return '<details open class="op-enc-card' + (wide ? ' wide' : '') + '">' +
+        '<summary><div class="op-sec-head">' +
+          '<span class="op-sec-title"><span class="op-sec-num">' + num + '</span><span>' + esc(title) + '</span></span>' +
+          (pillsHtml ? '<span class="op-sec-pills">' + pillsHtml + '</span>' : '') +
+        '</div></summary>' +
+        innerHtml +
+      '</details>';
+    }
 
     function renderModalContent(selIdx) {
       var activeVar = vars[selIdx] || vars[0] || null;
+      var activeVarExc = (exc && Array.isArray(exc.varDetails) && exc.varDetails[selIdx]) ? exc.varDetails[selIdx] : null;
       var heroImg = (activeVar && activeVar.imageUrl) || item.image || item.imageUrl || '';
-      var imgHtml = heroImg
-        ? '<div style="background:#07090f;border-radius:14px;padding:8px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px solid rgba(255,255,255,.08);">' +
-            '<img src="' + esc(heroImg) + '" alt="' + esc((activeVar && activeVar.name) || item.name) + '" style="max-height:300px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
-          '</div>'
+      var fallbackEmoji = esc(item.icon || mod.icon || '🏴‍☠️');
+      var imgHtml =
+        '<div class="op-hero-art-frame" style="box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 0 60px ' + esc(accent) + '1f;border-color:' + esc(accent) + '44;">' +
+          (heroImg
+            ? '<img src="' + esc(heroImg) + '" alt="' + esc((activeVar && activeVar.name) || item.name) + '" loading="eager" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'inline-block\';"><span style="display:none;font-size:84px;padding:48px 0;">' + fallbackEmoji + '</span>'
+            : '<span style="font-size:84px;padding:48px 0;">' + fallbackEmoji + '</span>') +
+        '</div>';
+
+      var tagsHtml = Array.isArray(item.tags) && item.tags.length
+        ? '<div class="op-chip-row">' + item.tags.map(function (t) {
+            return '<span class="op-chip">' + esc(t) + '</span>';
+          }).join('') + '</div>'
         : '';
 
       var varBtns = vars.length > 1
-        ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">' + vars.map(function (v, i) {
+        ? '<div class="op-var-bar">' + vars.map(function (v, i) {
             var active = i === selIdx;
-            return '<button type="button" data-op-var="' + i + '" style="font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid ' + (active ? '#f59e0b' : 'rgba(255,255,255,.16)') + ';background:' + (active ? 'rgba(245,158,11,.22)' : 'rgba(255,255,255,.05)') + ';color:' + (active ? '#fde68a' : '#d1d5db') + ';cursor:pointer;">' + esc(v.name) + '</button>';
+            return '<button type="button" class="op-var-btn' + (active ? ' active' : '') + '" data-op-var="' + i + '">' + esc(v.name) + '</button>';
           }).join('') + '</div>'
         : '';
 
@@ -82123,88 +82672,243 @@ body {
       if (item.status) kvs.push(['Status', item.status]);
       if (item.firstAppearance) kvs.push(['First Appearance', item.firstAppearance]);
       if (item.continuity) kvs.push(['Continuity', item.continuity]);
-      if (item.researchCutoff) kvs.push(['Research Cutoff', item.researchCutoff]);
+      if (item.details && typeof item.details === 'object') {
+        ['Origin', 'Species', 'Occupation'].forEach(function (k) {
+          if (item.details[k]) kvs.push([k, item.details[k]]);
+        });
+      }
       var kvHtml = kvs.length
-        ? '<div class="op-kv-grid" style="margin:10px 0;">' + kvs.map(function (pair) {
+        ? '<div class="op-kv-grid">' + kvs.map(function (pair) {
             return '<div class="op-kv"><div class="op-kv-k">' + esc(pair[0]) + '</div><div class="op-kv-v">' + esc(pair[1]) + '</div></div>';
           }).join('') + '</div>'
         : '';
+
+      var metersHtml = '';
+      if (hasEnc) {
+        var bpWarn = (depth && depth.bpCount > 0)
+          ? '<div class="op-meter-card" style="border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.08);"><div class="op-meter-top"><span class="op-meter-lbl">Filler Audit</span><span class="op-meter-val" style="color:#fca5a5;">' + depth.bpCount + ' flagged</span></div><div class="op-meter-bar"><div class="op-meter-fill low" style="width:100%;"></div></div><div class="op-meter-sub">Template prose detected</div></div>'
+          : '';
+        metersHtml =
+          '<div class="op-meters-grid">' +
+            (comp ? '<div class="op-meter-card"><div class="op-meter-top"><span class="op-meter-lbl">Structural</span><span class="op-meter-val">' + comp.done + '/' + comp.total + ' • ' + comp.pct + '%</span></div><div class="op-meter-bar"><div class="op-meter-fill ' + meterCls(comp.pct) + '" style="width:' + comp.pct + '%;"></div></div><div class="op-meter-sub">25-section checklist</div></div>' : '') +
+            (depth ? '<div class="op-meter-card"><div class="op-meter-top"><span class="op-meter-lbl">Dossier Depth</span><span class="op-meter-val">' + depth.avg.toFixed(2) + ' / 5</span></div><div class="op-meter-bar"><div class="op-meter-fill ' + meterCls(Math.round((depth.avg / 5) * 100)) + '" style="width:' + Math.round((depth.avg / 5) * 100) + '%;"></div></div><div class="op-meter-sub">' + depth.pass + '/' + depth.total + ' fields ≥3/5 • Vars deep ' + depth.varsDeep + '/' + depth.varsTotal + '</div></div>' : '') +
+            (exc ? '<div class="op-meter-card"><div class="op-meter-top"><span class="op-meter-lbl">Excellence</span><span class="op-meter-val">' + exc.avg.toFixed(2) + ' / 5</span></div><div class="op-meter-bar"><div class="op-meter-fill ' + meterCls(Math.round((exc.avg / 5) * 100)) + '" style="width:' + Math.round((exc.avg / 5) * 100) + '%;"></div></div><div class="op-meter-sub">' + exc.fiveCount + '/' + exc.total + ' at 5/5 • Var avg ' + exc.varAvg.toFixed(2) + '/5</div></div>' : '') +
+            bpWarn +
+          '</div>';
+      }
 
       var encHtml = '';
       if (hasEnc) {
         var enc = item.encyclopedia || {};
         var id = enc.identity || {};
-        var varBlock = activeVar
-          ? '<details open style="margin-top:8px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.22);border-radius:12px;padding:10px 12px;">' +
-              '<summary style="cursor:pointer;font-size:12px;font-weight:800;color:#fcd34d;">⚡ Active Form: ' + esc(activeVar.name) + ' (' + esc(activeVar.tier || '') + (activeVar.tierScore ? ' • ' + activeVar.tierScore : '') + ')</summary>' +
-              '<div style="font-size:12px;line-height:1.5;color:#e5e7eb;margin-top:8px;display:grid;gap:5px;">' +
-                (activeVar.story ? '<div><strong style="color:#fde68a;">Story:</strong> ' + esc(activeVar.story) + '</div>' : '') +
-                (activeVar.powerSource ? '<div><strong style="color:#fde68a;">Power Source:</strong> ' + esc(activeVar.powerSource) + '</div>' : '') +
-                (activeVar.powers ? '<div><strong style="color:#fde68a;">Powers:</strong> ' + esc(activeVar.powers) + '</div>' : '') +
-                (activeVar.greatestFeats ? '<div><strong style="color:#fde68a;">Greatest Feats:</strong> ' + esc(activeVar.greatestFeats) + '</div>' : '') +
-                (activeVar.weaknesses ? '<div><strong style="color:#fde68a;">Weaknesses:</strong> ' + esc(activeVar.weaknesses) + '</div>' : '') +
-                (activeVar.canonRefs ? '<div><strong style="color:#fde68a;">Canon Refs:</strong> ' + esc(activeVar.canonRefs) + '</div>' : '') +
-                (activeVar.ratingEvidence ? '<div><strong style="color:#fde68a;">Rating Evidence:</strong> ' + esc(activeVar.ratingEvidence) + '</div>' : '') +
-              '</div>' +
-            '</details>'
-          : '';
-        var sections = [
-          ['Identity & Lineage', 'Real Name: ' + (id.realName || '') + ' | Aliases: ' + (id.aliases || '') + ' | Species: ' + (id.species || '') + ' | Homeworld: ' + (id.homeworld || '') + ' | Family: ' + (id.family || '') + ' | Creators: ' + (id.creators || '')],
-          ['Original Origin', item.originalOrigin || ''],
-          ['Chronological History', enc.historyChronology || ''],
-          ['Transformations & Forms', enc.transformationDetails || ''],
-          ['Power Sources', enc.powerSources || ''],
-          ['Combat Skills & Intel', enc.combatSkillsIntel || ''],
-          ['Weapons & Artifacts', enc.artifactBreakdowns || ''],
-          ['Major Battles', enc.majorBattles || ''],
-          ['Resistances & Immunities', enc.resistancesImmunities || ''],
-          ['Power Progression', enc.powerProgression || ''],
-          ['Relationships & Alliances', enc.relationships || ''],
-          ['Personality & Psychology', enc.personalityPsychology || ''],
-          ['Major Storylines & Arcs', enc.majorStorylines || ''],
-          ['Verified Quotes', enc.verifiedQuotes || ''],
-          ['Legacy & Impact', enc.legacyImpact || ''],
-          ['Continuity Status', enc.continuityStatus || '']
-        ];
-        encHtml = varBlock + sections.map(function (sec, idx) {
-          if (!sec[1]) return '';
-          return '<details' + (idx < 2 ? ' open' : '') + ' style="margin-top:8px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;">' +
-            '<summary style="cursor:pointer;font-size:12px;font-weight:800;color:#e5e7eb;">' + esc(sec[0]) + '</summary>' +
-            '<p style="margin:7px 0 0;font-size:12.5px;line-height:1.55;color:#d1d5db;">' + esc(sec[1]) + '</p>' +
-          '</details>';
-        }).join('');
+        var varOk = Boolean(activeVar && (activeVar.story || activeVar.origin || activeVar.greatestFeats || '').length >= 40);
+        var varImgOk = vars.length > 0 && vars.every(function (v) { return Boolean(v.imageUrl); });
+        var fullImgOk = Boolean((item.imageUrl || item.image) && varImgOk);
+
+        var chNav =
+          '<div class="op-chapter-nav">' +
+            '<a class="op-chapter-link" href="#op-ch-1" data-op-jump="op-ch-1">1. Identity &amp; Origin (1–6)</a>' +
+            '<a class="op-chapter-link" href="#op-ch-2" data-op-jump="op-ch-2">2. Abilities &amp; Combat (7–11)</a>' +
+            '<a class="op-chapter-link" href="#op-ch-3" data-op-jump="op-ch-3">3. Physical &amp; Tactical (12–15)</a>' +
+            '<a class="op-chapter-link" href="#op-ch-4" data-op-jump="op-ch-4">4. Relationships &amp; History (16–20)</a>' +
+            '<a class="op-chapter-link" href="#op-ch-5" data-op-jump="op-ch-5">5. Evolution &amp; Legacy (21–25)</a>' +
+          '</div>';
+
+        var ch1 =
+          '<div id="op-ch-1" class="op-section-heading">Chapter 1 — Identity and Origin</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(1, 'Identity', renderMiniGrid([
+              ['Real Name', id.realName],
+              ['Aliases & Titles', id.aliases],
+              ['Species / Class', id.species]
+            ]), statusPill(Boolean(id.realName && id.aliases && id.species), 'Complete', 'Incomplete'), true) +
+            secCard(2, 'Original Origin', renderTextParagraphs(item.originalOrigin), statusPill((item.originalOrigin || '').length >= 80, 'Verified', 'Short'), true) +
+            secCard(3, 'Variant Origins & Active Form Story', activeVar ? (
+              renderTextParagraphs(activeVar.story || activeVar.origin) +
+              renderMiniGrid([
+                ['Active Form', activeVar.name],
+                ['How Acquired', activeVar.how],
+                ['Why / Role', activeVar.why],
+                ['Outcome', activeVar.outcome]
+              ])
+            ) : '<p>No variants linked.</p>', statusPill(varOk, (activeVarExc ? ('Var ' + activeVarExc.score + '/5') : 'Verified'), 'Pending'), true) +
+            secCard(4, 'Research & Primary Sources', renderMiniGrid([
+              ['Creators & Debut', id.creators],
+              ['First Appearance', item.firstAppearance],
+              ['Research Cutoff', item.researchCutoff]
+            ]), statusPill(Boolean(id.creators && id.creators.length >= 15), 'Cited', 'Missing'), false) +
+            secCard(5, 'Continuity & Affiliations', renderMiniGrid([
+              ['Homeworld / Origin', id.homeworld],
+              ['Affiliations', id.affiliations],
+              ['Crew / Group', item.crew],
+              ['Continuity Tag', item.continuity]
+            ]), statusPill(Boolean(id.homeworld && id.affiliations), 'Verified', 'Missing'), false) +
+            secCard(6, 'Full Identity Metadata', renderMiniGrid([
+              ['Gender', id.gender],
+              ['Occupation / Role', id.occupation],
+              ['Family Background', id.family],
+              ['Bounty', item.bounty],
+              ['Status', item.status]
+            ]), statusPill(Boolean(id.gender && id.occupation), 'Verified', 'Missing'), true) +
+          '</div>';
+
+        var ch2 =
+          '<div id="op-ch-2" class="op-section-heading">Chapter 2 — Abilities and Combat</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(7, 'Transformations & Forms', renderTextParagraphs(enc.transformationDetails), scorePillsForField('transformationDetails'), false) +
+            secCard(8, 'Powers & Overview', renderTextParagraphs(item.overview || item.summary) + (activeVar && activeVar.powers ? renderMiniGrid([['Active Form Powers', activeVar.powers]]) : ''), statusPill((item.overview || '').length >= 120, 'Complete', 'Short'), false) +
+            secCard(9, 'Power Sources', renderTextParagraphs(enc.powerSources) + (activeVar && activeVar.powerSource ? renderMiniGrid([['Active Form Source', activeVar.powerSource]]) : ''), scorePillsForField('powerSources'), false) +
+            secCard(10, 'Combat Skills & Intel', renderTextParagraphs(enc.combatSkillsIntel) + (activeVar && activeVar.abilities ? renderMiniGrid([['Active Form Abilities', activeVar.abilities]]) : ''), scorePillsForField('combatSkillsIntel'), false) +
+            secCard(11, 'Weapons & Artifacts', renderTextParagraphs(enc.artifactBreakdowns) + (activeVar && activeVar.artifacts ? renderMiniGrid([['Active Form Artifacts', activeVar.artifacts]]) : ''), scorePillsForField('artifactBreakdowns'), true) +
+          '</div>';
+
+        var ch3 =
+          '<div id="op-ch-3" class="op-section-heading">Chapter 3 — Physical and Tactical Profile</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(12, 'Greatest Feats', activeVar ? renderTextParagraphs(activeVar.greatestFeats) : '<p>No feats recorded.</p>', statusPill(Boolean(activeVar && !Array.isArray(activeVar.greatestFeats) && String(activeVar.greatestFeats || '').length >= 160), 'Deep Prose', 'Short'), true) +
+            secCard(13, 'Major Battles', renderTextParagraphs(enc.majorBattles) + (activeVar && activeVar.keyBattles ? renderMiniGrid([['Active Form Key Battles', activeVar.keyBattles]]) : ''), scorePillsForField('majorBattles'), false) +
+            secCard(14, 'Weaknesses & Limits', activeVar ? renderTextParagraphs(activeVar.weaknesses) : '<p>No weaknesses recorded.</p>', statusPill(Boolean(activeVar && String(activeVar.weaknesses || '').length >= 25), 'Verified', 'Short'), false) +
+            secCard(15, 'Resistances & Immunities', renderTextParagraphs(enc.resistancesImmunities), scorePillsForField('resistancesImmunities'), true) +
+          '</div>';
+
+        var ch4 =
+          '<div id="op-ch-4" class="op-section-heading">Chapter 4 — Relationships and History</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(16, 'Chronological Character History', renderTextParagraphs(enc.historyChronology), scorePillsForField('historyChronology'), true) +
+            secCard(17, 'Relationships & Alliances', renderTextParagraphs(enc.relationships) + (activeVar && activeVar.relationships ? renderMiniGrid([['Active Form Bonds', activeVar.relationships]]) : ''), scorePillsForField('relationships'), false) +
+            secCard(18, 'Personality & Psychology', renderTextParagraphs(enc.personalityPsychology), scorePillsForField('personalityPsychology'), false) +
+            secCard(19, 'Major Storylines & Arcs', renderTextParagraphs(enc.majorStorylines) + (activeVar && activeVar.keyArcs ? renderMiniGrid([['Active Form Key Arcs', activeVar.keyArcs]]) : ''), scorePillsForField('majorStorylines'), false) +
+            secCard(20, 'Verified Quotes', renderTextParagraphs(enc.verifiedQuotes), scorePillsForField('verifiedQuotes'), false) +
+          '</div>';
+
+        var ch5 =
+          '<div id="op-ch-5" class="op-section-heading">Chapter 5 — Evolution and Legacy</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(21, 'Power Progression', renderTextParagraphs(enc.powerProgression), scorePillsForField('powerProgression'), false) +
+            secCard(22, 'Legacy & Impact', renderTextParagraphs(enc.legacyImpact), scorePillsForField('legacyImpact'), false) +
+            secCard(23, 'Power Classification & Evidence', activeVar ? renderMiniGrid([
+              ['Tier', activeVar.tier],
+              ['Tier Score', activeVar.tierScore ? String(activeVar.tierScore) + ' / 100' : ''],
+              ['Classification', activeVar.classification],
+              ['Debut', activeVar.debut],
+              ['Canon Refs', activeVar.canonRefs],
+              ['Rating Evidence', activeVar.ratingEvidence]
+            ]) : '<p>No form classification.</p>', statusPill(Boolean(activeVar && activeVar.canonRefs && activeVar.ratingEvidence), (activeVarExc ? ('Var ' + activeVarExc.score + '/5') : 'Verified'), 'Pending'), false) +
+            secCard(24, 'Image & Visual Accuracy', renderMiniGrid([
+              ['Primary Image URL', item.imageUrl || item.image ? 'Linked (verified URL)' : 'Missing (emoji fallback active)'],
+              ['Variants With Art', vars.filter(function (v) { return Boolean(v.imageUrl); }).length + ' / ' + vars.length],
+              ['Active Form Art', (activeVar && activeVar.imageUrl) ? activeVar.imageUrl : 'Pending artwork'],
+              ['Continuity Source', activeVar ? activeVar.source : item.continuity]
+            ]), statusPill(fullImgOk, 'Art Linked', 'Art Pending'), false) +
+            secCard(25, 'Current & Continuity Status', renderTextParagraphs(enc.continuityStatus), scorePillsForField('continuityStatus'), true) +
+          '</div>';
+
+        encHtml = chNav + ch1 + ch2 + ch3 + ch4 + ch5;
+      }
+
+      var relatedHtml = '';
+      if (Array.isArray(item.relatedIds) && item.relatedIds.length) {
+        var allChars = getItems('characters');
+        var byId = {};
+        allChars.forEach(function (c) { byId[c.id] = c; });
+        var relItems = item.relatedIds.map(function (rid) { return byId[rid]; }).filter(Boolean);
+        if (relItems.length) {
+          relatedHtml =
+            '<div class="op-section-heading">Related Characters</div>' +
+            '<div class="op-related-row">' +
+              relItems.map(function (rc) {
+                return '<button type="button" class="op-related-btn" data-op-rel="' + esc(rc.id) + '">' +
+                  '<span>' + esc(rc.icon || '🏴‍☠️') + '</span>' +
+                  '<span>' + esc(rc.name) + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>';
+        }
       }
 
       var compBadge = comp
-        ? '<span class="op-badge" style="background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.35);color:#6ee7b7;margin-left:6px;">' + esc(comp.done + '/' + comp.total + ' • ' + comp.pct + '%') + '</span>'
+        ? '<span class="op-badge" style="background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.35);color:#6ee7b7;">' + esc(comp.done + '/' + comp.total + ' • ' + comp.pct + '%') + '</span>'
+        : '';
+      var depthBadge = depth
+        ? '<span class="op-badge" style="background:' + (depth.avg >= 4.5 ? 'rgba(16,185,129,.18)' : (depth.avg >= 3 ? 'rgba(245,185,11,.16)' : 'rgba(239,68,68,.16)')) + ';border-color:' + (depth.avg >= 4.5 ? 'rgba(16,185,129,.42)' : (depth.avg >= 3 ? 'rgba(245,185,11,.4)' : 'rgba(239,68,68,.4)')) + ';color:' + (depth.avg >= 4.5 ? '#6ee7b7' : (depth.avg >= 3 ? '#fcd34d' : '#fca5a5')) + ';">Depth ' + depth.avg.toFixed(2) + '/5</span>'
+        : '';
+      var tierBadge = item.codexTier
+        ? '<span class="op-badge" style="background:' + (item.codexTier === 'Major 5/5' ? 'rgba(245,185,66,.18)' : 'rgba(148,163,184,.15)') + ';border-color:' + (item.codexTier === 'Major 5/5' ? 'rgba(245,185,66,.45)' : 'rgba(148,163,184,.35)') + ';color:' + (item.codexTier === 'Major 5/5' ? '#fde68a' : '#cbd5e1') + ';">' + esc(item.codexTier) + '</span>'
+        : '';
+      var contBadge = item.continuity
+        ? '<span class="op-badge" style="background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.35);color:#7dd3fc;">' + esc(item.continuity) + '</span>'
         : '';
 
       box.innerHTML =
         '<div class="op-modal-head">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:6px;">' +
-              '<span class="op-badge">' + esc(mod.icon + ' ' + mod.label) + '</span>' + compBadge +
+          '<div class="op-modal-head-inner">' +
+            '<div class="op-modal-head-left">' +
+              '<button type="button" class="op-modal-close" id="vc_opModalBackBtn">← Back</button>' +
+              '<div class="op-head-title-wrap">' +
+                '<div class="op-head-title">' + esc(item.name) + '</div>' +
+                (item.subtitle ? '<div class="op-head-sub">' + esc(item.subtitle) + '</div>' : '') +
+              '</div>' +
             '</div>' +
-            '<h2 style="margin:0;font-size:19px;font-weight:800;">' + esc(item.name) + '</h2>' +
-            (item.subtitle ? '<div style="font-size:12px;color:#9ca3af;margin-top:3px;">' + esc(item.subtitle) + '</div>' : '') +
+            '<button type="button" class="op-modal-close" id="vc_opModalCloseBtn">✕ Close</button>' +
           '</div>' +
-          '<button type="button" class="op-modal-close" id="vc_opModalCloseBtn">Close</button>' +
         '</div>' +
-        imgHtml +
-        varBtns +
-        (item.tagline ? '<div style="font-size:12px;font-style:italic;color:#fcd34d;margin:4px 0 8px;">“' + esc(item.tagline) + '”</div>' : '') +
-        (item.summary ? '<p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:#e5e7eb;">' + esc(item.summary) + '</p>' : '') +
-        kvHtml +
-        encHtml;
+        '<div class="op-page-shell">' +
+          '<div class="op-hero-grid">' +
+            '<div class="op-hero-art-col">' +
+              imgHtml +
+              tagsHtml +
+            '</div>' +
+            '<div class="op-hero-info-col">' +
+              '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' +
+                '<span class="op-badge">' + esc(mod.icon + ' ' + mod.label) + '</span>' +
+                contBadge +
+                tierBadge +
+                compBadge +
+                depthBadge +
+              '</div>' +
+              '<h1 class="op-hero-title">' + esc(item.name) + '</h1>' +
+              (item.subtitle ? '<div class="op-hero-sub">' + esc(item.subtitle) + '</div>' : '') +
+              (item.tagline ? '<blockquote class="op-hero-tagline">“' + esc(item.tagline) + '”</blockquote>' : '') +
+              (item.summary ? '<p class="op-hero-summary">' + esc(item.summary) + '</p>' : '') +
+              varBtns +
+              metersHtml +
+              kvHtml +
+            '</div>' +
+          '</div>' +
+          encHtml +
+          relatedHtml +
+        '</div>';
 
       var closeBtn = document.getElementById('vc_opModalCloseBtn');
+      var backBtn = document.getElementById('vc_opModalBackBtn');
       if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (backBtn) backBtn.addEventListener('click', closeModal);
       box.querySelectorAll('[data-op-var]').forEach(function (b) {
-        b.addEventListener('click', function () { renderModalContent(Number(b.getAttribute('data-op-var'))); });
+        b.addEventListener('click', function () {
+          var prevTop = box.scrollTop;
+          renderModalContent(Number(b.getAttribute('data-op-var')));
+          box.scrollTop = prevTop;
+        });
+      });
+      box.querySelectorAll('[data-op-jump]').forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var target = box.querySelector('#' + a.getAttribute('data-op-jump'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      box.querySelectorAll('[data-op-rel]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var rid = b.getAttribute('data-op-rel');
+          var target = getItems('characters').filter(function (c) { return c.id === rid; })[0];
+          if (target) openModal(target, OP_MODULES[0]);
+        });
       });
     }
 
     renderModalContent(0);
+    box.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
     m.classList.add('open');
   }
   function renderView() {
@@ -82313,12 +83017,18 @@ body {
           '</div>';
       } else {
         bodyHtml = '<div class="op-grid">' + filtered.map(function (item, idx) {
+          var fallbackIcon = esc(item.icon || mod.icon || '🏴‍☠️');
           var media = item.image
-            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
-            : '<span style="font-size:34px;opacity:.65;">' + mod.icon + '</span>';
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';"><span style="display:none;font-size:38px;opacity:.85;align-items:center;justify-content:center;width:100%;height:100%;">' + fallbackIcon + '</span>'
+            : '<span style="font-size:40px;opacity:.85;">' + fallbackIcon + '</span>';
           var tags = [];
           if (item.continuity) tags.push(item.continuity);
           if (item.type) tags.push(item.type);
+          if (state.tab === 'characters' && item.encyclopedia && typeof window._calcDossierDepth === 'function') {
+            var _cd = window._calcDossierDepth(item);
+            if (_cd && _cd.avg >= 4.95 && _cd.bpCount === 0) tags.push('★ Major 5/5');
+            else if (item.codexTier) tags.push(item.codexTier);
+          }
           return '<button type="button" class="op-card" data-op-open="' + idx + '">' +
             '<div class="op-card-media">' + media + '</div>' +
             '<div class="op-card-body">' +
