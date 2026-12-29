@@ -8947,7 +8947,13 @@ body:not(.ac-modal-open) {
             payload.ottCache = {};
             localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
           } catch (_) {
-            try { console.warn('[Cinema Vault] saveState quota fallback failed:', e); } catch (__) {}
+            try {
+              console.warn('[Cinema Vault] saveState quota fallback failed:', e);
+              if (typeof showToast === 'function' && !window.__acQuotaWarned) {
+                window.__acQuotaWarned = true;
+                showToast('Storage full: new edits may not survive refresh. Export JSON backup.');
+              }
+            } catch (__) {}
           }
         }
       }
@@ -49480,6 +49486,13 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                     _justAdded.status = 'watching';
                   }
                   saveState();
+          try {
+            const _rawCheck = localStorage.getItem(STORAGE_KEY) || '';
+            if (!_rawCheck.includes(title.replace(/"/g, ''))) {
+              showToast('Warning: Could not persist new title to browser storage (quota/privacy block).');
+            }
+          } catch (_) {}
+          try { if (typeof pushCloudVault === 'function') pushCloudVault(); else if (typeof scheduleCloudPush === 'function') scheduleCloudPush(); } catch (_) {}
                   if (typeof renderActiveView === 'function') renderActiveView();
                   if (typeof showToast === 'function') {
                     const totalAuto = Object.values(_justAdded.seasonMeta).reduce((acc, m) => acc + (m?.watchedEps?.length || 0), 0);
@@ -64209,7 +64222,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=421.23"></script>
+<script src="onepiece-data.js?v=421.24"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;

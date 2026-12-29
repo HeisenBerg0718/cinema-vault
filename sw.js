@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v421-23-op-savestate-syntaxfix';
+const CACHE_NAME = 'absolute-cinema-v421-24-op-add-persist-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
