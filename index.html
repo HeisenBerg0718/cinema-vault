@@ -104,6 +104,59 @@
         linear-gradient(90deg, rgba(5, 5, 7, 0.70) 0%, rgba(5, 5, 7, 0.36) 42%, rgba(5, 5, 7, 0.04) 100%),
         linear-gradient(180deg, rgba(5, 5, 7, 0.12) 0%, rgba(5, 5, 7, 0.02) 50%, rgba(5, 5, 7, 0.92) 100%);
     }
+    /* v421.3 — Crisp Smart Hero Spotlight (Never stretch portrait/low-res posters!) */
+    #heroAmbientBg {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      object-fit: cover;
+      object-position: center;
+      filter: blur(28px) saturate(1.25) brightness(0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    #heroAmbientBg.is-active { opacity: 1; }
+    #heroPosterCard {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-46%);
+      height: 76%;
+      max-height: 365px;
+      aspect-ratio: 2 / 3;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 197, 24, 0.18);
+      background: #0b0b10;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    #heroPosterCard.is-active {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+    #heroPosterCard img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 767px) {
+      #heroPosterCard {
+        right: 16px;
+        top: 22px;
+        transform: none;
+        height: 158px;
+        max-height: 158px;
+        border-radius: 12px;
+      }
+      #heroPosterCard.is-active { transform: none; }
+    }
     .rail-scroll {
       scrollbar-width: none;
     }
@@ -3313,9 +3366,11 @@ body:not(.ac-modal-open) {
   <!-- VIEW 1: VAULT (Flagship Hero + Hall of Fame Rail + Full Poster Grid) -->
   <div id="view-vault" class="app-view">
     <!-- Full-Bleed Cinematic Hero Spotlight -->
-    <section class="relative w-full min-h-[430px] sm:min-h-[490px] flex items-end overflow-hidden border-b border-white/10">
-      <img id="heroBackdropImg" src="./asset-1.jpg" alt="Cinematic Theater Spotlight" class="absolute inset-0 w-full h-full object-cover object-center scale-105 brightness-105 transition-all duration-700"  loading="lazy"  decoding="async"  referrerpolicy="no-referrer" />
-      <div class="absolute inset-0 hero-vignette"></div>
+    <section id="heroSpotlightSection" class="relative w-full min-h-[430px] sm:min-h-[490px] flex items-end overflow-hidden border-b border-white/10 bg-[#050507]">
+      <img id="heroAmbientBg" src="" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer" />
+      <img id="heroBackdropImg" src="./asset-1.jpg" alt="Cinematic Theater Spotlight" class="absolute inset-0 w-full h-full object-cover object-center brightness-105 transition-opacity duration-500" loading="eager" decoding="async" referrerpolicy="no-referrer" />
+      <div id="heroPosterCard" aria-hidden="true"><img id="heroPosterCardImg" src="" alt="" decoding="async" referrerpolicy="no-referrer" /></div>
+      <div class="absolute inset-0 hero-vignette pointer-events-none z-[6]"></div>
 
       <!-- Top-Right Pinned Movie Countdown Pill (v191 — Pinnable & Removable) -->
       <div id="heroPinnedCountdownWrap" class="hidden absolute top-4 right-4 sm:top-6 sm:right-8 z-10 glass-panel rounded-2xl pl-3.5 pr-2 py-2 items-center gap-2.5 border border-cinema-gold/30">
@@ -8756,14 +8811,30 @@ body:not(.ac-modal-open) {
           }
         }
 
-        // 5. Universal Wikipedia Thumbnail Fallback (works for every classic/modern show & movie)
+        // 5. Universal Wikipedia Thumbnail Fallback (v421.3: resolves film/TV disambiguations like Kantara (2022 film))
         try {
-          const wikiSuffix = item.type === 'series' ? ' (TV series)' : '';
-          const res = await fetchWithTimeout(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTitle.replace(/\s+/g, '_') + wikiSuffix)}`, {}, 3500);
-          if (res.ok) {
-            const json = await res.json();
-            const img = json?.originalimage?.source || json?.thumbnail?.source || '';
-            if (img) return { poster: img, backdrop: '' };
+          const yrVal = Number(item.year || 0);
+          const wikiCandidates = item.type === 'movie'
+            ? (yrVal >= 1950
+                ? [`${cleanTitle} (${yrVal} film)`, `${cleanTitle} (film)`, cleanTitle]
+                : [`${cleanTitle} (film)`, cleanTitle])
+            : (item.type === 'series' || item.type === 'cartoon'
+                ? (yrVal >= 1950
+                    ? [`${cleanTitle} (${yrVal} TV series)`, `${cleanTitle} (TV series)`, cleanTitle]
+                    : [`${cleanTitle} (TV series)`, cleanTitle])
+                : [cleanTitle]);
+          for (const cand of wikiCandidates) {
+            try {
+              const res = await fetchWithTimeout(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cand.replace(/\s+/g, '_'))}`, {}, 3500);
+              if (!res.ok) continue;
+              const json = await res.json();
+              if (json?.type === 'disambiguation') continue;
+              let img = json?.originalimage?.source || json?.thumbnail?.source || '';
+              if (img) {
+                img = img.split('?')[0];
+                return { poster: img, backdrop: '' };
+              }
+            } catch (_) {}
           }
         } catch (e) {}
         // 6. Wikipedia Search API fallback (catches alternate subtitles / 2026 upcoming titles)
@@ -8781,9 +8852,18 @@ body:not(.ac-modal-open) {
       }
 
       // Auto-heal broken posters (e.g. if image.tmdb.org is throttled/blocked on an ISP) by falling back to non-TMDB CDNs
-      window.__proxyPosterCdn = function(url, w = 420) {
-        if (!url || url.includes('wsrv.nl') || url.includes('wikia.nocookie.net') || url.startsWith('data:')) return url;
-        return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${w}&output=webp&q=82`;
+      window.__proxyPosterCdn = function(url, w = 800) {
+        if (!url || url.includes('wikia.nocookie.net') || url.startsWith('data:')) return url;
+        let raw = url;
+        if (raw.includes('wsrv.nl')) {
+          try {
+            const u = new URL(raw);
+            const inner = u.searchParams.get('url');
+            if (inner) raw = inner;
+            else return raw;
+          } catch (_) { return raw; }
+        }
+        return `https://wsrv.nl/?url=${encodeURIComponent(raw)}&w=${w}&output=webp&q=86`;
       };
       window.__healBrokenPoster = async function(imgEl) {
         if (!imgEl) return;
@@ -8792,7 +8872,7 @@ body:not(.ac-modal-open) {
         if (!imgEl.dataset.cdnProxied && curSrc && !curSrc.includes('wsrv.nl') && !curSrc.includes('wikia.nocookie.net') && curSrc.startsWith('http')) {
           imgEl.dataset.cdnProxied = '1';
           if (curSrc.includes('image.tmdb.org')) window.__tmdbImageBlocked = true;
-          const proxied = window.__proxyPosterCdn(curSrc, 420);
+          const proxied = window.__proxyPosterCdn(curSrc, 800);
           const tKey = (imgEl.dataset.posterTitle || '').toLowerCase();
           if (tKey && state.posterCache[tKey] === curSrc) {
             state.posterCache[tKey] = proxied;
@@ -8817,7 +8897,7 @@ body:not(.ac-modal-open) {
           const alt = await fetchKeylessPoster({ title, type }, true);
           if (alt?.poster && alt.poster !== curSrc) {
             const safeUrl = (alt.poster.includes('wikimedia.org') || alt.poster.includes('image.tmdb.org'))
-              ? window.__proxyPosterCdn(alt.poster, 420)
+              ? window.__proxyPosterCdn(alt.poster, 800)
               : alt.poster;
             state.posterCache[title.toLowerCase()] = safeUrl;
             saveState();
@@ -9198,32 +9278,159 @@ body:not(.ac-modal-open) {
         wrap.classList.add('flex');
       }
 
+      // v421.3 — Upgrade low-res cached URLs (wsrv.nl w=420, TMDB w500, iTunes 600x900) for crisp Hero Spotlight
+      function upgradeHeroImageUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        let out = url.trim();
+        if (out.startsWith('./') || out.startsWith('data:')) return out;
+        if (out.includes('wsrv.nl')) {
+          try {
+            const u = new URL(out);
+            const inner = u.searchParams.get('url');
+            if (inner) {
+              const cleanInner = inner.split('?')[0];
+              if (cleanInner.includes('image.tmdb.org/t/p/')) {
+                const hd = cleanInner.replace(/\/t\/p\/w\d+\//, '/t/p/w1280/');
+                return `https://wsrv.nl/?url=${encodeURIComponent(hd)}&w=1280&output=webp&q=90`;
+              }
+              return `https://wsrv.nl/?url=${encodeURIComponent(cleanInner)}&w=1280&output=webp&q=90`;
+            }
+          } catch (_) {}
+        }
+        if (out.includes('image.tmdb.org/t/p/')) {
+          out = out.replace(/\/t\/p\/w(?:185|300|342|400|500|780)\//, '/t/p/w1280/');
+        }
+        if (out.includes('mzstatic.com') && /\d+x\d+bb\./.test(out)) {
+          out = out.replace(/\d+x\d+bb\./, '1200x1800bb.');
+        }
+        if (out.includes('upload.wikimedia.org') && out.includes('?')) {
+          out = out.split('?')[0];
+        }
+        return out;
+      }
+
+      function applyHeroVisualMode(imgEl, ambientEl, cardWrap, cardImg, url, isFallback) {
+        if (!imgEl) return;
+        const setLandscape = () => {
+          imgEl.style.opacity = '1';
+          imgEl.classList.remove('opacity-0');
+          if (ambientEl) ambientEl.classList.remove('is-active');
+          if (cardWrap) cardWrap.classList.remove('is-active');
+        };
+        const setPortrait = (src) => {
+          imgEl.style.opacity = '0';
+          if (ambientEl) {
+            if (ambientEl.src !== src) ambientEl.src = src;
+            ambientEl.classList.add('is-active');
+          }
+          if (cardWrap && cardImg) {
+            if (cardImg.src !== src) cardImg.src = src;
+            cardWrap.classList.add('is-active');
+          }
+        };
+        if (isFallback) { setLandscape(); return; }
+        if (imgEl.complete && imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+          const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+          // Landscape HD -> full bleed; Portrait or tiny image -> ambient blur + crisp framed poster card
+          if (ratio >= 1.25 && imgEl.naturalWidth >= 640) setLandscape();
+          else setPortrait(imgEl.currentSrc || url);
+        }
+      }
+
       function renderHero() {
         const featuredPool = state.vault.filter(v => v.status === 'watched');
         const pool = featuredPool.length ? featuredPool : state.vault;
         if (!pool.length) return;
         const item = pool[state.heroIdx % pool.length];
+        const titleKey = (item.title || '').toLowerCase();
 
-        const cachedBg = getBackdropUrl(item.title);
-        const bg = cachedBg || getPosterUrl(item.title) || HERO_FALLBACK_IMG;
+        const rawBackdrop = getBackdropUrl(item.title);
+        const rawPoster = getPosterUrl(item.title);
+        const cachedBg = upgradeHeroImageUrl(rawBackdrop);
+        const cachedPoster = upgradeHeroImageUrl(rawPoster);
+        const bg = cachedBg || cachedPoster || HERO_FALLBACK_IMG;
+
         const img = document.getElementById('heroBackdropImg');
+        const ambientEl = document.getElementById('heroAmbientBg');
+        const cardWrap = document.getElementById('heroPosterCard');
+        const cardImg = document.getElementById('heroPosterCardImg');
+
         if (img) {
+          const tryLoadHeroUrl = (targetUrl, step) => {
+            if (img.getAttribute('data-hero-title') !== item.title) return;
+            const isFb = targetUrl === HERO_FALLBACK_IMG;
+            img.onload = () => {
+              if (img.getAttribute('data-hero-title') !== item.title) return;
+              applyHeroVisualMode(img, ambientEl, cardWrap, cardImg, img.currentSrc || targetUrl, isFb);
+            };
+            img.onerror = () => {
+              if (img.getAttribute('data-hero-title') !== item.title) return;
+              // Step 0 -> try wsrv.nl HD proxy (fixes ISP-blocked TMDB & Wikimedia 429)
+              if (step === 0 && targetUrl.startsWith('http') && !targetUrl.includes('wsrv.nl') && !targetUrl.includes('wikia.nocookie.net')) {
+                tryLoadHeroUrl(`https://wsrv.nl/?url=${encodeURIComponent(targetUrl.split('?')[0])}&w=1280&output=webp&q=90`, 1);
+                return;
+              }
+              // Step 1 -> fall back to cached poster if backdrop failed
+              if (step <= 1 && cachedPoster && cachedPoster !== targetUrl && cachedPoster !== rawBackdrop) {
+                tryLoadHeroUrl(cachedPoster, 2);
+                return;
+              }
+              // Step 2 -> live keyless re-fetch before giving up to theater stage
+              if (step <= 2 && typeof fetchKeylessPoster === 'function') {
+                fetchKeylessPoster(item, true).then(res => {
+                  if (img.getAttribute('data-hero-title') !== item.title) return;
+                  const live = upgradeHeroImageUrl(res?.backdrop || res?.poster || '');
+                  if (live && live !== targetUrl) {
+                    if (res.backdrop) state.backdropCache[titleKey] = res.backdrop;
+                    if (res.poster && !state.posterCache[titleKey]) state.posterCache[titleKey] = res.poster;
+                    try { saveState(); } catch (_) {}
+                    tryLoadHeroUrl(live, 3);
+                  } else {
+                    tryLoadHeroUrl(HERO_FALLBACK_IMG, 4);
+                  }
+                }).catch(() => tryLoadHeroUrl(HERO_FALLBACK_IMG, 4));
+                return;
+              }
+              if (targetUrl !== HERO_FALLBACK_IMG) {
+                img.src = HERO_FALLBACK_IMG;
+                applyHeroVisualMode(img, ambientEl, cardWrap, cardImg, HERO_FALLBACK_IMG, true);
+              }
+            };
+
+            if (isFb) {
+              if (img.getAttribute('src') !== HERO_FALLBACK_IMG) img.src = HERO_FALLBACK_IMG;
+              applyHeroVisualMode(img, ambientEl, cardWrap, cardImg, HERO_FALLBACK_IMG, true);
+            } else {
+              if (img.getAttribute('src') !== targetUrl) {
+                img.src = targetUrl;
+              } else if (img.complete && img.naturalWidth > 0) {
+                applyHeroVisualMode(img, ambientEl, cardWrap, cardImg, targetUrl, false);
+              }
+            }
+          };
+
           img.setAttribute('data-hero-title', item.title);
-          img.onerror = () => { if (img.src !== HERO_FALLBACK_IMG) img.src = HERO_FALLBACK_IMG; };
-          if (img.src !== bg) img.src = bg;
+          tryLoadHeroUrl(bg, 0);
         }
-        if (!cachedBg && typeof fetchKeylessPoster === 'function') {
+
+        const needsUpgradeFetch = !cachedBg || !cachedPoster || cachedBg.includes('upload.wikimedia.org');
+        if (needsUpgradeFetch && typeof fetchKeylessPoster === 'function') {
           fetchKeylessPoster(item).then(res => {
             if (!res) return;
-            const liveBg = res.backdrop || res.poster || '';
+            const liveBg = upgradeHeroImageUrl(res.backdrop || res.poster || '');
             if (!liveBg) return;
-            const k = item.title.toLowerCase();
-            if (res.backdrop) state.backdropCache[k] = res.backdrop;
-            if (res.poster && !state.posterCache[k]) state.posterCache[k] = res.poster;
-            saveState();
+            if (res.backdrop) state.backdropCache[titleKey] = res.backdrop;
+            if (res.poster && (!state.posterCache[titleKey] || state.posterCache[titleKey].includes('w=420'))) {
+              state.posterCache[titleKey] = res.poster;
+            }
+            try { saveState(); } catch (_) {}
             const curImg = document.getElementById('heroBackdropImg');
-            if (curImg && curImg.getAttribute('data-hero-title') === item.title && curImg.src !== liveBg) {
-              curImg.src = liveBg;
+            if (curImg && curImg.getAttribute('data-hero-title') === item.title) {
+              const curIsFb = curImg.getAttribute('src') === HERO_FALLBACK_IMG;
+              const curIsWiki = (curImg.getAttribute('src') || '').includes('upload.wikimedia.org');
+              if (curIsFb || (res.backdrop && curImg.getAttribute('src') !== liveBg) || (curIsWiki && !liveBg.includes('upload.wikimedia.org'))) {
+                curImg.src = liveBg;
+              }
             }
           }).catch(() => {});
         }

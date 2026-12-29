@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v421-2-restore-suits-move-onepiece';
+const CACHE_NAME = 'absolute-cinema-v421-3-spotlight-hd-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
