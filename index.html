@@ -8914,83 +8914,43 @@ body:not(.ac-modal-open) {
       let toastTimer = null;
 
       function saveState() {
+        const payload = {
+          tmdbKey: state.tmdbKey,
+          ytApiKey: state.ytApiKey || '',
+          geminiApiKey: state.geminiApiKey || '',
+          posterWorkerUrl: state.posterWorkerUrl || '',
+          posterWorkerBackupUrl: typeof state.posterWorkerBackupUrl === 'string' ? state.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev',
+          aiAccurateMode: state.aiAccurateMode !== false,
+          posterCache: state.posterCache,
+          backdropCache: state.backdropCache,
+          cinemaTheme: state.cinemaTheme,
+          ottCache: state.ottCache,
+          arcadeBest: state.arcadeBest,
+          vault: state.vault,
+          collections: state.collections,
+          hypeRadar: state.hypeRadar,
+          moodLists: state.moodLists,
+          extraQuotes: state.extraQuotes,
+          continueWatching: Array.isArray(state.continueWatching) ? state.continueWatching : [],
+          favoriteSongs: Array.isArray(state.favoriteSongs) ? state.favoriteSongs : [],
+          songRatings: state.songRatings && typeof state.songRatings === 'object' ? state.songRatings : {},
+          watchedSongs: Array.isArray(state.watchedSongs) ? state.watchedSongs : [],
+          likedSongs: Array.isArray(state.likedSongs) ? state.likedSongs : [],
+          profile: state.profile
+        };
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            tmdbKey: state.tmdbKey,
-            ytApiKey: state.ytApiKey || '',
-            geminiApiKey: state.geminiApiKey || '',
-            posterWorkerUrl: state.posterWorkerUrl || '',
-            posterWorkerBackupUrl: typeof state.posterWorkerBackupUrl === 'string' ? state.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev',
-            aiAccurateMode: state.aiAccurateMode !== false,
-            posterCache: state.posterCache,
-            backdropCache: state.backdropCache,
-            cinemaTheme: state.cinemaTheme,
-            ottCache: state.ottCache,
-            arcadeBest: state.arcadeBest,
-            vault: state.vault,
-            collections: state.collections,
-            hypeRadar: state.hypeRadar,
-            moodLists: state.moodLists,
-            extraQuotes: state.extraQuotes,
-            continueWatching: Array.isArray(state.continueWatching) ? state.continueWatching : [],
-            favoriteSongs: Array.isArray(state.favoriteSongs) ? state.favoriteSongs : [],
-            songRatings: state.songRatings && typeof state.songRatings === 'object' ? state.songRatings : {},
-            pinnedSongVideos: state.pinnedSongVideos && typeof state.pinnedSongVideos === 'object' ? state.pinnedSongVideos : {},
-            audioEq: state.audioEq && typeof state.audioEq === 'object' ? state.audioEq : undefined,
-            favoriteCharacters: Array.isArray(state.favoriteCharacters) ? state.favoriteCharacters : [],
-            tmkocWatchedArcs: Array.isArray(state.tmkocWatchedArcs) ? state.tmkocWatchedArcs : []
-          }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (e) {
           try {
-            localStorage.removeItem('ac_tg_meta_cache_v214');
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({
-              tmdbKey: state.tmdbKey,
-              ytApiKey: state.ytApiKey || '',
-              geminiApiKey: state.geminiApiKey || '',
-              posterWorkerUrl: state.posterWorkerUrl || '',
-              posterWorkerBackupUrl: typeof state.posterWorkerBackupUrl === 'string' ? state.posterWorkerBackupUrl : 'https://cinema-poster-backup.pjay20060718.workers.dev',
-              aiAccurateMode: state.aiAccurateMode !== false,
-              posterCache: state.posterCache,
-              backdropCache: state.backdropCache,
-              cinemaTheme: state.cinemaTheme,
-              ottCache: state.ottCache,
-              arcadeBest: state.arcadeBest,
-              vault: state.vault,
-              collections: state.collections,
-              hypeRadar: state.hypeRadar,
-              moodLists: state.moodLists,
-              extraQuotes: state.extraQuotes,
-              continueWatching: Array.isArray(state.continueWatching) ? state.continueWatching : [],
-              favoriteSongs: Array.isArray(state.favoriteSongs) ? state.favoriteSongs : [],
-              songRatings: state.songRatings && typeof state.songRatings === 'object' ? state.songRatings : {},
-              pinnedSongVideos: state.pinnedSongVideos && typeof state.pinnedSongVideos === 'object' ? state.pinnedSongVideos : {},
-              audioEq: state.audioEq && typeof state.audioEq === 'object' ? state.audioEq : undefined,
-              favoriteCharacters: Array.isArray(state.favoriteCharacters) ? state.favoriteCharacters : [],
-              tmkocWatchedArcs: Array.isArray(state.tmkocWatchedArcs) ? state.tmkocWatchedArcs : []
-            }));
-          } catch (e2) {
-            if (typeof showToast === 'function') showToast('Storage almost full — export a backup to stay safe!');
+            payload.posterCache = {};
+            payload.backdropCache = {};
+            payload.ottCache = {};
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          } catch (_) {
+            try { console.warn('[Cinema Vault] saveState quota fallback failed:', e); } catch (__) {}
           }
         }
-        if (typeof scheduleCloudPush === 'function') scheduleCloudPush();
       }
-
-      function getDeletedSeedTitlesSet() {
-        try {
-          const raw = localStorage.getItem('ac_deleted_seed_titles');
-          const arr = raw ? JSON.parse(raw) : [];
-          return new Set(Array.isArray(arr) ? arr.map(s => String(s).trim().toLowerCase()).filter(Boolean) : []);
-        } catch (e) { return new Set(); }
-      }
-
-      function markSeedTitleDeleted(title) {
-        try {
-          const k = String(title || '').trim().toLowerCase();
-          if (!k) return;
-          const set = getDeletedSeedTitlesSet();
-          set.add(k);
-          localStorage.setItem('ac_deleted_seed_titles', JSON.stringify([...set]));
-        } catch (e) {}
       }
 
       function mergeVaultSeedIfNeeded(pushCloud = false, basePayload = null) {
@@ -9040,7 +9000,6 @@ body:not(.ac-modal-open) {
         'money heist': { hrs: 41.0 },
         'the railway men': { hrs: 3.9 },
         'alice in borderland': { hrs: 15.0, watchedSeasons: [1, 2] },
-        'the summer i turned pretty': { hrs: 24.0 },
         'wednesday': { hrs: 6.8, watchedSeasons: [1] },
         'half ca': { hrs: 3.2, watchedSeasons: [1] },
         'gutar gu': { hrs: 2.6, watchedSeasons: [1] },
@@ -9075,7 +9034,7 @@ body:not(.ac-modal-open) {
             if (!rule) return;
             v.runtimeHrs = Number(rule.hrs.toFixed(1));
             v.verifiedRuntimeHrs = rule.hrs;
-            v.verifiedRuntimeLocked = true;
+            v.verifiedRuntimeLocked = !/summer i turned pretty/i.test(k);
             if (Array.isArray(rule.watchedSeasons)) {
               v.watchedSeasons = rule.watchedSeasons.slice();
             }
@@ -9222,6 +9181,13 @@ body:not(.ac-modal-open) {
           if (p.posterCache && typeof p.posterCache === 'object') state.posterCache = p.posterCache;
           if (p.backdropCache && typeof p.backdropCache === 'object') state.backdropCache = p.backdropCache;
           if (Array.isArray(p.vault) && (IS_FRESH_MODE || p.vault.length)) state.vault = p.vault;
+                    if (Array.isArray(state.vault)) {
+            state.vault.forEach(item => {
+              if (item && /summer i turned pretty|\btsip\b/i.test(item.title || '')) {
+                item.verifiedRuntimeLocked = false;
+              }
+            });
+          }
           mergeVaultSeedIfNeeded(false, p);
           const _dedupRes = dedupeVaultArrayV196(state.vault);
           if (_dedupRes.removed > 0) {
@@ -38374,7 +38340,8 @@ body:not(.ac-modal-open) {
 
       function getItemWatchedHours(v) {
         if (!v) return 0;
-        if (v.verifiedRuntimeLocked && Number.isFinite(Number(v.verifiedRuntimeHrs)) && Number(v.verifiedRuntimeHrs) > 0) {
+        const isTsip = /summer i turned pretty|\btsip\b/i.test(v.title || '');
+        if (!isTsip && v.verifiedRuntimeLocked && Number.isFinite(Number(v.verifiedRuntimeHrs)) && Number(v.verifiedRuntimeHrs) > 0) {
           return Number(v.verifiedRuntimeHrs);
         }
         const isMovie = v.type === 'movie';
@@ -64243,7 +64210,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=421.21"></script>
+<script src="onepiece-data.js?v=421.22"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
