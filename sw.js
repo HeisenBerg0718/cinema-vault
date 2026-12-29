@@ -1,8 +1,9 @@
-const CACHE_NAME = 'absolute-cinema-v420-invincible-universe';
+const CACHE_NAME = 'absolute-cinema-v421-2-restore-suits-move-onepiece';
 const CORE_ASSETS = [
   './',
   './index.html',
   './atlas-data.js',
+  './onepiece-data.js',
   './characters-data.js',
   './weapons-data.js',
   './manifest.json',

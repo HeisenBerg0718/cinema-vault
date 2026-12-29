@@ -1982,6 +1982,9 @@ button[onclick*="_v388SimulateBattleRoyale"] {
 .vc403-sec.vc409-collapsed .vc403-sec-head.vc409-collapsible::after {
   content: "▸";
 }
+.vc403-sec-hdr.vc409-collapsible::after { content: '▾'; margin-left: 8px; color: #fca5a5; font-size: 13px; }
+.vc403-sec.vc409-collapsed .vc403-sec-hdr.vc409-collapsible::after { content: '▸'; }
+.vc403-sec.vc409-collapsed .vc404-collapse,
 .vc403-sec.vc409-collapsed .vc403-grid {
   display: none;
 }
@@ -2567,6 +2570,401 @@ body:not(.ac-modal-open) {
   overscroll-behavior: contain !important;
   touch-action: pan-y !important;
 }
+</style>
+<style id="v420-2-uncropped-portrait-css">
+/* Vault v420.2 — Uncropped Full-Body Suit & Character Portrait Framing (Mobile-First) */
+.vc390-card-img,
+.var-media-wrap,
+.vc-pick-thumb,
+.vc-opt-thumb,
+.vc41819-pick-thumb {
+  background: radial-gradient(circle at 50% 35%, #181c2b 0%, #090a10 100%) !important;
+}
+.vc390-card-img img,
+.detail-portrait,
+.var-media-wrap img,
+.vc-pick-thumb img,
+.vc-opt-thumb img,
+.vc41819-pick-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  padding: 4px !important;
+  box-sizing: border-box !important;
+}
+.vc41826-art-fg {
+  object-fit: contain !important;
+  object-position: center center !important;
+  transform: none !important;
+  padding: 8px !important;
+  box-sizing: border-box !important;
+}
+.vc41826-suit-visual .vc41826-art-fg {
+  padding: 8px !important;
+  transform: none !important;
+}
+</style>
+<style id="vc_opStyles">
+  #vc_onePieceView {
+    --op-bg: #07080d;
+    --op-card: #10131c;
+    --op-card-2: #151926;
+    --op-border: rgba(255, 255, 255, 0.09);
+    --op-gold: #f5b942;
+    --op-crimson: #e50914;
+    --op-ocean: #38bdf8;
+    --op-text: #f3f4f6;
+    --op-muted: #9ca3af;
+    color: var(--op-text);
+    padding-bottom: 48px;
+  }
+  .op-hero {
+    background: radial-gradient(circle at top right, rgba(245, 185, 66, 0.14), transparent 50%),
+                radial-gradient(circle at bottom left, rgba(229, 9, 20, 0.14), transparent 55%),
+                linear-gradient(145deg, #0d1018 0%, #07080d 100%);
+    border: 1px solid rgba(245, 185, 66, 0.25);
+    border-radius: 18px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+  }
+  .op-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--op-gold);
+    background: rgba(245, 185, 66, 0.12);
+    border: 1px solid rgba(245, 185, 66, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .op-hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 5vw, 30px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .op-hero p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.48;
+    color: var(--op-muted);
+    max-width: 720px;
+  }
+  .op-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  @media (max-width: 480px) {
+    .op-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .op-kpi {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--op-border);
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    text-align: left;
+  }
+  .op-kpi:active, .op-kpi:hover {
+    border-color: rgba(245, 185, 66, 0.45);
+    background: rgba(245, 185, 66, 0.06);
+  }
+  .op-kpi-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .op-kpi-lbl {
+    font-size: 11px;
+    color: var(--op-muted);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .op-tabs {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+    margin-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .op-tabs::-webkit-scrollbar { display: none; }
+  .op-tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--op-border);
+    background: var(--op-card);
+    color: #d1d5db;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .op-tab.active {
+    background: linear-gradient(135deg, #e50914 0%, #b40710 100%);
+    border-color: rgba(245, 185, 66, 0.5);
+    color: #fff;
+  }
+  .op-tab-count {
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+  .op-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .op-search {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--op-card);
+    border: 1px solid var(--op-border);
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    outline: none;
+  }
+  .op-search:focus { border-color: rgba(245, 185, 66, 0.55); }
+  .op-filter-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .op-filter-row::-webkit-scrollbar { display: none; }
+  .op-pill {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--op-border);
+    background: var(--op-card);
+    color: var(--op-muted);
+    cursor: pointer;
+  }
+  .op-pill.active {
+    border-color: var(--op-gold);
+    color: var(--op-gold);
+    background: rgba(245, 185, 66, 0.12);
+  }
+  .op-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .op-overview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .op-mod-card {
+    background: var(--op-card);
+    border: 1px solid var(--op-border);
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    transition: border-color .15s, transform .15s;
+  }
+  .op-mod-card:hover, .op-mod-card:active {
+    border-color: rgba(245, 185, 66, 0.5);
+    transform: translateY(-1px);
+  }
+  .op-mod-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .op-mod-icon { font-size: 20px; }
+  .op-mod-pill {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--op-gold);
+    background: rgba(245, 185, 66, 0.12);
+    border: 1px solid rgba(245, 185, 66, 0.28);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+  .op-mod-title { font-size: 14px; font-weight: 800; color: #fff; }
+  .op-mod-desc { font-size: 11.5px; line-height: 1.4; color: var(--op-muted); }
+  .op-note {
+    margin-top: 12px;
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.48;
+    color: #dbeafe;
+  }
+  .op-empty {
+    background: var(--op-card);
+    border: 1px dashed rgba(245, 185, 66, 0.35);
+    border-radius: 16px;
+    padding: 28px 18px;
+    text-align: center;
+  }
+  .op-empty-icon { font-size: 32px; margin-bottom: 8px; }
+  .op-empty h3 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: #fff; }
+  .op-empty p {
+    margin: 0 auto 12px;
+    max-width: 460px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--op-muted);
+  }
+  .op-schema-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .op-schema-chip {
+    font-size: 10.5px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--op-border);
+    color: #cbd5e1;
+  }
+  .op-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .op-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .op-card {
+    background: var(--op-card);
+    border: 1px solid var(--op-border);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+  }
+  .op-card:hover { border-color: rgba(245, 185, 66, 0.45); }
+  .op-card-media {
+    height: 150px;
+    background: #0a0c12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .op-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #0a0c12;
+  }
+  .op-card-body { padding: 10px 11px; display: flex; flex-direction: column; gap: 4px; }
+  .op-card-title { font-size: 13.5px; font-weight: 800; color: #fff; line-height: 1.25; }
+  .op-card-sub { font-size: 11px; color: var(--op-muted); line-height: 1.35; }
+  .op-tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .op-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(245, 185, 66, 0.12);
+    color: var(--op-gold);
+    border: 1px solid rgba(245, 185, 66, 0.25);
+  }
+  .op-modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.82);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .op-modal-bg.open { display: flex; }
+  @media (min-width: 640px) {
+    .op-modal-bg { align-items: center; }
+  }
+  .op-modal {
+    width: 100%;
+    max-width: 600px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #0e1119;
+    border: 1px solid rgba(245, 185, 66, 0.35);
+    border-radius: 18px;
+    padding: 16px;
+    color: #f3f4f6;
+  }
+  .op-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .op-modal-close {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .op-modal-img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    background: #07080d;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: 12px;
+  }
+  .op-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .op-kv {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .op-kv-k { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: .05em; }
+  .op-kv-v { font-size: 12px; font-weight: 700; color: #fff; margin-top: 2px; }
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
@@ -6281,6 +6679,7 @@ body:not(.ac-modal-open) {
           <button class="chip" data-pub="Attack on Titan" type="button" style="border-color:rgba(229, 9, 20,.45);">⚔️ Attack on Titan</button>
           <button class="chip" data-pub="The Boys" type="button" style="border-color:rgba(245, 158, 11,.55);">🦅 The Boys</button>
           <button class="chip" data-pub="Invincible" type="button" style="border-color:rgba(234, 179, 8,.65);">🟡 Invincible</button>
+          <button class="chip" id="vc_onePieceUniChip" data-uni-view="onepiece" type="button" style="border-color:rgba(245, 185, 66,.65);color:#fde68a;" onclick="window.showView('onepiece')">🏴‍☠️ One Piece</button>
           <button class="chip" id="vc_aotGuideBtn" type="button" onclick="openAotGuideModal()" style="border-color:rgba(229, 9, 20,.45);color:#ef4444;">TITANS &amp; LORE</button>
           <button class="chip" data-saved="1" type="button">★ Saved</button>
         </div>
@@ -6462,7 +6861,7 @@ body:not(.ac-modal-open) {
 
 <section id="vc_suitsView" style="display:none;" aria-label="Suit Vault">
   <div class="vc401-hero">
-    <div class="vc401-eyebrow">Vault • v420 • Frozen 190-Suit Vault + 18 The Boys + 18 Invincible Suits</div>
+    <div class="vc401-eyebrow">Vault • v421.2 • Frozen 190-Suit Vault + 18 The Boys + 18 Invincible Suits</div>
     <h2 class="vc401-title">🛡️ Suit Vault</h2>
     <p class="vc401-sub">Dedicated armor, exosuit, and tactical costume archive across Marvel, DC, Attack on Titan, The Boys, and Invincible — browse all 226 suits (190 frozen v411 + 18 The Boys + 18 Invincible), inspect full suit dossiers, or compare any 2 suits side-by-side.</p>
     <div class="vc401-kpis" id="vc423_suitKpis"></div>
@@ -6545,6 +6944,8 @@ body:not(.ac-modal-open) {
   <div id="vc401_suitsPanel" style="display:none;"></div>
   <div id="vc401_auditPanel" style="display:none;"></div>
 </section>
+
+<section id="vc_onePieceView" style="display:none;" aria-label="One Piece Grand Codex"></section>
 
 <section id="vc_studioView" style="display:none;">
       <div class="hero">
@@ -62901,6 +63302,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
+<script src="onepiece-data.js"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
@@ -64721,24 +65123,27 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
   };
 
   window._v409ToggleAllChapters = function(expand) {
-    const dp = document.getElementById('vc401_detailPanel');
-    if (!dp) return;
-    dp.querySelectorAll('.vc403-chapters .vc403-sec').forEach(sec => {
-      if (expand) sec.classList.remove('vc409-collapsed');
-      else sec.classList.add('vc409-collapsed');
+    const roots = [document.getElementById('vc401_detailPanel'), document.getElementById('vc423_suitDossierPanel')].filter(Boolean);
+    roots.forEach(dp => {
+      dp.querySelectorAll('.vc403-chapters .vc403-sec').forEach(sec => {
+        if (expand) sec.classList.remove('vc409-collapsed');
+        else sec.classList.add('vc409-collapsed');
+      });
     });
   };
 
   window._v409BindChapterToggles = function() {
-    const dp = document.getElementById('vc401_detailPanel');
-    if (!dp) return;
-    dp.querySelectorAll('.vc403-chapters .vc403-sec').forEach(sec => {
-      const head = sec.querySelector('.vc403-sec-head');
-      if (!head || head.dataset.vc409Bound) return;
-      head.dataset.vc409Bound = '1';
-      head.classList.add('vc409-collapsible');
-      head.addEventListener('click', function() {
-        sec.classList.toggle('vc409-collapsed');
+    const roots = [document.getElementById('vc401_detailPanel'), document.getElementById('vc423_suitDossierPanel')].filter(Boolean);
+    roots.forEach(dp => {
+      dp.querySelectorAll('.vc403-chapters .vc403-sec').forEach(sec => {
+        const head = sec.querySelector('.vc403-sec-hdr, .vc403-sec-head');
+        if (!head || head.dataset.vc409Bound) return;
+        head.dataset.vc409Bound = '1';
+        head.classList.add('vc409-collapsible');
+        head.style.cursor = 'pointer';
+        head.addEventListener('click', function() {
+          sec.classList.toggle('vc409-collapsed');
+        });
       });
     });
   };
@@ -64843,6 +65248,86 @@ if (typeof window._v407RenderSuitDossierExtra === 'function' && !window._v408Dos
   (V416_KNOWLEDGE_GRAPH.unlinkedCharactersAudit || []).forEach(u => {
     unlinkedByChar[u.characterId] = u;
   });
+
+  /* v420.5_ATLAS_DYNAMIC_INDEX */
+  (function() {
+    let addedCharLinks = 0, addedEvents = 0, addedDim = 0;
+    MULTIVERSE_ATLAS.forEach(loc => {
+      if (!byLocLinks[loc.id] && Array.isArray(loc.characterRelationships) && loc.characterRelationships.length) {
+        loc.characterRelationships.forEach(r => {
+          const link = {
+            characterId: r.characterId,
+            characterName: r.characterName || r.characterId,
+            locationId: loc.id,
+            locationName: loc.name,
+            relationshipType: r.relationshipType || 'Associated',
+            characterGroup: r.characterGroup || 'Character',
+            franchise: loc.franchise,
+            continuity: r.continuity || loc.continuity,
+            historicalContext: r.historicalContext || '',
+            sourceReference: r.sourceReference || loc.firstAppearance || loc.continuity,
+            verificationStatus: r.verificationStatus || 'Verified Complete'
+          };
+          (byLocLinks[loc.id] = byLocLinks[loc.id] || []).push(link);
+          (byCharRels[link.characterId] = byCharRels[link.characterId] || []).push({ loc, rel: link });
+          addedCharLinks++;
+        });
+      }
+      if (!eventsByLoc[loc.id] && Array.isArray(loc.historicalTimeline) && loc.historicalTimeline.length) {
+        loc.historicalTimeline.forEach((t, ti) => {
+          const evId = 'ev_' + loc.id + '_' + ti;
+          const ev = {
+            eventId: evId,
+            eventTitle: t.eventName || t.title || ('Historical Event ' + (ti + 1)),
+            category: t.category || 'Major Event',
+            period: t.period || 'Active Canon Era',
+            description: t.description || '',
+            consequences: t.consequences || '',
+            locationId: loc.id,
+            locationName: loc.name,
+            franchise: loc.franchise,
+            continuity: t.continuity || loc.continuity,
+            charactersInvolved: t.charactersInvolved || [],
+            characterIds: loc.characterIds || [],
+            factionsInvolved: t.factionsInvolved || [],
+            affectedLocationIds: loc.relatedLocationIds || [],
+            sourceReference: t.sourceReference || loc.firstAppearance || loc.continuity,
+            verificationStatus: t.verificationStatus || 'Verified Complete'
+          };
+          eventsById[evId] = ev;
+          (eventsByLoc[loc.id] = eventsByLoc[loc.id] || []).push(ev);
+          (ev.characterIds || []).forEach(cid => { (eventsByChar[cid] = eventsByChar[cid] || []).push(ev); });
+          addedEvents++;
+        });
+      }
+      if (!dimByLoc[loc.id] && Array.isArray(loc.multiverseConnections) && loc.multiverseConnections.length) {
+        loc.multiverseConnections.forEach(mc => {
+          const d = {
+            originId: loc.id,
+            originName: loc.name,
+            destinationId: mc.targetLocationId,
+            destinationName: mc.targetName || (byId[mc.targetLocationId] ? byId[mc.targetLocationId].name : mc.targetLocationId),
+            connectionType: mc.connectionType || 'Canonical Link',
+            isCanonical: mc.isCanonical !== false,
+            franchise: loc.franchise,
+            notes: mc.notes || ''
+          };
+          (dimByLoc[loc.id] = dimByLoc[loc.id] || []).push(d);
+          addedDim++;
+        });
+      }
+    });
+    const byF = {};
+    MULTIVERSE_ATLAS.forEach(l => { byF[l.franchise] = (byF[l.franchise] || 0) + 1; });
+    V416_ATLAS_META.version = 'v420.5';
+    V416_ATLAS_META.totalLocations = MULTIVERSE_ATLAS.length;
+    V416_ATLAS_META.byFranchise = byF;
+    V416_ATLAS_META.planetsUpgraded = MULTIVERSE_ATLAS.filter(l => l.planetaryIntelligence).length;
+    V416_ATLAS_META.verifiedImages = MULTIVERSE_ATLAS.filter(l => l.image && l.image.startsWith('https://')).length;
+    V416_ATLAS_META.totalCharLinks = (V416_ATLAS_META.totalCharLinks || 0) + addedCharLinks;
+    V416_ATLAS_META.totalTimelineEvents = (V416_ATLAS_META.totalTimelineEvents || 0) + addedEvents;
+    V416_ATLAS_META.totalMultiverseConnections = (V416_ATLAS_META.totalMultiverseConnections || 0) + addedDim;
+  })();
 
   window._v412AtlasIdx = {
     byId, byCharId, byCharRels, byLocLinks, byItemId, childrenByParent,
@@ -68203,6 +68688,11 @@ function showView(name) {
   const ab = document.getElementById('vc_navAtlasBtn');
   if (ab) ab.classList.toggle('active', name === 'atlas');
   if (name === 'atlas' && typeof window._v412RenderAtlasView === 'function') window._v412RenderAtlasView();
+  const opV = document.getElementById('vc_onePieceView');
+  if (opV) opV.style.display = name === 'onepiece' ? 'block' : 'none';
+  const opB = document.getElementById('vc_onePieceUniChip');
+  if (opB) opB.classList.toggle('active', name === 'onepiece');
+  if (name === 'onepiece' && typeof window._v421RenderOnePieceView === 'function') window._v421RenderOnePieceView();
   if (bv) bv.style.display = name === 'base' ? 'block' : 'none';
   const bb = document.getElementById('vc_navBaseBtn');
   if (bb) bb.classList.toggle('active', name === 'base');
@@ -68307,7 +68797,7 @@ function renderVariantCard(v, showCharName = false) {
 
   return `<article class="v-card">
     <div class="v-art-wrap">
-      ${renderImgTag(v.imageUrl || v.charImageUrl, v.name, v.charIcon || '⚡', 'v-art-img')}
+      ${renderImgTag((v.isBaseVariant && v.charImageUrl) ? v.charImageUrl : (v.imageUrl || v.charImageUrl), v.name, v.charIcon || '⚡', 'v-art-img')}
     </div>
     <div class="v-content-col">
     <div class="v-head">
@@ -79838,31 +80328,78 @@ body {
         </div>
       </div>
       ${suitExtra}
-      <div class="vc401-detail-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px;">
-        <div class="vc401-detail-hdr">
-          <div class="vc401-eyebrow">Identity &amp; Provenance</div>
-          ${p('Original Owner / Wearer', w.originalOwner)}
-          ${p('Current Owner', w.currentOwner)}
-          ${p('Creator / Designer', w.creator)}
-          ${p('Material / Composition', w.material)}
-          ${p('First Appearance', w.firstAppearance)}
-          ${p('Origin', w.origin)}
-          ${p('History', w.history)}
-        </div>
-        <div class="vc401-detail-hdr">
-          <div class="vc401-eyebrow">Combat &amp; Capabilities</div>
-          ${p('Primary Abilities', w.primaryAbilities)}
-          ${p('Offense', w.offense)}
-          ${p('Defense', w.defense)}
-          ${p('Destructive Potential', w.destructivePotential)}
-          ${p('Effective Range', w.range)}
-          ${p('Weaknesses & Limits', w.weaknesses)}
-          ${p('Key Feats', w.feats)}
-        </div>
-      </div>
-      ${charBtns ? `<div class="vc401-detail-hdr" style="margin-top:14px;"><div class="vc401-eyebrow">Linked Characters</div><div class="vc403-chip-row" style="margin-top:8px;">${charBtns}</div></div>` : ''}
-      ${relBtns ? `<div class="vc401-detail-hdr" style="margin-top:14px;"><div class="vc401-eyebrow">Related Suits &amp; Equipment</div><div class="vc403-chip-row" style="margin-top:8px;">${relBtns}</div></div>` : ''}
+      ${(function() {
+        let _cn = 0;
+        const _nxt = () => ++_cn;
+        const _card = (n, title, body) => `<div class="vc403-card"><div class="vc403-card-num">${String(n).padStart(2,'0')}</div><div class="vc403-card-title">${_esc(title)}</div><div class="vc403-card-body">${body}</div></div>`;
+        const _sec = (num, title, cards) => {
+          const valid = (cards || []).filter(Boolean);
+          if (!valid.length) return '';
+          return `<section class="vc403-sec" data-card-count="${valid.length}"><div class="vc403-sec-hdr"><h4 class="vc403-sec-title">${_esc(num)}. ${_esc(title)}</h4><span class="vc403-sec-badge">${valid.length} ${valid.length === 1 ? 'Card' : 'Cards'}</span></div><div class="vc403-grid">${valid.join('')}</div></section>`;
+        };
+        const _s1 = _sec('I', 'Overview & Identity', [
+          _card(_nxt(), 'Official Name & Classification', `${p('Official Name', w.name)}${p('Aliases', w.aliases)}${p('Classification', w.suitClassification || w.categories)}${p('Suit Group', item.group)}${p('Current Status', w.status)}`),
+          _card(_nxt(), 'Universe, Continuity & Depth', `${p('Universe', w.universe)}${p('Continuity', w.continuity)}${p('Importance Score', (w.importance || 0) + '/100')}${p('Encyclopedia Depth', (w.depthTier || 'Complete') + ' (' + (w.depthScore || 96) + '/100)')}`)
+        ]);
+        const _s2 = _sec('II', 'Creation, Material, Mechanism & History', [
+          (has(w.origin) || has(w.purpose)) ? _card(_nxt(), 'Origin & Core Purpose', `${p('Origin', w.origin)}${p('Purpose', w.purpose)}`) : '',
+          (has(w.creator) || has(w.material) || has(w.process)) ? _card(_nxt(), 'Construction & Materials', `${p('Creator / Designer', w.creator)}${p('Material / Composition', w.material)}${p('Construction Process', w.process)}`) : '',
+          has(w.operatingMechanism) ? _card(_nxt(), 'Operating Mechanism', `<p>${_esc(w.operatingMechanism)}</p>`) : '',
+          has(w.history) ? _card(_nxt(), 'Canonical History', `<p>${_esc(w.history)}</p>`) : ''
+        ]);
+        const _s3Cards = [];
+        if (Array.isArray(w.abilitiesBreakdown) && w.abilitiesBreakdown.length) {
+          w.abilitiesBreakdown.forEach(ab => _s3Cards.push(_card(_nxt(), ab.name || 'Capability', `<div class="vc404-cat-pill">${_esc(ab.category || 'Suit Ability')}</div><p>${_esc(ab.detail || '')}</p>${p('Activation', ab.activation)}${p('Known Limits', ab.limits)}`)));
+        } else {
+          if (has(w.primaryAbilities)) _s3Cards.push(_card(_nxt(), 'Primary Abilities', `<p>${_esc(Array.isArray(w.primaryAbilities) ? w.primaryAbilities.join(', ') : w.primaryAbilities)}</p>`));
+          if (has(w.specialProperties) || has(w.enchantments)) _s3Cards.push(_card(_nxt(), 'Special Properties', `${p('Special Properties', w.specialProperties)}${p('Enchantments / Rules', w.enchantments)}`));
+        }
+        if (w.practicalUse && typeof w.practicalUse === 'object') {
+          _s3Cards.push(_card(_nxt(), 'Practical Use & Unique Trait', `${p('Offensive Use', w.practicalUse.offensive)}${p('Defensive Use', w.practicalUse.defensive)}${p('Non-Combat Use', w.practicalUse.nonCombat)}${p('Unique Trait', w.practicalUse.uniqueTrait)}`));
+        }
+        const _s3 = _sec('III', 'Powers, Abilities & Functionality', _s3Cards);
+        const _s4Cards = [_card(_nxt(), 'Combat Profile & Scale', `${p('Offense', w.offense)}${p('Defense', w.defense)}${p('Destructive Potential', w.destructivePotential)}${p('Effective Range', w.range)}${p('Combat Applications', w.combatApplications)}`)];
+        if (Array.isArray(w.canonicalFeats) && w.canonicalFeats.length) {
+          w.canonicalFeats.forEach(ft => _s4Cards.push(_card(_nxt(), 'Canonical Feat — ' + (ft.event || 'Key Moment'), `<div class="vc404-cat-pill">${_esc(ft.evidenceType || 'Direct')} • ${_esc(ft.continuity || w.continuity)}</div><p>${_esc(ft.action || '')}</p>${p('Wearer', ft.wielder)}`)));
+        } else if (has(w.feats)) {
+          _s4Cards.push(_card(_nxt(), 'Notable Feats', `<p>${_esc(w.feats)}</p>`));
+        }
+        const _s4 = _sec('IV', 'Combat Applications & Canonical Feats', _s4Cards);
+        const _s5Cards = [];
+        if (w.countersAndLimits && typeof w.countersAndLimits === 'object') {
+          if (has(w.countersAndLimits.limitations)) _s5Cards.push(_card(_nxt(), 'Operational Limitations', `<p>${_esc(w.countersAndLimits.limitations)}</p>`));
+          if (has(w.countersAndLimits.counters)) _s5Cards.push(_card(_nxt(), 'Counters & Vulnerabilities', `<p>${_esc(w.countersAndLimits.counters)}</p>`));
+          if (has(w.countersAndLimits.destructionHistory)) _s5Cards.push(_card(_nxt(), 'Damage & Destruction History', `<p>${_esc(w.countersAndLimits.destructionHistory)}</p>`));
+        } else if (has(w.weaknesses)) {
+          _s5Cards.push(_card(_nxt(), 'Weaknesses & Limits', `<p>${_esc(Array.isArray(w.weaknesses) ? w.weaknesses.join(', ') : w.weaknesses)}</p>`));
+        }
+        const _s5 = _sec('V', 'Limitations, Weaknesses & Destruction', _s5Cards);
+        const _s6Cards = [_card(_nxt(), 'Ownership Summary', `${p('Original Owner / Wearer', w.originalOwner)}${p('Current Owner', w.currentOwner)}${p('Previous Wielders', w.previousWielders)}${p('Notable Transfers', w.transfers)}`)];
+        if (Array.isArray(w.ownershipLedger) && w.ownershipLedger.length) {
+          const rows = w.ownershipLedger.map(r => `<div class="vc404-ledger-row"><span class="vc404-role-badge">${_esc(r.role || 'Wearer')}</span> <strong>${_esc(r.holder || '')}</strong> <span class="vc404-meta-dim">(${_esc(r.continuity || '')} • ${_esc(r.period || '')})</span><div class="vc404-ledger-ctx">${_esc(r.context || '')}</div></div>`).join('');
+          _s6Cards.push(_card(_nxt(), 'Ownership Ledger (' + w.ownershipLedger.length + ' Records)', `<div class="vc404-ledger-list">${rows}</div>`));
+        }
+        const _s6 = _sec('VI', 'Ownership & Wearer History', _s6Cards);
+        const _s7 = _sec('VII', 'Canonical Appearances & Timeline', [
+          (has(w.firstAppearance) || has(w.storyArcs)) ? _card(_nxt(), 'Debut & Major Arcs', `${p('First Appearance', w.firstAppearance)}${p('Major Story Arcs', w.storyArcs)}`) : '',
+          (has(w.battles) || has(w.historicalUses)) ? _card(_nxt(), 'Major Battles & Uses', `${p('Major Battles', w.battles)}${p('Historical Uses', w.historicalUses)}`) : ''
+        ]);
+        const _s8 = _sec('VIII', 'Relationships & Connections', [
+          charBtns ? _card(_nxt(), 'Linked Characters & Variants', `<div class="vc403-chip-row">${charBtns}</div>`) : '',
+          relBtns ? _card(_nxt(), 'Related Suits & Equipment', `<div class="vc403-chip-row">${relBtns}</div>`) : ''
+        ]);
+        const _s9 = _sec('IX', 'Alternate Versions & Continuity Differences', [
+          has(w.continuityComparison) ? _card(_nxt(), 'Continuity Comparison', `<p>${_esc(w.continuityComparison)}</p>`) : '',
+          has(w.versions) ? _card(_nxt(), 'Versions & Variants', `<p>${_esc(Array.isArray(w.versions) ? w.versions.join(', ') : w.versions)}</p>`) : ''
+        ]);
+        const _s10 = _sec('X', 'Additional Lore & Canon Sources', [
+          has(w.enhancements) ? _card(_nxt(), 'Enhancements & Upgrades', `<p>${_esc(w.enhancements)}</p>`) : '',
+          _card(_nxt(), 'Archive Classification & Sources', `${p('Record Type', w.recordType || 'suit')}${p('Canon Tier', w.canonTier || 'Primary Canon')}${p('Primary Sources', w.sources)}${p('Codex Entry ID', w.id)}`)
+        ]);
+        return `<div class="vc403-chapters">${_s1}${_s2}${_s3}${_s4}${_s5}${_s6}${_s7}${_s8}${_s9}${_s10}</div>`;
+      })()}
     `;
+    try { if (typeof window._v409BindChapterToggles === 'function') window._v409BindChapterToggles(); } catch(_e) {}
   }
 
   window._v423OpenSuitDossier = function (suitId, switchView) {
@@ -80233,6 +80770,11 @@ body {
 
 /* 2. FLOATING BACK BUTTON — RED & BLACK REFINEMENT */
 .vc418-floating-back {
+  top: auto !important;
+  bottom: 18px !important;
+  left: 16px !important;
+  right: auto !important;
+  z-index: 950 !important;
   background: rgba(14, 14, 19, 0.94) !important;
   border: 1px solid rgba(229, 9, 20, 0.45) !important;
   color: #ffffff !important;
@@ -80989,6 +81531,257 @@ body {
   document.addEventListener('DOMContentLoaded', function () {
     setTimeout(v4192EnsureUnlocked, 250);
   });
+})();
+</script>
+<script id="vc_opEngine">
+(function () {
+  var OP_MODULES = [
+    { key: 'characters', icon: '🏴‍☠️', label: 'Characters', shortDesc: 'Pirates, Marines, Yonko, Revolutionaries & legends', fields: ['Name', 'Epithet', 'Crew', 'Bounty', 'Haki', 'First Appearance'] },
+    { key: 'variants', icon: '⚡', label: 'Variants', shortDesc: 'Pre-TS, Post-TS, Gear forms, Awakened & era states', fields: ['Base Character', 'Form / Era', 'Continuity', 'Feats', 'Key Arc'] },
+    { key: 'devilFruits', icon: '🍇', label: 'Devil Fruits', shortDesc: 'Paramecia, Zoan, Ancient/Mythical & Logia catalog', fields: ['Fruit Name', 'Class', 'User', 'Awakening', 'Abilities', 'Weaknesses'] },
+    { key: 'weapons', icon: '⚔️', label: 'Weapons & Swords', shortDesc: 'Supreme Grade, Great Grade, Black Blades & artifacts', fields: ['Weapon', 'Grade', 'Wielder', 'Origin', 'First Appearance'] },
+    { key: 'ships', icon: '⛵', label: 'Ships', shortDesc: 'Pirate ships, Marine battleships & Ancient Vessels', fields: ['Ship Name', 'Crew / Fleet', 'Class', 'Shipwright', 'Status'] },
+    { key: 'locations', icon: '🗺️', label: 'Locations & Islands', shortDesc: 'East Blue, Paradise, New World, Sky & Fish-Man Isles', fields: ['Island / Sea', 'Saga', 'Ruler', 'Climate', 'Key Events'] },
+    { key: 'crews', icon: '🚩', label: 'Crews & Factions', shortDesc: 'Pirate crews, World Government, Marines & Yonko fleets', fields: ['Faction', 'Leader', 'Total Bounty', 'Territory', 'Alliances'] },
+    { key: 'arcs', icon: '📖', label: 'Story Arcs', shortDesc: 'Chronological Saga & Arc timeline with manga/anime map', fields: ['Arc Title', 'Saga', 'Chapters', 'Episodes', 'Major Outcomes'] }
+  ];
+
+  var state = { tab: 'overview', query: '', continuity: 'All' };
+  var CONTINUITIES = ['All', 'Manga Canon', 'Anime Adaptation', 'Both'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function getData() {
+    return window.ONE_PIECE_DATA || {
+      meta: { version: 'v421', title: 'One Piece Grand Codex', subtitle: 'Standalone modular One Piece section.', continuityPolicy: 'Manga Primary Canon + Anime Adaptation' },
+      characters: [], variants: [], devilFruits: [], weapons: [], ships: [], locations: [], crews: [], arcs: []
+    };
+  }
+
+  function getItems(key) {
+    var d = getData();
+    return Array.isArray(d[key]) ? d[key] : [];
+  }
+
+  function matchesFilter(item) {
+    if (state.continuity !== 'All') {
+      var c = String(item.continuity || 'Both');
+      if (state.continuity === 'Both') {
+        if (c !== 'Both') return false;
+      } else if (c !== state.continuity && c !== 'Both') {
+        return false;
+      }
+    }
+    var q = state.query.trim().toLowerCase();
+    if (!q) return true;
+    var hay = [
+      item.name, item.alias, item.subtitle, item.type, item.affiliation,
+      item.bounty, item.summary, item.firstAppearance, (item.tags || []).join(' ')
+    ].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function ensureModal() {
+    var m = document.getElementById('vc_opModal');
+    if (m) return m;
+    m = document.createElement('div');
+    m.id = 'vc_opModal';
+    m.className = 'op-modal-bg';
+    m.innerHTML = '<div class="op-modal" role="dialog" aria-modal="true" aria-label="One Piece entry details"></div>';
+    m.addEventListener('click', function (e) { if (e.target === m) closeModal(); });
+    document.body.appendChild(m);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+    return m;
+  }
+
+  function closeModal() {
+    var m = document.getElementById('vc_opModal');
+    if (m) m.classList.remove('open');
+  }
+
+  function openModal(item, mod) {
+    var m = ensureModal();
+    var box = m.querySelector('.op-modal');
+    var kvs = [];
+    if (item.alias) kvs.push(['Alias', item.alias]);
+    if (item.type) kvs.push(['Class / Role', item.type]);
+    if (item.affiliation) kvs.push(['Affiliation', item.affiliation]);
+    if (item.bounty) kvs.push(['Bounty', item.bounty]);
+    if (item.status) kvs.push(['Status', item.status]);
+    if (item.firstAppearance) kvs.push(['Debut', item.firstAppearance]);
+    if (item.continuity) kvs.push(['Continuity', item.continuity]);
+    if (item.details && typeof item.details === 'object') {
+      Object.keys(item.details).forEach(function (k) { kvs.push([k, item.details[k]]); });
+    }
+    var kvHtml = kvs.length
+      ? '<div class="op-kv-grid">' + kvs.map(function (pair) {
+          return '<div class="op-kv"><div class="op-kv-k">' + esc(pair[0]) + '</div><div class="op-kv-v">' + esc(pair[1]) + '</div></div>';
+        }).join('') + '</div>'
+      : '';
+    var imgHtml = item.image
+      ? '<img class="op-modal-img" src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
+      : '';
+    box.innerHTML =
+      '<div class="op-modal-head">' +
+        '<div>' +
+          '<div class="op-badge" style="margin-bottom:6px;">' + esc(mod.icon + ' ' + mod.label) + '</div>' +
+          '<h2 style="margin:0;font-size:19px;font-weight:800;">' + esc(item.name) + '</h2>' +
+          (item.subtitle ? '<div style="font-size:12px;color:#9ca3af;margin-top:3px;">' + esc(item.subtitle) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="op-modal-close" id="vc_opModalCloseBtn">Close</button>' +
+      '</div>' +
+      imgHtml +
+      (item.summary ? '<p style="margin:0;font-size:13px;line-height:1.55;color:#e5e7eb;">' + esc(item.summary) + '</p>' : '') +
+      kvHtml;
+    var btn = document.getElementById('vc_opModalCloseBtn');
+    if (btn) btn.addEventListener('click', closeModal);
+    m.classList.add('open');
+  }
+
+  function renderView() {
+    var root = document.getElementById('vc_onePieceView');
+    if (!root) return;
+    var d = getData();
+    var meta = d.meta || {};
+    var totalEntries = OP_MODULES.reduce(function (acc, m) { return acc + getItems(m.key).length; }, 0);
+
+    var kpiHtml = OP_MODULES.map(function (m) {
+      var cnt = getItems(m.key).length;
+      return '<button type="button" class="op-kpi" data-op-tab="' + m.key + '">' +
+        '<div class="op-kpi-val">' + cnt + '</div>' +
+        '<div class="op-kpi-lbl">' + esc(m.icon + ' ' + m.label) + '</div>' +
+      '</button>';
+    }).join('');
+
+    var tabsHtml = '<button type="button" class="op-tab ' + (state.tab === 'overview' ? 'active' : '') + '" data-op-tab="overview">🧭 Overview <span class="op-tab-count">' + totalEntries + '</span></button>' +
+      OP_MODULES.map(function (m) {
+        var cnt = getItems(m.key).length;
+        return '<button type="button" class="op-tab ' + (state.tab === m.key ? 'active' : '') + '" data-op-tab="' + m.key + '">' +
+          esc(m.icon + ' ' + m.label) + ' <span class="op-tab-count">' + cnt + '</span></button>';
+      }).join('');
+
+    var controlsHtml = state.tab === 'overview' ? '' : (
+      '<div class="op-controls">' +
+        '<input id="vc_opSearch" class="op-search" type="search" placeholder="Search ' + esc(state.tab) + ' by name, crew, ability, debut..." value="' + esc(state.query) + '">' +
+        '<div class="op-filter-row">' +
+          CONTINUITIES.map(function (c) {
+            return '<button type="button" class="op-pill ' + (state.continuity === c ? 'active' : '') + '" data-op-cont="' + esc(c) + '">' + esc(c) + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>'
+    );
+
+    var bodyHtml = '';
+    if (state.tab === 'overview') {
+      bodyHtml =
+        '<div class="op-overview-grid">' +
+          OP_MODULES.map(function (m) {
+            var cnt = getItems(m.key).length;
+            var statusLbl = cnt > 0 ? (cnt + ' added') : 'Ready';
+            return '<button type="button" class="op-mod-card" data-op-tab="' + m.key + '">' +
+              '<div class="op-mod-top"><span class="op-mod-icon">' + m.icon + '</span><span class="op-mod-pill">' + esc(statusLbl) + '</span></div>' +
+              '<div class="op-mod-title">' + esc(m.label) + '</div>' +
+              '<div class="op-mod-desc">' + esc(m.shortDesc) + '</div>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="op-note">' +
+          '<strong>Standalone Module Ready:</strong> This One Piece section reads exclusively from <code>onepiece-data.js</code> and keeps Marvel, DC, Attack on Titan, Suit Vault, Multiverse Atlas, and MediaVerse completely untouched. ' +
+          esc(meta.continuityPolicy || '') +
+        '</div>';
+    } else {
+      var mod = OP_MODULES.filter(function (m) { return m.key === state.tab; })[0] || OP_MODULES[0];
+      var allItems = getItems(mod.key);
+      var filtered = allItems.filter(matchesFilter);
+
+      if (allItems.length === 0) {
+        bodyHtml =
+          '<div class="op-empty">' +
+            '<div class="op-empty-icon">' + mod.icon + '</div>' +
+            '<h3>' + esc(mod.label) + ' — Ready for Batch 1</h3>' +
+            '<p>No entries added yet. Tell me which ' + esc(mod.label.toLowerCase()) + ' batch to add first and I will populate <code>onepiece-data.js</code> directly — cards, search, filters, and detail modals activate automatically.</p>' +
+            '<div class="op-schema-chips">' +
+              mod.fields.map(function (f) { return '<span class="op-schema-chip">' + esc(f) + '</span>'; }).join('') +
+            '</div>' +
+          '</div>';
+      } else if (filtered.length === 0) {
+        bodyHtml =
+          '<div class="op-empty">' +
+            '<div class="op-empty-icon">🔍</div>' +
+            '<h3>No matches found</h3>' +
+            '<p>Try clearing your search or switching the continuity filter back to All.</p>' +
+          '</div>';
+      } else {
+        bodyHtml = '<div class="op-grid">' + filtered.map(function (item, idx) {
+          var media = item.image
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
+            : '<span style="font-size:34px;opacity:.65;">' + mod.icon + '</span>';
+          var tags = [];
+          if (item.continuity) tags.push(item.continuity);
+          if (item.type) tags.push(item.type);
+          return '<button type="button" class="op-card" data-op-open="' + idx + '">' +
+            '<div class="op-card-media">' + media + '</div>' +
+            '<div class="op-card-body">' +
+              '<div class="op-card-title">' + esc(item.name) + '</div>' +
+              '<div class="op-card-sub">' + esc(item.subtitle || item.affiliation || '') + '</div>' +
+              '<div class="op-tag-row">' + tags.map(function (t) { return '<span class="op-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('') + '</div>';
+      }
+      root._opFiltered = filtered;
+      root._opMod = mod;
+    }
+
+    root.innerHTML =
+      '<div style="margin-bottom:10px;"><button type="button" class="btn" onclick="window.showView(\'roster\')">← Back to All Universes</button></div>' +
+      '<div class="op-hero">' +
+        '<div class="op-badge">🏴‍☠️ Vault • ' + esc(meta.version || 'v421') + ' • Standalone Section</div>' +
+        '<h1>' + esc(meta.title || 'One Piece Grand Codex') + '</h1>' +
+        '<p>' + esc(meta.subtitle || 'Dedicated One Piece hub built for gradual, canon-verified additions.') + '</p>' +
+        '<div class="op-kpi-grid">' + kpiHtml + '</div>' +
+      '</div>' +
+      '<div class="op-tabs" role="tablist" aria-label="One Piece Categories">' + tabsHtml + '</div>' +
+      controlsHtml +
+      bodyHtml;
+
+    root.querySelectorAll('[data-op-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.tab = btn.getAttribute('data-op-tab');
+        state.query = '';
+        renderView();
+      });
+    });
+    root.querySelectorAll('[data-op-cont]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.continuity = btn.getAttribute('data-op-cont');
+        renderView();
+      });
+    });
+    var searchEl = document.getElementById('vc_opSearch');
+    if (searchEl) {
+      searchEl.addEventListener('input', function () {
+        state.query = searchEl.value;
+        var pos = searchEl.selectionStart;
+        renderView();
+        var next = document.getElementById('vc_opSearch');
+        if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch (e) {} }
+      });
+    }
+    root.querySelectorAll('[data-op-open]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var idx = Number(card.getAttribute('data-op-open'));
+        var item = (root._opFiltered || [])[idx];
+        if (item && root._opMod) openModal(item, root._opMod);
+      });
+    });
+  }
+
+  window._v421RenderOnePieceView = renderView;
 })();
 </script>
 </body>
