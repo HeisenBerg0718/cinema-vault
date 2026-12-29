@@ -64196,7 +64196,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=421.16"></script>
+<script src="onepiece-data.js?v=421.18"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
@@ -82784,6 +82784,9 @@ body {
       var depthBadge = depth
         ? '<span class="op-badge" style="background:' + (depth.avg >= 4.5 ? 'rgba(16,185,129,.18)' : (depth.avg >= 3 ? 'rgba(245,185,11,.16)' : 'rgba(239,68,68,.16)')) + ';border-color:' + (depth.avg >= 4.5 ? 'rgba(16,185,129,.42)' : (depth.avg >= 3 ? 'rgba(245,185,11,.4)' : 'rgba(239,68,68,.4)')) + ';color:' + (depth.avg >= 4.5 ? '#6ee7b7' : (depth.avg >= 3 ? '#fcd34d' : '#fca5a5')) + ';">Depth ' + depth.avg.toFixed(2) + '/5</span>'
         : '';
+      var tierBadge = item.codexTier
+        ? '<span class="op-badge" style="background:' + (item.codexTier === 'Major 5/5' ? 'rgba(245,185,66,.18)' : 'rgba(148,163,184,.15)') + ';border-color:' + (item.codexTier === 'Major 5/5' ? 'rgba(245,185,66,.45)' : 'rgba(148,163,184,.35)') + ';color:' + (item.codexTier === 'Major 5/5' ? '#fde68a' : '#cbd5e1') + ';">' + esc(item.codexTier) + '</span>'
+        : '';
       var contBadge = item.continuity
         ? '<span class="op-badge" style="background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.35);color:#7dd3fc;">' + esc(item.continuity) + '</span>'
         : '';
@@ -82811,6 +82814,7 @@ body {
               '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' +
                 '<span class="op-badge">' + esc(mod.icon + ' ' + mod.label) + '</span>' +
                 contBadge +
+                tierBadge +
                 compBadge +
                 depthBadge +
               '</div>' +
@@ -82974,7 +82978,8 @@ body {
           if (item.type) tags.push(item.type);
           if (state.tab === 'characters' && item.encyclopedia && typeof window._calcDossierDepth === 'function') {
             var _cd = window._calcDossierDepth(item);
-            if (_cd && _cd.avg >= 4.95 && _cd.bpCount === 0) tags.push('★ 5/5 Deep');
+            if (_cd && _cd.avg >= 4.95 && _cd.bpCount === 0) tags.push('★ Major 5/5');
+            else if (item.codexTier) tags.push(item.codexTier);
           }
           return '<button type="button" class="op-card" data-op-open="' + idx + '">' +
             '<div class="op-card-media">' + media + '</div>' +
