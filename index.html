@@ -8940,6 +8940,7 @@ body:not(.ac-modal-open) {
         };
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          try { localStorage.setItem('ac_vault_local_dirty_v238', String(Date.now())); } catch (_) {}
         } catch (e) {
           try {
             payload.posterCache = {};
@@ -50090,18 +50091,17 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (typeof p.cinemaTheme === 'string') { state.cinemaTheme = p.cinemaTheme; applyCinemaTheme(); }
           if (Number.isInteger(p.arcadeBest)) state.arcadeBest = p.arcadeBest;
           if (Array.isArray(p.vault)) {
+            const _localHasItems = Array.isArray(state.vault) && state.vault.length > 0;
             const _isDirtyLocal = (() => { try { return Boolean(localStorage.getItem('ac_vault_local_dirty_v238')); } catch (_) { return false; } })();
-            if (_isDirtyLocal && Array.isArray(state.vault) && state.vault.length > 0) {
-              // Local edits were not confirmed by Firestore before refresh — merge instead of overwriting!
+            if (_localHasItems && (_isDirtyLocal || p.vault.length <= state.vault.length)) {
               const _merged = dedupeVaultArrayV196([...state.vault, ...p.vault]);
               state.vault = _merged.list;
-              _needsUpSyncV238 = true;
+              if (_isDirtyLocal) _needsUpSyncV238 = true;
             } else {
               state.vault = p.vault;
               const _dCloud = dedupeVaultArrayV196(state.vault);
               if (_dCloud.removed > 0) {
                 state.vault = _dCloud.list;
-                try { if (typeof showToast === 'function') showToast(`Merged ${_dCloud.removed} duplicate ${_dCloud.removed === 1 ? 'copy' : 'copies'} from cloud sync!`); } catch (_) {}
               }
             }
           }
@@ -64222,7 +64222,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=421.24"></script>
+<script src="onepiece-data.js?v=421.25"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
