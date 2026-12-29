@@ -64096,7 +64096,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=422.0"></script>
+<script src="onepiece-data.js?v=422.2"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
@@ -82344,7 +82344,7 @@ body {
   var DEFAULT_CHARACTER_TYPES = [
     { id: 'pirates', num: 1, label: 'Pirates and Pirate Crews', icon: '🏴‍☠️', desc: 'Straw Hat Pirates, Red Hair Pirates, Blackbeard Pirates, Whitebeard Pirates, Roger Pirates, Heart Pirates, Kid Pirates and others.' },
     { id: 'marines', num: 2, label: 'Marines', icon: '⚓', desc: 'Admirals, Fleet Admirals, Vice Admirals, legendary Marines and important officers.' },
-    { id: 'emperors', num: 3, label: 'Emperors and Major Powers', icon: '👑', desc: 'Yonko, former Emperors, their commanders, allies and rivals.' },
+    { id: 'emperors', num: 3, label: 'Emperors and Major Powers', icon: '👑', desc: 'Current & former Four Emperors, Legendary Pirate Powers, all 12 Seven Warlords & Independent Major Powers.' },
     { id: 'revolutionary', num: 4, label: 'Revolutionary Army', icon: '🔥', desc: 'Leaders, commanders, officers and significant members.' },
     { id: 'worldgov', num: 5, label: 'World Government and Cipher Pol', icon: '🏛️', desc: 'Five Elders, Imu, CP0, CP9 and other important figures.' },
     { id: 'kingdoms', num: 6, label: 'Kingdoms and Other Characters', icon: '🗡️', desc: 'Royal families, samurai, warriors, civilians, historical figures, antagonists and supporting characters.' }
@@ -82357,9 +82357,16 @@ body {
 
   function matchesCharacterType(item, typeId) {
     if (!typeId || typeId === 'All') return true;
-    var ct = String(item.characterType || item.category || '').toLowerCase();
     var target = String(typeId).toLowerCase();
+    if (Array.isArray(item.characterTypes) && item.characterTypes.length) {
+      for (var j = 0; j < item.characterTypes.length; j++) {
+        if (String(item.characterTypes[j]).toLowerCase() === target) return true;
+      }
+      if (target === 'emperors') return false;
+    }
+    var ct = String(item.characterType || item.category || '').toLowerCase();
     if (ct === target) return true;
+    if (target === 'emperors') return false;
     var types = getCharacterTypes();
     var found = types.filter(function (t) { return t.id === typeId; })[0];
     if (!found) return false;
@@ -82469,6 +82476,7 @@ body {
       if (item.type) kvs.push(['Role / Class', item.type]);
       if (item.affiliation) kvs.push(['Crew / Affiliation', item.affiliation]);
       if (item.bounty) kvs.push(['Bounty', item.bounty]);
+      if (item.powerStatus) kvs.push(['Power Standing', (item.powerGroup ? item.powerGroup + ' • ' : '') + item.powerStatus]);
       if (item.status) kvs.push(['Status', item.status]);
       if (item.firstAppearance) kvs.push(['First Appearance', item.firstAppearance]);
       if (item.continuity) kvs.push(['Continuity', item.continuity]);
@@ -82556,6 +82564,112 @@ body {
     renderModalContent(0);
     m.classList.add('open');
   }
+  function buildBodyHtml(root) {
+    if (state.tab === 'overview') {
+      var d = getData();
+      var meta = d.meta || {};
+      return (
+        '<div class="op-overview-grid">' +
+          OP_MODULES.map(function (m) {
+            var cnt = getItems(m.key).length;
+            var statusLbl = cnt > 0 ? (cnt + ' added') : 'Ready';
+            return '<button type="button" class="op-mod-card" data-op-tab="' + m.key + '">' +
+              '<div class="op-mod-top"><span class="op-mod-icon">' + m.icon + '</span><span class="op-mod-pill">' + esc(statusLbl) + '</span></div>' +
+              '<div class="op-mod-title">' + esc(m.label) + '</div>' +
+              '<div class="op-mod-desc">' + esc(m.shortDesc) + '</div>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="op-note">' +
+          '<strong>Standalone Module Ready:</strong> This One Piece section reads exclusively from <code>onepiece-data.js</code> and keeps Marvel, DC, Attack on Titan, Suit Vault, Multiverse Atlas, and MediaVerse completely untouched. ' +
+          esc(meta.continuityPolicy || '') +
+        '</div>'
+      );
+    }
+
+    var charTypes = getCharacterTypes();
+    var activeCharType = state.characterType === 'All'
+      ? null
+      : (charTypes.filter(function (t) { return t.id === state.characterType; })[0] || null);
+    var mod = OP_MODULES.filter(function (m) { return m.key === state.tab; })[0] || OP_MODULES[0];
+    var allItems = getItems(mod.key);
+    var filtered = allItems.filter(matchesFilter);
+    root._opFiltered = filtered;
+    root._opMod = mod;
+
+    if (allItems.length === 0) {
+      var emptyIcon = (state.tab === 'characters' && activeCharType) ? activeCharType.icon : mod.icon;
+      var emptyTitle = (state.tab === 'characters' && activeCharType)
+        ? (activeCharType.num + '. ' + activeCharType.label + ' — Ready for Batch 1')
+        : (mod.label + ' — Ready for Batch 1');
+      var emptyDesc = (state.tab === 'characters' && activeCharType)
+        ? (activeCharType.desc + ' No entries added in this category yet — once populated in <code>onepiece-data.js</code>, this dropdown filters them automatically.')
+        : ('No entries added yet. Tell me which ' + esc(mod.label.toLowerCase()) + ' batch to add first and I will populate <code>onepiece-data.js</code> directly — cards, search, filters, and detail modals activate automatically.');
+      return (
+        '<div class="op-empty">' +
+          '<div class="op-empty-icon">' + emptyIcon + '</div>' +
+          '<h3>' + esc(emptyTitle) + '</h3>' +
+          '<p>' + emptyDesc + '</p>' +
+          '<div class="op-schema-chips">' +
+            mod.fields.map(function (f) { return '<span class="op-schema-chip">' + esc(f) + '</span>'; }).join('') +
+          '</div>' +
+        '</div>'
+      );
+    }
+    if (filtered.length === 0) {
+      return (
+        '<div class="op-empty">' +
+          '<div class="op-empty-icon">🔍</div>' +
+          '<h3>No matches found</h3>' +
+          '<p>Try clearing your search or switching the continuity filter back to All.</p>' +
+        '</div>'
+      );
+    }
+    return '<div class="op-grid">' + filtered.map(function (item, idx) {
+      var media = item.image
+        ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
+        : '<span style="font-size:34px;opacity:.65;">' + mod.icon + '</span>';
+      var tags = [];
+      if (item.continuity) tags.push(item.continuity);
+      if (item.type) tags.push(item.type);
+      return '<button type="button" class="op-card" data-op-open="' + idx + '">' +
+        '<div class="op-card-media">' + media + '</div>' +
+        '<div class="op-card-body">' +
+          '<div class="op-card-title">' + esc(item.name) + '</div>' +
+          '<div class="op-card-sub">' + esc(item.subtitle || item.affiliation || '') + '</div>' +
+          '<div class="op-tag-row">' + tags.map(function (t) { return '<span class="op-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
+        '</div>' +
+      '</button>';
+    }).join('') + '</div>';
+  }
+
+  function bindBodyEvents(root, bodyEl) {
+    if (!bodyEl) return;
+    bodyEl.querySelectorAll('[data-op-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.tab = btn.getAttribute('data-op-tab');
+        state.query = '';
+        renderView();
+      });
+    });
+    bodyEl.querySelectorAll('[data-op-open]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var idx = Number(card.getAttribute('data-op-open'));
+        var item = (root._opFiltered || [])[idx];
+        if (item && root._opMod) openModal(item, root._opMod);
+      });
+    });
+  }
+
+  function renderBody() {
+    var root = document.getElementById('vc_onePieceView');
+    if (!root) return;
+    var bodyEl = document.getElementById('vc_opBody');
+    if (!bodyEl) { renderView(); return; }
+    bodyEl.innerHTML = buildBodyHtml(root);
+    bindBodyEvents(root, bodyEl);
+  }
+
   function renderView() {
     var root = document.getElementById('vc_onePieceView');
     if (!root) return;
@@ -82604,7 +82718,7 @@ body {
     var controlsHtml = state.tab === 'overview' ? '' : (
       '<div class="op-controls">' +
         charTypeDropdownHtml +
-        '<input id="vc_opSearch" class="op-search" type="search" placeholder="Search ' + esc(state.tab) + ' by name, crew, ability, debut..." value="' + esc(state.query) + '">' +
+        '<input id="vc_opSearch" class="op-search" type="search" autocomplete="off" placeholder="Search ' + esc(state.tab) + ' by name, crew, ability, debut..." value="' + esc(state.query) + '">' +
         '<div class="op-filter-row">' +
           CONTINUITIES.map(function (c) {
             return '<button type="button" class="op-pill ' + (state.continuity === c ? 'active' : '') + '" data-op-cont="' + esc(c) + '">' + esc(c) + '</button>';
@@ -82613,74 +82727,7 @@ body {
       '</div>'
     );
 
-    var bodyHtml = '';
-    if (state.tab === 'overview') {
-      bodyHtml =
-        '<div class="op-overview-grid">' +
-          OP_MODULES.map(function (m) {
-            var cnt = getItems(m.key).length;
-            var statusLbl = cnt > 0 ? (cnt + ' added') : 'Ready';
-            return '<button type="button" class="op-mod-card" data-op-tab="' + m.key + '">' +
-              '<div class="op-mod-top"><span class="op-mod-icon">' + m.icon + '</span><span class="op-mod-pill">' + esc(statusLbl) + '</span></div>' +
-              '<div class="op-mod-title">' + esc(m.label) + '</div>' +
-              '<div class="op-mod-desc">' + esc(m.shortDesc) + '</div>' +
-            '</button>';
-          }).join('') +
-        '</div>' +
-        '<div class="op-note">' +
-          '<strong>Standalone Module Ready:</strong> This One Piece section reads exclusively from <code>onepiece-data.js</code> and keeps Marvel, DC, Attack on Titan, Suit Vault, Multiverse Atlas, and MediaVerse completely untouched. ' +
-          esc(meta.continuityPolicy || '') +
-        '</div>';
-    } else {
-      var mod = OP_MODULES.filter(function (m) { return m.key === state.tab; })[0] || OP_MODULES[0];
-      var allItems = getItems(mod.key);
-      var filtered = allItems.filter(matchesFilter);
-
-      if (allItems.length === 0) {
-        var emptyIcon = (state.tab === 'characters' && activeCharType) ? activeCharType.icon : mod.icon;
-        var emptyTitle = (state.tab === 'characters' && activeCharType)
-          ? (activeCharType.num + '. ' + activeCharType.label + ' — Ready for Batch 1')
-          : (mod.label + ' — Ready for Batch 1');
-        var emptyDesc = (state.tab === 'characters' && activeCharType)
-          ? (activeCharType.desc + ' No entries added in this category yet — once populated in <code>onepiece-data.js</code>, this dropdown filters them automatically.')
-          : ('No entries added yet. Tell me which ' + esc(mod.label.toLowerCase()) + ' batch to add first and I will populate <code>onepiece-data.js</code> directly — cards, search, filters, and detail modals activate automatically.');
-        bodyHtml =
-          '<div class="op-empty">' +
-            '<div class="op-empty-icon">' + emptyIcon + '</div>' +
-            '<h3>' + esc(emptyTitle) + '</h3>' +
-            '<p>' + (state.tab === 'characters' && activeCharType ? emptyDesc : emptyDesc) + '</p>' +
-            '<div class="op-schema-chips">' +
-              mod.fields.map(function (f) { return '<span class="op-schema-chip">' + esc(f) + '</span>'; }).join('') +
-            '</div>' +
-          '</div>';
-      } else if (filtered.length === 0) {
-        bodyHtml =
-          '<div class="op-empty">' +
-            '<div class="op-empty-icon">🔍</div>' +
-            '<h3>No matches found</h3>' +
-            '<p>Try clearing your search or switching the continuity filter back to All.</p>' +
-          '</div>';
-      } else {
-        bodyHtml = '<div class="op-grid">' + filtered.map(function (item, idx) {
-          var media = item.image
-            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
-            : '<span style="font-size:34px;opacity:.65;">' + mod.icon + '</span>';
-          var tags = [];
-          if (item.continuity) tags.push(item.continuity);
-          if (item.type) tags.push(item.type);
-          return '<button type="button" class="op-card" data-op-open="' + idx + '">' +
-            '<div class="op-card-media">' + media + '</div>' +
-            '<div class="op-card-body">' +
-              '<div class="op-card-title">' + esc(item.name) + '</div>' +
-              '<div class="op-card-sub">' + esc(item.subtitle || item.affiliation || '') + '</div>' +
-              '<div class="op-tag-row">' + tags.map(function (t) { return '<span class="op-tag">' + esc(t) + '</span>'; }).join('') + '</div>' +
-            '</div>' +
-          '</button>';
-        }).join('') + '</div>';
-      }
-      root._opFiltered = filtered;
-      root._opMod = mod;
-    }
+    var bodyHtml = buildBodyHtml(root);
 
     var subHeadHtml = currentMod
       ? '<div class="op-subhead"><h2 class="op-subhead-title">' + esc(currentMod.icon + ' ' + currentMod.label) + '</h2><span class="op-subhead-count">' + getItems(currentMod.key).length + ' entries</span></div>'
@@ -82699,9 +82746,9 @@ body {
       '</div>' +
       subHeadHtml +
       controlsHtml +
-      bodyHtml;
+      '<div id="vc_opBody">' + bodyHtml + '</div>';
 
-    root.querySelectorAll('[data-op-tab]').forEach(function (btn) {
+    root.querySelectorAll('.op-topbar [data-op-tab], .op-hero [data-op-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.tab = btn.getAttribute('data-op-tab');
         state.query = '';
@@ -82711,7 +82758,10 @@ body {
     root.querySelectorAll('[data-op-cont]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.continuity = btn.getAttribute('data-op-cont');
-        renderView();
+        root.querySelectorAll('[data-op-cont]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-op-cont') === state.continuity);
+        });
+        renderBody();
       });
     });
     var charSelectEl = document.getElementById('vc_opCharTypeSelect');
@@ -82725,19 +82775,10 @@ body {
     if (searchEl) {
       searchEl.addEventListener('input', function () {
         state.query = searchEl.value;
-        var pos = searchEl.selectionStart;
-        renderView();
-        var next = document.getElementById('vc_opSearch');
-        if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch (e) {} }
+        renderBody();
       });
     }
-    root.querySelectorAll('[data-op-open]').forEach(function (card) {
-      card.addEventListener('click', function () {
-        var idx = Number(card.getAttribute('data-op-open'));
-        var item = (root._opFiltered || [])[idx];
-        if (item && root._opMod) openModal(item, root._opMod);
-      });
-    });
+    bindBodyEvents(root, document.getElementById('vc_opBody'));
   }
 
   window._v421RenderOnePieceView = renderView;
