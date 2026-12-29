@@ -3486,6 +3486,171 @@ body:not(.ac-modal-open) {
     background: rgba(245, 185, 66, 0.16);
     color: #fde68a;
   }
+
+  #vc_opModal .op-meters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin: 16px 0 6px;
+  }
+  #vc_opModal .op-meter-card {
+    background: rgba(16, 19, 28, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 14px;
+    padding: 11px 14px;
+  }
+  #vc_opModal .op-meter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  #vc_opModal .op-meter-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #9ca3af;
+  }
+  #vc_opModal .op-meter-val {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #fff;
+  }
+  #vc_opModal .op-meter-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-top: 7px;
+  }
+  #vc_opModal .op-meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width .25s ease;
+  }
+  #vc_opModal .op-meter-fill.full { background: linear-gradient(90deg, #10b981, #34d399); }
+  #vc_opModal .op-meter-fill.mid { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+  #vc_opModal .op-meter-fill.low { background: linear-gradient(90deg, #ef4444, #f87171); }
+  #vc_opModal .op-meter-sub {
+    margin-top: 5px;
+    font-size: 10.5px;
+    color: #9ca3af;
+    font-weight: 600;
+  }
+  #vc_opModal .op-chapter-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 22px 0 8px;
+  }
+  #vc_opModal .op-chapter-link {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(245, 185, 66, 0.28);
+    background: rgba(245, 185, 66, 0.08);
+    color: #fde68a;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  #vc_opModal .op-chapter-link:hover {
+    background: rgba(245, 185, 66, 0.2);
+    border-color: rgba(245, 185, 66, 0.6);
+  }
+  #vc_opModal .op-sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding-right: 6px;
+  }
+  #vc_opModal .op-sec-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  #vc_opModal .op-sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 900;
+    background: rgba(245, 185, 66, 0.16);
+    border: 1px solid rgba(245, 185, 66, 0.35);
+    color: #fcd34d;
+    flex: 0 0 auto;
+  }
+  #vc_opModal .op-sec-pills {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+  }
+  #vc_opModal .op-score-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  #vc_opModal .op-score-pill.s5 {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.42);
+    color: #6ee7b7;
+  }
+  #vc_opModal .op-score-pill.s4 {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.40);
+    color: #7dd3fc;
+  }
+  #vc_opModal .op-score-pill.s3 {
+    background: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.38);
+    color: #fcd34d;
+  }
+  #vc_opModal .op-score-pill.low {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(239, 68, 68, 0.42);
+    color: #fca5a5;
+  }
+  #vc_opModal .op-enc-kv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  #vc_opModal .op-enc-kv-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  #vc_opModal .op-enc-kv-k {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  #vc_opModal .op-enc-kv-v {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #f3f4f6;
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  #vc_opModal .op-enc-card p + p { margin-top: 8px; }
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
@@ -64031,7 +64196,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=421.14"></script>
+<script src="onepiece-data.js?v=421.16"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
@@ -69629,7 +69794,7 @@ function _calcCharCompleteness(c) {
 }
 
 // === v364: PERMANENT DOSSIER DEPTH AUDIT & STRUCTURED FORMATTER ===
-const _ENC_BOILERPLATE_RE = /Operates within the \w+ durability bracket|Primary capabilities center on|Evolves across verified continuity eras from|One of the defining (Marvel|DC) figures bridging cosmic|Codex thematic summary line grounded in character voice/i;
+const _ENC_BOILERPLATE_RE = /Operates within the \w+ durability bracket|Primary capabilities center on|Evolves across verified continuity eras from|One of the defining (Marvel|DC) figures bridging cosmic|Codex thematic summary line grounded in character voice|Signature gear and armament:|Status in One Piece Manga Canon \(up to Elbaph Arc\):|Remembered as a vital pillar of/i;
 
 function _scoreProseDepth(txt) {
   const s = String(txt || '').trim();
@@ -69693,7 +69858,7 @@ function _calcDossierDepth(c) {
   };
 }
 
-const _EXC_EVIDENCE_RE = /(?:#\s*\d+|\bVol\.\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bMCU\b|\bDCEU\b|\bDCU\b|\bPre-Crisis\b|\bPost-Crisis\b|\bNew 52\b|\bRebirth\b|\bSilver Age\b|\bGolden Age\b|\bBronze Age\b|\bModern Age\b|\bSecret Wars\b|\bInfinity Gauntlet\b|\bCrisis on Infinite Earths\b|\bFinal Crisis\b|\bFlashpoint\b|\bHouse of M\b|\bCivil War\b|\bDark Nights\b|\bOmnibus\b|\bAnnual\b)/i;
+const _EXC_EVIDENCE_RE = /(?:#\s*\d+|\bVol\.\s*\d+|\bCh(?:apter)?\.?\s*\d+|\bEp(?:isode)?\.?\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bMCU\b|\bDCEU\b|\bDCU\b|\bPre-Crisis\b|\bPost-Crisis\b|\bNew 52\b|\bRebirth\b|\bSilver Age\b|\bGolden Age\b|\bBronze Age\b|\bModern Age\b|\bSecret Wars\b|\bInfinity Gauntlet\b|\bCrisis on Infinite Earths\b|\bFinal Crisis\b|\bFlashpoint\b|\bHouse of M\b|\bCivil War\b|\bDark Nights\b|\bOmnibus\b|\bAnnual\b)/i;
 const _EXC_CONTINUITY_RE = /\b(Earth-\d+|canon|mainline|616|Prime Earth|New Earth|Pre-Crisis|Post-Crisis|New 52|Rebirth|Ultimate|alternate|adaptation|MCU|DCEU|DCU|Elseworlds|What If|timeline|continuity)\b/i;
 
 function _scoreFieldExcellence(txt, fieldKey) {
@@ -69706,7 +69871,7 @@ function _scoreFieldExcellence(txt, fieldKey) {
   const sentences = s.split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.length > 20);
   const sentCount = sentences.length;
   const hasEvidence = _EXC_EVIDENCE_RE.test(s);
-  const evidenceHits = (s.match(/(?:#\s*\d+|\bVol\.\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bAnnual\b)/gi) || []).length;
+  const evidenceHits = (s.match(/(?:#\s*\d+|\bVol\.\s*\d+|\bCh(?:apter)?\.?\s*\d+|\bEp(?:isode)?\.?\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bAnnual\b)/gi) || []).length;
   const explainHits = (s.match(/\b(because|therefore|consequently|allowing|enables|forcing|resulting in|unlike|whereas|however|although|despite|meaning that|rather than|distinguish|consequence|significance|mechanically)\b/gi) || []).length;
   const hasContinuity = _EXC_CONTINUITY_RE.test(s);
   const uniqueSentRatio = sentCount > 0 ? (new Set(sentences.map(x => x.toLowerCase().slice(0, 60))).size / sentCount) : 0;
@@ -69730,7 +69895,7 @@ function _scoreVariantExcellence(v) {
   const powers = String(v.powers || (Array.isArray(v.abilities) ? v.abilities.join('. ') : '') || '').trim();
   const combined = [story, feats, powers].filter(Boolean).join(' ');
   const len = story.length + feats.length;
-  const evidenceHits = (combined.match(/(?:#\s*\d+|\bVol\.\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bMCU\b|\bDCEU\b|\bDCU\b|\bWhat If\b|\bElseworlds\b)/gi) || []).length;
+  const evidenceHits = (combined.match(/(?:#\s*\d+|\bVol\.\s*\d+|\bCh(?:apter)?\.?\s*\d+|\bEp(?:isode)?\.?\s*\d+|\b(?:19[3-9]\d|20[0-2]\d)\b|\bEarth-\d+\b|\bMCU\b|\bDCEU\b|\bDCU\b|\bWhat If\b|\bElseworlds\b)/gi) || []).length;
   const hasIdentity = Boolean(String(v.name || '').trim() && String(v.universe || v.era || '').trim());
   const hasDistinctFeats = feats.length >= 160;
   let score = 1;
@@ -82369,10 +82534,66 @@ body {
     var comp = (hasEnc && typeof window._calcCharCompleteness === 'function')
       ? window._calcCharCompleteness(item)
       : (hasEnc ? { done: 25, total: 25, pct: 100 } : null);
+    var depth = (hasEnc && typeof window._calcDossierDepth === 'function')
+      ? window._calcDossierDepth(item)
+      : null;
+    var exc = (hasEnc && typeof window._calcDossierExcellence === 'function')
+      ? window._calcDossierExcellence(item)
+      : null;
     var accent = item.accent || '#f5b942';
+
+    function pillCls(score, bp) {
+      if (bp) return 'low';
+      if (score >= 5) return 's5';
+      if (score === 4) return 's4';
+      if (score === 3) return 's3';
+      return 'low';
+    }
+    function meterCls(pct) {
+      return pct >= 85 ? 'full' : (pct >= 50 ? 'mid' : 'low');
+    }
+    function scorePillsForField(fieldKey) {
+      var out = [];
+      if (depth && depth.byField && depth.byField[fieldKey]) {
+        var df = depth.byField[fieldKey];
+        out.push('<span class="op-score-pill ' + pillCls(df.score, df.bp) + '">' + (df.bp ? 'Filler Flag' : ('Depth ' + df.score + '/5')) + '</span>');
+      }
+      if (exc && exc.byField && exc.byField[fieldKey]) {
+        var ef = exc.byField[fieldKey];
+        out.push('<span class="op-score-pill ' + pillCls(ef.score, ef.bp) + '">' + (ef.bp ? 'Template' : ('Exc ' + ef.score + '/5')) + '</span>');
+      }
+      return out.join('');
+    }
+    function statusPill(ok, okText, missText) {
+      return '<span class="op-score-pill ' + (ok ? 's5' : 'low') + '">' + esc(ok ? okText : missText) + '</span>';
+    }
+    function renderTextParagraphs(txt) {
+      var raw = String(txt || '').trim();
+      if (!raw) return '<p style="color:#9ca3af;font-style:italic;">Pending canon expansion.</p>';
+      return raw.split(/\n+/).map(function (ln) {
+        return '<p>' + esc(ln.trim()) + '</p>';
+      }).join('');
+    }
+    function renderMiniGrid(pairs) {
+      var valid = pairs.filter(function (p) { return p && p[1]; });
+      if (!valid.length) return '';
+      return '<div class="op-enc-kv">' + valid.map(function (p) {
+        return '<div class="op-enc-kv-item"><div class="op-enc-kv-k">' + esc(p[0]) + '</div><div class="op-enc-kv-v">' + esc(p[1]) + '</div></div>';
+      }).join('') + '</div>';
+    }
+    function secCard(num, title, innerHtml, pillsHtml, wide) {
+      return '<details open class="op-enc-card' + (wide ? ' wide' : '') + '">' +
+        '<summary><div class="op-sec-head">' +
+          '<span class="op-sec-title"><span class="op-sec-num">' + num + '</span><span>' + esc(title) + '</span></span>' +
+          (pillsHtml ? '<span class="op-sec-pills">' + pillsHtml + '</span>' : '') +
+        '</div></summary>' +
+        innerHtml +
+      '</details>';
+    }
 
     function renderModalContent(selIdx) {
       var activeVar = vars[selIdx] || vars[0] || null;
+      var activeVarExc = (exc && Array.isArray(exc.varDetails) && exc.varDetails[selIdx]) ? exc.varDetails[selIdx] : null;
       var heroImg = (activeVar && activeVar.imageUrl) || item.image || item.imageUrl || '';
       var fallbackEmoji = esc(item.icon || mod.icon || '🏴‍☠️');
       var imgHtml =
@@ -82408,77 +82629,133 @@ body {
           if (item.details[k]) kvs.push([k, item.details[k]]);
         });
       }
-      if (item.researchCutoff) kvs.push(['Research Cutoff', item.researchCutoff]);
       var kvHtml = kvs.length
         ? '<div class="op-kv-grid">' + kvs.map(function (pair) {
             return '<div class="op-kv"><div class="op-kv-k">' + esc(pair[0]) + '</div><div class="op-kv-v">' + esc(pair[1]) + '</div></div>';
           }).join('') + '</div>'
         : '';
 
-      var activeFormHtml = '';
-      if (activeVar) {
-        var tierTxt = [activeVar.tier, activeVar.tierScore ? ('Score ' + activeVar.tierScore) : ''].filter(Boolean).join(' • ');
-        activeFormHtml =
-          '<details open class="op-active-form-card">' +
-            '<summary style="cursor:pointer;font-size:13px;font-weight:800;color:#fcd34d;list-style:none;">⚡ Active Form: ' + esc(activeVar.name) + (tierTxt ? ' <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(245,185,66,.18);color:#fde68a;margin-left:6px;">' + esc(tierTxt) + '</span>' : '') + '</summary>' +
-            '<div class="op-active-form-grid">' +
-              (activeVar.story ? '<div><strong style="color:#fde68a;">Story:</strong> ' + esc(activeVar.story) + '</div>' : '') +
-              (activeVar.powerSource ? '<div><strong style="color:#fde68a;">Power Source:</strong> ' + esc(activeVar.powerSource) + '</div>' : '') +
-              (activeVar.powers ? '<div><strong style="color:#fde68a;">Powers:</strong> ' + esc(activeVar.powers) + '</div>' : '') +
-              (activeVar.greatestFeats ? '<div><strong style="color:#fde68a;">Greatest Feats:</strong> ' + esc(activeVar.greatestFeats) + '</div>' : '') +
-              (activeVar.abilities ? '<div><strong style="color:#fde68a;">Abilities:</strong> ' + esc(activeVar.abilities) + '</div>' : '') +
-              (activeVar.artifacts ? '<div><strong style="color:#fde68a;">Artifacts:</strong> ' + esc(activeVar.artifacts) + '</div>' : '') +
-              (activeVar.weaknesses ? '<div><strong style="color:#fde68a;">Weaknesses:</strong> ' + esc(activeVar.weaknesses) + '</div>' : '') +
-              (activeVar.keyBattles ? '<div><strong style="color:#fde68a;">Key Battles:</strong> ' + esc(activeVar.keyBattles) + '</div>' : '') +
-              (activeVar.canonRefs ? '<div><strong style="color:#fde68a;">Canon Refs:</strong> ' + esc(activeVar.canonRefs) + '</div>' : '') +
-              (activeVar.ratingEvidence ? '<div><strong style="color:#fde68a;">Rating Evidence:</strong> ' + esc(activeVar.ratingEvidence) + '</div>' : '') +
-            '</div>' +
-          '</details>';
+      var metersHtml = '';
+      if (hasEnc) {
+        var bpWarn = (depth && depth.bpCount > 0)
+          ? '<div class="op-meter-card" style="border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.08);"><div class="op-meter-top"><span class="op-meter-lbl">Filler Audit</span><span class="op-meter-val" style="color:#fca5a5;">' + depth.bpCount + ' flagged</span></div><div class="op-meter-bar"><div class="op-meter-fill low" style="width:100%;"></div></div><div class="op-meter-sub">Template prose detected</div></div>'
+          : '';
+        metersHtml =
+          '<div class="op-meters-grid">' +
+            (comp ? '<div class="op-meter-card"><div class="op-meter-top"><span class="op-meter-lbl">Structural</span><span class="op-meter-val">' + comp.done + '/' + comp.total + ' • ' + comp.pct + '%</span></div><div class="op-meter-bar"><div class="op-meter-fill ' + meterCls(comp.pct) + '" style="width:' + comp.pct + '%;"></div></div><div class="op-meter-sub">25-section checklist</div></div>' : '') +
+            (depth ? '<div class="op-meter-card"><div class="op-meter-top"><span class="op-meter-lbl">Dossier Depth</span><span class="op-meter-val">' + depth.avg.toFixed(2) + ' / 5</span></div><div class="op-meter-bar"><div class="op-meter-fill ' + meterCls(Math.round((depth.avg / 5) * 100)) + '" style="width:' + Math.round((depth.avg / 5) * 100) + '%;"></div></div><div class="op-meter-sub">' + depth.pass + '/' + depth.total + ' fields ≥3/5 • Vars deep ' + depth.varsDeep + '/' + depth.varsTotal + '</div></div>' : '') +
+            (exc ? '<div class="op-meter-card"><div class="op-meter-top"><span class="op-meter-lbl">Excellence</span><span class="op-meter-val">' + exc.avg.toFixed(2) + ' / 5</span></div><div class="op-meter-bar"><div class="op-meter-fill ' + meterCls(Math.round((exc.avg / 5) * 100)) + '" style="width:' + Math.round((exc.avg / 5) * 100) + '%;"></div></div><div class="op-meter-sub">' + exc.fiveCount + '/' + exc.total + ' at 5/5 • Var avg ' + exc.varAvg.toFixed(2) + '/5</div></div>' : '') +
+            bpWarn +
+          '</div>';
       }
 
       var encHtml = '';
       if (hasEnc) {
         var enc = item.encyclopedia || {};
         var id = enc.identity || {};
-        var identityLine = [
-          id.realName ? ('Real Name: ' + id.realName) : '',
-          id.aliases ? ('Aliases: ' + id.aliases) : '',
-          id.species ? ('Species: ' + id.species) : '',
-          id.gender ? ('Gender: ' + id.gender) : '',
-          id.homeworld ? ('Homeworld: ' + id.homeworld) : '',
-          id.affiliations ? ('Affiliations: ' + id.affiliations) : '',
-          id.family ? ('Family: ' + id.family) : '',
-          id.creators ? ('Creators: ' + id.creators) : ''
-        ].filter(Boolean).join(' • ');
-        var sections = [
-          ['Identity & Lineage', identityLine, true],
-          ['Original Origin', item.originalOrigin || '', false],
-          ['Chronological History', enc.historyChronology || '', true],
-          ['Transformations & Forms', enc.transformationDetails || '', false],
-          ['Power Sources', enc.powerSources || '', false],
-          ['Combat Skills & Intel', enc.combatSkillsIntel || '', false],
-          ['Weapons & Artifacts', enc.artifactBreakdowns || '', false],
-          ['Major Battles', enc.majorBattles || '', false],
-          ['Resistances & Immunities', enc.resistancesImmunities || '', false],
-          ['Power Progression', enc.powerProgression || '', false],
-          ['Relationships & Alliances', enc.relationships || '', false],
-          ['Personality & Psychology', enc.personalityPsychology || '', false],
-          ['Major Storylines & Arcs', enc.majorStorylines || '', false],
-          ['Verified Quotes', enc.verifiedQuotes || '', false],
-          ['Legacy & Impact', enc.legacyImpact || '', false],
-          ['Continuity Status', enc.continuityStatus || '', false]
-        ];
-        encHtml =
-          '<div class="op-section-heading">Full Encyclopedia Dossier</div>' +
-          '<div class="op-enc-grid">' +
-            sections.map(function (sec) {
-              if (!sec[1]) return '';
-              return '<details open class="op-enc-card' + (sec[2] ? ' wide' : '') + '">' +
-                '<summary>' + esc(sec[0]) + '</summary>' +
-                '<p>' + esc(sec[1]) + '</p>' +
-              '</details>';
-            }).join('') +
+        var varOk = Boolean(activeVar && (activeVar.story || activeVar.origin || activeVar.greatestFeats || '').length >= 40);
+        var varImgOk = vars.length > 0 && vars.every(function (v) { return Boolean(v.imageUrl); });
+        var fullImgOk = Boolean((item.imageUrl || item.image) && varImgOk);
+
+        var chNav =
+          '<div class="op-chapter-nav">' +
+            '<a class="op-chapter-link" href="#op-ch-1" data-op-jump="op-ch-1">1. Identity &amp; Origin (1–6)</a>' +
+            '<a class="op-chapter-link" href="#op-ch-2" data-op-jump="op-ch-2">2. Abilities &amp; Combat (7–11)</a>' +
+            '<a class="op-chapter-link" href="#op-ch-3" data-op-jump="op-ch-3">3. Physical &amp; Tactical (12–15)</a>' +
+            '<a class="op-chapter-link" href="#op-ch-4" data-op-jump="op-ch-4">4. Relationships &amp; History (16–20)</a>' +
+            '<a class="op-chapter-link" href="#op-ch-5" data-op-jump="op-ch-5">5. Evolution &amp; Legacy (21–25)</a>' +
           '</div>';
+
+        var ch1 =
+          '<div id="op-ch-1" class="op-section-heading">Chapter 1 — Identity and Origin</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(1, 'Identity', renderMiniGrid([
+              ['Real Name', id.realName],
+              ['Aliases & Titles', id.aliases],
+              ['Species / Class', id.species]
+            ]), statusPill(Boolean(id.realName && id.aliases && id.species), 'Complete', 'Incomplete'), true) +
+            secCard(2, 'Original Origin', renderTextParagraphs(item.originalOrigin), statusPill((item.originalOrigin || '').length >= 80, 'Verified', 'Short'), true) +
+            secCard(3, 'Variant Origins & Active Form Story', activeVar ? (
+              renderTextParagraphs(activeVar.story || activeVar.origin) +
+              renderMiniGrid([
+                ['Active Form', activeVar.name],
+                ['How Acquired', activeVar.how],
+                ['Why / Role', activeVar.why],
+                ['Outcome', activeVar.outcome]
+              ])
+            ) : '<p>No variants linked.</p>', statusPill(varOk, (activeVarExc ? ('Var ' + activeVarExc.score + '/5') : 'Verified'), 'Pending'), true) +
+            secCard(4, 'Research & Primary Sources', renderMiniGrid([
+              ['Creators & Debut', id.creators],
+              ['First Appearance', item.firstAppearance],
+              ['Research Cutoff', item.researchCutoff]
+            ]), statusPill(Boolean(id.creators && id.creators.length >= 15), 'Cited', 'Missing'), false) +
+            secCard(5, 'Continuity & Affiliations', renderMiniGrid([
+              ['Homeworld / Origin', id.homeworld],
+              ['Affiliations', id.affiliations],
+              ['Crew / Group', item.crew],
+              ['Continuity Tag', item.continuity]
+            ]), statusPill(Boolean(id.homeworld && id.affiliations), 'Verified', 'Missing'), false) +
+            secCard(6, 'Full Identity Metadata', renderMiniGrid([
+              ['Gender', id.gender],
+              ['Occupation / Role', id.occupation],
+              ['Family Background', id.family],
+              ['Bounty', item.bounty],
+              ['Status', item.status]
+            ]), statusPill(Boolean(id.gender && id.occupation), 'Verified', 'Missing'), true) +
+          '</div>';
+
+        var ch2 =
+          '<div id="op-ch-2" class="op-section-heading">Chapter 2 — Abilities and Combat</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(7, 'Transformations & Forms', renderTextParagraphs(enc.transformationDetails), scorePillsForField('transformationDetails'), false) +
+            secCard(8, 'Powers & Overview', renderTextParagraphs(item.overview || item.summary) + (activeVar && activeVar.powers ? renderMiniGrid([['Active Form Powers', activeVar.powers]]) : ''), statusPill((item.overview || '').length >= 120, 'Complete', 'Short'), false) +
+            secCard(9, 'Power Sources', renderTextParagraphs(enc.powerSources) + (activeVar && activeVar.powerSource ? renderMiniGrid([['Active Form Source', activeVar.powerSource]]) : ''), scorePillsForField('powerSources'), false) +
+            secCard(10, 'Combat Skills & Intel', renderTextParagraphs(enc.combatSkillsIntel) + (activeVar && activeVar.abilities ? renderMiniGrid([['Active Form Abilities', activeVar.abilities]]) : ''), scorePillsForField('combatSkillsIntel'), false) +
+            secCard(11, 'Weapons & Artifacts', renderTextParagraphs(enc.artifactBreakdowns) + (activeVar && activeVar.artifacts ? renderMiniGrid([['Active Form Artifacts', activeVar.artifacts]]) : ''), scorePillsForField('artifactBreakdowns'), true) +
+          '</div>';
+
+        var ch3 =
+          '<div id="op-ch-3" class="op-section-heading">Chapter 3 — Physical and Tactical Profile</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(12, 'Greatest Feats', activeVar ? renderTextParagraphs(activeVar.greatestFeats) : '<p>No feats recorded.</p>', statusPill(Boolean(activeVar && !Array.isArray(activeVar.greatestFeats) && String(activeVar.greatestFeats || '').length >= 160), 'Deep Prose', 'Short'), true) +
+            secCard(13, 'Major Battles', renderTextParagraphs(enc.majorBattles) + (activeVar && activeVar.keyBattles ? renderMiniGrid([['Active Form Key Battles', activeVar.keyBattles]]) : ''), scorePillsForField('majorBattles'), false) +
+            secCard(14, 'Weaknesses & Limits', activeVar ? renderTextParagraphs(activeVar.weaknesses) : '<p>No weaknesses recorded.</p>', statusPill(Boolean(activeVar && String(activeVar.weaknesses || '').length >= 25), 'Verified', 'Short'), false) +
+            secCard(15, 'Resistances & Immunities', renderTextParagraphs(enc.resistancesImmunities), scorePillsForField('resistancesImmunities'), true) +
+          '</div>';
+
+        var ch4 =
+          '<div id="op-ch-4" class="op-section-heading">Chapter 4 — Relationships and History</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(16, 'Chronological Character History', renderTextParagraphs(enc.historyChronology), scorePillsForField('historyChronology'), true) +
+            secCard(17, 'Relationships & Alliances', renderTextParagraphs(enc.relationships) + (activeVar && activeVar.relationships ? renderMiniGrid([['Active Form Bonds', activeVar.relationships]]) : ''), scorePillsForField('relationships'), false) +
+            secCard(18, 'Personality & Psychology', renderTextParagraphs(enc.personalityPsychology), scorePillsForField('personalityPsychology'), false) +
+            secCard(19, 'Major Storylines & Arcs', renderTextParagraphs(enc.majorStorylines) + (activeVar && activeVar.keyArcs ? renderMiniGrid([['Active Form Key Arcs', activeVar.keyArcs]]) : ''), scorePillsForField('majorStorylines'), false) +
+            secCard(20, 'Verified Quotes', renderTextParagraphs(enc.verifiedQuotes), scorePillsForField('verifiedQuotes'), false) +
+          '</div>';
+
+        var ch5 =
+          '<div id="op-ch-5" class="op-section-heading">Chapter 5 — Evolution and Legacy</div>' +
+          '<div class="op-enc-grid">' +
+            secCard(21, 'Power Progression', renderTextParagraphs(enc.powerProgression), scorePillsForField('powerProgression'), false) +
+            secCard(22, 'Legacy & Impact', renderTextParagraphs(enc.legacyImpact), scorePillsForField('legacyImpact'), false) +
+            secCard(23, 'Power Classification & Evidence', activeVar ? renderMiniGrid([
+              ['Tier', activeVar.tier],
+              ['Tier Score', activeVar.tierScore ? String(activeVar.tierScore) + ' / 100' : ''],
+              ['Classification', activeVar.classification],
+              ['Debut', activeVar.debut],
+              ['Canon Refs', activeVar.canonRefs],
+              ['Rating Evidence', activeVar.ratingEvidence]
+            ]) : '<p>No form classification.</p>', statusPill(Boolean(activeVar && activeVar.canonRefs && activeVar.ratingEvidence), (activeVarExc ? ('Var ' + activeVarExc.score + '/5') : 'Verified'), 'Pending'), false) +
+            secCard(24, 'Image & Visual Accuracy', renderMiniGrid([
+              ['Primary Image URL', item.imageUrl || item.image ? 'Linked (verified URL)' : 'Missing (emoji fallback active)'],
+              ['Variants With Art', vars.filter(function (v) { return Boolean(v.imageUrl); }).length + ' / ' + vars.length],
+              ['Active Form Art', (activeVar && activeVar.imageUrl) ? activeVar.imageUrl : 'Pending artwork'],
+              ['Continuity Source', activeVar ? activeVar.source : item.continuity]
+            ]), statusPill(fullImgOk, 'Art Linked', 'Art Pending'), false) +
+            secCard(25, 'Current & Continuity Status', renderTextParagraphs(enc.continuityStatus), scorePillsForField('continuityStatus'), true) +
+          '</div>';
+
+        encHtml = chNav + ch1 + ch2 + ch3 + ch4 + ch5;
       }
 
       var relatedHtml = '';
@@ -82503,6 +82780,9 @@ body {
 
       var compBadge = comp
         ? '<span class="op-badge" style="background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.35);color:#6ee7b7;">' + esc(comp.done + '/' + comp.total + ' • ' + comp.pct + '%') + '</span>'
+        : '';
+      var depthBadge = depth
+        ? '<span class="op-badge" style="background:' + (depth.avg >= 4.5 ? 'rgba(16,185,129,.18)' : (depth.avg >= 3 ? 'rgba(245,185,11,.16)' : 'rgba(239,68,68,.16)')) + ';border-color:' + (depth.avg >= 4.5 ? 'rgba(16,185,129,.42)' : (depth.avg >= 3 ? 'rgba(245,185,11,.4)' : 'rgba(239,68,68,.4)')) + ';color:' + (depth.avg >= 4.5 ? '#6ee7b7' : (depth.avg >= 3 ? '#fcd34d' : '#fca5a5')) + ';">Depth ' + depth.avg.toFixed(2) + '/5</span>'
         : '';
       var contBadge = item.continuity
         ? '<span class="op-badge" style="background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.35);color:#7dd3fc;">' + esc(item.continuity) + '</span>'
@@ -82532,13 +82812,14 @@ body {
                 '<span class="op-badge">' + esc(mod.icon + ' ' + mod.label) + '</span>' +
                 contBadge +
                 compBadge +
+                depthBadge +
               '</div>' +
               '<h1 class="op-hero-title">' + esc(item.name) + '</h1>' +
               (item.subtitle ? '<div class="op-hero-sub">' + esc(item.subtitle) + '</div>' : '') +
               (item.tagline ? '<blockquote class="op-hero-tagline">“' + esc(item.tagline) + '”</blockquote>' : '') +
               (item.summary ? '<p class="op-hero-summary">' + esc(item.summary) + '</p>' : '') +
               varBtns +
-              activeFormHtml +
+              metersHtml +
               kvHtml +
             '</div>' +
           '</div>' +
@@ -82555,6 +82836,13 @@ body {
           var prevTop = box.scrollTop;
           renderModalContent(Number(b.getAttribute('data-op-var')));
           box.scrollTop = prevTop;
+        });
+      });
+      box.querySelectorAll('[data-op-jump]').forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          var target = box.querySelector('#' + a.getAttribute('data-op-jump'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
       box.querySelectorAll('[data-op-rel]').forEach(function (b) {
@@ -82684,6 +82972,10 @@ body {
           var tags = [];
           if (item.continuity) tags.push(item.continuity);
           if (item.type) tags.push(item.type);
+          if (state.tab === 'characters' && item.encyclopedia && typeof window._calcDossierDepth === 'function') {
+            var _cd = window._calcDossierDepth(item);
+            if (_cd && _cd.avg >= 4.95 && _cd.bpCount === 0) tags.push('★ 5/5 Deep');
+          }
           return '<button type="button" class="op-card" data-op-open="' + idx + '">' +
             '<div class="op-card-media">' + media + '</div>' +
             '<div class="op-card-body">' +
