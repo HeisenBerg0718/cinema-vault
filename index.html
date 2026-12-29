@@ -64031,7 +64031,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=421.11"></script>
+<script src="onepiece-data.js?v=421.14"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
@@ -82292,28 +82292,15 @@ body {
 
   function matchesCharacterType(item, typeId) {
     if (!typeId || typeId === 'All') return true;
-    var ct = String(item.characterType || item.category || '').toLowerCase();
-    var target = String(typeId).toLowerCase();
+    var ct = String(item.characterType || item.category || '').trim().toLowerCase();
+    if (!ct) return false;
+    var target = String(typeId).trim().toLowerCase();
     if (ct === target) return true;
     var types = getCharacterTypes();
-    var found = types.filter(function (t) { return t.id === typeId; })[0];
+    var found = types.filter(function (t) { return String(t.id).toLowerCase() === target; })[0];
     if (!found) return false;
-    var labelLow = found.label.toLowerCase();
-    if (ct && (ct.indexOf(labelLow) !== -1 || labelLow.indexOf(ct) !== -1)) return true;
-    var hay = [item.type, item.affiliation, item.subtitle, (item.tags || []).join(' ')].join(' ').toLowerCase();
-    var kwMap = {
-      pirates: ['pirate', 'straw hat', 'red hair', 'blackbeard', 'whitebeard', 'roger', 'heart pirates', 'kid pirates'],
-      marines: ['marine', 'admiral', 'vice admiral', 'fleet admiral', 'sword'],
-      emperors: ['yonko', 'emperor', 'four emperors'],
-      revolutionary: ['revolutionary'],
-      worldgov: ['world government', 'cipher pol', 'cp0', 'cp9', 'five elders', 'gorosei', 'imu'],
-      kingdoms: ['kingdom', 'royal', 'samurai', 'wano', 'alabasta', 'dressrosa', 'civilian', 'warrior']
-    };
-    var kws = kwMap[typeId] || [];
-    for (var i = 0; i < kws.length; i++) {
-      if (hay.indexOf(kws[i]) !== -1) return true;
-    }
-    return false;
+    var labelLow = String(found.label || '').trim().toLowerCase();
+    return Boolean(labelLow && ct === labelLow);
   }
   var CONTINUITIES = ['All', 'Manga Canon', 'Anime Adaptation', 'Both'];
 

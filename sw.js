@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v421-12-op-fullscreen';
+const CACHE_NAME = 'absolute-cinema-v421-14-op-pirates-only';
 const CORE_ASSETS = [
   './',
   './index.html',
