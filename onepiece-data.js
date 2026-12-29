@@ -20145,7 +20145,7 @@ window.ONE_PIECE_DATA = {
       "firstAppearance": "One Piece: Stampede (2019)",
       "continuity": "Anime Adaptation",
       "summary": "Douglas Bullet (\"Demon Heir\") is the unstoppable main antagonist of One Piece: Stampede (2019). Portrayed strictly in non-canon film continuity as a former Roger Pirates crewmate said to rival Silvers Rayleigh in youth, he escaped Impel Down Level 6 and unleashed the Awakened Gasha Gasha no Mi (Clank-Clank Fruit) to fuse entire fleets into a colossal golem—overwhelming the entire Worst Generation simultaneously until Luffy, Law, Sabo, Hancock, Smoker, Buggy, and Crocodile teamed up to break him.",
-      "image": "",
+      "image": "https://static.wikia.nocookie.net/onepiece/images/5/54/Douglas_Bullet_Anime_Infobox.png/revision/latest?cb=20250820213604",
       "tags": [
         "Stampede",
         "Film / Non-Canon",
@@ -20256,7 +20256,7 @@ window.ONE_PIECE_DATA = {
           "ratingEvidence": "Island-scale Awakening requiring seven elite fighters to crack ranks among top movie bosses."
         }
       ],
-      "imageUrl": "",
+      "imageUrl": "https://static.wikia.nocookie.net/onepiece/images/5/54/Douglas_Bullet_Anime_Infobox.png/revision/latest?cb=20250820213604",
       "baseVariantId": "bullet_base",
       "continuityId": "op-anime-adaptation",
       "encyclopedia": {
@@ -20302,7 +20302,7 @@ window.ONE_PIECE_DATA = {
       "firstAppearance": "One Piece Film: Gold (2016) • TV Special Heart of Gold",
       "continuity": "Anime Adaptation",
       "summary": "Gild Tesoro (\"Gold Emperor\") is the dazzling, ruthless ruler of the city-sized golden entertainment ship Gran Tesoro in One Piece Film: Gold (2016). Controlling 20% of the world's Berries and wielding the Awakened Goru Goru no Mi (Gold-Gold Fruit), he manipulates debts, gold dust, and Celestial Dragon influence until Gear 4 Boundman Luffy breaks his Golden Tesoro armor with Leo Bazooka.",
-      "image": "",
+      "image": "https://static.wikia.nocookie.net/onepiece/images/9/91/Gild_Tesoro_Anime_Infobox.png/revision/latest?cb=20190404152956",
       "tags": [
         "Film: Gold",
         "Anime Adaptation",
@@ -20374,7 +20374,7 @@ window.ONE_PIECE_DATA = {
           "ratingEvidence": "Awakened Paramecia control over a 10 km ship and Gear 4 fight places him solidly at high Warlord film scaling."
         }
       ],
-      "imageUrl": "",
+      "imageUrl": "https://static.wikia.nocookie.net/onepiece/images/9/91/Gild_Tesoro_Anime_Infobox.png/revision/latest?cb=20190404152956",
       "baseVariantId": "tesoro_base",
       "continuityId": "op-anime-adaptation",
       "encyclopedia": {
@@ -20420,7 +20420,7 @@ window.ONE_PIECE_DATA = {
       "firstAppearance": "One Piece: 3D2Y TV Special (2014)",
       "continuity": "Anime Adaptation",
       "summary": "Byrnndi World (\"World Destroyer\") is the towering, brutal captain of the World Pirates and main antagonist of the One Piece: 3D2Y TV Special (2014). A legendary Impel Down Level 6 escapee carrying a 500,000,000-berry bounty, he wields the Moa Moa no Mi (More-More Fruit)—multiplying the size, speed, and power of himself or any object up to 100x—forcing Luffy to unleash Red Hawk mid-training on Rusukaina.",
-      "image": "",
+      "image": "https://static.wikia.nocookie.net/onepiece/images/7/7c/Byrnndi_World_Infobox.png/revision/latest?cb=20230207020135",
       "tags": [
         "3D2Y",
         "Anime Adaptation",
@@ -20491,7 +20491,7 @@ window.ONE_PIECE_DATA = {
           "ratingEvidence": "500M bounty + full-body Haki + forcing Red Hawk secures solid special-boss scaling."
         }
       ],
-      "imageUrl": "",
+      "imageUrl": "https://static.wikia.nocookie.net/onepiece/images/7/7c/Byrnndi_World_Infobox.png/revision/latest?cb=20230207020135",
       "baseVariantId": "world_base",
       "continuityId": "op-anime-adaptation",
       "encyclopedia": {
@@ -20537,7 +20537,7 @@ window.ONE_PIECE_DATA = {
       "firstAppearance": "One Piece Movie 4: Dead End Adventure (2003)",
       "continuity": "Anime Adaptation",
       "summary": "Gasparde is the ruthless ex-Marine traitor and captain of the Gasparde Pirates in One Piece Movie 4: Dead End Adventure (2003). Holding a 95,000,000-berry bounty and wielding the movie-exclusive Logia Ame Ame no Mi (Candy-Syrup Fruit), he rigged the deadly Dead End Race to slaughter pirates until Luffy discovered flour solidifies his syrup body and blasted him off his ship with Bazooka.",
-      "image": "",
+      "image": "https://static.wikia.nocookie.net/onepiece/images/a/a0/Gasparde_Anime_Infobox.png/revision/latest?cb=20221009225353",
       "tags": [
         "Dead End Adventure",
         "Anime Adaptation",
@@ -20608,7 +20608,7 @@ window.ONE_PIECE_DATA = {
           "ratingEvidence": "95M Paradise Logia mirrors Alabasta Crocodile's elemental-weakness formula."
         }
       ],
-      "imageUrl": "",
+      "imageUrl": "https://static.wikia.nocookie.net/onepiece/images/a/a0/Gasparde_Anime_Infobox.png/revision/latest?cb=20221009225353",
       "baseVariantId": "gasparde_base",
       "continuityId": "op-anime-adaptation",
       "encyclopedia": {
@@ -20654,7 +20654,7 @@ window.ONE_PIECE_DATA = {
       "firstAppearance": "One Piece Film: Strong World (2009) • Mentioned in Ch. 0",
       "continuity": "Anime Adaptation",
       "summary": "Dr. Indigo is the eccentric, squeaky-shoed Chief Scientist of Shiki's Golden Lion Pirates in One Piece Film: Strong World (2009). Creator of the deadly SIQ mutation drug turning Merveille's beasts into giant monsters, he wields Chemical Juggling shockwaves before losing to Roronoa Zoro's Nine-Sword Style / Santoryu.",
-      "image": "",
+      "image": "https://static.wikia.nocookie.net/onepiece/images/2/28/Indigo_Anime_Infobox.png/revision/latest?cb=20131122154622",
       "tags": [
         "Strong World",
         "Anime Adaptation",
@@ -20723,7 +20723,7 @@ window.ONE_PIECE_DATA = {
           "ratingEvidence": "Mad-scientist utility officer defeated cleanly by pre-TS Zoro."
         }
       ],
-      "imageUrl": "",
+      "imageUrl": "https://static.wikia.nocookie.net/onepiece/images/2/28/Indigo_Anime_Infobox.png/revision/latest?cb=20131122154622",
       "baseVariantId": "indigo_base",
       "continuityId": "op-anime-adaptation",
       "encyclopedia": {
@@ -20885,7 +20885,7 @@ window.ONE_PIECE_DATA = {
       "firstAppearance": "One Piece: Stampede (2019)",
       "continuity": "Anime Adaptation",
       "summary": "Buena Festa (\"Master of Festivities\") is the flamboyant promoter behind the Pirate Expo in One Piece: Stampede (2019). Secretly driven mad by failing to beat Gol D. Roger in the Old Era, he teamed up with Impel Down escapee Douglas Bullet to lure every famous pirate crew onto Delta Island and trigger a Marine Buster Call—hoping to burn the entire era to the ground.",
-      "image": "",
+      "image": "https://static.wikia.nocookie.net/onepiece/images/0/09/Buena_Festa_Anime_Infobox.png/revision/latest?cb=20200407153503",
       "tags": [
         "Stampede",
         "Anime Adaptation",
@@ -20955,7 +20955,7 @@ window.ONE_PIECE_DATA = {
           "ratingEvidence": "Low direct fighting strength; high strategic mastermind threat."
         }
       ],
-      "imageUrl": "",
+      "imageUrl": "https://static.wikia.nocookie.net/onepiece/images/0/09/Buena_Festa_Anime_Infobox.png/revision/latest?cb=20200407153503",
       "baseVariantId": "festa_base",
       "continuityId": "op-anime-adaptation",
       "encyclopedia": {
@@ -21001,7 +21001,7 @@ window.ONE_PIECE_DATA = {
       "firstAppearance": "One Piece Novel A (2017) • Episode A Manga (Boichi) • SBS Vol. 93 Lore",
       "continuity": "Both",
       "summary": "Masked Deuce is the loyal First Mate, ship doctor, and chronicler of Portgas D. Ace's original Spade Pirates—co-starring in the official One Piece Novel A and Boichi's Episode A manga adaptation, while also appearing in Oda's SBS Vol. 93 Spade Pirates roster and anime flashback cameos. Stranded with Ace on Sixis, he split the Mera Mera no Mi with Ace (Ace ate the first bite) and documented their early voyage.",
-      "image": "",
+      "image": "https://static.wikia.nocookie.net/onepiece/images/a/a2/Masked_Deuce_Anime_Infobox.png/revision/latest?cb=20220306055722",
       "tags": [
         "Both",
         "Spade Pirates",
@@ -21073,7 +21073,7 @@ window.ONE_PIECE_DATA = {
           "ratingEvidence": "Support/doctor role grounded in official Ace spin-off manga and SBS recognition."
         }
       ],
-      "imageUrl": "",
+      "imageUrl": "https://static.wikia.nocookie.net/onepiece/images/a/a2/Masked_Deuce_Anime_Infobox.png/revision/latest?cb=20220306055722",
       "baseVariantId": "deuce_base",
       "continuityId": "op-both-canon",
       "encyclopedia": {
