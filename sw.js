@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v421-25-op-cloud-merge-fix';
+const CACHE_NAME = 'absolute-cinema-v421-11-vault-persist-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
