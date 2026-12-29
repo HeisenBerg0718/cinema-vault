@@ -3125,67 +3125,367 @@ body:not(.ac-modal-open) {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.84);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: #07080d;
     display: none;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 12px;
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+    overflow: hidden;
   }
   #vc_opModal.op-modal-bg.open { display: flex; }
-  @media (min-width: 640px) {
-    #vc_opModal.op-modal-bg { align-items: center; }
-  }
   #vc_opModal .op-modal {
     width: 100%;
-    max-width: 600px;
-    max-height: 88vh;
+    max-width: none;
+    height: 100%;
+    max-height: none;
     overflow-y: auto;
-    background: #0e1119;
-    border: 1px solid rgba(245, 185, 66, 0.35);
-    border-radius: 18px;
-    padding: 18px;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(245, 185, 66, 0.08), transparent 38%),
+      radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.06), transparent 35%),
+      #07080d;
+    border: none;
+    border-radius: 0;
+    padding: 0;
     color: #f3f4f6;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+  #vc_opModal .op-modal *,
+  #vc_opModal .op-modal *::before,
+  #vc_opModal .op-modal *::after {
+    box-sizing: border-box;
   }
   #vc_opModal .op-modal-head {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(8, 10, 16, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 12px clamp(16px, 3vw, 48px);
+    margin: 0;
+  }
+  #vc_opModal .op-modal-head-inner {
+    max-width: 1440px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 12px;
+    align-items: center;
+    gap: 14px;
+  }
+  #vc_opModal .op-modal-head-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  #vc_opModal .op-head-title-wrap {
+    min-width: 0;
+  }
+  #vc_opModal .op-head-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #vc_opModal .op-head-sub {
+    font-size: 11px;
+    color: #9ca3af;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   #vc_opModal .op-modal-close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.07);
     color: #fff;
     border-radius: 10px;
-    padding: 7px 12px;
-    font-size: 12px;
+    padding: 8px 15px;
+    font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    transition: background .15s, border-color .15s;
   }
-  #vc_opModal .op-modal-img {
-    width: 100%;
-    max-height: 260px;
+  #vc_opModal .op-modal-close:hover {
+    background: rgba(245, 185, 66, 0.18);
+    border-color: rgba(245, 185, 66, 0.55);
+    color: #fde68a;
+  }
+  #vc_opModal .op-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(245, 185, 66, 0.14);
+    border: 1px solid rgba(245, 185, 66, 0.35);
+    color: #fcd34d;
+  }
+  #vc_opModal .op-page-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px clamp(16px, 3vw, 48px) 72px;
+  }
+  #vc_opModal .op-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    #vc_opModal .op-hero-grid {
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: 32px;
+    }
+    #vc_opModal .op-hero-art-col {
+      position: sticky;
+      top: 78px;
+    }
+  }
+  #vc_opModal .op-hero-art-frame {
+    background: linear-gradient(180deg, #0d111a 0%, #07090f 100%);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  }
+  @media (min-width: 960px) {
+    #vc_opModal .op-hero-art-frame {
+      min-height: 460px;
+      max-height: 640px;
+    }
+  }
+  #vc_opModal .op-hero-art-frame img {
+    max-height: 580px;
+    width: auto;
+    max-width: 100%;
     object-fit: contain;
-    background: #07080d;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 12px;
+  }
+  #vc_opModal .op-hero-title {
+    margin: 10px 0 4px;
+    font-size: clamp(28px, 3.6vw, 44px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  #vc_opModal .op-hero-sub {
+    font-size: clamp(13px, 1.3vw, 15.5px);
+    color: #9ca3af;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  #vc_opModal .op-hero-tagline {
+    font-size: 14.5px;
+    font-style: italic;
+    color: #fcd34d;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    border-left: 3px solid #f5b942;
+    background: rgba(245, 185, 66, 0.06);
+    border-radius: 0 10px 10px 0;
+  }
+  #vc_opModal .op-hero-summary {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: #e5e7eb;
+  }
+  #vc_opModal .op-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  #vc_opModal .op-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #d1d5db;
+  }
+  #vc_opModal .op-var-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 14px 0 10px;
+  }
+  #vc_opModal .op-var-btn {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #d1d5db;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  #vc_opModal .op-var-btn:hover {
+    border-color: rgba(245, 185, 66, 0.55);
+    color: #fff;
+  }
+  #vc_opModal .op-var-btn.active {
+    border-color: #f5b942;
+    background: rgba(245, 185, 66, 0.22);
+    color: #fde68a;
+    box-shadow: 0 0 0 1px rgba(245, 185, 66, 0.25);
+  }
+  #vc_opModal .op-active-form-card {
+    margin-top: 12px;
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  #vc_opModal .op-active-form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px 18px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: #e5e7eb;
+  }
+  @media (min-width: 720px) {
+    #vc_opModal .op-active-form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   #vc_opModal .op-kv-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 18px 0 0;
   }
   #vc_opModal .op-kv {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
-    padding: 9px 11px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    padding: 11px 14px;
   }
-  #vc_opModal .op-kv-k { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: .05em; }
-  #vc_opModal .op-kv-v { font-size: 12.5px; font-weight: 700; color: #fff; margin-top: 3px; }
+  #vc_opModal .op-kv-k {
+    font-size: 10px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 700;
+  }
+  #vc_opModal .op-kv-v {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  #vc_opModal .op-section-heading {
+    margin: 34px 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: #f5b942;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #vc_opModal .op-section-heading::after {
+    content: '';
+    flex: 1 1 auto;
+    height: 1px;
+    background: rgba(245, 185, 66, 0.22);
+  }
+  #vc_opModal .op-enc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 960px) {
+    #vc_opModal .op-enc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    #vc_opModal .op-enc-card.wide {
+      grid-column: 1 / -1;
+    }
+  }
+  #vc_opModal .op-enc-card {
+    background: rgba(16, 19, 28, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 14px 18px;
+  }
+  #vc_opModal .op-enc-card summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fde68a;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #vc_opModal .op-enc-card summary::-webkit-details-marker { display: none; }
+  #vc_opModal .op-enc-card summary::after {
+    content: '+';
+    font-size: 16px;
+    color: #9ca3af;
+    font-weight: 700;
+  }
+  #vc_opModal .op-enc-card[open] summary::after {
+    content: '−';
+  }
+  #vc_opModal .op-enc-card p {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.66;
+    color: #d1d5db;
+  }
+  #vc_opModal .op-related-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #vc_opModal .op-related-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    color: #f3f4f6;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  #vc_opModal .op-related-btn:hover {
+    border-color: rgba(245, 185, 66, 0.55);
+    background: rgba(245, 185, 66, 0.16);
+    color: #fde68a;
+  }
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
@@ -63731,7 +64031,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=421.10"></script>
+<script src="onepiece-data.js?v=421.11"></script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
@@ -82062,8 +82362,7 @@ body {
     m = document.createElement('div');
     m.id = 'vc_opModal';
     m.className = 'op-modal-bg';
-    m.innerHTML = '<div class="op-modal" role="dialog" aria-modal="true" aria-label="One Piece entry details"></div>';
-    m.addEventListener('click', function (e) { if (e.target === m) closeModal(); });
+    m.innerHTML = '<div class="op-modal" role="dialog" aria-modal="true" aria-label="One Piece character page"></div>';
     document.body.appendChild(m);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
     return m;
@@ -82072,6 +82371,7 @@ body {
   function closeModal() {
     var m = document.getElementById('vc_opModal');
     if (m) m.classList.remove('open');
+    document.body.style.overflow = '';
   }
 
   function openModal(item, mod) {
@@ -82082,20 +82382,29 @@ body {
     var comp = (hasEnc && typeof window._calcCharCompleteness === 'function')
       ? window._calcCharCompleteness(item)
       : (hasEnc ? { done: 25, total: 25, pct: 100 } : null);
+    var accent = item.accent || '#f5b942';
 
     function renderModalContent(selIdx) {
       var activeVar = vars[selIdx] || vars[0] || null;
       var heroImg = (activeVar && activeVar.imageUrl) || item.image || item.imageUrl || '';
-      var imgHtml = heroImg
-        ? '<div style="background:#07090f;border-radius:14px;padding:8px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px solid rgba(255,255,255,.08);">' +
-            '<img src="' + esc(heroImg) + '" alt="' + esc((activeVar && activeVar.name) || item.name) + '" style="max-height:300px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
-          '</div>'
+      var fallbackEmoji = esc(item.icon || mod.icon || '🏴‍☠️');
+      var imgHtml =
+        '<div class="op-hero-art-frame" style="box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 0 60px ' + esc(accent) + '1f;border-color:' + esc(accent) + '44;">' +
+          (heroImg
+            ? '<img src="' + esc(heroImg) + '" alt="' + esc((activeVar && activeVar.name) || item.name) + '" loading="eager" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'inline-block\';"><span style="display:none;font-size:84px;padding:48px 0;">' + fallbackEmoji + '</span>'
+            : '<span style="font-size:84px;padding:48px 0;">' + fallbackEmoji + '</span>') +
+        '</div>';
+
+      var tagsHtml = Array.isArray(item.tags) && item.tags.length
+        ? '<div class="op-chip-row">' + item.tags.map(function (t) {
+            return '<span class="op-chip">' + esc(t) + '</span>';
+          }).join('') + '</div>'
         : '';
 
       var varBtns = vars.length > 1
-        ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">' + vars.map(function (v, i) {
+        ? '<div class="op-var-bar">' + vars.map(function (v, i) {
             var active = i === selIdx;
-            return '<button type="button" data-op-var="' + i + '" style="font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid ' + (active ? '#f59e0b' : 'rgba(255,255,255,.16)') + ';background:' + (active ? 'rgba(245,158,11,.22)' : 'rgba(255,255,255,.05)') + ';color:' + (active ? '#fde68a' : '#d1d5db') + ';cursor:pointer;">' + esc(v.name) + '</button>';
+            return '<button type="button" class="op-var-btn' + (active ? ' active' : '') + '" data-op-var="' + i + '">' + esc(v.name) + '</button>';
           }).join('') + '</div>'
         : '';
 
@@ -82107,88 +82416,172 @@ body {
       if (item.status) kvs.push(['Status', item.status]);
       if (item.firstAppearance) kvs.push(['First Appearance', item.firstAppearance]);
       if (item.continuity) kvs.push(['Continuity', item.continuity]);
+      if (item.details && typeof item.details === 'object') {
+        ['Origin', 'Species', 'Occupation'].forEach(function (k) {
+          if (item.details[k]) kvs.push([k, item.details[k]]);
+        });
+      }
       if (item.researchCutoff) kvs.push(['Research Cutoff', item.researchCutoff]);
       var kvHtml = kvs.length
-        ? '<div class="op-kv-grid" style="margin:10px 0;">' + kvs.map(function (pair) {
+        ? '<div class="op-kv-grid">' + kvs.map(function (pair) {
             return '<div class="op-kv"><div class="op-kv-k">' + esc(pair[0]) + '</div><div class="op-kv-v">' + esc(pair[1]) + '</div></div>';
           }).join('') + '</div>'
         : '';
+
+      var activeFormHtml = '';
+      if (activeVar) {
+        var tierTxt = [activeVar.tier, activeVar.tierScore ? ('Score ' + activeVar.tierScore) : ''].filter(Boolean).join(' • ');
+        activeFormHtml =
+          '<details open class="op-active-form-card">' +
+            '<summary style="cursor:pointer;font-size:13px;font-weight:800;color:#fcd34d;list-style:none;">⚡ Active Form: ' + esc(activeVar.name) + (tierTxt ? ' <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(245,185,66,.18);color:#fde68a;margin-left:6px;">' + esc(tierTxt) + '</span>' : '') + '</summary>' +
+            '<div class="op-active-form-grid">' +
+              (activeVar.story ? '<div><strong style="color:#fde68a;">Story:</strong> ' + esc(activeVar.story) + '</div>' : '') +
+              (activeVar.powerSource ? '<div><strong style="color:#fde68a;">Power Source:</strong> ' + esc(activeVar.powerSource) + '</div>' : '') +
+              (activeVar.powers ? '<div><strong style="color:#fde68a;">Powers:</strong> ' + esc(activeVar.powers) + '</div>' : '') +
+              (activeVar.greatestFeats ? '<div><strong style="color:#fde68a;">Greatest Feats:</strong> ' + esc(activeVar.greatestFeats) + '</div>' : '') +
+              (activeVar.abilities ? '<div><strong style="color:#fde68a;">Abilities:</strong> ' + esc(activeVar.abilities) + '</div>' : '') +
+              (activeVar.artifacts ? '<div><strong style="color:#fde68a;">Artifacts:</strong> ' + esc(activeVar.artifacts) + '</div>' : '') +
+              (activeVar.weaknesses ? '<div><strong style="color:#fde68a;">Weaknesses:</strong> ' + esc(activeVar.weaknesses) + '</div>' : '') +
+              (activeVar.keyBattles ? '<div><strong style="color:#fde68a;">Key Battles:</strong> ' + esc(activeVar.keyBattles) + '</div>' : '') +
+              (activeVar.canonRefs ? '<div><strong style="color:#fde68a;">Canon Refs:</strong> ' + esc(activeVar.canonRefs) + '</div>' : '') +
+              (activeVar.ratingEvidence ? '<div><strong style="color:#fde68a;">Rating Evidence:</strong> ' + esc(activeVar.ratingEvidence) + '</div>' : '') +
+            '</div>' +
+          '</details>';
+      }
 
       var encHtml = '';
       if (hasEnc) {
         var enc = item.encyclopedia || {};
         var id = enc.identity || {};
-        var varBlock = activeVar
-          ? '<details open style="margin-top:8px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.22);border-radius:12px;padding:10px 12px;">' +
-              '<summary style="cursor:pointer;font-size:12px;font-weight:800;color:#fcd34d;">⚡ Active Form: ' + esc(activeVar.name) + ' (' + esc(activeVar.tier || '') + (activeVar.tierScore ? ' • ' + activeVar.tierScore : '') + ')</summary>' +
-              '<div style="font-size:12px;line-height:1.5;color:#e5e7eb;margin-top:8px;display:grid;gap:5px;">' +
-                (activeVar.story ? '<div><strong style="color:#fde68a;">Story:</strong> ' + esc(activeVar.story) + '</div>' : '') +
-                (activeVar.powerSource ? '<div><strong style="color:#fde68a;">Power Source:</strong> ' + esc(activeVar.powerSource) + '</div>' : '') +
-                (activeVar.powers ? '<div><strong style="color:#fde68a;">Powers:</strong> ' + esc(activeVar.powers) + '</div>' : '') +
-                (activeVar.greatestFeats ? '<div><strong style="color:#fde68a;">Greatest Feats:</strong> ' + esc(activeVar.greatestFeats) + '</div>' : '') +
-                (activeVar.weaknesses ? '<div><strong style="color:#fde68a;">Weaknesses:</strong> ' + esc(activeVar.weaknesses) + '</div>' : '') +
-                (activeVar.canonRefs ? '<div><strong style="color:#fde68a;">Canon Refs:</strong> ' + esc(activeVar.canonRefs) + '</div>' : '') +
-                (activeVar.ratingEvidence ? '<div><strong style="color:#fde68a;">Rating Evidence:</strong> ' + esc(activeVar.ratingEvidence) + '</div>' : '') +
-              '</div>' +
-            '</details>'
-          : '';
+        var identityLine = [
+          id.realName ? ('Real Name: ' + id.realName) : '',
+          id.aliases ? ('Aliases: ' + id.aliases) : '',
+          id.species ? ('Species: ' + id.species) : '',
+          id.gender ? ('Gender: ' + id.gender) : '',
+          id.homeworld ? ('Homeworld: ' + id.homeworld) : '',
+          id.affiliations ? ('Affiliations: ' + id.affiliations) : '',
+          id.family ? ('Family: ' + id.family) : '',
+          id.creators ? ('Creators: ' + id.creators) : ''
+        ].filter(Boolean).join(' • ');
         var sections = [
-          ['Identity & Lineage', 'Real Name: ' + (id.realName || '') + ' | Aliases: ' + (id.aliases || '') + ' | Species: ' + (id.species || '') + ' | Homeworld: ' + (id.homeworld || '') + ' | Family: ' + (id.family || '') + ' | Creators: ' + (id.creators || '')],
-          ['Original Origin', item.originalOrigin || ''],
-          ['Chronological History', enc.historyChronology || ''],
-          ['Transformations & Forms', enc.transformationDetails || ''],
-          ['Power Sources', enc.powerSources || ''],
-          ['Combat Skills & Intel', enc.combatSkillsIntel || ''],
-          ['Weapons & Artifacts', enc.artifactBreakdowns || ''],
-          ['Major Battles', enc.majorBattles || ''],
-          ['Resistances & Immunities', enc.resistancesImmunities || ''],
-          ['Power Progression', enc.powerProgression || ''],
-          ['Relationships & Alliances', enc.relationships || ''],
-          ['Personality & Psychology', enc.personalityPsychology || ''],
-          ['Major Storylines & Arcs', enc.majorStorylines || ''],
-          ['Verified Quotes', enc.verifiedQuotes || ''],
-          ['Legacy & Impact', enc.legacyImpact || ''],
-          ['Continuity Status', enc.continuityStatus || '']
+          ['Identity & Lineage', identityLine, true],
+          ['Original Origin', item.originalOrigin || '', false],
+          ['Chronological History', enc.historyChronology || '', true],
+          ['Transformations & Forms', enc.transformationDetails || '', false],
+          ['Power Sources', enc.powerSources || '', false],
+          ['Combat Skills & Intel', enc.combatSkillsIntel || '', false],
+          ['Weapons & Artifacts', enc.artifactBreakdowns || '', false],
+          ['Major Battles', enc.majorBattles || '', false],
+          ['Resistances & Immunities', enc.resistancesImmunities || '', false],
+          ['Power Progression', enc.powerProgression || '', false],
+          ['Relationships & Alliances', enc.relationships || '', false],
+          ['Personality & Psychology', enc.personalityPsychology || '', false],
+          ['Major Storylines & Arcs', enc.majorStorylines || '', false],
+          ['Verified Quotes', enc.verifiedQuotes || '', false],
+          ['Legacy & Impact', enc.legacyImpact || '', false],
+          ['Continuity Status', enc.continuityStatus || '', false]
         ];
-        encHtml = varBlock + sections.map(function (sec, idx) {
-          if (!sec[1]) return '';
-          return '<details' + (idx < 2 ? ' open' : '') + ' style="margin-top:8px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;">' +
-            '<summary style="cursor:pointer;font-size:12px;font-weight:800;color:#e5e7eb;">' + esc(sec[0]) + '</summary>' +
-            '<p style="margin:7px 0 0;font-size:12.5px;line-height:1.55;color:#d1d5db;">' + esc(sec[1]) + '</p>' +
-          '</details>';
-        }).join('');
+        encHtml =
+          '<div class="op-section-heading">Full Encyclopedia Dossier</div>' +
+          '<div class="op-enc-grid">' +
+            sections.map(function (sec) {
+              if (!sec[1]) return '';
+              return '<details open class="op-enc-card' + (sec[2] ? ' wide' : '') + '">' +
+                '<summary>' + esc(sec[0]) + '</summary>' +
+                '<p>' + esc(sec[1]) + '</p>' +
+              '</details>';
+            }).join('') +
+          '</div>';
+      }
+
+      var relatedHtml = '';
+      if (Array.isArray(item.relatedIds) && item.relatedIds.length) {
+        var allChars = getItems('characters');
+        var byId = {};
+        allChars.forEach(function (c) { byId[c.id] = c; });
+        var relItems = item.relatedIds.map(function (rid) { return byId[rid]; }).filter(Boolean);
+        if (relItems.length) {
+          relatedHtml =
+            '<div class="op-section-heading">Related Characters</div>' +
+            '<div class="op-related-row">' +
+              relItems.map(function (rc) {
+                return '<button type="button" class="op-related-btn" data-op-rel="' + esc(rc.id) + '">' +
+                  '<span>' + esc(rc.icon || '🏴‍☠️') + '</span>' +
+                  '<span>' + esc(rc.name) + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>';
+        }
       }
 
       var compBadge = comp
-        ? '<span class="op-badge" style="background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.35);color:#6ee7b7;margin-left:6px;">' + esc(comp.done + '/' + comp.total + ' • ' + comp.pct + '%') + '</span>'
+        ? '<span class="op-badge" style="background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.35);color:#6ee7b7;">' + esc(comp.done + '/' + comp.total + ' • ' + comp.pct + '%') + '</span>'
+        : '';
+      var contBadge = item.continuity
+        ? '<span class="op-badge" style="background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.35);color:#7dd3fc;">' + esc(item.continuity) + '</span>'
         : '';
 
       box.innerHTML =
         '<div class="op-modal-head">' +
-          '<div>' +
-            '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:6px;">' +
-              '<span class="op-badge">' + esc(mod.icon + ' ' + mod.label) + '</span>' + compBadge +
+          '<div class="op-modal-head-inner">' +
+            '<div class="op-modal-head-left">' +
+              '<button type="button" class="op-modal-close" id="vc_opModalBackBtn">← Back</button>' +
+              '<div class="op-head-title-wrap">' +
+                '<div class="op-head-title">' + esc(item.name) + '</div>' +
+                (item.subtitle ? '<div class="op-head-sub">' + esc(item.subtitle) + '</div>' : '') +
+              '</div>' +
             '</div>' +
-            '<h2 style="margin:0;font-size:19px;font-weight:800;">' + esc(item.name) + '</h2>' +
-            (item.subtitle ? '<div style="font-size:12px;color:#9ca3af;margin-top:3px;">' + esc(item.subtitle) + '</div>' : '') +
+            '<button type="button" class="op-modal-close" id="vc_opModalCloseBtn">✕ Close</button>' +
           '</div>' +
-          '<button type="button" class="op-modal-close" id="vc_opModalCloseBtn">Close</button>' +
         '</div>' +
-        imgHtml +
-        varBtns +
-        (item.tagline ? '<div style="font-size:12px;font-style:italic;color:#fcd34d;margin:4px 0 8px;">“' + esc(item.tagline) + '”</div>' : '') +
-        (item.summary ? '<p style="margin:0 0 8px;font-size:13px;line-height:1.55;color:#e5e7eb;">' + esc(item.summary) + '</p>' : '') +
-        kvHtml +
-        encHtml;
+        '<div class="op-page-shell">' +
+          '<div class="op-hero-grid">' +
+            '<div class="op-hero-art-col">' +
+              imgHtml +
+              tagsHtml +
+            '</div>' +
+            '<div class="op-hero-info-col">' +
+              '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' +
+                '<span class="op-badge">' + esc(mod.icon + ' ' + mod.label) + '</span>' +
+                contBadge +
+                compBadge +
+              '</div>' +
+              '<h1 class="op-hero-title">' + esc(item.name) + '</h1>' +
+              (item.subtitle ? '<div class="op-hero-sub">' + esc(item.subtitle) + '</div>' : '') +
+              (item.tagline ? '<blockquote class="op-hero-tagline">“' + esc(item.tagline) + '”</blockquote>' : '') +
+              (item.summary ? '<p class="op-hero-summary">' + esc(item.summary) + '</p>' : '') +
+              varBtns +
+              activeFormHtml +
+              kvHtml +
+            '</div>' +
+          '</div>' +
+          encHtml +
+          relatedHtml +
+        '</div>';
 
       var closeBtn = document.getElementById('vc_opModalCloseBtn');
+      var backBtn = document.getElementById('vc_opModalBackBtn');
       if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (backBtn) backBtn.addEventListener('click', closeModal);
       box.querySelectorAll('[data-op-var]').forEach(function (b) {
-        b.addEventListener('click', function () { renderModalContent(Number(b.getAttribute('data-op-var'))); });
+        b.addEventListener('click', function () {
+          var prevTop = box.scrollTop;
+          renderModalContent(Number(b.getAttribute('data-op-var')));
+          box.scrollTop = prevTop;
+        });
+      });
+      box.querySelectorAll('[data-op-rel]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var rid = b.getAttribute('data-op-rel');
+          var target = getItems('characters').filter(function (c) { return c.id === rid; })[0];
+          if (target) openModal(target, OP_MODULES[0]);
+        });
       });
     }
 
     renderModalContent(0);
+    box.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
     m.classList.add('open');
   }
   function renderView() {
@@ -82297,9 +82690,10 @@ body {
           '</div>';
       } else {
         bodyHtml = '<div class="op-grid">' + filtered.map(function (item, idx) {
+          var fallbackIcon = esc(item.icon || mod.icon || '🏴‍☠️');
           var media = item.image
-            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy">'
-            : '<span style="font-size:34px;opacity:.65;">' + mod.icon + '</span>';
+            ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';"><span style="display:none;font-size:38px;opacity:.85;align-items:center;justify-content:center;width:100%;height:100%;">' + fallbackIcon + '</span>'
+            : '<span style="font-size:40px;opacity:.85;">' + fallbackIcon + '</span>';
           var tags = [];
           if (item.continuity) tags.push(item.continuity);
           if (item.type) tags.push(item.type);
