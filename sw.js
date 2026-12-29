@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cinema-multiverse-v421-12-op-fullscreen';
+const CACHE_NAME = 'cinema-multiverse-v421-13-op-variants-fix';
 const CORE_ASSETS = [
   './',
   './index.html',

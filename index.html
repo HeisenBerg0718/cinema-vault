@@ -82352,6 +82352,40 @@ body {
             '<p style="margin:7px 0 0;font-size:12.5px;line-height:1.55;color:#d1d5db;">' + esc(sec[1]) + '</p>' +
           '</details>';
         }).join('');
+      } else {
+        var vFields = [
+          ['Variant Type', item.variantType],
+          ['Classification', item.classification],
+          ['Universe / Earth', item.earth || item.universe],
+          ['Source', item.source],
+          ['Era', item.era],
+          ['Debut', item.debut],
+          ['Tier', item.tier ? (item.tier + (item.tierScore ? ' • ' + item.tierScore : '')) : ''],
+          ['Base Character ID', item.parentCharacterId]
+        ];
+        vFields.forEach(function (pair) {
+          if (pair[1]) kvs.push(pair);
+        });
+        kvHtml = kvs.length
+          ? '<div class="op-kv-grid" style="margin:10px 0;">' + kvs.map(function (pair) {
+              return '<div class="op-kv"><div class="op-kv-k">' + esc(pair[0]) + '</div><div class="op-kv-v">' + esc(pair[1]) + '</div></div>';
+            }).join('') + '</div>'
+          : '';
+        var vCards = [
+          ['Story & Lore', item.story],
+          ['Power Source', item.powerSource],
+          ['Powers & Abilities', item.powers],
+          ['Greatest Feats', item.greatestFeats],
+          ['Weaknesses', item.weaknesses],
+          ['Canon References', item.canonRefs],
+          ['Rating Evidence', item.ratingEvidence]
+        ].filter(function (pair) { return Boolean(pair[1]); });
+        encHtml = vCards.map(function (pair) {
+          return '<details open style="margin-top:8px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.22);border-radius:12px;padding:12px 14px;">' +
+            '<summary style="cursor:pointer;font-size:12px;font-weight:800;color:#fcd34d;">' + esc(pair[0]) + '</summary>' +
+            '<div style="font-size:12.5px;line-height:1.55;color:#e5e7eb;margin-top:8px;">' + esc(pair[1]) + '</div>' +
+          '</details>';
+        }).join('');
       }
 
       var compBadge = comp
