@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v421-5-hero-backdrop-fix';
+const CACHE_NAME = 'absolute-cinema-v421-9-all-chars-5of5-depth';
 const CORE_ASSETS = [
   './',
   './index.html',
