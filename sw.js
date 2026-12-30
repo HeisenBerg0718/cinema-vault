@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v422-6-op-revolutionary-depth';
+const CACHE_NAME = 'absolute-cinema-v422-10-op-cat06-depth-upgrade';
 const CORE_ASSETS = [
   './',
   './index.html',
