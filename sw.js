@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v422-15-base-variants-onepiece';
+const CACHE_NAME = 'absolute-cinema-v422-17-all-section-search-fix';
 const CORE_ASSETS = [
   './',
   './index.html',

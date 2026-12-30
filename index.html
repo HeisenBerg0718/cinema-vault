@@ -64605,11 +64605,21 @@ function renderImgTag(url, alt, icon, cls) {
 }
 
 function updateCountTag() {
-  const mCount = CHARACTERS.filter(c => (c.publisher || 'Marvel') === 'Marvel').length;
-  const dCount = CHARACTERS.filter(c => c.publisher === 'DC').length;
-  const aotCount = CHARACTERS.filter(c => c.publisher === 'Attack on Titan').length;
+  const allChars = (typeof _v422GetAllBaseChars === 'function') ? _v422GetAllBaseChars() : CHARACTERS;
+  const mCount = allChars.filter(c => (c.publisher || 'Marvel') === 'Marvel').length;
+  const dCount = allChars.filter(c => c.publisher === 'DC').length;
+  const aotCount = allChars.filter(c => c.publisher === 'Attack on Titan').length;
+  const boysCount = allChars.filter(c => c.publisher === 'The Boys').length;
+  const invCount = allChars.filter(c => c.publisher === 'Invincible').length;
+  const opCount = allChars.filter(c => c.publisher === 'One Piece').length;
   const el = document.getElementById('vc_countTag');
-  if (el) el.textContent = `${CHARACTERS.length} Icons (${mCount} Marvel • ${dCount} DC • ${aotCount} AoT) • ${ALL_VARIANTS.length} Variants • ${(typeof AOT_TITAN_POWERS!=='undefined'?AOT_TITAN_POWERS.length:9)} Titans • ${(typeof AOT_TITAN_CLASSIFICATIONS!=='undefined'?AOT_TITAN_CLASSIFICATIONS.length:8)} Types`;
+  if (el) {
+    const parts = [`${mCount} Marvel`, `${dCount} DC`, `${aotCount} AoT`];
+    if (boysCount) parts.push(`${boysCount} The Boys`);
+    if (invCount) parts.push(`${invCount} Invincible`);
+    if (opCount) parts.push(`${opCount} One Piece`);
+    el.textContent = `${allChars.length} Icons (${parts.join(' • ')}) • ${ALL_VARIANTS.length} Variants • ${(typeof AOT_TITAN_POWERS!=='undefined'?AOT_TITAN_POWERS.length:9)} Titans • ${(typeof AOT_TITAN_CLASSIFICATIONS!=='undefined'?AOT_TITAN_CLASSIFICATIONS.length:8)} Types`;
+  }
 }
 updateCountTag();
 
@@ -64618,9 +64628,9 @@ updateCountTag();
 // === V417.1 RELEVANCE-FIRST SEARCH SCORER ===
 window._vcSearchScore = function(q, primaryName, aliases, secondaryName) {
   if (!q) return 0;
-  const nq = String(q).trim().toLowerCase();
+  const norm = s => String(s || '').toLowerCase().replace(/[.\-_'’/]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const nq = norm(q);
   if (!nq) return 0;
-  const norm = s => String(s || '').toLowerCase().trim();
   const stripParen = s => s.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   const stripBase = s => s.replace(/^base\s+/i, '').trim();
   const isWordChar = ch => /[a-z0-9]/.test(ch);
@@ -70005,18 +70015,26 @@ function showView(name) {
   if (typeof window !== 'undefined' && window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function _vcNormSearch(s) {
+  return String(s || '').toLowerCase().replace(/[.\-_'’/]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
 function renderRoster() {
-  const q = (document.getElementById('vc_searchInput').value || '').trim().toLowerCase();
-  filteredChars = CHARACTERS.filter(ch => {
+  const rawQ = (document.getElementById('vc_searchInput').value || '').trim().toLowerCase();
+  const q = _vcNormSearch(rawQ);
+  const _allRosterChars = (typeof _v422GetAllBaseChars === 'function') ? _v422GetAllBaseChars() : CHARACTERS;
+  if (typeof updateCountTag === 'function') updateCountTag();
+  filteredChars = _allRosterChars.filter(ch => {
     const pub = ch.publisher || 'Marvel';
     if (roleFilter !== 'All' && ch.role !== roleFilter) return false;
     if (pubFilter !== 'All' && pub !== pubFilter) return false;
     if (savedOnly && !savedIds.has(ch.id)) return false;
-    const matchVars = ch.variants.filter(v => srcFilter === 'All' || v.source === srcFilter);
+    const vars = Array.isArray(ch.variants) ? ch.variants : [];
+    const matchVars = vars.filter(v => srcFilter === 'All' || v.source === srcFilter);
     if (!matchVars.length) return false;
     if (q) {
-      const hay = `${ch.name} ${pub} ${ch.tagline} ${ch.overview || ''} ` + ch.variants.map(v => `${v.name} ${v.how} ${v.why} ${v.story} ${v.artifacts} ${v.tier} ${v.greatestFeats || ''} ${v.powerSource || ''}`).join(' ');
-      if (!hay.toLowerCase().includes(q)) return false;
+      const hay = `${ch.name || ''} ${pub} ${ch.tagline || ''} ${ch.overview || ''} ${ch.alias || ''} ` + vars.map(v => `${v.name || ''} ${v.how || ''} ${v.why || ''} ${v.story || ''} ${v.artifacts || ''} ${v.tier || ''} ${v.greatestFeats || ''} ${v.powerSource || ''}`).join(' ');
+      const nHay = _vcNormSearch(hay);
+      if (!nHay.includes(q)) return false;
     }
     return true;
   });
@@ -70455,8 +70473,8 @@ function openCharacter(id) {
   const list = filteredChars.length ? filteredChars : CHARACTERS;
   activeCharIdx = list.findIndex(c => c.id === id);
   let ch = activeCharIdx !== -1 ? list[activeCharIdx] : CHARACTERS.find(c => c.id === id);
-  if (!ch && typeof _v422GetOnePieceBaseChars === 'function') {
-    ch = _v422GetOnePieceBaseChars().find(c => c.id === id) || null;
+  if (!ch && typeof _v422GetAllBaseChars === 'function') {
+    ch = _v422GetAllBaseChars().find(c => c.id === id) || null;
   }
   if (!ch) return;
 
@@ -73031,6 +73049,7 @@ document.getElementById('vc_srcFilter').addEventListener('change', e => {
   renderRoster();
 });
 document.getElementById('vc_searchInput').addEventListener('input', renderRoster);
+if (typeof updateCountTag === 'function') { try { updateCountTag(); } catch (e) {} }
 document.getElementById('vc_navRosterBtn').addEventListener('click', () => showView('roster'));
 document.getElementById('vc_navCompareBtn').addEventListener('click', () => showView('compare'));
 const _vcNavBaseEl = document.getElementById('vc_navBaseBtn'); if (_vcNavBaseEl) _vcNavBaseEl.addEventListener('click', () => showView('base'));
