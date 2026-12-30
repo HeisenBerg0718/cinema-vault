@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v422-17-all-section-search-fix';
+const CACHE_NAME = 'absolute-cinema-v423-1-ships-depth-upgrade';
 const CORE_ASSETS = [
   './',
   './index.html',
