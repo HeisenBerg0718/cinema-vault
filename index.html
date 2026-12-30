@@ -79555,6 +79555,7 @@ body {
   }
 
   function _pushNav(entry) {
+    if (window.__vc422_12_BackNavInstalled) return;
     if (_isPopping || !entry || !entry.key) return;
     const top = _navStack[_navStack.length - 1];
     if (top && top.key === entry.key) return;
@@ -83693,8 +83694,10 @@ body {
 
     root.querySelectorAll('.op-topbar [data-op-tab], .op-hero [data-op-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.tab = btn.getAttribute('data-op-tab');
+        var nextTab = btn.getAttribute('data-op-tab');
+        state.tab = nextTab;
         state.query = '';
+        if (typeof window._v422RecordOnePieceTab === 'function') window._v422RecordOnePieceTab(nextTab);
         renderView();
       });
     });
@@ -83745,8 +83748,10 @@ body {
     });
     root.querySelectorAll('.op-char-type-card [data-op-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        state.tab = btn.getAttribute('data-op-tab');
+        var nextTab = btn.getAttribute('data-op-tab');
+        state.tab = nextTab;
         state.query = '';
+        if (typeof window._v422RecordOnePieceTab === 'function') window._v422RecordOnePieceTab(nextTab);
         renderView();
       });
     });
@@ -83761,6 +83766,12 @@ body {
   }
 
   window._v421RenderOnePieceView = renderView;
+  window._v421GetOnePieceTab = function () { return state.tab || 'overview'; };
+  window._v421SetOnePieceTab = function (tabName) {
+    state.tab = tabName || 'overview';
+    state.query = '';
+    renderView();
+  };
 })();
 </script>
 
@@ -83821,6 +83832,17 @@ body {
     'suits:browse': 'Suit Vault',
     'suits:dossier': 'Suit Dossier',
     'suits:compare': 'Suit Compare'
+  };
+
+  const _opTabLabels = {
+    overview: 'One Piece',
+    characters: 'OP Characters',
+    devilfruits: 'Devil Fruits',
+    weapons: 'OP Weapons',
+    ships: 'OP Ships',
+    locations: 'OP Locations',
+    crews: 'OP Crews',
+    arcs: 'OP Arcs'
   };
 
   function _isVisible(el) {
@@ -83934,8 +83956,18 @@ body {
 
   function _pushNav(entry) {
     if (_isPopping || !entry || !entry.key) return;
+    const now = Date.now();
     const top = _stack[_stack.length - 1];
     if (top && top.key === entry.key) return;
+    // Prevent duplicate internal default sub-view push right after entering parent view
+    if (top && (now - (top._ts || 0)) < 180) {
+      if (top.key === 'showView:weapons' && entry.key === 'weapons:browse') return;
+      if (top.key === 'showView:suits' && entry.key === 'suits:browse') return;
+      if (top.key === 'showView:onepiece' && entry.key === 'opTab:overview') return;
+      if (top.key === 'showView:onePiece' && entry.key === 'opTab:overview') return;
+      if (top.key === 'topView:variants' && entry.key === 'showView:roster') return;
+    }
+    entry._ts = now;
     _stack.push(entry);
     if (_stack.length > 60) _stack.shift();
     _updateBackLabel();
@@ -83988,6 +84020,10 @@ body {
       sub.textContent = 'to Weapons';
       return;
     }
+    if (activeSub === 'onepiece' && typeof window._v421GetOnePieceTab === 'function' && window._v421GetOnePieceTab() !== 'overview') {
+      sub.textContent = 'to One Piece';
+      return;
+    }
     if (activeSub) {
       sub.textContent = 'to Codex Roster';
       return;
@@ -84015,6 +84051,16 @@ body {
     }
   };
 
+  window._v422RecordOnePieceTab = function (tabName) {
+    if (!tabName) return;
+    _pushNav({
+      type: 'opTab',
+      val: tabName,
+      key: 'opTab:' + tabName,
+      label: _opTabLabels[tabName] || ('OP ' + tabName)
+    });
+  };
+
   function _restoreEntry(target) {
     if (!target) return;
     if (target.type === 'topView') {
@@ -84026,6 +84072,9 @@ body {
         window.switchView('variants');
       }
       if (typeof window.showView === 'function') window.showView(target.val);
+      if ((target.val === 'onepiece' || target.val === 'onePiece') && typeof window._v421SetOnePieceTab === 'function') {
+        window._v421SetOnePieceTab('overview');
+      }
       return;
     }
     if (target.type === 'weaponsSub') {
@@ -84063,6 +84112,14 @@ body {
         window.switchView('variants');
       }
       if (typeof window._v423OpenSuitDossier === 'function') window._v423OpenSuitDossier(target.val, true);
+      return;
+    }
+    if (target.type === 'opTab') {
+      if (document.getElementById('view-variants') && document.getElementById('view-variants').classList.contains('hidden') && typeof window.switchView === 'function') {
+        window.switchView('variants');
+      }
+      if (typeof window.showView === 'function') window.showView('onepiece');
+      if (typeof window._v421SetOnePieceTab === 'function') window._v421SetOnePieceTab(target.val);
       return;
     }
     if (target.type === 'loc') {
@@ -84110,6 +84167,12 @@ body {
       _updateBackLabel();
       return;
     }
+    if (activeSub === 'onepiece' && typeof window._v421GetOnePieceTab === 'function' && window._v421GetOnePieceTab() !== 'overview' && typeof window._v421SetOnePieceTab === 'function') {
+      _isPopping = true;
+      try { window._v421SetOnePieceTab('overview'); } finally { _isPopping = false; }
+      _updateBackLabel();
+      return;
+    }
     if (activeSub && typeof window.showView === 'function') {
       _isPopping = true;
       try { window.showView('roster'); } finally { _isPopping = false; }
@@ -84146,12 +84209,23 @@ body {
       const orig = window.showView;
       const wrapped = function (name) {
         if (name) {
-          _pushNav({
-            type: 'showView',
-            val: name,
-            key: 'showView:' + name,
-            label: _codexViewLabels[name] || name
-          });
+          const isOp = (name === 'onepiece' || name === 'onePiece');
+          if (isOp && typeof window._v421GetOnePieceTab === 'function' && window._v421GetOnePieceTab() !== 'overview') {
+            const curTab = window._v421GetOnePieceTab();
+            _pushNav({
+              type: 'opTab',
+              val: curTab,
+              key: 'opTab:' + curTab,
+              label: _opTabLabels[curTab] || ('OP ' + curTab)
+            });
+          } else {
+            _pushNav({
+              type: 'showView',
+              val: name,
+              key: 'showView:' + (isOp ? 'onepiece' : name),
+              label: _codexViewLabels[name] || name
+            });
+          }
         }
         const res = orig.apply(this, arguments);
         setTimeout(_ensureHooks, 20);
