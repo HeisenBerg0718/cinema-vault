@@ -3015,19 +3015,21 @@ body:not(.ac-modal-open) {
       <div style="background:linear-gradient(135deg,rgba(220, 38, 38,.12),rgba(14, 14, 19,.95));border:1px solid rgba(239, 68, 68,.35);border-radius:16px;padding:18px;margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
-            <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#ef4444;">Vault • v402 • Canonical Foundation</div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#ef4444;">Vault • v422.15 • Canonical Foundation</div>
             <h2 style="margin:3px 0 0;font-size:22px;color:#f8fafc;">BASE VARIANTS — Standard Continuity Roster</h2>
           </div>
-          <span id="vc_baseCountLbl" style="font-size:12px;font-weight:700;color:#fca5a5;background:rgba(239, 68, 68,.12);border:1px solid rgba(239, 68, 68,.35);padding:5px 11px;border-radius:999px;">250 Canonical Base Variants</span>
+          <span id="vc_baseCountLbl" style="font-size:12px;font-weight:700;color:#fca5a5;background:rgba(239, 68, 68,.12);border:1px solid rgba(239, 68, 68,.35);padding:5px 11px;border-radius:999px;">628 Canonical Base Variants</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <input id="vc_baseSearch" type="text" placeholder="Search character, base variant, or continuity..." oninput="window._v398DebouncedBaseRender()" style="flex:1;min-width:210px;">
           <select id="vc_baseUnivFilter" onchange="window._v398ImmediateBaseRender()">
-            <option value="All">All Universes (250)</option>
+            <option value="All">All Universes (628)</option>
             <option value="Marvel">Marvel (104)</option>
             <option value="DC">DC (88)</option>
             <option value="Attack on Titan">Attack on Titan (58)</option>
             <option value="The Boys">The Boys (32)</option>
+            <option value="Invincible">Invincible (32)</option>
+            <option value="One Piece">One Piece (314)</option>
           </select>
           <select id="vc_baseSort" onchange="window._v398ImmediateBaseRender()">
             <option value="az">Sort: A → Z</option>
@@ -3203,7 +3205,7 @@ body:not(.ac-modal-open) {
 <script src="characters-data.js"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=422.13"></script>
+<script src="onepiece-data.js?v=422.15"></script>
 <script>
 
 (function() {
@@ -3599,8 +3601,66 @@ function _v398ArraySig(arr) {
   const f = arr[0] || {}, l = arr[arr.length - 1] || {};
   return `${arr.length}:${_v398CacheVersion}:${f.id || ''}:${f.baseVariantId || ''}:${l.id || ''}:${l.tierScore || ''}`;
 }
+
+// === VAULT v422.15: ONE PIECE BASE VARIANTS BRIDGE ===
+function _v422GetOnePieceBaseChars() {
+  const op = (typeof window !== 'undefined' && window.ONE_PIECE_DATA) ? window.ONE_PIECE_DATA : null;
+  if (!op || !Array.isArray(op.characters)) return [];
+  const vByParent = new Map();
+  if (Array.isArray(op.variants)) {
+    for (let i = 0; i < op.variants.length; i++) {
+      const v = op.variants[i];
+      if (!v || !v.parentCharacterId) continue;
+      if (!vByParent.has(v.parentCharacterId)) vByParent.set(v.parentCharacterId, []);
+      vByParent.get(v.parentCharacterId).push(v);
+    }
+  }
+  const out = [];
+  for (let i = 0; i < op.characters.length; i++) {
+    const c = op.characters[i];
+    if (!c || !c.id) continue;
+    const vars = (Array.isArray(c.variants) && c.variants.length && typeof c.variants[0] === 'object')
+      ? c.variants
+      : (vByParent.get(c.id) || []);
+    if (!vars.length) continue;
+    const bv = vars.find(v => v.isBaseVariant) || vars.find(v => v.id === c.baseVariantId) || vars[0];
+    const cat = c.characterType || 'pirates';
+    const role = c.role || (cat === 'marines' ? 'Hero' : cat === 'worldgov' ? 'Villain' : 'Hero');
+    const img = c.imageUrl || c.image || (bv && (bv.imageUrl || bv.image)) || '';
+    out.push({
+      ...c,
+      publisher: c.publisher || 'One Piece',
+      role,
+      icon: c.icon || '🏴‍☠️',
+      imageUrl: img,
+      tagline: c.tagline || c.subtitle || c.alias || role,
+      overview: c.overview || c.summary || '',
+      variants: vars,
+      baseVariantId: c.baseVariantId || (bv && bv.id) || null,
+      _isOnePiece: true
+    });
+  }
+  return out;
+}
+function _v422GetAllBaseChars() {
+  const baseChars = (typeof CHARACTERS !== 'undefined' && Array.isArray(CHARACTERS)) ? CHARACTERS : [];
+  const opChars = _v422GetOnePieceBaseChars();
+  if (!opChars.length) return baseChars;
+  const seen = new Set();
+  for (let i = 0; i < baseChars.length; i++) seen.add(baseChars[i].id);
+  const merged = baseChars.slice();
+  for (let i = 0; i < opChars.length; i++) {
+    if (!seen.has(opChars[i].id)) {
+      merged.push(opChars[i]);
+      seen.add(opChars[i].id);
+    }
+  }
+  return merged;
+}
+window._v422GetOnePieceBaseChars = _v422GetOnePieceBaseChars;
+window._v422GetAllBaseChars = _v422GetAllBaseChars;
 function _v398EnsureIndexes() {
-  const chars = (typeof CHARACTERS !== 'undefined' ? CHARACTERS : []);
+  const chars = _v422GetAllBaseChars();
   const list = (typeof ALL_VARIANTS !== 'undefined' ? ALL_VARIANTS : []);
   const cSig = _v398ArraySig(chars);
   const vSig = _v398ArraySig(list);
@@ -3688,7 +3748,7 @@ function _v396GetVariantClassification(variantId) {
 }
 function _v396ValidateBaseVariants() {
   _v398EnsureIndexes();
-  const chars = (typeof CHARACTERS !== 'undefined' ? CHARACTERS : []);
+  const chars = _v422GetAllBaseChars();
   const ids = new Set();
   let ok = 0, missing = 0, multi = 0, dupIds = 0;
   const issues = [];
@@ -3780,16 +3840,19 @@ function _v396CompareBase(charId) {
   const bv = _v396GetBaseVariant(charId);
   if (!bv) return;
   const idx = ALL_VARIANTS.findIndex(v => v.id === bv.id || (v.charId === charId && v.isBaseVariant));
+  showView('compare');
   if (idx >= 0) {
     const selA = document.getElementById('vc_cmpA');
-    if (selA) selA.value = String(idx);
+    if (selA) {
+      selA.value = String(idx);
+      if (typeof renderCompare === 'function') renderCompare();
+    }
   }
-  showView('compare');
 }
 
 // === VAULT v399: GLOBAL BASE VARIANT QUALITY AUDIT ENGINE ===
 function _v399AuditBaseQuality() {
-  const chars = (typeof CHARACTERS !== 'undefined' ? CHARACTERS : []);
+  const chars = _v422GetAllBaseChars();
   const ADV_RE = /\b(rune king|old king|cosmic king|god emperor|astral regulator|heart of the universe|darkest knight|world breaker|immortal hulk|captain universe|internal conflict with the void|earth-trn747)\b/i;
   const bands = { excellent: 0, good: 0, needsWork: 0, critical: 0 };
   const byPub = {};
@@ -3861,6 +3924,15 @@ function _v399RenderQualityStrip() {
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:6px;">${pubPills}</div>
   </div>`;
+  const uSel = document.getElementById('vc_baseUnivFilter');
+  if (uSel) {
+    const allOpt = uSel.querySelector('option[value="All"]');
+    if (allOpt) allOpt.textContent = `All Universes (${r.total})`;
+    Object.keys(r.byPub).forEach(p => {
+      const opt = uSel.querySelector(`option[value="${p}"]`);
+      if (opt) opt.textContent = `${p} (${r.byPub[p].total})`;
+    });
+  }
 }
 window._v399AuditBaseQuality = _v399AuditBaseQuality;
 window._v399RenderQualityStrip = _v399RenderQualityStrip;
@@ -8565,7 +8637,10 @@ function _renderEncyclopediaDossier(c) {
 function openCharacter(id) {
   const list = filteredChars.length ? filteredChars : CHARACTERS;
   activeCharIdx = list.findIndex(c => c.id === id);
-  const ch = activeCharIdx !== -1 ? list[activeCharIdx] : CHARACTERS.find(c => c.id === id);
+  let ch = activeCharIdx !== -1 ? list[activeCharIdx] : CHARACTERS.find(c => c.id === id);
+  if (!ch && typeof _v422GetOnePieceBaseChars === 'function') {
+    ch = _v422GetOnePieceBaseChars().find(c => c.id === id) || null;
+  }
   if (!ch) return;
 
   const pub = ch.publisher || 'Marvel';
