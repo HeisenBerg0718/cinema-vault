@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v431-devil-fruits-163';
+const CACHE_NAME = 'absolute-cinema-v431-3-weapons-modal-fix';
 const CORE_ASSETS = [
   './',
   './index.html',

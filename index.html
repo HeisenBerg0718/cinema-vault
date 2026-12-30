@@ -83035,6 +83035,219 @@ body {
   }
 
   function openModal(item, mod) {
+    if (mod && mod.key === 'weapons' && item.dossier && typeof item.dossier === 'object') {
+      var wm = ensureModal();
+      var wbox = wm.querySelector('.op-modal');
+      var wd = getData();
+      var wImg = item.image
+        ? '<div style="background:#07090f;border-radius:14px;padding:12px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px solid rgba(245,158,11,.28);">' +
+            '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" style="max-height:280px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy" onerror="this.parentElement.innerHTML=\'<div style=\\\"font-size:40px;padding:18px;\\\">⚔️</div>\'">' +
+          '</div>'
+        : '<div style="background:rgba(245,158,11,.08);border:1px dashed rgba(245,158,11,.45);border-radius:14px;padding:18px;text-align:center;margin:10px 0 12px;color:#fde68a;font-size:12.5px;">' +
+            '<div style="font-size:32px;margin-bottom:4px;">⚔️</div>' +
+            '<strong>Official weapon image unavailable.</strong>' +
+          '</div>';
+      var wkvs = [
+        ['Category', item.category],
+        ['Weapon Type', item.type],
+        ['Grade / Rank', item.grade],
+        ['Wielder(s)', item.wielder],
+        ['Creator / Smith', item.creator],
+        ['Affiliation', item.affiliation],
+        ['Status', item.status],
+        ['First Appearance', item.firstAppearance],
+        ['Japanese Name', item.japaneseName],
+        ['Canon Status', item.canonStatus]
+      ].filter(function (p) { return p[1]; });
+      var wkvHtml = '<div class="op-kv-grid" style="margin:10px 0;">' + wkvs.map(function (p) {
+        return '<div class="op-kv"><div class="op-kv-k">' + esc(p[0]) + '</div><div class="op-kv-v">' + esc(p[1]) + '</div></div>';
+      }).join('') + '</div>';
+      var wpTopics = [
+        ['weaponIdentity', '1. Weapon Identity & Classification'],
+        ['ownershipWielders', '2. Ownership & Wielders'],
+        ['originHistory', '3. Origin & History'],
+        ['makerForging', '4. Maker, Smith & Forging'],
+        ['designAppearance', '5. Design & Appearance'],
+        ['gradeClassification', '6. Grade & Meito Classification'],
+        ['materialsEngineering', '7. Materials & Engineering'],
+        ['sizeDimensions', '8. Size & Dimensions'],
+        ['combatMechanics', '9. Combat Mechanics & Style'],
+        ['specialAbilities', '10. Special Abilities & Traits'],
+        ['offensiveOutput', '11. Offensive Output & Feats'],
+        ['durabilityResilience', '12. Durability & Resilience'],
+        ['hakiCompatibility', '13. Haki Compatibility & Black Blade'],
+        ['signatureTechniques', '14. Signature Techniques'],
+        ['majorBattles', '15. Major Battles'],
+        ['repairsModifications', '16. Repairs & Modifications'],
+        ['damageWeaknesses', '17. Damage & Weaknesses'],
+        ['importantEvents', '18. Important Events & Storylines'],
+        ['historicalTimeline', '19. Historical Timeline'],
+        ['symbolismIdentity', '20. Symbolism & Identity'],
+        ['relatedWeapons', '21. Related Weapons'],
+        ['legacySignificance', '22. Legacy & Significance'],
+        ['currentStatus', '23. Current Status'],
+        ['continuityNotes', '24. Continuity Notes'],
+        ['verifiedSources', '25. Verified Sources & Canon Evidence']
+      ];
+      var wAudit = item.qualityAudit || {};
+      var wAuditBadge = wAudit.totalWords
+        ? '<span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.35);">25/25 • ' + Number(wAudit.totalWords).toLocaleString() + ' words</span>'
+        : '<span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.35);">25-Topic Dossier</span>';
+      var wCatBadge = item.category
+        ? '<span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(245,158,11,.16);color:#fde68a;border:1px solid rgba(245,158,11,.38);">' + esc(item.category) + '</span>'
+        : '';
+      var wCanonBadge = item.canonStatus
+        ? '<span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);">' + esc(item.canonStatus) + '</span>'
+        : '';
+      var wTopicsHtml = wpTopics.map(function (pair, idx) {
+        var txt = item.dossier[pair[0]];
+        if (!txt) return '';
+        var openAttr = idx < 3 ? ' open' : '';
+        return '<details' + openAttr + ' style="margin-top:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;">' +
+          '<summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:#fde68a;list-style:none;">' + esc(pair[1]) + '</summary>' +
+          '<div style="font-size:12.5px;line-height:1.58;color:#e5e7eb;margin-top:8px;white-space:pre-line;">' + esc(txt) + '</div>' +
+        '</details>';
+      }).join('');
+      var wChars = (item.characterIds || []).map(function (cid) {
+        return (wd.characters || []).filter(function (c) { return c.id === cid; })[0];
+      }).filter(Boolean);
+      var wCharsHtml = wChars.length
+        ? '<div style="margin:12px 0;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:10px 12px;">' +
+            '<div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fde68a;margin-bottom:7px;">Linked Wielders (' + wChars.length + ')</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + wChars.map(function (c) {
+              return '<span style="font-size:11.5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fef3c7;">' + esc(c.name) + '</span>';
+            }).join('') + '</div>' +
+          '</div>'
+        : '';
+      wbox.innerHTML =
+        '<div class="op-modal-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+          '<div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;">' +
+              '<span style="font-size:12px;color:#fde68a;font-weight:700;">⚔️ Weapons &amp; Swords</span>' +
+              wCatBadge + wCanonBadge + wAuditBadge +
+            '</div>' +
+            '<h2 style="margin:0;font-size:21px;font-weight:900;color:#fff;">' + esc(item.name) + '</h2>' +
+            (item.japaneseName ? '<div style="font-size:12px;color:#9ca3af;margin-top:2px;">' + esc(item.japaneseName) + '</div>' : '') +
+          '</div>' +
+          '<button class="op-modal-close" type="button">Close</button>' +
+        '</div>' +
+        '<div class="op-modal-body">' +
+          wImg +
+          (item.summary ? '<p style="font-size:13px;line-height:1.55;color:#e5e7eb;margin:0 0 10px;">' + esc(item.summary) + '</p>' : '') +
+          wkvHtml +
+          wCharsHtml +
+          '<div style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fde68a;">Full 25-Topic Weapon Dossier</div>' +
+          wTopicsHtml +
+        '</div>';
+      var wclose = wbox.querySelector('.op-modal-close');
+      if (wclose) wclose.addEventListener('click', function () { wm.classList.remove('open'); });
+      wm.classList.add('open');
+      return;
+    }
+    if (mod && mod.key === 'devilFruits' && item.dossier && typeof item.dossier === 'object') {
+      var dm = ensureModal();
+      var dbox = dm.querySelector('.op-modal');
+      var dfImg = item.image
+        ? '<div style="background:#07090f;border-radius:14px;padding:12px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px solid rgba(168,85,247,.28);">' +
+            '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" style="max-height:280px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy" onerror="this.parentElement.innerHTML=\'<div style=\\\"font-size:42px;padding:18px;\\\">🍇</div>\'">' +
+          '</div>'
+        : '<div style="background:rgba(168,85,247,.08);border:1px dashed rgba(168,85,247,.45);border-radius:14px;padding:18px;text-align:center;margin:10px 0 12px;color:#d8b4fe;font-size:12.5px;">' +
+            '<div style="font-size:32px;margin-bottom:4px;">🍇</div>' +
+            '<strong>Official Devil Fruit image unavailable.</strong>' +
+          '</div>';
+      var dkvs = [
+        ['Alias / Cover Name', item.alias],
+        ['Fruit Class', item.fruitClass],
+        ['Subclass', item.subclass],
+        ['Current User', item.currentUser],
+        ['Previous Users', item.previousUsers],
+        ['Awakening', item.awakening],
+        ['Meaning', item.meaning],
+        ['Japanese Name', item.japaneseName],
+        ['First Appearance', item.firstAppearance],
+        ['Canon Status', item.canonStatus]
+      ].filter(function (p) { return p[1]; });
+      var dkvHtml = '<div class="op-kv-grid" style="margin:10px 0;">' + dkvs.map(function (p) {
+        return '<div class="op-kv"><div class="op-kv-k">' + esc(p[0]) + '</div><div class="op-kv-v">' + esc(p[1]) + '</div></div>';
+      }).join('') + '</div>';
+      var techArr = Array.isArray(item.techniques) ? item.techniques.filter(Boolean) : [];
+      var techHtml = techArr.length
+        ? '<div style="margin:12px 0;background:rgba(168,85,247,.07);border:1px solid rgba(168,85,247,.25);border-radius:12px;padding:10px 12px;">' +
+            '<div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#d8b4fe;margin-bottom:7px;">Named Techniques (' + techArr.length + ')</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + techArr.map(function (t) {
+              return '<span style="font-size:11.5px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#f3e8ff;">' + esc(t) + '</span>';
+            }).join('') + '</div>' +
+          '</div>'
+        : '';
+      var dfTopics = [
+        ['fruitIdentity', '1. Fruit Identity & Classification'],
+        ['categorySubclass', '2. Category & Subclass'],
+        ['currentAndPastUsers', '3. Current & Past Users'],
+        ['originMythology', '4. Origin & Mythology'],
+        ['physicalAppearance', '5. Physical Appearance'],
+        ['firstAppearance', '6. First Appearance & Debut'],
+        ['coreAbilities', '7. Core Abilities & Mechanics'],
+        ['combatApplications', '8. Combat Applications'],
+        ['signatureTechniques', '9. Signature Techniques'],
+        ['awakeningStatus', '10. Awakening Status'],
+        ['hakiSynergy', '11. Haki Synergy'],
+        ['nonCombatUtility', '12. Non-Combat Utility'],
+        ['strengthsAdvantages', '13. Strengths & Advantages'],
+        ['weaknessesCounters', '14. Weaknesses & Counters'],
+        ['naturalRivals', '15. Natural Rivals & Matchups'],
+        ['majorBattles', '16. Major Battles'],
+        ['storyArcSignificance', '17. Story Arc Significance'],
+        ['historicalTimeline', '18. Historical Timeline'],
+        ['awakenedWorldImpact', '19. World & Lore Impact'],
+        ['symbolicThematicRole', '20. Symbolism & Thematic Role'],
+        ['relatedFruits', '21. Related Devil Fruits'],
+        ['userSynergy', '22. User Synergy'],
+        ['currentStatus', '23. Current Status'],
+        ['continuityNotes', '24. Continuity Notes'],
+        ['verifiedSources', '25. Verified Sources & Canon Evidence']
+      ];
+      var dAudit = item.qualityAudit || {};
+      var dAuditBadge = dAudit.totalWords
+        ? '<span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.35);">25/25 • ' + Number(dAudit.totalWords).toLocaleString() + ' words</span>'
+        : '<span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.35);">25-Topic Dossier</span>';
+      var dBadge = item.continuityBadge
+        ? '<span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(245,185,66,.14);color:#fde68a;border:1px solid rgba(245,185,66,.35);">' + esc(item.continuityBadge) + '</span>'
+        : '';
+      var dClassBadge = item.fruitClass
+        ? '<span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,.16);color:#e9d5ff;border:1px solid rgba(168,85,247,.38);">' + esc(item.fruitClass) + '</span>'
+        : '';
+      var dTopicsHtml = dfTopics.map(function (pair, idx) {
+        var txt = item.dossier[pair[0]];
+        if (!txt) return '';
+        var openAttr = idx < 3 ? ' open' : '';
+        return '<details' + openAttr + ' style="margin-top:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:10px 12px;">' +
+          '<summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:#e9d5ff;list-style:none;">' + esc(pair[1]) + '</summary>' +
+          '<div style="font-size:12.5px;line-height:1.58;color:#e5e7eb;margin-top:8px;white-space:pre-line;">' + esc(txt) + '</div>' +
+        '</details>';
+      }).join('');
+      dbox.innerHTML =
+        '<div class="op-modal-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">' +
+          '<div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;">' +
+              '<span style="font-size:12px;color:#d8b4fe;font-weight:700;">🍇 Devil Fruits</span>' +
+              dClassBadge + dBadge + dAuditBadge +
+            '</div>' +
+            '<h2 style="margin:0;font-size:21px;font-weight:900;color:#fff;">' + esc(item.name) + '</h2>' +
+            (item.japaneseName ? '<div style="font-size:12px;color:#9ca3af;margin-top:2px;">' + esc(item.japaneseName) + '</div>' : '') +
+          '</div>' +
+          '<button type="button" class="op-close-btn" id="vc_opModalCloseBtn" style="padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-weight:700;cursor:pointer;">Close</button>' +
+        '</div>' +
+        dfImg +
+        (item.summary ? '<div style="font-size:13px;line-height:1.55;color:#e5e7eb;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 13px;margin:8px 0 10px;">' + esc(item.summary) + '</div>' : '') +
+        dkvHtml +
+        techHtml +
+        '<div style="margin-top:12px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fcd34d;">Complete 25-Topic Encyclopedia Dossier</div>' +
+        '<div style="margin-top:6px;">' + dTopicsHtml + '</div>';
+      var dcbtn = document.getElementById('vc_opModalCloseBtn');
+      if (dcbtn) dcbtn.addEventListener('click', closeModal);
+      dm.classList.add('open');
+      return;
+    }
     if (mod && mod.key === 'ships' && item.dossier && typeof item.dossier === 'object') {
       var sm = ensureModal();
       var sbox = sm.querySelector('.op-modal');
@@ -83312,7 +83525,7 @@ body {
       );
     }
     return '<div class="op-grid">' + filtered.map(function (item, idx) {
-      var isShip = mod.key === 'ships';
+      var isShip = mod.key === 'ships' || mod.key === 'devilFruits';
       var media = item.image
         ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy"' + (isShip ? ' style="width:100%;height:100%;object-fit:contain;background:#07090f;padding:6px;"' : '') + '>'
         : '<div style="text-align:center;padding:8px;"><span style="font-size:34px;opacity:.75;">' + (isShip ? '⚓' : mod.icon) + '</span>' + (isShip ? '<div style="font-size:10px;color:#fcd34d;margin-top:4px;font-weight:700;">Unrevealed Canon</div>' : '') + '</div>';
