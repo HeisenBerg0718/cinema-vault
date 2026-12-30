@@ -8302,7 +8302,7 @@ body:not(.ac-modal-open) {
         { id: 'v_moneyheist', title: 'Money Heist', type: 'series', status: 'watched', year: 2017, rating: 9.0, runtimeHrs: 41.0, genres: ['Crime', 'Thriller', 'Drama'], director: 'Álex Pina', cast: ['Álvaro Morte', 'Úrsula Corberó', 'Pedro Alonso', 'Itziar Ituño'], quote: 'In this world, everything is governed by balance.', quoteChar: 'The Professor', synopsis: 'An unusual group of robbers attempt to carry out the most perfect robbery in Spanish history.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1220, palette: 0 },
         { id: 'v_railwaymen', title: 'The Railway Men', type: 'series', status: 'watched', year: 2023, rating: 8.8, runtimeHrs: 3.9, genres: ['Drama', 'History', 'Thriller'], director: 'Shiv Rawail', cast: ['Kay Kay Menon', 'R. Madhavan', 'Divyenndu', 'Babil Khan'], quote: 'Heroes don’t wait for orders when lives are on the line.', quoteChar: 'Iftekaar Siddiqui', synopsis: 'Unsung railway workers risk everything to save lives during the 1984 Bhopal gas tragedy.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1200, palette: 1 },
         { id: 'v_aliceborderland', title: 'Alice in Borderland', type: 'series', status: 'watched', year: 2020, rating: 8.8, runtimeHrs: 15.0, watchedSeasons: [1, 2], genres: ['Sci-Fi', 'Thriller', 'Action'], director: 'Shinsuke Sato', cast: ['Kento Yamazaki', 'Tao Tsuchiya', 'Nijiro Murakami'], quote: 'You have to play the game to stay alive.', quoteChar: 'Arisu', synopsis: 'Obsessed gamer Arisu and his friends are trapped in an abandoned Tokyo forced to compete in deadly games.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1205, palette: 2 },
-        { id: 'v_summerpretty', title: 'The Summer I Turned Pretty', type: 'series', status: 'watched', year: 2022, rating: 8.0, runtimeHrs: 24.0, genres: ['Drama', 'Romance'], director: 'Jenny Han', cast: ['Lola Tung', 'Christopher Briney', 'Gavin Casalegno'], quote: 'Everything good, everything magical happens between June and August.', quoteChar: 'Belly Conklin', synopsis: 'A love triangle between one girl and two brothers every summer at Cousins Beach.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1150, palette: 3 },
+        { id: 'v_summerpretty', title: 'The Summer I Turned Pretty', type: 'series', status: 'watched', year: 2022, rating: 8.0, runtimeHrs: 24.0, watchedSeasons: [1, 2, 3], genres: ['Drama', 'Romance'], director: 'Jenny Han', cast: ['Lola Tung', 'Christopher Briney', 'Gavin Casalegno'], quote: 'Everything good, everything magical happens between June and August.', quoteChar: 'Belly Conklin', synopsis: 'A love triangle between one girl and two brothers every summer at Cousins Beach.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1150, palette: 3 },
         { id: 'v_wednesday', title: 'Wednesday', type: 'series', status: 'watched', year: 2022, rating: 8.4, runtimeHrs: 6.8, watchedSeasons: [1], genres: ['Mystery', 'Fantasy', 'Comedy'], director: 'Tim Burton', cast: ['Jenna Ortega', 'Emma Myers', 'Christina Ricci'], quote: 'I act as if I don’t care if people dislike me. Deep down... I secretly enjoy it.', quoteChar: 'Wednesday Addams', synopsis: 'Wednesday Addams investigates a murder spree while mastering her psychic ability at Nevermore Academy.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1180, palette: 4 },
         { id: 'v_halfca', title: 'Half CA', type: 'series', status: 'watched', year: 2023, rating: 8.5, runtimeHrs: 3.2, watchedSeasons: [1], genres: ['Drama', 'Comedy'], director: 'Pratish Mehta', cast: ['Ahsaas Channa', 'Gyanendra Tripathi', 'Prit Kamani'], quote: 'CA aspirants don’t quit — they just attempt again.', quoteChar: 'Archie', synopsis: 'The highs, heartbreaks, and hustle of students chasing the Chartered Accountancy dream in India.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1170, palette: 5 },
         { id: 'v_gutargu', title: 'Gutar Gu', type: 'series', status: 'watched', year: 2023, rating: 8.4, runtimeHrs: 2.6, watchedSeasons: [1], genres: ['Romance', 'Comedy', 'Drama'], director: 'Saqib Pandor', cast: ['Vishesh Bansal', 'Ashlesha Thakur'], quote: 'First love never plays by the rules.', quoteChar: 'Anuj', synopsis: 'A sweet small-town teenage romance navigating strict parents and growing up.', rewatches: 0, note: 'Added from Absolute Shows.', elo: 1165, palette: 0 },
@@ -9383,7 +9383,8 @@ body:not(.ac-modal-open) {
         'squid game': 2,
         'all of us are dead': 1,
         'from': 3,
-        'fullmetal alchemist: brotherhood': 1
+        'fullmetal alchemist: brotherhood': 1,
+        'the summer i turned pretty': 3
       };
 
       function getEffectiveVerdict(item) {
@@ -38037,33 +38038,158 @@ body:not(.ac-modal-open) {
         openActorProfilePage(query.trim());
       }
 
+      function persistSeasonEpisodeRuntimes(item, sNum, eps) {
+        if (!item || !sNum || !Array.isArray(eps) || !eps.length) return;
+        if (!item.seasonMeta || typeof item.seasonMeta !== 'object') item.seasonMeta = {};
+        const sKey = String(sNum);
+        if (!item.seasonMeta[sKey] || typeof item.seasonMeta[sKey] !== 'object') {
+          item.seasonMeta[sKey] = { watchedEps: [] };
+        }
+        const meta = item.seasonMeta[sKey];
+        const rtMap = Object.assign({}, (meta.epRuntimes && typeof meta.epRuntimes === 'object') ? meta.epRuntimes : {});
+        let totalMins = 0;
+        let knownCount = 0;
+        eps.forEach(ep => {
+          const epNum = Number(ep?.episode_number);
+          const rt = Number(ep?.runtime) || 0;
+          if (epNum > 0 && rt > 0) {
+            rtMap[epNum] = rt;
+            totalMins += rt;
+            knownCount++;
+          }
+        });
+        meta.totalEps = eps.length;
+        if (knownCount > 0) {
+          meta.epRuntimes = rtMap;
+          meta.cachedTotalMins = totalMins;
+          meta.cachedRuntimeEpCount = knownCount;
+        }
+      }
+
       function getItemWatchedHours(v) {
         if (!v) return 0;
         if (v.verifiedRuntimeLocked && Number.isFinite(Number(v.verifiedRuntimeHrs)) && Number(v.verifiedRuntimeHrs) > 0) {
           return Number(v.verifiedRuntimeHrs);
         }
-        const sm = v.seasonMeta && typeof v.seasonMeta === 'object' ? v.seasonMeta : null;
-        let epMins = 0;
-        let epCount = 0;
-        if (sm) {
-          const defaultEpMin = /taarak mehta/i.test(v.title || '') ? 21 : ((v.type === 'anime' || v.type === 'cartoon') ? 22 : 42);
-          Object.keys(sm).forEach(sKey => {
-            const wEps = Array.isArray(sm[sKey]?.watchedEps) ? sm[sKey].watchedEps : [];
-            if (!wEps.length) return;
-            epCount += wEps.length;
-            const cached = typeof seasonEpisodesCache !== 'undefined' ? seasonEpisodesCache[`${(v.title || '').toLowerCase()}__s${sKey}`] : null;
-            if (Array.isArray(cached) && cached.length) {
-              const rtMap = new Map(cached.map(e => [e.episode_number, Number(e.runtime) || defaultEpMin]));
-              wEps.forEach(num => { epMins += (rtMap.get(num) || defaultEpMin); });
-            } else {
-              epMins += wEps.length * defaultEpMin;
+        const seededHrs = Number(v.runtimeHrs) > 0 ? Number(v.runtimeHrs) : 0;
+        if (v.type === 'movie') {
+          return v.status === 'watched' ? (seededHrs || 2) : 0;
+        }
+        const sm = v.seasonMeta && typeof v.seasonMeta === 'object' ? v.seasonMeta : {};
+        const defaultEpMin = /taarak mehta/i.test(v.title || '') ? 21 : ((v.type === 'anime' || v.type === 'cartoon') ? 22 : 42);
+        const titleKey = (v.title || '').trim().toLowerCase();
+        const defaultSeasonCount = (typeof DEFAULT_SEASON_COUNTS !== 'undefined' && Number(DEFAULT_SEASON_COUNTS[titleKey]) > 0)
+          ? Number(DEFAULT_SEASON_COUNTS[titleKey])
+          : 0;
+        const totalSeasons = Number(v.tmdbTotalSeasons) || Number(v.totalSeasons) || defaultSeasonCount || 0;
+
+        const watchedSeasonSet = new Set(
+          (Array.isArray(v.watchedSeasons) ? v.watchedSeasons : [])
+            .map(n => Number(n))
+            .filter(n => Number.isFinite(n) && n > 0)
+        );
+        const epSeasonNums = Object.keys(sm)
+          .filter(sKey => Array.isArray(sm[sKey]?.watchedEps) && sm[sKey].watchedEps.length > 0)
+          .map(sKey => Number(sKey))
+          .filter(n => Number.isFinite(n) && n > 0);
+        const allTrackedSeasons = new Set([...watchedSeasonSet, ...epSeasonNums]);
+
+        if (allTrackedSeasons.size > 0) {
+          let totalMins = 0;
+          let exactEpCount = 0;
+          let fallbackCount = 0;
+          const denomSeasons = Math.max(totalSeasons || 0, watchedSeasonSet.size, allTrackedSeasons.size, 1);
+
+          allTrackedSeasons.forEach(sNum => {
+            const sKey = String(sNum);
+            const meta = sm[sKey] && typeof sm[sKey] === 'object' ? sm[sKey] : {};
+            const wEps = Array.isArray(meta.watchedEps) ? meta.watchedEps : [];
+            const persistedRt = meta.epRuntimes && typeof meta.epRuntimes === 'object' ? meta.epRuntimes : null;
+            const cached = typeof seasonEpisodesCache !== 'undefined'
+              ? seasonEpisodesCache[`${(v.title || '').toLowerCase()}__s${sKey}`]
+              : null;
+            const cachedRtMap = (Array.isArray(cached) && cached.length)
+              ? new Map(cached.map(e => [Number(e.episode_number), Number(e.runtime) || 0]))
+              : null;
+
+            if (wEps.length > 0) {
+              wEps.forEach(num => {
+                const epNum = Number(num);
+                const pRt = persistedRt ? (Number(persistedRt[epNum]) || 0) : 0;
+                const cRt = cachedRtMap ? (Number(cachedRtMap.get(epNum)) || 0) : 0;
+                if (pRt > 0) {
+                  totalMins += pRt;
+                  exactEpCount++;
+                } else if (cRt > 0) {
+                  totalMins += cRt;
+                  exactEpCount++;
+                } else {
+                  totalMins += defaultEpMin;
+                  fallbackCount++;
+                }
+              });
+            } else if (watchedSeasonSet.has(sNum)) {
+              // Fix 1: Season is ticked in watchedSeasons without individual watchedEps — include its hours
+              const cachedTotal = Number(meta.cachedTotalMins) || 0;
+              const cachedKnown = Number(meta.cachedRuntimeEpCount) || 0;
+              const metaTotalEps = Number(meta.totalEps) || 0;
+              if (cachedTotal > 0 && cachedKnown > 0) {
+                totalMins += cachedTotal;
+                exactEpCount += cachedKnown;
+                if (metaTotalEps > cachedKnown) {
+                  totalMins += (metaTotalEps - cachedKnown) * defaultEpMin;
+                  fallbackCount += (metaTotalEps - cachedKnown);
+                }
+              } else if (Array.isArray(cached) && cached.length) {
+                cached.forEach(e => {
+                  const rt = Number(e.runtime) || 0;
+                  if (rt > 0) {
+                    totalMins += rt;
+                    exactEpCount++;
+                  } else {
+                    totalMins += defaultEpMin;
+                    fallbackCount++;
+                  }
+                });
+              } else if (seededHrs > 0) {
+                totalMins += (seededHrs / denomSeasons) * 60;
+                fallbackCount++;
+              } else if (metaTotalEps > 0) {
+                totalMins += metaTotalEps * defaultEpMin;
+                fallbackCount += metaTotalEps;
+              } else {
+                totalMins += 8 * defaultEpMin;
+                fallbackCount += 8;
+              }
             }
           });
+
+          const computedHrs = totalMins / 60;
+          // Fix 2: When all seasons of a show are watched and exact runtimes aren't fully cached yet,
+          // use the show's verified/seeded runtimeHrs instead of a lower 42-min estimate.
+          const effTotalSeasons = Math.max(totalSeasons || 0, allTrackedSeasons.size);
+          const allSeasonsComplete = effTotalSeasons > 0
+            && watchedSeasonSet.size >= effTotalSeasons
+            && Array.from(allTrackedSeasons).every(sNum => {
+              if (!watchedSeasonSet.has(sNum)) return false;
+              const sKey = String(sNum);
+              const meta = sm[sKey] && typeof sm[sKey] === 'object' ? sm[sKey] : {};
+              const wEps = Array.isArray(meta.watchedEps) ? meta.watchedEps : [];
+              const cached = typeof seasonEpisodesCache !== 'undefined'
+                ? seasonEpisodesCache[`${(v.title || '').toLowerCase()}__s${sKey}`]
+                : null;
+              const tEps = Number(meta.totalEps) || (Array.isArray(cached) ? cached.length : 0);
+              return !wEps.length || !tEps || wEps.length >= tEps;
+            });
+
+          if (allSeasonsComplete && fallbackCount > 0 && seededHrs > 0) {
+            return seededHrs;
+          }
+          if (computedHrs > 0) return computedHrs;
         }
-        const epHrs = epCount > 0 ? (epMins / 60) : 0;
-        if (epCount > 0 && v.type !== 'movie') return epHrs;
-        if (v.status === 'watched') return Number(v.runtimeHrs) || 2;
-        if (v.status === 'watching' && v.type !== 'movie' && Number(v.runtimeHrs) > 0) return Number(v.runtimeHrs);
+
+        if (v.status === 'watched') return seededHrs || 2;
+        if (v.status === 'watching' && seededHrs > 0) return seededHrs;
         return 0;
       }
 
@@ -41228,8 +41354,10 @@ body:not(.ac-modal-open) {
                 if (eps.length) {
                   loadedEps = eps;
                   seasonEpisodesCache[cacheKey] = eps;
+                  persistSeasonEpisodeRuntimes(item, sNum, eps);
                   saveSeasonRuntimeCache();
                   saveState();
+                  if (typeof renderWrappedView === 'function') renderWrappedView();
                   if (activeSeasonPageNum === sNum) {
                     renderSeasonPageGauge();
                     renderSeasonCastCards(meta.castDetailed);
@@ -41266,6 +41394,10 @@ body:not(.ac-modal-open) {
               if (sEps.length) {
                 loadedEps = sEps;
                 seasonEpisodesCache[cacheKey] = sEps;
+                persistSeasonEpisodeRuntimes(item, sNum, sEps);
+                saveSeasonRuntimeCache();
+                saveState();
+                if (typeof renderWrappedView === 'function') renderWrappedView();
               }
             }
           } catch (e) {}
@@ -45029,6 +45161,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             if (item.verifiedRuntimeLocked) { delete item.verifiedRuntimeLocked; delete item.verifiedRuntimeHrs; }
             saveState();
             renderNextUpStrip();
+            renderVaultView();
+            if (typeof renderWrappedView === 'function') renderWrappedView();
             showToast(`Marked ${item.title} S${s}·E${ep} watched!`);
           });
         });
@@ -46493,6 +46627,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           saveState();
           openSeasonPage(item, activeSeasonPageNum);
           renderVaultView();
+          if (typeof renderWrappedView === 'function') renderWrappedView();
         });
         document.getElementById('seasonPageMarkAllEpsBtn')?.addEventListener('click', () => {
           const item = getActiveDetailItem();
@@ -46508,6 +46643,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           saveState();
           openSeasonPage(item, activeSeasonPageNum);
           renderVaultView();
+          if (typeof renderWrappedView === 'function') renderWrappedView();
           showToast(`Marked all Season ${activeSeasonPageNum} episodes watched!`);
         });
         document.getElementById('seasonPageVerdictPicker')?.addEventListener('click', e => {
@@ -46754,6 +46890,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           saveState();
           renderSeasonPageEpisodes(item, activeSeasonPageNum, eps);
           renderVaultView();
+          if (typeof renderWrappedView === 'function') renderWrappedView();
           showToast(`Marked up to Episode ${targetEp} as watched! ✓`);
         });
         document.getElementById('seasonPageEpisodesList')?.addEventListener('click', e => {
@@ -46782,6 +46919,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const cacheKey = `${item.title.toLowerCase()}__s${activeSeasonPageNum}`;
           renderSeasonPageEpisodes(item, activeSeasonPageNum, seasonEpisodesCache[cacheKey] || []);
           renderVaultView();
+          if (typeof renderWrappedView === 'function') renderWrappedView();
         });
 
         // Season-by-Season & Episode Tracker inside Detail Modal
@@ -46825,11 +46963,14 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                   const ed = await er.json();
                   if (Array.isArray(ed.episodes) && ed.episodes.length && item.watchedSeasons.includes(sNum)) {
                     seasonEpisodesCache[cacheKey] = ed.episodes;
+                    persistSeasonEpisodeRuntimes(item, sNum, ed.episodes);
+                    saveSeasonRuntimeCache();
                     meta.totalEps = ed.episodes.length;
                     meta.watchedEps = ed.episodes.map(ep => ep.episode_number);
                     saveState();
                     renderDetailSeasonTrackerUi(item);
                     renderVaultView();
+                    if (typeof renderWrappedView === 'function') renderWrappedView();
                   }
                 } catch (_) {}
               })();
@@ -46870,6 +47011,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           saveState();
           renderDetailSeasonTrackerUi(item);
           renderVaultView();
+          if (typeof renderWrappedView === 'function') renderWrappedView();
         });
         document.getElementById('detailSeasonTotalPlus')?.addEventListener('click', async () => {
           const item = getActiveDetailItem();
@@ -46960,6 +47102,8 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
                   const ed = await er.json();
                   if (Array.isArray(ed.episodes) && ed.episodes.length) {
                     seasonEpisodesCache[cacheKey] = ed.episodes;
+                    persistSeasonEpisodeRuntimes(item, safeS, ed.episodes);
+                    saveSeasonRuntimeCache();
                     epMax = ed.episodes.length;
                     meta.totalEps = epMax;
                   }
@@ -55587,6 +55731,8 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
                         if (Array.isArray(epData.episodes) && epData.episodes.length) {
                           eps = epData.episodes;
                           seasonEpisodesCache[ck] = eps;
+                          persistSeasonEpisodeRuntimes(item, sKey, eps);
+                          saveSeasonRuntimeCache();
                         }
                       }
                     } catch (_) {}
@@ -55623,6 +55769,11 @@ Include 6-9 key characters and 6-12 verified edges. Never invent unconfirmed rel
                     const epRes = await fetch(`https://api.themoviedb.org/3/tv/${tid}/season/${sNum}?api_key=${encodeURIComponent(state.tmdbKey)}`);
                     if (epRes.ok) {
                       const epData = await epRes.json();
+                      if (Array.isArray(epData.episodes) && epData.episodes.length) {
+                        seasonEpisodesCache[`${(item.title || '').toLowerCase()}__s${sNum}`] = epData.episodes;
+                        persistSeasonEpisodeRuntimes(item, sNum, epData.episodes);
+                        saveSeasonRuntimeCache();
+                      }
                       (epData.episodes || []).forEach(e => { totalMins += (Number(e.runtime) || defaultEpMin); });
                     }
                   } catch (_) {}
