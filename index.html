@@ -3126,25 +3126,44 @@ body:not(.ac-modal-open) {
     inset: 0;
     z-index: 9999;
     background: rgba(0, 0, 0, 0.84);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     display: none;
     align-items: flex-end;
     justify-content: center;
-    padding: 12px;
+    padding: 10px;
   }
   #vc_opModal.op-modal-bg.open { display: flex; }
   @media (min-width: 640px) {
-    #vc_opModal.op-modal-bg { align-items: center; }
+    #vc_opModal.op-modal-bg { align-items: center; padding: 18px; }
   }
   #vc_opModal .op-modal {
-    width: 100%;
-    max-width: 600px;
-    max-height: 88vh;
+    width: min(96vw, 1120px);
+    max-width: 1120px;
+    max-height: 92vh;
     overflow-y: auto;
     background: #0e1119;
-    border: 1px solid rgba(245, 185, 66, 0.35);
+    border: 1px solid rgba(245, 185, 66, 0.38);
     border-radius: 18px;
     padding: 18px;
     color: #f3f4f6;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    box-sizing: border-box;
+  }
+  @media (min-width: 768px) {
+    #vc_opModal .op-modal {
+      width: min(94vw, 1120px);
+      padding: 24px 28px;
+    }
+    #vc_opModal .op-kv-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+  @media (min-width: 1080px) {
+    #vc_opModal .op-kv-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
   #vc_opModal .op-modal-head {
     display: flex;
@@ -3165,7 +3184,7 @@ body:not(.ac-modal-open) {
   }
   #vc_opModal .op-modal-img {
     width: 100%;
-    max-height: 260px;
+    max-height: 380px;
     object-fit: contain;
     background: #07080d;
     border-radius: 12px;
@@ -82460,7 +82479,7 @@ body {
       var heroImg = (activeVar && activeVar.imageUrl) || item.image || item.imageUrl || '';
       var imgHtml = heroImg
         ? '<div style="background:#07090f;border-radius:14px;padding:8px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px solid rgba(255,255,255,.08);">' +
-            '<img src="' + esc(heroImg) + '" alt="' + esc((activeVar && activeVar.name) || item.name) + '" style="max-height:300px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
+            '<img src="' + esc(heroImg) + '" alt="' + esc((activeVar && activeVar.name) || item.name) + '" style="max-height:380px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
           '</div>'
         : '';
 

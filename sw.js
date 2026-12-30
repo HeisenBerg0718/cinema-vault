@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v422-3-op-cat03-deep-expansion';
+const CACHE_NAME = 'absolute-cinema-v422-3-1-op-wide-modal';
 const CORE_ASSETS = [
   './',
   './index.html',
