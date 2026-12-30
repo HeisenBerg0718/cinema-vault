@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v422-11-watchtime-wrapped-fix';
+const CACHE_NAME = 'absolute-cinema-v422-13-compare-all-universes';
 const CORE_ASSETS = [
   './',
   './index.html',

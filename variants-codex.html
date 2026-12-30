@@ -298,6 +298,10 @@
 }
 .pub-Marvel { background: rgba(220,38,38,0.92); color: #fff; }
 .pub-DC { background: rgba(185, 28, 28,0.92); color: #fff; }
+.pub-Attack-on-Titan { background: rgba(21,128,61,0.94); color: #fff; }
+.pub-The-Boys { background: rgba(180,83,9,0.94); color: #fff; }
+.pub-Invincible { background: rgba(2,132,199,0.94); color: #fff; }
+.pub-One-Piece { background: rgba(217,119,6,0.95); color: #fff; }
 .bm-btn {
   width: 30px; height: 30px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.24);
   background: rgba(9,9,13,0.75); color: #a1a1aa; font-size: 15px; line-height: 1;
@@ -3199,6 +3203,7 @@ body:not(.ac-modal-open) {
 <script src="characters-data.js"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
+<script src="onepiece-data.js?v=422.13"></script>
 <script>
 
 (function() {
@@ -3226,6 +3231,241 @@ CHARACTERS.forEach(ch => {
     });
   });
 });
+
+// === v422.13: COMPARE 2 VARIANTS — ALL UNIVERSES (ONE PIECE + THE BOYS + INVINCIBLE + ALL NINE TITANS) ===
+(function _v422_13_expandCompareRoster() {
+  // Normalize any missing tierScore on existing variants
+  ALL_VARIANTS.forEach(v => {
+    if (v.tierScore === undefined || v.tierScore === null || Number.isNaN(Number(v.tierScore))) {
+      v.tierScore = 35;
+    }
+    const low = `${v.name || ''} ${v.charName || ''}`.toLowerCase();
+    if (v.publisher === 'Attack on Titan' && /\b(founding titan|attack titan|colossal titan|armored titan|female titan|beast titan|jaw titan|cart titan|war hammer|warhammer|ymir fritz)\b/.test(low)) {
+      v.isNineTitan = true;
+    }
+  });
+
+  // Ensure all Nine Titans have explicit dedicated shifter combat variants in ALL_VARIANTS
+  const _charMap = new Map();
+  (typeof CHARACTERS !== 'undefined' ? CHARACTERS : []).forEach(c => _charMap.set(c.id, c));
+  const _existingIds = new Set(ALL_VARIANTS.map(v => v.id));
+
+  const _nineTitanForms = [
+    {
+      id: 'aot_reiner_armored_titan',
+      charId: 'aot_reiner_braun',
+      name: 'Armored Titan (Reiner Braun — 15m Hardened Juggernaut)',
+      titanClass: 'Armored Titan',
+      tier: 'Multi-Block Siege Tank (Nine Titans)',
+      tierScore: 63,
+      source: 'Attack on Titan Manga & Anime',
+      era: 'Fall of Shiganshina — Battle of Heaven and Earth (Year 845–854)',
+      debut: 'Manga Chapter 2 / Anime Episode 2',
+      earth: 'Attack on Titan World (Paradis / Marley)',
+      powerSource: 'Power of the Nine Titans (Hardened Dermal Armor Plating & Paths Regeneration)',
+      powers: 'Full-body hardened armor plates capable of shattering Wall Maria\'s inner gate and tanking artillery; immense ramming momentum, grappling mastery, selective armor shedding for speed bursts, and high-speed regeneration.',
+      abilities: ['Full-Body Hardened Armor', 'Gate-Breaching Charge', 'Consciousness Transfer', 'Titan Regeneration', 'Close-Quarters Grappling'],
+      artifacts: 'Hardened Dermal Armor Plates',
+      weaknesses: 'Thunder Spears, anti-Titan naval shells, exposed joint gaps, and 13-year Curse of Ymir.',
+      greatestFeats: 'Breached Wall Maria\'s inner gate in a single charge; survived direct Thunder Spear barrages and fought Eren\'s Attack Titan across Shiganshina and Liberio; held off the Hallucigenia during the Battle of Heaven and Earth.',
+      story: 'The 15-meter Armored Titan, shield of Marley\'s Warrior Unit and one of the Nine Titans inherited by Reiner Braun.',
+      canonRefs: 'Attack on Titan Ch. 2, 42–45, 74–82, 117–138'
+    },
+    {
+      id: 'aot_bertholdt_colossal_titan',
+      charId: 'aot_bertholdt_hoover',
+      name: 'Colossal Titan (Bertholdt Hoover — 60m God of Destruction)',
+      titanClass: 'Colossal Titan',
+      tier: 'City-Vaporizing / Colossal Shifter (Nine Titans)',
+      tierScore: 68,
+      source: 'Attack on Titan Manga & Anime',
+      era: 'Fall of Shiganshina — Return to Shiganshina (Year 845–850)',
+      debut: 'Manga Chapter 1 / Anime Episode 1',
+      earth: 'Attack on Titan World (Paradis / Marley)',
+      powerSource: 'Power of the Nine Titans (60m Bio-Thermal Mass & Explosive Transformation)',
+      powers: '60-meter towering physique capable of unleashing a tactical nuclear-scale transformation blast, superheated pressurized steam emissions that incinerate attackers and repel ODM hooks, and city-block-crushing physical strikes.',
+      abilities: ['Nuclear-Scale Transformation Blast', 'Superheated Steam Eruption', '60m Titan Strength', 'Wall-Breaching Kick', 'Instantaneous Dematerialization'],
+      artifacts: '60-Meter Bio-Thermal Titan Body',
+      weaknesses: 'Slow movement speed; continuous steam discharge rapidly burns away muscle mass; exposed nape when exhausted.',
+      greatestFeats: 'Kicked through Wall Maria\'s outer gate in Year 845; vaporized most of the Survey Corps\' veteran squads in Shiganshina with a single mid-air transformation.',
+      story: 'The original modern 60-meter Colossal Titan wielded by Marley\'s Warrior Bertholdt Hoover — revered by Marley as the God of Destruction.',
+      canonRefs: 'Attack on Titan Ch. 1, 4–5, 42–44, 78–82'
+    },
+    {
+      id: 'aot_annie_female_titan',
+      charId: 'aot_annie_leonhart',
+      name: 'Female Titan (Annie Leonhart — 14m Crystal Martial Apex)',
+      titanClass: 'Female Titan',
+      tier: 'Multi-Block Agile Shifter (Nine Titans)',
+      tierScore: 62,
+      source: 'Attack on Titan Manga & Anime',
+      era: '57th Exterior Scouting Mission — Final Alliance (Year 850–854)',
+      debut: 'Manga Chapter 22 / Anime Episode 17',
+      earth: 'Attack on Titan World (Paradis / Marley)',
+      powerSource: 'Power of the Nine Titans (Localized Crystal Hardening & Adaptive Mimicry)',
+      powers: '14-meter high-stamina, high-agility Titan form combined with Annie\'s elite Muay Thai/jiu-jitsu martial arts; localized diamond-hard crystal plating on knuckles, shins, and nape; Pure Titan-summoning scream; cocoon crystallization.',
+      abilities: ['Localized Crystal Hardening', 'Elite Titan Martial Arts', 'Pure Titan Summoning Scream', 'High-Endurance Sprint', 'Crystal Cocoon Defense'],
+      artifacts: 'Diamond-Hard Titan Crystal Plating',
+      weaknesses: 'Lower raw mass than Armored or Colossal Titans; prolonged hardening strains stamina; susceptible to coordinated high-speed ODM strikes.',
+      greatestFeats: 'Annihilated Levi\'s elite Special Operations Squad in the Forest of Giant Trees; defeated Eren\'s Attack Titan in hand-to-hand combat twice; fought alongside the Alliance on the Founding Titan.',
+      story: 'The 14-meter Female Titan, renowned among the Nine Titans for versatility, endurance, localized hardening, and ability to manifest traits of other Titans.',
+      canonRefs: 'Attack on Titan Ch. 22–34, 128–138'
+    },
+    {
+      id: 'aot_zeke_beast_titan',
+      charId: 'aot_zeke_yeager',
+      name: 'Beast Titan (Zeke Yeager — 17m Royal Artillery Sovereign)',
+      titanClass: 'Beast Titan',
+      tier: 'City-Block Artillery Shifter (Nine Titans)',
+      tierScore: 66,
+      source: 'Attack on Titan Manga & Anime',
+      era: 'Shiganshina Siege — War for Paradis (Year 850–854)',
+      debut: 'Manga Chapter 35 / Anime Episode 26',
+      earth: 'Attack on Titan World (Paradis / Marley)',
+      powerSource: 'Power of the Nine Titans + Royal Fritz Bloodline Spinal Fluid Control',
+      powers: '17-meter ape-like Titan with extraordinarily long arms capable of hurling crushed boulders at supersonic artillery velocities; royal-blooded scream that transforms Eldians who ingested his spinal fluid into controllable Pure Titans; selective hardening.',
+      abilities: ['Supersonic Boulder Barrage', 'Royal Spinal Fluid Titan Conversion', 'Pure Titan Command Scream', 'Hardening Defense', 'Tactical Battlefield Command'],
+      artifacts: 'Crushed Rock & Artillery Projectiles',
+      weaknesses: 'Vulnerable in close quarters against extreme speed blitzers (e.g., Ackerman ODM specialists) if caught without cover.',
+      greatestFeats: 'Wiped out the Survey Corps cavalry charge at Shiganshina in three volleys; sank an entire Mid-East Allied Fleet at Fort Slava with naval shells.',
+      story: 'Warchief Zeke Yeager\'s 17-meter Beast Titan, enhanced by royal Fritz blood to command Pure Titans and deliver devastating long-range kinetic bombardments.',
+      canonRefs: 'Attack on Titan Ch. 35, 70, 79–81, 92, 113–119'
+    },
+    {
+      id: 'aot_porco_jaw_titan',
+      charId: 'aot_porco_galliard',
+      name: 'Jaw Titan (Porco Galliard — 5m Hardening-Crushing Blitz)',
+      titanClass: 'Jaw Titan',
+      tier: 'High-Speed Assault Shifter (Nine Titans)',
+      tierScore: 60,
+      source: 'Attack on Titan Manga & Anime',
+      era: 'Fort Slava — Raid on Liberio & Shiganshina (Year 854)',
+      debut: 'Manga Chapter 91 / Anime Episode 60',
+      earth: 'Attack on Titan World (Paradis / Marley)',
+      powerSource: 'Power of the Nine Titans (Ultra-Dense Jaw & Claw Hardening + Maximum Agility)',
+      powers: '5-meter ferocious quadruped/biped speedster — the fastest of the Nine Titans — equipped with an armored skull mask, razor-sharp hardened claws, and jaws capable of biting through War Hammer and Lara Tybur\'s impenetrable crystal.',
+      abilities: ['Crystal-Crushing Jaws', 'Hardened Razor Claws', 'Apex Shifter Agility & Speed', 'Armored Cranial Faceplate', 'Vertical Wall-Running'],
+      artifacts: 'Hardened Jaws, Claws & Skull Mask',
+      weaknesses: 'Small 5-meter frame gives lower raw durability against giant heavy hitters; impulsive aggression in battle.',
+      greatestFeats: 'Shredded armored train turrets at Fort Slava; nearly tore Eren\'s Attack Titan apart in Liberio; his jaws cracked the War Hammer Titan\'s crystal.',
+      story: 'Porco Galliard\'s 5-meter Jaw Titan, Marley\'s fastest close-quarters vanguard built to shred artillery and crush Titan hardening.',
+      canonRefs: 'Attack on Titan Ch. 91–92, 102–104, 117–119'
+    },
+    {
+      id: 'aot_falco_winged_jaw_titan',
+      charId: 'aot_falco_grice',
+      name: 'Winged Jaw Titan (Falco Grice — Aerial Avian Shifter)',
+      titanClass: 'Jaw Titan (Beast-Infused Winged Variant)',
+      tier: 'Aerial Assault Shifter (Nine Titans)',
+      tierScore: 61,
+      source: 'Attack on Titan Manga & Anime',
+      era: 'Battle of Heaven and Earth (Year 854)',
+      debut: 'Manga Chapter 129 / 135',
+      earth: 'Attack on Titan World (Paradis / Marley)',
+      powerSource: 'Power of the Nine Titans (Jaw Titan + Zeke\'s Royal Beast Spinal Fluid)',
+      powers: 'Unique avian-hybrid Jaw Titan possessing massive feathered wings for high-speed sustained flight, talons, hardened beak/jaws, and rapid evasive aerial maneuvers capable of carrying multiple Alliance fighters.',
+      abilities: ['Sustained High-Speed Flight', 'Hardened Avian Beak & Talons', 'Aerial Dive-Bombing', 'Squad Airlift Mobility', 'Titan Regeneration'],
+      artifacts: 'Feathered Titan Wings & Hardened Talons',
+      weaknesses: 'Young and less battle-hardened than veteran shifters; vulnerable to anti-air projectiles if wings are damaged.',
+      greatestFeats: 'Manifested true flight through Beast Titan memories; rescued the entire Alliance atop Eren\'s Founding Titan and dodged swarms of ancient Nine Titans.',
+      story: 'Falco Grice\'s unprecedented Winged Jaw Titan — born from inheriting the Jaw Titan after ingesting Zeke Yeager\'s Beast Titan spinal fluid.',
+      canonRefs: 'Attack on Titan Ch. 129, 133–138'
+    },
+    {
+      id: 'aot_pieck_cart_titan',
+      charId: 'aot_pieck_finger',
+      name: 'Cart Titan (Pieck Finger — 4m Panzer Unit Artillery Platform)',
+      titanClass: 'Cart Titan',
+      tier: 'Tactical Endurance & Artillery Shifter (Nine Titans)',
+      tierScore: 58,
+      source: 'Attack on Titan Manga & Anime',
+      era: 'Shiganshina — Battle of Heaven and Earth (Year 850–854)',
+      debut: 'Manga Chapter 75 / Anime Episode 50',
+      earth: 'Attack on Titan World (Paradis / Marley)',
+      powerSource: 'Power of the Nine Titans (Extreme Stamina & Rapid Re-Transformation)',
+      powers: '4-meter quadrupedal Titan with unmatched endurance (capable of staying transformed for months), high-speed sprinting, hundreds of consecutive rapid re-transformations, and custom Marleyan Panzer Unit machine-gun/anti-Titan cannon rigging.',
+      abilities: ['Months-Long Endurance', 'Rapid Multi-Transformation', 'Panzer Unit Anti-Titan Cannon', 'High-Speed Quadrupedal Sprint', 'Tactical Reconnaissance'],
+      artifacts: 'Panzer Unit Armor Harness & Anti-Titan Artillery Turret',
+      weaknesses: 'Lowest raw melee strength and durability of the Nine Titans; relies on speed, artillery crew, and rapid ejections.',
+      greatestFeats: 'Extracted Zeke and Reiner from Shiganshina; manned the anti-Titan cannon against Eren in Shiganshina; transformed repeatedly to fight hordes of ancient Titans on the Founding Titan\'s spine.',
+      story: 'Pieck Finger\'s 4-meter Cart Titan — Marley\'s supreme endurance, reconnaissance, and mobile artillery platform among the Nine Titans.',
+      canonRefs: 'Attack on Titan Ch. 75, 81, 92, 102–103, 117–137'
+    },
+    {
+      id: 'aot_lara_war_hammer_titan',
+      charId: 'aot_lara_tybur',
+      name: 'War Hammer Titan (Lara Tybur — 15m Remote Crystal Construct)',
+      titanClass: 'War Hammer Titan',
+      tier: 'Multi-Block Structural Weaponmaster (Nine Titans)',
+      tierScore: 66,
+      source: 'Attack on Titan Manga & Anime',
+      era: 'Raid on Liberio (Year 854)',
+      debut: 'Manga Chapter 101 / Anime Episode 65',
+      earth: 'Attack on Titan World (Paradis / Marley)',
+      powerSource: 'Power of the Nine Titans (Structural Hardening Materialization & Remote Tether)',
+      powers: '15-meter armored white Titan capable of instantaneously materializing colossal hardened weapons — war hammers, pikes, crossbows, whips, and massive impaling ground spikes — while the shifter operates safely from an underground crystal cocoon via a fleshy tether.',
+      abilities: ['Instant Hardened Weapon Creation', 'Colossal War Hammer & Crossbow', 'Battlefield Spike Eruptions', 'Remote Underground Crystal Operation', 'Armored Flesh Veil'],
+      artifacts: 'Hardened War Hammer, Crossbow & Underground Crystal Cocoon',
+      weaknesses: 'Extremely high stamina drain; severing the underground tether disables the Titan body; Jaw Titan claws/jaws can crack the crystal.',
+      greatestFeats: 'Decapitated and impaled Eren\'s Attack Titan within moments during the Raid on Liberio, forcing Mikasa and the Survey Corps into desperate defense.',
+      story: 'House Tybur\'s hidden trump card — Lara Tybur\'s 15-meter War Hammer Titan, master of instantaneous structural hardening and remote crystal combat.',
+      canonRefs: 'Attack on Titan Ch. 101–104'
+    }
+  ];
+
+  _nineTitanForms.forEach(tf => {
+    if (_existingIds.has(tf.id)) return;
+    const ch = _charMap.get(tf.charId);
+    ALL_VARIANTS.push({
+      ...tf,
+      isBaseVariant: false,
+      isNineTitan: true,
+      charName: ch ? ch.name : tf.name.split('(')[0].trim(),
+      charIcon: (ch && ch.icon) || '⚡',
+      charImageUrl: (ch && ch.imageUrl) || '',
+      imageUrl: (ch && ch.imageUrl) || '',
+      publisher: 'Attack on Titan',
+      role: (ch && ch.role) || 'Titan Shifter'
+    });
+    _existingIds.add(tf.id);
+  });
+
+  // Merge all One Piece Grand Codex variants (314 characters / 400 variants) into ALL_VARIANTS
+  const _opData = (typeof window !== 'undefined' && window.ONE_PIECE_DATA) ? window.ONE_PIECE_DATA : null;
+  if (_opData && Array.isArray(_opData.variants)) {
+    const _opCharMap = new Map();
+    if (Array.isArray(_opData.characters)) {
+      _opData.characters.forEach(c => _opCharMap.set(c.id, c));
+    }
+    _opData.variants.forEach(v => {
+      const vid = 'op_' + (v.id || v.name);
+      if (_existingIds.has(vid) || _existingIds.has(v.id)) return;
+      const ch = _opCharMap.get(v.parentCharacterId);
+      const rawRole = (ch && ch.role) || v.role || '';
+      const cat = (ch && ch.characterType) || 'pirates';
+      const resolvedRole = rawRole || (cat === 'marines' ? 'Hero' : cat === 'worldgov' ? 'Villain' : 'Hero');
+      const img = v.imageUrl || v.image || (ch && (ch.imageUrl || ch.image)) || v.charImageUrl || '';
+      ALL_VARIANTS.push({
+        ...v,
+        id: v.id || vid,
+        charId: v.parentCharacterId || (ch && ch.id) || vid,
+        charName: (ch && ch.name) || v.name,
+        charIcon: (ch && ch.icon) || '🏴‍☠️',
+        charImageUrl: (ch && (ch.imageUrl || ch.image)) || img,
+        imageUrl: img,
+        publisher: 'One Piece',
+        role: resolvedRole,
+        tier: v.tier || 'New World Fighter',
+        tierScore: Number(v.tierScore) || 70,
+        source: v.source || 'One Piece Manga',
+        earth: v.earth || 'One Piece World (Blue Planet)',
+        opCategory: cat
+      });
+      _existingIds.add(v.id || vid);
+    });
+  }
+})();
+
 
 let roleFilter = 'All';
 let pubFilter = 'All';
@@ -7907,7 +8147,7 @@ function renderRoster() {
       <div class="char-portrait-wrap">
         ${renderImgTag(ch.imageUrl, ch.name, ch.icon, 'char-portrait')}
         <div class="char-overlay-top">
-          <span class="pub-badge pub-${esc(pub)}">${esc(pub)}</span>
+          <span class="pub-badge pub-${esc(pub.replace(/\s+/g,'-'))}">${esc(pub)}</span>
           <button class="bm-btn ${isSaved ? 'saved' : ''}" type="button" title="${isSaved ? 'Remove bookmark' : 'Save bookmark'}" onclick="window.vcToggleBookmark('${esc(ch.id)}', event)">${isSaved ? '★' : '☆'}</button>
         </div>
       </div>
@@ -8340,7 +8580,7 @@ function openCharacter(id) {
       <button class="bm-btn vc-cine-bm ${isSaved ? 'saved' : ''}" type="button" style="width:38px;height:38px;font-size:18px;" title="${isSaved ? 'Remove bookmark' : 'Save bookmark'}" onclick="window.vcToggleBookmark('${esc(ch.id)}', event)">${isSaved ? '★' : '☆'}</button>
       <div class="vc-cine-left">
         <div class="vc-cine-kicker">
-          <span class="pub-badge pub-${esc(pub)}">${esc(pub)}</span>
+          <span class="pub-badge pub-${esc(pub.replace(/\s+/g,'-'))}">${esc(pub)}</span>
           <span class="role-badge ${esc(ch.role)}" style="font-size:10px;padding:3px 10px;">${esc(ch.role)}</span>
         </div>
         <h2 class="vc-cine-name">${esc(ch.name)}</h2>
@@ -10948,18 +11188,33 @@ function renderPickerGrid() {
   const activeIdx = parseInt((document.getElementById(_pickerSide === 'A' ? 'vc_cmpA' : 'vc_cmpB') || {}).value, 10) || 0;
 
   const items = ALL_VARIANTS.map((v, idx) => ({ v, idx })).filter(({ v }) => {
-    if (_pickerFilter === 'Marvel' && (v.publisher || 'Marvel') !== 'Marvel') return false;
-    if (_pickerFilter === 'DC' && v.publisher !== 'DC') return false;
-    if (_pickerFilter === 'Hero' && v.role !== 'Hero') return false;
-    if (_pickerFilter === 'Villain' && v.role !== 'Villain') return false;
-    if (_pickerFilter === 'Comics' && v.source !== 'Comics') return false;
+    const pub = v.publisher || 'Marvel';
+    const roleLow = String(v.role || '').toLowerCase();
+    const srcLow = String(v.source || '').toLowerCase();
+    if (_pickerFilter === 'Marvel' && pub !== 'Marvel') return false;
+    if (_pickerFilter === 'DC' && pub !== 'DC') return false;
+    if (_pickerFilter === 'Attack on Titan' && pub !== 'Attack on Titan') return false;
+    if (_pickerFilter === 'Nine Titans' && !v.isNineTitan) return false;
+    if (_pickerFilter === 'The Boys' && pub !== 'The Boys') return false;
+    if (_pickerFilter === 'Invincible' && pub !== 'Invincible') return false;
+    if (_pickerFilter === 'One Piece' && pub !== 'One Piece') return false;
+    if (_pickerFilter === 'Hero' && !(v.role === 'Hero' || (roleLow.includes('hero') && !roleLow.includes('villain')))) return false;
+    if (_pickerFilter === 'Villain' && !(v.role === 'Villain' || roleLow.includes('villain') || roleLow.includes('antagonist'))) return false;
+    if (_pickerFilter === 'Comics' && !srcLow.includes('comic')) return false;
     if (_pickerFilter === 'MCU' && v.source !== 'MCU' && v.source !== 'What If...?') return false;
     if (q) {
-      const hay = `${v.name} ${v.charName} ${v.publisher} ${v.role} ${v.tier} ${v.source} ${v.earth}`.toLowerCase();
+      const hay = `${v.name} ${v.charName} ${pub} ${v.role || ''} ${v.tier || ''} ${v.source || ''} ${v.earth || ''} ${v.titanClass || ''} ${v.opCategory || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
+  const _pt = document.getElementById('vc_pickerTitle');
+  if (_pt) {
+    const _sideLbl = _pickerSide === 'A' ? 'Select Fighter 1' : 'Select Fighter 2';
+    _pt.textContent = (_pickerFilter === 'All' && !q)
+      ? `${_sideLbl} (${ALL_VARIANTS.length} Variants)`
+      : `${_sideLbl} (${items.length} of ${ALL_VARIANTS.length} Variants)`;
+  }
   if (q && typeof window._vcSearchScore === 'function') {
     const _sc = v => Math.min(window._vcSearchScore(q, v.name, v.charName), window._vcSearchScore(q, v.charName, v.name));
     items.sort((a, b) => (_sc(a.v) - _sc(b.v)) || ((a.v.isBaseVariant ? 0 : 1) - (b.v.isBaseVariant ? 0 : 1)) || (window._vcSearchScore(q, a.v.name) - window._vcSearchScore(q, b.v.name)));
@@ -10976,7 +11231,7 @@ function renderPickerGrid() {
     return `<button type="button" class="vc-opt-card ${idx === activeIdx ? 'selected' : ''}" data-pick-idx="${idx}">
       <div class="vc-opt-art">
         ${img ? `<img src="${esc(img)}" referrerpolicy="no-referrer" alt="${esc(v.name)}" referrerpolicy="no-referrer" loading="lazy" />` : `<span style="font-size:32px;">${esc(v.charIcon||'⚡')}</span>`}
-        <div class="char-overlay-top"><span class="pub-badge pub-${esc(pub)}">${esc(pub)}</span></div>
+        <div class="char-overlay-top"><span class="pub-badge pub-${esc(pub.replace(/\s+/g,'-'))}">${esc(pub)}</span></div>
       </div>
       <div class="vc-opt-meta">
         <div class="vc-opt-title">${esc(v.name)}</div>
@@ -11663,15 +11918,11 @@ function _v388QuickFill(target, count) {
     }
     return out;
   };
-  const m = pool.filter(x => x.publisher === 'Marvel');
-  const d = pool.filter(x => x.publisher === 'DC');
-  const a = pool.filter(x => x.publisher === 'Attack on Titan');
+  const _pubs = ['Marvel','DC','Attack on Titan','The Boys','Invincible','One Piece'].map(p => pool.filter(x => x.publisher === p));
   const mixed = [];
-  const maxL = Math.max(m.length, d.length, a.length);
+  const maxL = Math.max(..._pubs.map(arr => arr.length), 0);
   for (let i = 0; i < maxL; i++) {
-    if (m[i]) mixed.push(m[i]);
-    if (d[i]) mixed.push(d[i]);
-    if (a[i]) mixed.push(a[i]);
+    for (let u = 0; u < _pubs.length; u++) { if (_pubs[u][i]) mixed.push(_pubs[u][i]); }
   }
   const ex = new Set();
   if (target === 'team') {
@@ -11746,7 +11997,7 @@ function _v388TeamPickerListHtml() {
   const q = (_v388State.search || '').trim().toLowerCase();
   const pub = _v388State.filterPub || 'All';
   const matches = pool.filter(v => {
-    if (pub !== 'All' && v.publisher !== pub) return false;
+    if (pub === 'Nine Titans') { if (!v.isNineTitan) return false; } else if (pub !== 'All' && v.publisher !== pub) return false;
     if (q && !`${v.charName} ${v.name} ${v.publisher}`.toLowerCase().includes(q)) return false;
     return true;
   });
@@ -11856,7 +12107,7 @@ function _v388RenderPanel() {
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <input id="vc_teamSearch" type="text" placeholder="Search character or variant..." value="${_v388Esc(_v388State.search||'')}" oninput="_v388State.search=this.value;window._v388TeamRefreshPicker();" style="flex:1;min-width:200px;background:#0e0e13;color:#f8fafc;border:1px solid rgba(161, 161, 170,.35);border-radius:9px;padding:7px 10px;font-size:12px;outline:none;">
           <select id="vc_teamPubFilter" onchange="_v388State.filterPub=this.value;window._v388TeamRefreshPicker();" style="background:#0e0e13;color:#f8fafc;border:1px solid rgba(161, 161, 170,.35);border-radius:9px;padding:7px 10px;font-size:12px;outline:none;">
-            ${['All','Marvel','DC','Attack on Titan','The Boys'].map(pub=>`<option value="${pub}" ${_v388State.filterPub===pub?'selected':''} style="background:#0e0e13;color:#f8fafc;">${pub==='All'?'All Universes':pub}</option>`).join('')}
+            ${['All','Marvel','DC','Attack on Titan','Nine Titans','The Boys','Invincible','One Piece'].map(pub=>`<option value="${pub}" ${_v388State.filterPub===pub?'selected':''} style="background:#0e0e13;color:#f8fafc;">${pub==='All'?'All Universes':pub}</option>`).join('')}
           </select>
         </div>
         <div id="vc_teamPickerList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;max-height:260px;overflow-y:auto;padding-right:4px;">
@@ -20642,5 +20893,545 @@ body {
   });
 })();
 </script>
+
+<script id="vc422_12_back_nav_runtime">
+(function () {
+  'use strict';
+  if (window.__vc422_12_BackNavInstalled) return;
+  window.__vc422_12_BackNavInstalled = true;
+
+  /* =========================================================================
+   * VAULT v422.12 — ONE-PAGE-BACK NAVIGATION STACK & MODAL LAYER CONTROLLER
+   * Fixes #vc418_floatingBack jumping straight to Vault instead of 1 page back
+   * ========================================================================= */
+  const _stack = [];
+  let _isPopping = false;
+  window._vc422NavStack = _stack;
+  window._vc418NavStack = _stack;
+
+  const _topViewLabels = {
+    vault: 'Vault',
+    search: 'Search',
+    dna: 'Taste DNA',
+    wrapped: 'Wrapped',
+    actors: 'Actors',
+    characters: 'Characters',
+    arena: 'Arena',
+    variants: 'Multiverse Codex',
+    universes: 'Universes',
+    timelines: 'Timelines',
+    relations: 'Relations',
+    galaxy: 'Cinema Galaxy',
+    'ai-discover': 'AI Discover',
+    quotes: 'Quotes',
+    decoder: 'Decoder',
+    passport: 'Passport',
+    music: 'Music',
+    wiki: 'Wiki',
+    'top-genres': 'Top Genres'
+  };
+
+  const _codexViewLabels = {
+    roster: 'Codex Roster',
+    detail: 'Character Dossier',
+    compare: 'Compare',
+    studio: 'Multiverse Studio',
+    base: 'Headquarters',
+    weapons: 'Weapons',
+    suits: 'Suit Vault',
+    mediaverse: 'MediaVerse',
+    atlas: 'Multiverse Atlas',
+    onepiece: 'One Piece Codex',
+    onePiece: 'One Piece Codex',
+    'weapons:browse': 'Weapons',
+    'weapons:suits': 'Suit Vault',
+    'weapons:detail': 'Weapon Dossier',
+    'weapons:compare': 'Weapon Compare',
+    'weapons:audit': 'Weapons Audit',
+    'suits:browse': 'Suit Vault',
+    'suits:dossier': 'Suit Dossier',
+    'suits:compare': 'Suit Compare'
+  };
+
+  function _isVisible(el) {
+    if (!el) return false;
+    if (el.classList && el.classList.contains('hidden')) return false;
+    if (el.style && el.style.display === 'none') return false;
+    if (typeof window.getComputedStyle === 'function') {
+      try {
+        const cs = window.getComputedStyle(el);
+        if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) return false;
+      } catch (e) {}
+    }
+    return true;
+  }
+
+  function _findOpenModal() {
+    // 1. Atlas image lightbox
+    const lb = document.querySelector('.v414-lightbox');
+    if (lb && _isVisible(lb)) return { kind: 'remove', el: lb, label: 'Image' };
+
+    // 2. Picker modals (Suit / Weapon / Codex)
+    const sm = document.getElementById('vc41819_suitPickerModal');
+    if (sm && sm.classList.contains('open')) return { kind: 'suitPicker', el: sm, label: 'Picker' };
+    const wm = document.getElementById('vc423_weaponPickerModal');
+    if (wm && wm.classList.contains('open')) return { kind: 'weaponPicker', el: wm, label: 'Picker' };
+    const openBackdrop = document.querySelector('.vc41819-modal-backdrop.open, .v417-modal-backdrop.open, .v412-modal.open');
+    if (openBackdrop) return { kind: 'removeOpen', el: openBackdrop, label: 'Modal' };
+
+    // 3. Atlas Compare & Location Dossier Modals
+    const cmpM = document.getElementById('v415_cmp_modal');
+    if (cmpM && _isVisible(cmpM)) return { kind: 'remove', el: cmpM, label: 'Comparison' };
+    const locM = document.getElementById('v412_loc_modal') || document.getElementById('v412_locModal') || document.getElementById('vc_locModal');
+    if (locM && _isVisible(locM)) return { kind: 'atlasLoc', el: locM, label: 'Location Dossier' };
+
+    // 4. One Piece Grand Codex Dossier Modal
+    const opM = document.getElementById('vc_opModal');
+    if (opM && opM.classList.contains('open')) return { kind: 'opModal', el: opM, label: 'Dossier' };
+
+    // 5. Attack on Titan Guide & Codex Picker Modal
+    const aotM = document.getElementById('vc_aotGuideModal');
+    if (aotM && _isVisible(aotM)) return { kind: 'hideDisplay', el: aotM, label: 'Titan Guide' };
+    const pM = document.getElementById('vc_pickerModal');
+    if (pM && _isVisible(pM)) return { kind: 'hideDisplay', el: pM, label: 'Picker' };
+
+    // 6. Absolute Cinema top-level modals (Doomsday Codex, Studio Suite, Movie Detail, Actor, Character, Universe, etc.)
+    const doomsday = document.getElementById('acDoomsdayCodexModal');
+    if (doomsday && (doomsday.classList.contains('open') || _isVisible(doomsday))) {
+      const btn = document.getElementById('acDoomsdayCodexBackBtn');
+      return { kind: btn ? 'clickBtn' : 'hideHidden', el: doomsday, btn: btn, label: 'Codex' };
+    }
+    const v246 = document.getElementById('acV246SuiteModal');
+    if (v246 && (v246.classList.contains('open') || _isVisible(v246))) {
+      const btn = document.getElementById('acV246CloseBtn');
+      return { kind: btn ? 'clickBtn' : 'hideHidden', el: v246, btn: btn, label: 'Studio Suite' };
+    }
+    const cinemaModals = [
+      ['detailModal', 'closeDetailModalBtn'],
+      ['actorProfileModal', null],
+      ['characterModal', 'closeCharacterModalBtn'],
+      ['universeModal', 'closeUniverseModalBtn'],
+      ['storyCardModal', 'closeStoryCardModalBtn'],
+      ['tasteCardModal', 'closeTasteCardModalBtn'],
+      ['ticketModal', 'closeTicketModalBtn'],
+      ['addTitleModal', 'closeAddModalBtn'],
+      ['backupModal', 'closeBackupModalBtn'],
+      ['apiModal', 'closeApiModalBtn'],
+      ['newColModal', 'closeNewColModalBtn']
+    ];
+    for (let i = 0; i < cinemaModals.length; i++) {
+      const m = document.getElementById(cinemaModals[i][0]);
+      if (m && !m.classList.contains('hidden') && _isVisible(m)) {
+        const closeBtn = cinemaModals[i][1] ? document.getElementById(cinemaModals[i][1]) : null;
+        return { kind: closeBtn ? 'clickBtn' : 'hideHidden', el: m, btn: closeBtn, label: 'Modal' };
+      }
+    }
+    return null;
+  }
+
+  function _closeTopModal() {
+    const found = _findOpenModal();
+    if (!found) return false;
+    try {
+      if (found.kind === 'remove') {
+        found.el.remove();
+      } else if (found.kind === 'suitPicker' && typeof window._v418CloseSuitPickerModal === 'function') {
+        window._v418CloseSuitPickerModal();
+      } else if (found.kind === 'weaponPicker' && typeof window._v423CloseWeaponPickerModal === 'function') {
+        window._v423CloseWeaponPickerModal();
+      } else if (found.kind === 'removeOpen') {
+        found.el.classList.remove('open');
+      } else if (found.kind === 'atlasLoc') {
+        if (found.el.id === 'v412_loc_modal') found.el.remove();
+        else found.el.style.display = 'none';
+      } else if (found.kind === 'opModal') {
+        const closeBtn = document.getElementById('vc_opModalCloseBtn');
+        if (closeBtn) closeBtn.click();
+        else found.el.classList.remove('open');
+      } else if (found.kind === 'hideDisplay') {
+        found.el.style.display = 'none';
+      } else if (found.kind === 'clickBtn' && found.btn) {
+        found.btn.click();
+      } else if (found.kind === 'hideHidden') {
+        found.el.classList.add('hidden');
+        found.el.classList.remove('open');
+      }
+    } catch (e) {
+      try { found.el.classList.add('hidden'); found.el.classList.remove('open'); } catch (e2) {}
+    }
+    return true;
+  }
+
+  function _pushNav(entry) {
+    if (_isPopping || !entry || !entry.key) return;
+    const top = _stack[_stack.length - 1];
+    if (top && top.key === entry.key) return;
+    _stack.push(entry);
+    if (_stack.length > 60) _stack.shift();
+    _updateBackLabel();
+  }
+
+  function _inCodexHost() {
+    const vv = document.getElementById('view-variants');
+    if (vv) return !vv.classList.contains('hidden');
+    return true; // standalone variants-codex.html
+  }
+
+  function _getActiveCodexSubView() {
+    if (!_inCodexHost()) return null;
+    const map = [
+      ['vc_weaponsView', 'weapons'],
+      ['vc_suitsView', 'suits'],
+      ['vc_detailView', 'detail'],
+      ['vc_compareView', 'compare'],
+      ['vc_atlasView', 'atlas'],
+      ['vc_mediaverseView', 'mediaverse'],
+      ['vc_studioView', 'studio'],
+      ['vc_baseView', 'base'],
+      ['vc_onePieceView', 'onepiece']
+    ];
+    for (let i = 0; i < map.length; i++) {
+      if (_isVisible(document.getElementById(map[i][0]))) return map[i][1];
+    }
+    return null;
+  }
+
+  function _updateBackLabel() {
+    const sub = document.getElementById('vc418_backSub');
+    if (!sub) return;
+    const modal = _findOpenModal();
+    if (modal) {
+      sub.textContent = 'Close';
+      return;
+    }
+    if (_stack.length >= 2) {
+      const prev = _stack[_stack.length - 2];
+      sub.textContent = prev && prev.label ? ('to ' + prev.label) : '';
+      return;
+    }
+    const activeSub = _getActiveCodexSubView();
+    if (activeSub === 'suits' && window._v423SuitUiState && window._v423SuitUiState.subView && window._v423SuitUiState.subView !== 'browse') {
+      sub.textContent = 'to Suit Vault';
+      return;
+    }
+    if (activeSub === 'weapons' && typeof window._v401State !== 'undefined' && window._v401State && window._v401State.subView && window._v401State.subView !== 'browse') {
+      sub.textContent = 'to Weapons';
+      return;
+    }
+    if (activeSub) {
+      sub.textContent = 'to Codex Roster';
+      return;
+    }
+    const vaultEl = document.getElementById('view-vault');
+    if (vaultEl) {
+      sub.textContent = vaultEl.classList.contains('hidden') ? 'to Vault' : '';
+    } else {
+      sub.textContent = 'to Vault';
+    }
+  }
+
+  // Called directly from switchView(viewName) in index.html
+  window._v422RecordTopView = function (viewName) {
+    if (!viewName) return;
+    _pushNav({
+      type: 'topView',
+      val: viewName,
+      key: 'topView:' + viewName,
+      label: _topViewLabels[viewName] || viewName
+    });
+    if (viewName === 'variants') {
+      setTimeout(_ensureHooks, 40);
+      setTimeout(_ensureHooks, 250);
+    }
+  };
+
+  function _restoreEntry(target) {
+    if (!target) return;
+    if (target.type === 'topView') {
+      if (typeof window.switchView === 'function') window.switchView(target.val);
+      return;
+    }
+    if (target.type === 'showView') {
+      if (document.getElementById('view-variants') && document.getElementById('view-variants').classList.contains('hidden') && typeof window.switchView === 'function') {
+        window.switchView('variants');
+      }
+      if (typeof window.showView === 'function') window.showView(target.val);
+      return;
+    }
+    if (target.type === 'weaponsSub') {
+      if (document.getElementById('view-variants') && document.getElementById('view-variants').classList.contains('hidden') && typeof window.switchView === 'function') {
+        window.switchView('variants');
+      }
+      if (typeof window.showView === 'function') window.showView('weapons');
+      if (typeof window._v401SetSubView === 'function') window._v401SetSubView(target.val);
+      return;
+    }
+    if (target.type === 'suitSub') {
+      if (document.getElementById('view-variants') && document.getElementById('view-variants').classList.contains('hidden') && typeof window.switchView === 'function') {
+        window.switchView('variants');
+      }
+      if (typeof window.showView === 'function') window.showView('suits');
+      if (typeof window._v423SetSuitSubView === 'function') window._v423SetSuitSubView(target.val);
+      return;
+    }
+    if (target.type === 'char') {
+      if (document.getElementById('view-variants') && document.getElementById('view-variants').classList.contains('hidden') && typeof window.switchView === 'function') {
+        window.switchView('variants');
+      }
+      if (typeof window.openCharacter === 'function') window.openCharacter(target.val);
+      return;
+    }
+    if (target.type === 'weaponDetail') {
+      if (document.getElementById('view-variants') && document.getElementById('view-variants').classList.contains('hidden') && typeof window.switchView === 'function') {
+        window.switchView('variants');
+      }
+      if (typeof window._v401OpenWeapon === 'function') window._v401OpenWeapon(target.val);
+      return;
+    }
+    if (target.type === 'suitDossier') {
+      if (document.getElementById('view-variants') && document.getElementById('view-variants').classList.contains('hidden') && typeof window.switchView === 'function') {
+        window.switchView('variants');
+      }
+      if (typeof window._v423OpenSuitDossier === 'function') window._v423OpenSuitDossier(target.val, true);
+      return;
+    }
+    if (target.type === 'loc') {
+      if (document.getElementById('view-variants') && document.getElementById('view-variants').classList.contains('hidden') && typeof window.switchView === 'function') {
+        window.switchView('variants');
+      }
+      if (typeof window.showView === 'function') window.showView('atlas');
+      if (typeof window._v412OpenLocation === 'function') window._v412OpenLocation(target.val);
+    }
+  }
+
+  window._v418GoBack = function () {
+    // 1. Always close the topmost open modal / lightbox / dossier overlay first
+    if (_closeTopModal()) {
+      _updateBackLabel();
+      return;
+    }
+
+    // 2. Pop one exact step from the unified navigation history stack
+    if (_stack.length >= 2) {
+      _stack.pop();
+      const target = _stack[_stack.length - 1];
+      _isPopping = true;
+      try {
+        _restoreEntry(target);
+      } catch (e) {
+      } finally {
+        _isPopping = false;
+        _updateBackLabel();
+      }
+      return;
+    }
+
+    // 3. Smart 1-step fallbacks when stack is at depth <= 1
+    const activeSub = _getActiveCodexSubView();
+    if (activeSub === 'suits' && window._v423SuitUiState && window._v423SuitUiState.subView && window._v423SuitUiState.subView !== 'browse' && typeof window._v423SetSuitSubView === 'function') {
+      _isPopping = true;
+      try { window._v423SetSuitSubView('browse'); } finally { _isPopping = false; }
+      _updateBackLabel();
+      return;
+    }
+    if (activeSub === 'weapons' && typeof window._v401State !== 'undefined' && window._v401State && window._v401State.subView && window._v401State.subView !== 'browse' && typeof window._v401SetSubView === 'function') {
+      _isPopping = true;
+      try { window._v401SetSubView('browse'); } finally { _isPopping = false; }
+      _updateBackLabel();
+      return;
+    }
+    if (activeSub && typeof window.showView === 'function') {
+      _isPopping = true;
+      try { window.showView('roster'); } finally { _isPopping = false; }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      _updateBackLabel();
+      return;
+    }
+
+    // 4. Root of Codex inside index.html -> return to Vault
+    const vaultEl = document.getElementById('view-vault');
+    if (vaultEl && typeof window.switchView === 'function') {
+      if (vaultEl.classList.contains('hidden')) {
+        _isPopping = true;
+        try { window.switchView('vault'); } finally { _isPopping = false; }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      _updateBackLabel();
+      return;
+    }
+
+    // 5. Standalone variants-codex.html at root -> go to ./index.html
+    if (/variants-codex\.html/i.test(String(window.location && window.location.pathname || ''))) {
+      window.location.href = './index.html';
+      return;
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    _updateBackLabel();
+  };
+
+  function _ensureHooks() {
+    if (typeof window.showView === 'function' && !window.showView._v422Wrapped) {
+      const orig = window.showView;
+      const wrapped = function (name) {
+        if (name) {
+          _pushNav({
+            type: 'showView',
+            val: name,
+            key: 'showView:' + name,
+            label: _codexViewLabels[name] || name
+          });
+        }
+        const res = orig.apply(this, arguments);
+        setTimeout(_ensureHooks, 20);
+        return res;
+      };
+      wrapped._v422Wrapped = true;
+      wrapped._v418Wrapped = true;
+      wrapped.__vc41823Wrapped = orig.__vc41823Wrapped;
+      window.showView = wrapped;
+    }
+
+    if (typeof window._v401SetSubView === 'function' && !window._v401SetSubView._v422Wrapped) {
+      const orig = window._v401SetSubView;
+      const wrapped = function (sv) {
+        if (sv && sv !== 'suits') {
+          _pushNav({
+            type: 'weaponsSub',
+            val: sv,
+            key: 'weapons:' + sv,
+            label: _codexViewLabels['weapons:' + sv] || sv
+          });
+        }
+        return orig.apply(this, arguments);
+      };
+      wrapped._v422Wrapped = true;
+      wrapped._v418Wrapped = true;
+      window._v401SetSubView = wrapped;
+    }
+
+    if (typeof window._v401OpenWeapon === 'function' && !window._v401OpenWeapon._v422Wrapped) {
+      const orig = window._v401OpenWeapon;
+      const wrapped = function (wid) {
+        if (wid) {
+          _pushNav({
+            type: 'weaponDetail',
+            val: wid,
+            key: 'weaponDetail:' + wid,
+            label: 'Weapon Dossier'
+          });
+        }
+        return orig.apply(this, arguments);
+      };
+      wrapped._v422Wrapped = true;
+      window._v401OpenWeapon = wrapped;
+    }
+
+    if (typeof window._v423SetSuitSubView === 'function' && !window._v423SetSuitSubView._v422Wrapped) {
+      const orig = window._v423SetSuitSubView;
+      const wrapped = function (sv) {
+        if (sv) {
+          _pushNav({
+            type: 'suitSub',
+            val: sv,
+            key: 'suits:' + sv,
+            label: _codexViewLabels['suits:' + sv] || sv
+          });
+        }
+        return orig.apply(this, arguments);
+      };
+      wrapped._v422Wrapped = true;
+      window._v423SetSuitSubView = wrapped;
+    }
+
+    if (typeof window._v423OpenSuitDossier === 'function' && !window._v423OpenSuitDossier._v422Wrapped) {
+      const orig = window._v423OpenSuitDossier;
+      const wrapped = function (sid) {
+        if (sid) {
+          _pushNav({
+            type: 'suitDossier',
+            val: sid,
+            key: 'suitDossier:' + sid,
+            label: 'Suit Dossier'
+          });
+        }
+        return orig.apply(this, arguments);
+      };
+      wrapped._v422Wrapped = true;
+      window._v423OpenSuitDossier = wrapped;
+    }
+
+    if (typeof window.openCharacter === 'function' && !window.openCharacter._v422Wrapped) {
+      const orig = window.openCharacter;
+      const wrapped = function (id) {
+        if (id) {
+          _pushNav({
+            type: 'char',
+            val: id,
+            key: 'char:' + id,
+            label: 'Character Dossier'
+          });
+        }
+        return orig.apply(this, arguments);
+      };
+      wrapped._v422Wrapped = true;
+      wrapped._v418Wrapped = true;
+      window.openCharacter = wrapped;
+    }
+
+    if (typeof window.renderVariantsCodexView === 'function' && !window.renderVariantsCodexView._v422Wrapped) {
+      const orig = window.renderVariantsCodexView;
+      const wrapped = function () {
+        const res = orig.apply(this, arguments);
+        setTimeout(_ensureHooks, 20);
+        setTimeout(_ensureHooks, 200);
+        return res;
+      };
+      wrapped._v422Wrapped = true;
+      window.renderVariantsCodexView = wrapped;
+    }
+  }
+
+  function _seedInitialEntry() {
+    if (_stack.length > 0) return;
+    if (document.getElementById('view-vault')) {
+      const activeEl = document.querySelector('.app-view:not(.hidden)');
+      const id = activeEl && activeEl.id ? activeEl.id.replace(/^view-/, '') : 'vault';
+      _pushNav({
+        type: 'topView',
+        val: id,
+        key: 'topView:' + id,
+        label: _topViewLabels[id] || id
+      });
+    } else {
+      _pushNav({
+        type: 'showView',
+        val: 'roster',
+        key: 'showView:roster',
+        label: 'Codex Roster'
+      });
+    }
+  }
+
+  function _boot() {
+    _seedInitialEntry();
+    _ensureHooks();
+    _updateBackLabel();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', _boot);
+  } else {
+    _boot();
+  }
+  setTimeout(_boot, 200);
+  setTimeout(_boot, 800);
+  document.addEventListener('click', () => {
+    setTimeout(() => { _ensureHooks(); _updateBackLabel(); }, 50);
+  }, true);
+})();
+</script>
+
 </body>
 </html>
