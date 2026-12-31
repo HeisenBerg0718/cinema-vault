@@ -83252,6 +83252,64 @@ body {
       dm.classList.add('open');
       return;
     }
+    if (mod && mod.key === 'locations' && item.dossier && typeof item.dossier === 'object') {
+      var lm = ensureModal();
+      var lbox = lm.querySelector('.op-modal');
+      var chapters = [
+        ['overviewIdentity', 'Chapter 1 — Overview & Geographic Identity'],
+        ['positionClimateNavigation', 'Chapter 2 — Position, Climate & Navigation'],
+        ['topographyLandmarks', 'Chapter 3 — Topography, Landmarks & Urban Geography'],
+        ['historyTimeline', 'Chapter 4 — History & Era Timeline'],
+        ['governanceLawPolitics', 'Chapter 5 — Governance, Law & Political Affiliation'],
+        ['cultureSocietyDailyLife', 'Chapter 6 — Culture, Society & Daily Life'],
+        ['majorCharactersFactions', 'Chapter 7 — Major Characters & Factions'],
+        ['keyArcsEvents', 'Chapter 8 — Key Story Arcs & Canonical Events'],
+        ['battlesConflictsThreats', 'Chapter 9 — Battles, Conflicts & Strategic Threats'],
+        ['technologyResourcesEconomy', 'Chapter 10 — Technology, Resources & Economy'],
+        ['canonNotesContinuity', 'Chapter 11 — Canon Notes, Continuity & Cross-References'],
+        ['verifiedSourcesStatus', 'Chapter 12 — Verified Sources & Current Status']
+      ];
+      var dets = item.details && typeof item.details === 'object' ? Object.keys(item.details) : [];
+      var detHtml = dets.length ? '<div style="display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0 12px;">' +
+        dets.map(function (dk) {
+          return '<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:7px 10px;">' +
+            '<div style="font-size:10px;font-weight:800;letter-spacing:.4px;color:#7dd3fc;text-transform:uppercase;">' + esc(dk) + '</div>' +
+            '<div style="font-size:12.5px;color:#e5e7eb;margin-top:2px;">' + esc(item.details[dk]) + '</div>' +
+          '</div>';
+        }).join('') + '</div>' : '';
+      var chHtml = chapters.map(function (pair, idx) {
+        var txt = item.dossier[pair[0]] || '';
+        if (!txt) return '';
+        var w = txt.trim().split(/\s+/).length;
+        return '<details ' + (idx === 0 ? 'open' : '') + ' style="background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.10);border-radius:12px;margin-bottom:8px;overflow:hidden;">' +
+          '<summary style="cursor:pointer;padding:10px 12px;font-size:12.5px;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center;list-style:none;">' +
+            '<span>' + esc(pair[1]) + '</span>' +
+            '<span style="font-size:10.5px;color:#86efac;font-weight:700;">' + w + 'w</span>' +
+          '</summary>' +
+          '<div style="padding:0 12px 12px;font-size:12.8px;line-height:1.58;color:#e5e7eb;white-space:pre-line;">' + esc(txt) + '</div>' +
+        '</details>';
+      }).join('');
+      var wcLbl = item.wordCount ? (Number(item.wordCount).toLocaleString() + ' words') : '1,700+ words';
+      lbox.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">' +
+          '<div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px;">' +
+              '<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.18);color:#7dd3fc;border:1px solid rgba(56,189,248,.4);">🗺️ ' + esc(item.sea || 'One Piece World') + '</span>' +
+              '<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4);">12 Chapters • ' + esc(wcLbl) + '</span>' +
+            '</div>' +
+            '<div style="font-size:19px;font-weight:900;color:#fff;line-height:1.2;">' + esc(item.name) + '</div>' +
+            (item.japaneseName ? '<div style="font-size:12px;color:#9ca3af;margin-top:2px;">' + esc(item.japaneseName) + ' • ' + esc(item.alias || '') + '</div>' : '') +
+          '</div>' +
+          '<button type="button" id="vc_opModalCloseBtn" style="flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700;cursor:pointer;">✕</button>' +
+        '</div>' +
+        '<div style="font-size:13px;color:#d1d5db;line-height:1.5;margin-bottom:8px;">' + esc(item.summary || '') + '</div>' +
+        detHtml +
+        '<div style="margin-top:6px;">' + chHtml + '</div>';
+      var lcbtn = document.getElementById('vc_opModalCloseBtn');
+      if (lcbtn) lcbtn.addEventListener('click', closeModal);
+      lm.classList.add('open');
+      return;
+    }
     if (mod && mod.key === 'ships' && item.dossier && typeof item.dossier === 'object') {
       var sm = ensureModal();
       var sbox = sm.querySelector('.op-modal');
@@ -83360,12 +83418,14 @@ body {
 
     function renderModalContent(selIdx) {
       var activeVar = vars[selIdx] || vars[0] || null;
-      var heroImg = (activeVar && activeVar.imageUrl) || item.image || item.imageUrl || '';
+      var heroImg = (activeVar && activeVar.imageUrl) || item.image || item.imageUrl || (window._opGetCachedImg ? window._opGetCachedImg(item.id) : '') || '';
       var imgHtml = heroImg
-        ? '<div style="background:#07090f;border-radius:14px;padding:8px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px solid rgba(255,255,255,.08);">' +
-            '<img src="' + esc(heroImg) + '" alt="' + esc((activeVar && activeVar.name) || item.name) + '" style="max-height:380px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
+        ? '<div id="vc_opModalHeroWrap" style="background:#07090f;border-radius:14px;padding:8px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px solid rgba(255,255,255,.08);">' +
+            '<img src="' + esc(heroImg) + '" alt="' + esc((activeVar && activeVar.name) || item.name) + '" referrerpolicy="no-referrer" style="max-height:380px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
           '</div>'
-        : '';
+        : (mod && mod.key === 'locations'
+          ? '<div id="vc_opModalHeroWrap" style="background:#07090f;border-radius:14px;padding:18px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px dashed rgba(56,189,248,.35);color:#93c5fd;font-size:12px;font-weight:700;">🏝️ Loading island image from One Piece Wiki...</div>'
+          : '');
 
       var varBtns = vars.length > 1
         ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">' + vars.map(function (v, i) {
@@ -83466,6 +83526,23 @@ body {
 
     renderModalContent(0);
     m.classList.add('open');
+    if (mod && mod.key === 'locations' && !(item.image || item.imageUrl) && window._opFetchWikiImage) {
+      window._opFetchWikiImage(item).then(function (url) {
+        if (!url) {
+          var w = document.getElementById('vc_opModalHeroWrap');
+          if (w && !w.querySelector('img')) w.style.display = 'none';
+          return;
+        }
+        item.image = url;
+        item.imageUrl = url;
+        var w = document.getElementById('vc_opModalHeroWrap');
+        if (w) {
+          w.style.border = '1px solid rgba(255,255,255,.08)';
+          w.style.padding = '8px';
+          w.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(item.name) + '" referrerpolicy="no-referrer" style="max-height:380px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;">';
+        }
+      });
+    }
   }
   function buildBodyHtml(root) {
     if (state.tab === 'overview') {
@@ -83530,9 +83607,11 @@ body {
     }
     return '<div class="op-grid">' + filtered.map(function (item, idx) {
       var isShip = mod.key === 'ships' || mod.key === 'devilFruits';
-      var media = item.image
-        ? '<img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy"' + (isShip ? ' style="width:100%;height:100%;object-fit:contain;background:#07090f;padding:6px;"' : '') + '>'
-        : '<div style="text-align:center;padding:8px;"><span style="font-size:34px;opacity:.75;">' + (isShip ? '⚓' : mod.icon) + '</span>' + (isShip ? '<div style="font-size:10px;color:#fcd34d;margin-top:4px;font-weight:700;">Unrevealed Canon</div>' : '') + '</div>';
+      var imgSrc = item.image || item.imageUrl || (window._opGetCachedImg ? window._opGetCachedImg(item.id) : '');
+      var isLoc = mod.key === 'locations';
+      var media = imgSrc
+        ? '<img src="' + esc(imgSrc) + '" alt="' + esc(item.name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'"' + (isShip ? ' style="width:100%;height:100%;object-fit:contain;background:#07090f;padding:6px;"' : (isLoc ? ' style="width:100%;height:100%;object-fit:cover;background:#07090f;"' : '')) + '>'
+        : '<div class="op-media-ph" data-op-img-idx="' + idx + '" style="text-align:center;padding:8px;"><span style="font-size:34px;opacity:.75;">' + (isShip ? '⚓' : mod.icon) + '</span>' + (isShip ? '<div style="font-size:10px;color:#fcd34d;margin-top:4px;font-weight:700;">Unrevealed Canon</div>' : (isLoc ? '<div style="font-size:10px;color:#93c5fd;margin-top:4px;font-weight:700;">Loading map...</div>' : '')) + '</div>';
       var tags = [];
       if (isShip) {
         if (item.vesselCategory) tags.push(item.vesselCategory);
@@ -83572,6 +83651,201 @@ body {
         if (item && root._opMod) openModal(item, root._opMod);
       });
     });
+    if (root._opMod && root._opMod.key === 'locations') {
+      opHydrateLocationCards(root, bodyEl);
+    }
+  }
+
+  var _OP_IMG_CACHE_KEY = 'ac_op_loc_imgs_v1';
+  var _opImgCache = null;
+  var _opImgInflight = {};
+  var _opImgQueue = [];
+  var _opImgActive = 0;
+
+  function _opLoadImgCache() {
+    if (_opImgCache) return _opImgCache;
+    try {
+      _opImgCache = JSON.parse(localStorage.getItem(_OP_IMG_CACHE_KEY) || '{}') || {};
+    } catch (e) {
+      _opImgCache = {};
+    }
+    return _opImgCache;
+  }
+
+  function _opSaveImgCache() {
+    try {
+      localStorage.setItem(_OP_IMG_CACHE_KEY, JSON.stringify(_opImgCache || {}));
+    } catch (e) {}
+  }
+
+  window._opGetCachedImg = function (id) {
+    if (!id) return '';
+    var c = _opLoadImgCache();
+    return (c[id] && c[id] !== '__NONE__') ? c[id] : '';
+  };
+
+  function _opCandidateTitles(name) {
+    var out = [];
+    if (!name) return out;
+    var add = function (s) {
+      s = String(s || '').trim();
+      if (s && out.indexOf(s) === -1) out.push(s);
+    };
+    add(name);
+    var noParen = name.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    add(noParen);
+    var parenMatch = name.match(/\(([^)]+)\)/);
+    if (parenMatch && parenMatch[1]) add(parenMatch[1]);
+    [' & ', ' / ', ' — ', ' - '].forEach(function (sep) {
+      if (name.indexOf(sep) !== -1) {
+        name.split(sep).forEach(function (part) {
+          add(part);
+          add(part.replace(/\s*\([^)]*\)\s*/g, ' ').trim());
+        });
+      }
+    });
+    return out;
+  }
+
+  function _opApiJson(params) {
+    var qs = Object.keys(params).map(function (k) {
+      return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]);
+    }).join('&');
+    return fetch('https://onepiece.fandom.com/api.php?' + qs, { mode: 'cors' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  function _opExtractPageImg(res) {
+    if (!res || !res.query || !res.query.pages) return '';
+    var pages = res.query.pages;
+    var keys = Object.keys(pages);
+    for (var i = 0; i < keys.length; i++) {
+      var p = pages[keys[i]];
+      if (!p || p.missing !== undefined) continue;
+      if (p.thumbnail && p.thumbnail.source) return p.thumbnail.source;
+      if (p.original && p.original.source) return p.original.source;
+    }
+    return '';
+  }
+
+  function _opRunQueued(fn) {
+    return new Promise(function (resolve) {
+      var run = function () {
+        _opImgActive++;
+        fn().then(function (res) {
+          _opImgActive--;
+          resolve(res);
+          if (_opImgQueue.length > 0 && _opImgActive < 4) {
+            var next = _opImgQueue.shift();
+            next();
+          }
+        });
+      };
+      if (_opImgActive < 4) run();
+      else _opImgQueue.push(run);
+    });
+  }
+
+  window._opFetchWikiImage = function (item) {
+    if (!item || !item.id) return Promise.resolve('');
+    var cache = _opLoadImgCache();
+    if (cache[item.id]) {
+      return Promise.resolve(cache[item.id] === '__NONE__' ? '' : cache[item.id]);
+    }
+    if (_opImgInflight[item.id]) return _opImgInflight[item.id];
+
+    var p = _opRunQueued(function () {
+      var cands = _opCandidateTitles(item.name);
+      var tryTitle = function (idx) {
+        if (idx >= cands.length) {
+          // Fallback: search One Piece Wiki
+          return _opApiJson({
+            action: 'query',
+            origin: '*',
+            format: 'json',
+            list: 'search',
+            srsearch: cands[0] || item.name,
+            srlimit: '1'
+          }).then(function (sres) {
+            var hits = sres && sres.query && sres.query.search;
+            if (!hits || !hits.length) return '';
+            return _opApiJson({
+              action: 'query',
+              origin: '*',
+              format: 'json',
+              redirects: '1',
+              prop: 'pageimages',
+              piprop: 'thumbnail|original',
+              pithumbsize: '640',
+              titles: hits[0].title
+            }).then(_opExtractPageImg);
+          });
+        }
+        return _opApiJson({
+          action: 'query',
+          origin: '*',
+          format: 'json',
+          redirects: '1',
+          prop: 'pageimages',
+          piprop: 'thumbnail|original',
+          pithumbsize: '640',
+          titles: cands[idx]
+        }).then(function (res) {
+          var src = _opExtractPageImg(res);
+          return src ? src : tryTitle(idx + 1);
+        });
+      };
+      return tryTitle(0).then(function (url) {
+        cache[item.id] = url || '__NONE__';
+        _opSaveImgCache();
+        delete _opImgInflight[item.id];
+        return url || '';
+      });
+    });
+
+    _opImgInflight[item.id] = p;
+    return p;
+  };
+
+  function opHydrateLocationCards(root, bodyEl) {
+    var phs = bodyEl.querySelectorAll('.op-media-ph[data-op-img-idx]');
+    if (!phs.length) return;
+    var items = root._opFiltered || [];
+
+    var hydrateOne = function (ph) {
+      if (ph.getAttribute('data-op-hydrating') === '1') return;
+      ph.setAttribute('data-op-hydrating', '1');
+      var idx = Number(ph.getAttribute('data-op-img-idx'));
+      var item = items[idx];
+      if (!item) return;
+      window._opFetchWikiImage(item).then(function (url) {
+        if (!ph.isConnected) return;
+        var parent = ph.parentElement;
+        if (!parent) return;
+        if (url) {
+          item.image = url;
+          item.imageUrl = url;
+          parent.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(item.name) + '" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;background:#07090f;" onerror="this.parentElement.innerHTML=\'<div style=\\\'text-align:center;padding:8px;\\\'><span style=\\\'font-size:34px;opacity:.75;\\\'>🗺️</span></div>\'">';
+        } else {
+          ph.innerHTML = '<span style="font-size:34px;opacity:.75;">🗺️</span>';
+        }
+      });
+    };
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            obs.unobserve(en.target);
+            hydrateOne(en.target);
+          }
+        });
+      }, { rootMargin: '240px 0px' });
+      phs.forEach(function (ph) { obs.observe(ph); });
+    } else {
+      phs.forEach(hydrateOne);
+    }
   }
 
   function renderBody() {
@@ -83626,7 +83900,7 @@ body {
               (activeCharType.id === 'worldgov'
                 ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
                     '<button type="button" class="op-pill" data-op-tab="crews" style="border-color:rgba(245,158,11,.45);color:#fde68a;">🏛️ 7 WG &amp; CP Org Archives</button>' +
-                    '<button type="button" class="op-pill" data-op-tab="locations" style="border-color:rgba(56,189,248,.45);color:#bae6fd;">🗺️ 5 Government Institutions</button>' +
+                    '<button type="button" class="op-pill" data-op-tab="locations" style="border-color:rgba(56,189,248,.45);color:#bae6fd;">🗺️ 105 Locations &amp; Islands</button>' +
                   '</div>' +
                   '<div class="op-filter-row" style="margin-top:8px;">' +
                     WG_SUB_FILTERS.map(function (sf) {

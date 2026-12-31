@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v432-onepiece-weapons-compare';
+const CACHE_NAME = 'absolute-cinema-v435-1-location-images';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -22,7 +22,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k.startsWith('absolute-cinema-') && k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => (k.startsWith('absolute-cinema-') || k.startsWith('cinema-multiverse-')) && k !== CACHE_NAME).map(k => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
