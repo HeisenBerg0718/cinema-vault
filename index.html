@@ -83290,6 +83290,12 @@ body {
         '</details>';
       }).join('');
       var wcLbl = item.wordCount ? (Number(item.wordCount).toLocaleString() + ' words') : '1,700+ words';
+      var locHeroImg = item.image || item.imageUrl || (window._opGetCachedImg ? window._opGetCachedImg(item.id) : '') || '';
+      var locHeroHtml = locHeroImg
+        ? '<div id="vc_opLocHeroWrap" style="background:#07090f;border-radius:14px;padding:8px;display:flex;justify-content:center;align-items:center;margin:8px 0 12px;border:1px solid rgba(56,189,248,.22);">' +
+            '<img src="' + esc(locHeroImg) + '" alt="' + esc(item.name) + '" referrerpolicy="no-referrer" style="max-height:340px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
+          '</div>'
+        : '<div id="vc_opLocHeroWrap" style="background:#07090f;border-radius:14px;padding:16px;display:flex;justify-content:center;align-items:center;margin:8px 0 12px;border:1px dashed rgba(56,189,248,.35);color:#93c5fd;font-size:12px;font-weight:700;">🏝️ Loading island image...</div>';
       lbox.innerHTML =
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">' +
           '<div>' +
@@ -83302,12 +83308,25 @@ body {
           '</div>' +
           '<button type="button" id="vc_opModalCloseBtn" style="flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700;cursor:pointer;">✕</button>' +
         '</div>' +
+        locHeroHtml +
         '<div style="font-size:13px;color:#d1d5db;line-height:1.5;margin-bottom:8px;">' + esc(item.summary || '') + '</div>' +
         detHtml +
         '<div style="margin-top:6px;">' + chHtml + '</div>';
       var lcbtn = document.getElementById('vc_opModalCloseBtn');
       if (lcbtn) lcbtn.addEventListener('click', closeModal);
       lm.classList.add('open');
+      if (!locHeroImg && window._opFetchWikiImage) {
+        window._opFetchWikiImage(item).then(function (url) {
+          var w = document.getElementById('vc_opLocHeroWrap');
+          if (!w) return;
+          if (!url) { w.style.display = 'none'; return; }
+          item.image = url;
+          item.imageUrl = url;
+          w.style.border = '1px solid rgba(56,189,248,.22)';
+          w.style.padding = '8px';
+          w.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(item.name) + '" referrerpolicy="no-referrer" style="max-height:340px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;">';
+        });
+      }
       return;
     }
     if (mod && mod.key === 'ships' && item.dossier && typeof item.dossier === 'object') {
