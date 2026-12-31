@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v435-onepiece-305-locations';
+const CACHE_NAME = 'absolute-cinema-v432-onepiece-weapons-compare';
 const CORE_ASSETS = [
   './',
   './index.html',
