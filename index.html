@@ -79256,6 +79256,7 @@ body {
       if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
       if (f === 'The Boys' && w.universe !== 'The Boys') return false;
   if (f === 'Invincible' && w.universe !== 'Invincible') return false;
+      if (f === 'One Piece' && w.universe !== 'One Piece') return false;
       if (f === 'Suits' && !_v418IsSuit(w)) return false;
       if (f === 'Weapons' && _v418IsSuit(w)) return false;
       if (q) {
@@ -80410,6 +80411,7 @@ body {
 }
 .vc41819-pub-badge.pub-dc { background: #dc2626; }
 .vc41819-pub-badge.pub-aot { background: #b91c1c; }
+.vc41819-pub-badge.pub-op { background: #d97706; }
 .vc41819-slot-pill {
   padding: 2px 7px;
   border-radius: 999px;
@@ -80668,6 +80670,7 @@ body {
             <button type="button" class="vc41819-chip" data-filter="Attack on Titan">Attack on Titan</button>
             <button type="button" class="vc41819-chip" data-filter="The Boys">The Boys</button>
         <button type="button" class="vc41819-chip" data-filter="Invincible">Invincible</button>
+            <button type="button" class="vc41819-chip" data-filter="One Piece">One Piece</button>
             <button type="button" class="vc41819-chip" data-filter="Iron Man">Iron Man</button>
             <button type="button" class="vc41819-chip" data-filter="Spider-Man">Spider-Man</button>
             <button type="button" class="vc41819-chip" data-filter="Batman">Batman</button>
@@ -80725,8 +80728,8 @@ body {
       const isSelected = w.id === activeId;
       const isA = w.id === st.cmpA;
       const isB = w.id === st.cmpB;
-      const pubCls = w.universe === 'DC' ? 'pub-dc' : (w.universe === 'Attack on Titan' ? 'pub-aot' : '');
-      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe === 'The Boys' ? 'THE BOYS' : (w.universe === 'Invincible' ? 'INVINCIBLE' : (w.universe || 'MARVEL')));
+      const pubCls = w.universe === 'DC' ? 'pub-dc' : (w.universe === 'Attack on Titan' ? 'pub-aot' : (w.universe === 'One Piece' ? 'pub-op' : ''));
+      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe === 'The Boys' ? 'THE BOYS' : (w.universe === 'Invincible' ? 'INVINCIBLE' : (w.universe === 'One Piece' ? 'ONE PIECE' : (w.universe || 'MARVEL'))));
       const slotPill = isA
         ? '<span class="vc41819-slot-pill">SUIT 1</span>'
         : (isB ? '<span class="vc41819-slot-pill b">SUIT 2</span>' : '');
@@ -81220,7 +81223,7 @@ body {
         </div>
         <div class="vc41819-modal-tools">
           <input type="search" class="vc41819-modal-search" id="vc423_weaponPickerSearch"
-            placeholder="Search weapons, artifacts, wielders, materials, or universes (e.g. Mjolnir, Lasso, ODM Gear, Lantern Ring)..." />
+            placeholder="Search weapons, artifacts, wielders, materials, or universes (e.g. Mjolnir, Yoru, Enma, ODM Gear, Lantern Ring)..." />
           <div class="vc41819-modal-chips" id="vc423_weaponPickerFilters">
             <button type="button" class="vc41819-chip active" data-filter="All">All Weapons</button>
             <button type="button" class="vc41819-chip" data-filter="Marvel">Marvel</button>
@@ -83249,6 +83252,64 @@ body {
       dm.classList.add('open');
       return;
     }
+    if (mod && mod.key === 'locations' && item.dossier && typeof item.dossier === 'object') {
+      var lm = ensureModal();
+      var lbox = lm.querySelector('.op-modal');
+      var chapters = [
+        ['overviewIdentity', 'Chapter 1 — Overview & Geographic Identity'],
+        ['positionClimateNavigation', 'Chapter 2 — Position, Climate & Navigation'],
+        ['topographyLandmarks', 'Chapter 3 — Topography, Landmarks & Urban Geography'],
+        ['historyTimeline', 'Chapter 4 — History & Era Timeline'],
+        ['governanceLawPolitics', 'Chapter 5 — Governance, Law & Political Affiliation'],
+        ['cultureSocietyDailyLife', 'Chapter 6 — Culture, Society & Daily Life'],
+        ['majorCharactersFactions', 'Chapter 7 — Major Characters & Factions'],
+        ['keyArcsEvents', 'Chapter 8 — Key Story Arcs & Canonical Events'],
+        ['battlesConflictsThreats', 'Chapter 9 — Battles, Conflicts & Strategic Threats'],
+        ['technologyResourcesEconomy', 'Chapter 10 — Technology, Resources & Economy'],
+        ['canonNotesContinuity', 'Chapter 11 — Canon Notes, Continuity & Cross-References'],
+        ['verifiedSourcesStatus', 'Chapter 12 — Verified Sources & Current Status']
+      ];
+      var dets = item.details && typeof item.details === 'object' ? Object.keys(item.details) : [];
+      var detHtml = dets.length ? '<div style="display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0 12px;">' +
+        dets.map(function (dk) {
+          return '<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:7px 10px;">' +
+            '<div style="font-size:10px;font-weight:800;letter-spacing:.4px;color:#7dd3fc;text-transform:uppercase;">' + esc(dk) + '</div>' +
+            '<div style="font-size:12.5px;color:#e5e7eb;margin-top:2px;">' + esc(item.details[dk]) + '</div>' +
+          '</div>';
+        }).join('') + '</div>' : '';
+      var chHtml = chapters.map(function (pair, idx) {
+        var txt = item.dossier[pair[0]] || '';
+        if (!txt) return '';
+        var w = txt.trim().split(/\s+/).length;
+        return '<details ' + (idx === 0 ? 'open' : '') + ' style="background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.10);border-radius:12px;margin-bottom:8px;overflow:hidden;">' +
+          '<summary style="cursor:pointer;padding:10px 12px;font-size:12.5px;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center;list-style:none;">' +
+            '<span>' + esc(pair[1]) + '</span>' +
+            '<span style="font-size:10.5px;color:#86efac;font-weight:700;">' + w + 'w</span>' +
+          '</summary>' +
+          '<div style="padding:0 12px 12px;font-size:12.8px;line-height:1.58;color:#e5e7eb;white-space:pre-line;">' + esc(txt) + '</div>' +
+        '</details>';
+      }).join('');
+      var wcLbl = item.wordCount ? (Number(item.wordCount).toLocaleString() + ' words') : '1,700+ words';
+      lbox.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">' +
+          '<div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px;">' +
+              '<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.18);color:#7dd3fc;border:1px solid rgba(56,189,248,.4);">🗺️ ' + esc(item.sea || 'One Piece World') + '</span>' +
+              '<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4);">12 Chapters • ' + esc(wcLbl) + '</span>' +
+            '</div>' +
+            '<div style="font-size:19px;font-weight:900;color:#fff;line-height:1.2;">' + esc(item.name) + '</div>' +
+            (item.japaneseName ? '<div style="font-size:12px;color:#9ca3af;margin-top:2px;">' + esc(item.japaneseName) + ' • ' + esc(item.alias || '') + '</div>' : '') +
+          '</div>' +
+          '<button type="button" id="vc_opModalCloseBtn" style="flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700;cursor:pointer;">✕</button>' +
+        '</div>' +
+        '<div style="font-size:13px;color:#d1d5db;line-height:1.5;margin-bottom:8px;">' + esc(item.summary || '') + '</div>' +
+        detHtml +
+        '<div style="margin-top:6px;">' + chHtml + '</div>';
+      var lcbtn = document.getElementById('vc_opModalCloseBtn');
+      if (lcbtn) lcbtn.addEventListener('click', closeModal);
+      lm.classList.add('open');
+      return;
+    }
     if (mod && mod.key === 'ships' && item.dossier && typeof item.dossier === 'object') {
       var sm = ensureModal();
       var sbox = sm.querySelector('.op-modal');
@@ -83623,7 +83684,7 @@ body {
               (activeCharType.id === 'worldgov'
                 ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
                     '<button type="button" class="op-pill" data-op-tab="crews" style="border-color:rgba(245,158,11,.45);color:#fde68a;">🏛️ 7 WG &amp; CP Org Archives</button>' +
-                    '<button type="button" class="op-pill" data-op-tab="locations" style="border-color:rgba(56,189,248,.45);color:#bae6fd;">🗺️ 5 Government Institutions</button>' +
+                    '<button type="button" class="op-pill" data-op-tab="locations" style="border-color:rgba(56,189,248,.45);color:#bae6fd;">🗺️ 105 Locations &amp; Islands</button>' +
                   '</div>' +
                   '<div class="op-filter-row" style="margin-top:8px;">' +
                     WG_SUB_FILTERS.map(function (sf) {

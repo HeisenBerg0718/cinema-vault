@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v431-4-back-button-fix';
+const CACHE_NAME = 'absolute-cinema-v435-onepiece-305-locations';
 const CORE_ASSETS = [
   './',
   './index.html',
