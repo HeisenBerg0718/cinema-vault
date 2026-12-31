@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-1-wg-dossier';
+const CACHE_NAME = 'absolute-cinema-v436-2-crews-ui';
 const CORE_ASSETS = [
   './',
   './index.html',

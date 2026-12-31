@@ -83258,93 +83258,303 @@ body {
       var cm = ensureModal();
       var cbox = cm.querySelector('.op-modal');
       var crewTopics = [
-        ['organisationIdentity', '1. Organisation Identity'],
-        ['originFounding', '2. Origin and Founding'],
-        ['historicalBackground', '3. Historical Background'],
-        ['ideologyPhilosophy', '4. Ideology and Philosophy'],
-        ['goalsObjectives', '5. Goals and Objectives'],
-        ['leadershipCommand', '6. Leadership and Command'],
-        ['organisationalHierarchy', '7. Organisational Hierarchy'],
-        ['membershipRecruitment', '8. Membership and Recruitment'],
-        ['memberProfilesRoles', '9. Member Profiles and Roles'],
-        ['internalRelationships', '10. Internal Relationships and Dynamics'],
-        ['militaryStrength', '11. Military Strength and Combat Capabilities'],
-        ['specialAbilitiesExpertise', '12. Special Abilities and Expertise'],
-        ['weaponsEquipment', '13. Weapons and Equipment'],
-        ['fleetTransportation', '14. Fleet and Transportation'],
-        ['territoryLocations', '15. Territory and Operational Locations'],
-        ['resourcesInfrastructure', '16. Resources and Infrastructure'],
-        ['operationalStructure', '17. Operational Structure and Methods'],
-        ['strategiesTactics', '18. Strategies and Tactics'],
-        ['majorOperationsMissions', '19. Major Operations and Missions'],
-        ['battlesConflicts', '20. Battles and Conflicts'],
-        ['alliancesAffiliations', '21. Alliances and Affiliations'],
-        ['enemiesRivals', '22. Enemies and Rival Organisations'],
-        ['politicalInfluence', '23. Political Influence and World Relations'],
-        ['majorHistoricalEvents', '24. Major Historical Events'],
-        ['expansionEvolution', '25. Expansion and Evolution'],
-        ['internalConflictsTurningPoints', '26. Internal Conflicts and Major Turning Points'],
-        ['achievementsFailures', '27. Achievements and Failures'],
-        ['currentStatusContinuity', '28. Current Status and Continuity'],
-        ['legacySignificance', '29. Legacy and Historical Significance'],
-        ['verifiedSourcesEvidence', '30. Verified Sources and Canon Evidence']
+        ['organisationIdentity', '1. Organisation Identity', 'identity'],
+        ['originFounding', '2. Origin and Founding', 'identity'],
+        ['historicalBackground', '3. Historical Background', 'identity'],
+        ['ideologyPhilosophy', '4. Ideology and Philosophy', 'command'],
+        ['goalsObjectives', '5. Goals and Objectives', 'command'],
+        ['leadershipCommand', '6. Leadership and Command', 'command'],
+        ['organisationalHierarchy', '7. Organisational Hierarchy', 'command'],
+        ['membershipRecruitment', '8. Membership and Recruitment', 'command'],
+        ['memberProfilesRoles', '9. Member Profiles and Roles', 'command'],
+        ['internalRelationships', '10. Internal Relationships and Dynamics', 'command'],
+        ['militaryStrength', '11. Military Strength and Combat Capabilities', 'forces'],
+        ['specialAbilitiesExpertise', '12. Special Abilities and Expertise', 'forces'],
+        ['weaponsEquipment', '13. Weapons and Equipment', 'forces'],
+        ['fleetTransportation', '14. Fleet and Transportation', 'forces'],
+        ['territoryLocations', '15. Territory and Operational Locations', 'territory'],
+        ['resourcesInfrastructure', '16. Resources and Infrastructure', 'territory'],
+        ['operationalStructure', '17. Operational Structure and Methods', 'territory'],
+        ['strategiesTactics', '18. Strategies and Tactics', 'wars'],
+        ['majorOperationsMissions', '19. Major Operations and Missions', 'wars'],
+        ['battlesConflicts', '20. Battles and Conflicts', 'wars'],
+        ['alliancesAffiliations', '21. Alliances and Affiliations', 'wars'],
+        ['enemiesRivals', '22. Enemies and Rival Organisations', 'wars'],
+        ['politicalInfluence', '23. Political Influence and World Relations', 'wars'],
+        ['majorHistoricalEvents', '24. Major Historical Events', 'wars'],
+        ['expansionEvolution', '25. Expansion and Evolution', 'legacy'],
+        ['internalConflictsTurningPoints', '26. Internal Conflicts and Major Turning Points', 'legacy'],
+        ['achievementsFailures', '27. Achievements and Failures', 'legacy'],
+        ['currentStatusContinuity', '28. Current Status and Continuity', 'legacy'],
+        ['legacySignificance', '29. Legacy and Historical Significance', 'legacy'],
+        ['verifiedSourcesEvidence', '30. Verified Sources and Canon Evidence', 'legacy']
       ];
+      var phaseDefs = [
+        ['all', 'All 30'],
+        ['identity', 'Identity & Lore'],
+        ['command', 'Command & Roster'],
+        ['forces', 'Forces & Fleet'],
+        ['territory', 'Territory & Ops'],
+        ['wars', 'Wars & Politics'],
+        ['legacy', 'Legacy & Sources']
+      ];
+      var cwcNum = Number(item.wordCount || 0);
+      var cwcLbl = cwcNum ? (cwcNum.toLocaleString() + ' words') : '30 Topics';
+      var readMins = cwcNum ? Math.max(1, Math.round(cwcNum / 220)) : 0;
+      var crewHeroImg = item.image || item.imageUrl || (window._opGetCachedImg ? window._opGetCachedImg(item.id) : '') || '';
+
+      var gallerySubjects = (Array.isArray(item.gallery) && item.gallery.length)
+        ? item.gallery
+        : [
+            { label: 'Flag / Emblem', query: item.name, fallback: crewHeroImg },
+            { label: 'Mary Geoise', query: 'Mary Geoise' },
+            { label: 'Five Elders', query: 'Five Elders' },
+            { label: 'Marines', query: 'Marines' },
+            { label: 'Cipher Pol', query: 'Cipher Pol' },
+            { label: 'Impel Down', query: 'Impel Down' },
+            { label: 'Enies Lobby', query: 'Enies Lobby' }
+          ];
+
       var cdets = item.details && typeof item.details === 'object' ? Object.keys(item.details) : [];
-      var cdetHtml = cdets.length ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin:10px 0 12px;">' +
-        cdets.map(function (dk) {
-          return '<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:7px 10px;">' +
-            '<div style="font-size:10px;font-weight:800;letter-spacing:.4px;color:#fda4af;text-transform:uppercase;">' + esc(dk) + '</div>' +
-            '<div style="font-size:12.5px;color:#e5e7eb;margin-top:2px;">' + esc(item.details[dk]) + '</div>' +
-          '</div>';
-        }).join('') + '</div>' : '';
-      var cchHtml = crewTopics.map(function (pair, idx) {
-        var txt = item.dossier[pair[0]] || '';
+      var cdetHtml = cdets.length
+        ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0;">' +
+            cdets.map(function (dk) {
+              return '<div style="background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-left:3px solid rgba(244,63,94,.65);border-radius:11px;padding:9px 11px;">' +
+                '<div style="font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#fda4af;text-transform:uppercase;">' + esc(dk) + '</div>' +
+                '<div style="font-size:12.2px;color:#f3f4f6;margin-top:3px;line-height:1.38;font-weight:600;">' + esc(item.details[dk]) + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>'
+        : '';
+
+      var galleryHtml =
+        '<div style="margin:12px 0 14px;background:rgba(7,9,15,.85);border:1px solid rgba(244,63,94,.24);border-radius:16px;padding:12px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:9px;">' +
+            '<span style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fde68a;">🖼️ Visual Archive Strip (Tap any plate to zoom)</span>' +
+            '<span style="font-size:10px;color:#9ca3af;">Live Wiki Hydration + Local Cache</span>' +
+          '</div>' +
+          '<div id="vc_opCrewGallery" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;">' +
+            gallerySubjects.map(function (g, gi) {
+              var initSrc = g.url || g.fallback || (gi === 0 ? crewHeroImg : '') || '';
+              return '<button type="button" data-op-gal="' + gi + '" data-op-gal-q="' + esc(g.query || g.label) + '" style="flex:0 0 168px;background:#10131c;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;">' +
+                '<div class="vc_opGalThumb" style="width:100%;height:102px;background:#07080d;display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
+                  (initSrc
+                    ? '<img src="' + esc(initSrc) + '" alt="' + esc(g.label) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;padding:4px;" loading="lazy">'
+                    : '<span style="font-size:11px;color:#9ca3af;font-weight:700;">Loading...</span>') +
+                '</div>' +
+                '<div style="padding:6px 8px;font-size:11px;font-weight:700;color:#e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(g.label) + '</div>' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+
+      var phaseBarHtml =
+        '<div id="vc_opCrewPhases" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px;">' +
+          phaseDefs.map(function (p, pi) {
+            var active = pi === 0;
+            return '<button type="button" data-op-phase="' + p[0] + '" style="padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid ' + (active ? '#f5b942' : 'rgba(255,255,255,.14)') + ';background:' + (active ? 'rgba(245,185,66,.18)' : 'rgba(255,255,255,.04)') + ';color:' + (active ? '#fde68a' : '#cbd5e1') + ';">' + esc(p[1]) + '</button>';
+          }).join('') +
+        '</div>';
+
+      var toolbarHtml =
+        '<div style="position:sticky;top:-18px;z-index:20;background:rgba(14,17,25,.96);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;margin:10px 0 12px;box-shadow:0 10px 28px rgba(0,0,0,.45);">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">' +
+            '<input id="vc_opCrewFilter" type="search" placeholder="Filter inside 30 topics (e.g. Buster Call, Imu, Seraphim, Fleet)..." style="flex:1 1 230px;min-width:180px;background:#090b12;border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:8px 11px;font-size:12px;outline:none;">' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<button type="button" id="vc_opCrewExpandAll" style="padding:7px 11px;border-radius:9px;border:1px solid rgba(245,185,66,.35);background:rgba(245,185,66,.12);color:#fde68a;font-size:11px;font-weight:800;cursor:pointer;">Expand All</button>' +
+              '<button type="button" id="vc_opCrewCollapseAll" style="padding:7px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e5e7eb;font-size:11px;font-weight:700;cursor:pointer;">Collapse All</button>' +
+            '</div>' +
+          '</div>' +
+          phaseBarHtml +
+          '<div id="vc_opCrewQuickJump" style="display:flex;gap:5px;overflow-x:auto;padding-top:4px;scrollbar-width:none;">' +
+            crewTopics.map(function (t, ti) {
+              var num = t[1].split('.')[0];
+              return '<button type="button" data-op-jump="' + ti + '" style="flex:0 0 auto;padding:3px 8px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#9ca3af;font-size:10.5px;font-weight:700;cursor:pointer;">#' + num + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+
+      var cchHtml = '<div id="vc_opCrewTopicsList">' + crewTopics.map(function (pair, idx) {
+        var key = pair[0];
+        var title = pair[1];
+        var phase = pair[2];
+        var txt = item.dossier[key] || '';
         if (!txt) return '';
         var w = txt.trim().split(/\s+/).length;
-        return '<details ' + (idx === 0 ? 'open' : '') + ' style="background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.10);border-radius:12px;margin-bottom:8px;overflow:hidden;">' +
-          '<summary style="cursor:pointer;padding:10px 12px;font-size:12.5px;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center;list-style:none;">' +
-            '<span>' + esc(pair[1]) + '</span>' +
-            '<span style="font-size:10.5px;color:#86efac;font-weight:700;">' + w + 'w</span>' +
+        var paras = txt.split(/\n\n+/).map(function (p) {
+          var safe = esc(p.trim());
+          safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong style="color:#fff;">$1</strong>');
+          safe = safe.replace(/`([a-z0-9_]+)`/g, '<span data-op-ref="$1" style="display:inline-block;padding:1px 6px;margin:0 1px;border-radius:6px;background:rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.35);color:#fde68a;font-family:monospace;font-size:11px;cursor:pointer;" title="Codex Ref: $1">$1</span>');
+          return '<p style="margin:0 0 9px;line-height:1.66;">' + safe + '</p>';
+        }).join('');
+        return '<details id="vc_opCrewSec_' + idx + '" data-op-phase-item="' + phase + '" data-op-search="' + esc((title + ' ' + txt).toLowerCase()) + '" ' + (idx === 0 ? 'open' : '') + ' style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:13px;margin-bottom:9px;overflow:hidden;">' +
+          '<summary style="cursor:pointer;padding:11px 14px;font-size:13px;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;background:rgba(255,255,255,.02);">' +
+            '<span>' + esc(title) + '</span>' +
+            '<span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">' +
+              '<span style="font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:rgba(244,63,94,.14);color:#fda4af;border:1px solid rgba(244,63,94,.3);">' + esc(phase) + '</span>' +
+              '<span style="font-size:10.5px;color:#86efac;font-weight:800;">' + w + 'w</span>' +
+            '</span>' +
           '</summary>' +
-          '<div style="padding:0 12px 12px;font-size:12.8px;line-height:1.62;color:#e5e7eb;white-space:pre-line;">' + esc(txt) + '</div>' +
+          '<div style="padding:10px 15px 13px;font-size:13px;color:#e5e7eb;">' + paras + '</div>' +
         '</details>';
-      }).join('');
-      var cwcLbl = item.wordCount ? (Number(item.wordCount).toLocaleString() + ' words') : '30 Topics';
-      var crewHeroImg = item.image || item.imageUrl || (window._opGetCachedImg ? window._opGetCachedImg(item.id) : '') || '';
-      var crewHeroHtml = crewHeroImg
-        ? '<div id="vc_opCrewHeroWrap" style="background:#07090f;border-radius:14px;padding:10px;display:flex;justify-content:center;align-items:center;margin:8px 0 12px;border:1px solid rgba(244,63,94,.28);">' +
-            '<img src="' + esc(crewHeroImg) + '" alt="' + esc(item.name) + '" referrerpolicy="no-referrer" style="max-height:300px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
-          '</div>'
-        : '<div id="vc_opCrewHeroWrap" style="background:#07090f;border-radius:14px;padding:16px;display:flex;justify-content:center;align-items:center;margin:8px 0 12px;border:1px dashed rgba(244,63,94,.38);color:#fda4af;font-size:12px;font-weight:700;">🚩 Loading faction emblem...</div>';
+      }).join('') + '</div>';
+
+      var heroBannerHtml =
+        '<div style="display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center;background:linear-gradient(135deg,rgba(244,63,94,.12),rgba(16,19,28,.95));border:1px solid rgba(244,63,94,.28);border-radius:16px;padding:12px;margin:10px 0;">' +
+          '<div id="vc_opCrewHeroWrap" style="background:#07090f;border-radius:12px;padding:8px;height:150px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.08);cursor:pointer;" title="Click to zoom emblem">' +
+            (crewHeroImg
+              ? '<img src="' + esc(crewHeroImg) + '" alt="' + esc(item.name) + '" referrerpolicy="no-referrer" style="max-height:134px;max-width:100%;object-fit:contain;border-radius:8px;" loading="lazy">'
+              : '<span style="font-size:12px;color:#fda4af;font-weight:700;">🚩 Loading emblem...</span>') +
+          '</div>' +
+          '<div style="min-width:0;">' +
+            '<div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f5b942;margin-bottom:4px;">Codex Dossier Overview</div>' +
+            '<div style="font-size:13.2px;color:#e5e7eb;line-height:1.6;">' + esc(item.summary || '') + '</div>' +
+            (readMins ? '<div style="margin-top:8px;font-size:11px;color:#9ca3af;font-weight:700;">Est. read time: ~' + readMins + ' min • 30/30 structured topics</div>' : '') +
+          '</div>' +
+        '</div>';
+
       cbox.innerHTML =
-        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;">' +
           '<div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px;">' +
-              '<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(244,63,94,.4);">🚩 ' + esc(item.type || 'Crew & Faction') + '</span>' +
-              '<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4);">30 Topics • ' + esc(cwcLbl) + '</span>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
+              '<span style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(244,63,94,.4);">🚩 ' + esc(item.type || 'Crew & Faction') + '</span>' +
+              '<span style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.4);">30 Topics • ' + esc(cwcLbl) + '</span>' +
+              (item.tier ? '<span style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(245,185,66,.16);color:#fde68a;border:1px solid rgba(245,185,66,.38);">' + esc(item.tier) + '</span>' : '') +
             '</div>' +
-            '<div style="font-size:19px;font-weight:900;color:#fff;line-height:1.2;">' + esc(item.name) + '</div>' +
-            (item.japaneseName ? '<div style="font-size:12px;color:#9ca3af;margin-top:2px;">' + esc(item.japaneseName) + ' • ' + esc(item.alias || '') + '</div>' : '') +
+            '<div style="font-size:21px;font-weight:900;color:#fff;line-height:1.18;">' + esc(item.name) + '</div>' +
+            (item.japaneseName ? '<div style="font-size:12px;color:#9ca3af;margin-top:3px;">' + esc(item.japaneseName) + ' • ' + esc(item.alias || '') + '</div>' : '') +
           '</div>' +
           '<button type="button" id="vc_opModalCloseBtn" style="flex-shrink:0;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:700;cursor:pointer;">✕</button>' +
         '</div>' +
-        crewHeroHtml +
-        '<div style="font-size:13px;color:#d1d5db;line-height:1.55;margin-bottom:8px;">' + esc(item.summary || '') + '</div>' +
+        heroBannerHtml +
         cdetHtml +
-        '<div style="margin-top:6px;">' + cchHtml + '</div>';
+        galleryHtml +
+        toolbarHtml +
+        cchHtml +
+        '<div id="vc_opLightbox" style="display:none;position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:12px;">' +
+          '<img id="vc_opLightboxImg" src="" alt="" referrerpolicy="no-referrer" style="max-width:92vw;max-height:80vh;object-fit:contain;border-radius:14px;border:1px solid rgba(255,255,255,.2);">' +
+          '<div id="vc_opLightboxCap" style="font-size:13px;font-weight:800;color:#fde68a;"></div>' +
+          '<button type="button" id="vc_opLightboxClose" style="padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:800;cursor:pointer;">Close Zoom</button>' +
+        '</div>';
+
       var ccbtn = document.getElementById('vc_opModalCloseBtn');
       if (ccbtn) ccbtn.addEventListener('click', closeModal);
+
+      var lb = document.getElementById('vc_opLightbox');
+      var lbImg = document.getElementById('vc_opLightboxImg');
+      var lbCap = document.getElementById('vc_opLightboxCap');
+      var lbClose = document.getElementById('vc_opLightboxClose');
+      var openLb = function (src, cap) {
+        if (!lb || !lbImg || !src) return;
+        lbImg.src = src;
+        if (lbCap) lbCap.textContent = cap || '';
+        lb.style.display = 'flex';
+      };
+      if (lbClose && lb) lbClose.addEventListener('click', function () { lb.style.display = 'none'; });
+      if (lb) lb.addEventListener('click', function (e) { if (e.target === lb) lb.style.display = 'none'; });
+
+      var heroWrap = document.getElementById('vc_opCrewHeroWrap');
+      if (heroWrap) {
+        heroWrap.addEventListener('click', function () {
+          var curImg = item.image || item.imageUrl || (window._opGetCachedImg ? window._opGetCachedImg(item.id) : '');
+          if (curImg) openLb(curImg, item.name);
+        });
+      }
+
+      var curPhase = 'all';
+      var curQuery = '';
+      var applyCrewFilters = function () {
+        var listEl = document.getElementById('vc_opCrewTopicsList');
+        if (!listEl) return;
+        var cards = listEl.querySelectorAll('details[data-op-phase-item]');
+        var q = (curQuery || '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          var ph = card.getAttribute('data-op-phase-item') || '';
+          var hay = card.getAttribute('data-op-search') || '';
+          var okPhase = (curPhase === 'all' || ph === curPhase);
+          var okQuery = (!q || hay.indexOf(q) !== -1);
+          card.style.display = (okPhase && okQuery) ? '' : 'none';
+          if (q && okQuery) card.open = true;
+        });
+      };
+
+      var fInp = document.getElementById('vc_opCrewFilter');
+      if (fInp) fInp.addEventListener('input', function () { curQuery = fInp.value || ''; applyCrewFilters(); });
+
+      var expBtn = document.getElementById('vc_opCrewExpandAll');
+      var colBtn = document.getElementById('vc_opCrewCollapseAll');
+      if (expBtn) expBtn.addEventListener('click', function () {
+        cbox.querySelectorAll('#vc_opCrewTopicsList details').forEach(function (d) { if (d.style.display !== 'none') d.open = true; });
+      });
+      if (colBtn) colBtn.addEventListener('click', function () {
+        cbox.querySelectorAll('#vc_opCrewTopicsList details').forEach(function (d) { d.open = false; });
+      });
+
+      cbox.querySelectorAll('[data-op-phase]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          curPhase = btn.getAttribute('data-op-phase') || 'all';
+          cbox.querySelectorAll('[data-op-phase]').forEach(function (b) {
+            var on = b.getAttribute('data-op-phase') === curPhase;
+            b.style.borderColor = on ? '#f5b942' : 'rgba(255,255,255,.14)';
+            b.style.background = on ? 'rgba(245,185,66,.18)' : 'rgba(255,255,255,.04)';
+            b.style.color = on ? '#fde68a' : '#cbd5e1';
+          });
+          applyCrewFilters();
+        });
+      });
+
+      cbox.querySelectorAll('[data-op-jump]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tIdx = Number(btn.getAttribute('data-op-jump'));
+          var sec = document.getElementById('vc_opCrewSec_' + tIdx);
+          if (sec) {
+            sec.style.display = '';
+            sec.open = true;
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      cbox.querySelectorAll('[data-op-ref]').forEach(function (chip) {
+        chip.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var refId = chip.getAttribute('data-op-ref') || '';
+          var searchInp = document.getElementById('globalSearchInput');
+          if (searchInp) {
+            closeModal();
+            searchInp.value = refId.replace(/_/g, ' ');
+            searchInp.dispatchEvent(new Event('input', { bubbles: true }));
+            searchInp.focus();
+          }
+        });
+      });
+
+      // Hydrate gallery thumbnails from One Piece Wiki and enable click-to-zoom
+      cbox.querySelectorAll('[data-op-gal]').forEach(function (gBtn) {
+        var q = gBtn.getAttribute('data-op-gal-q') || '';
+        var thumb = gBtn.querySelector('.vc_opGalThumb');
+        var imgEl = thumb ? thumb.querySelector('img') : null;
+        gBtn.addEventListener('click', function () {
+          var cur = imgEl ? imgEl.getAttribute('src') : '';
+          if (cur) openLb(cur, item.name + ' — ' + q);
+        });
+        if (!imgEl && window._opFetchWikiImage && q) {
+          window._opFetchWikiImage({ id: 'gal_' + q.toLowerCase().replace(/[^a-z0-9]+/g, '_'), name: q }).then(function (url) {
+            if (!url || !thumb || !thumb.isConnected) return;
+            thumb.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(q) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;padding:4px;" loading="lazy">';
+            imgEl = thumb.querySelector('img');
+          });
+        }
+      });
+
       cm.classList.add('open');
       if (!crewHeroImg && window._opFetchWikiImage) {
         window._opFetchWikiImage(item).then(function (url) {
           var w = document.getElementById('vc_opCrewHeroWrap');
-          if (!w) return;
-          if (!url) { w.style.display = 'none'; return; }
+          if (!w || !url) return;
           item.image = url;
           item.imageUrl = url;
-          w.style.border = '1px solid rgba(244,63,94,.28)';
-          w.style.padding = '10px';
-          w.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(item.name) + '" referrerpolicy="no-referrer" style="max-height:300px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;">';
+          w.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(item.name) + '" referrerpolicy="no-referrer" style="max-height:134px;max-width:100%;object-fit:contain;border-radius:8px;">';
         });
       }
       return;
