@@ -83328,21 +83328,26 @@ body {
         : '';
 
       var galleryHtml =
-        '<div style="margin:12px 0 14px;background:rgba(7,9,15,.85);border:1px solid rgba(244,63,94,.24);border-radius:16px;padding:12px;">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:9px;">' +
-            '<span style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fde68a;">🖼️ Visual Archive Strip (Tap any plate to zoom)</span>' +
-            '<span style="font-size:10px;color:#9ca3af;">Live Wiki Hydration + Local Cache</span>' +
+        '<div id="vc_opCrewGallerySection" style="margin:18px 0 10px;background:linear-gradient(180deg,rgba(12,15,24,.95),rgba(7,9,15,.98));border:1px solid rgba(245,185,66,.32);border-radius:18px;padding:16px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+            '<div>' +
+              '<div style="font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fda4af;">Cinematic Visual Archive</div>' +
+              '<div style="font-size:16px;font-weight:900;color:#fde68a;margin-top:2px;">🖼️ Iconic Moments, Wars & Legends (' + gallerySubjects.length + ' Plates — Tap to Zoom)</div>' +
+            '</div>' +
+            '<span style="font-size:10.5px;color:#9ca3af;font-weight:700;">Live Wiki Hydration • High-Impact Grid</span>' +
           '</div>' +
-          '<div id="vc_opCrewGallery" style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;">' +
+          '<div id="vc_opCrewGallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;">' +
             gallerySubjects.map(function (g, gi) {
               var initSrc = g.url || g.fallback || (gi === 0 ? crewHeroImg : '') || '';
-              return '<button type="button" data-op-gal="' + gi + '" data-op-gal-q="' + esc(g.query || g.label) + '" style="flex:0 0 168px;background:#10131c;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;">' +
-                '<div class="vc_opGalThumb" style="width:100%;height:102px;background:#07080d;display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
+              var tagBadge = g.tag ? '<span style="position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:rgba(7,9,15,.84);color:#fde68a;border:1px solid rgba(245,185,66,.45);backdrop-filter:blur(4px);">' + esc(g.tag) + '</span>' : '';
+              return '<button type="button" data-op-gal="' + gi + '" data-op-gal-q="' + esc(g.query || g.label) + '" style="position:relative;background:#10131c;border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease;">' +
+                tagBadge +
+                '<div class="vc_opGalThumb" style="width:100%;height:210px;background:#07080d;display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
                   (initSrc
-                    ? '<img src="' + esc(initSrc) + '" alt="' + esc(g.label) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;padding:4px;" loading="lazy">'
-                    : '<span style="font-size:11px;color:#9ca3af;font-weight:700;">Loading...</span>') +
+                    ? '<img src="' + esc(initSrc) + '" alt="' + esc(g.label) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;" loading="lazy">'
+                    : '<span style="font-size:11.5px;color:#9ca3af;font-weight:700;">Loading plate...</span>') +
                 '</div>' +
-                '<div style="padding:6px 8px;font-size:11px;font-weight:700;color:#e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(g.label) + '</div>' +
+                '<div style="padding:10px 12px;font-size:12.5px;font-weight:800;color:#f3f4f6;line-height:1.3;background:rgba(16,19,28,.96);border-top:1px solid rgba(255,255,255,.08);">' + esc(g.label) + '</div>' +
               '</button>';
             }).join('') +
           '</div>' +
@@ -83428,9 +83433,9 @@ body {
         '</div>' +
         heroBannerHtml +
         cdetHtml +
-        galleryHtml +
         toolbarHtml +
         cchHtml +
+        galleryHtml +
         '<div id="vc_opLightbox" style="display:none;position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:12px;">' +
           '<img id="vc_opLightboxImg" src="" alt="" referrerpolicy="no-referrer" style="max-width:92vw;max-height:80vh;object-fit:contain;border-radius:14px;border:1px solid rgba(255,255,255,.2);">' +
           '<div id="vc_opLightboxCap" style="font-size:13px;font-weight:800;color:#fde68a;"></div>' +
@@ -83541,7 +83546,7 @@ body {
         if (!imgEl && window._opFetchWikiImage && q) {
           window._opFetchWikiImage({ id: 'gal_' + q.toLowerCase().replace(/[^a-z0-9]+/g, '_'), name: q }).then(function (url) {
             if (!url || !thumb || !thumb.isConnected) return;
-            thumb.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(q) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:contain;padding:4px;" loading="lazy">';
+            thumb.innerHTML = '<img src="' + esc(url) + '" alt="' + esc(q) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;" loading="lazy">';
             imgEl = thumb.querySelector('img');
           });
         }
