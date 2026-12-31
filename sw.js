@@ -1,9 +1,11 @@
-const CACHE_NAME = 'absolute-cinema-v435-3-locations-1700plus';
+const CACHE_NAME = 'absolute-cinema-v436-0-crews-module';
 const CORE_ASSETS = [
   './',
   './index.html',
   './atlas-data.js',
   './onepiece-data.js',
+  './onepiece-crews.js',
+  './onepiece-arcs.js',
   './characters-data.js',
   './weapons-data.js',
   './manifest.json',
