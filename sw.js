@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-52-plate-contain-fix';
+const CACHE_NAME = 'absolute-cinema-v436-57-enies-lobby-15k';
 const SHELL_ASSETS = [
   './',
   './index.html',
