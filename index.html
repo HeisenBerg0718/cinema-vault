@@ -702,47 +702,7 @@
 .vc-voyage-dock { width: 100% !important; max-width: 100% !important; }
 
 </style>
-<script id="vc-plate-hires-dedupe">
-(function () {
-  if (window.__vcPlateHiresDedupe) return;
-  window.__vcPlateHiresDedupe = true;
-  function upgradeImg(img) {
-    if (!img || !img.src) return;
-    img.style.filter = 'none';
-    img.style.imageRendering = 'auto';
-    img.style.objectFit = 'contain';
-    var s = img.src;
-    // Upgrade Fandom/Wikia scale-to-width-down thumbnails to full/larger scale
-    if (/static\.wikia\.nocookie\.net/i.test(s) && /scale-to-width-down\/\d+/i.test(s)) {
-      img.src = s.replace(/scale-to-width-down\/\d+/i, 'scale-to-width-down/1200');
-    }
-  }
-  function scan() {
-    var host = document.getElementById('vcVoyageModalHost') || document;
-    var imgs = host.querySelectorAll('[data-vc-plate-query] img, img');
-    var seen = new Set();
-    imgs.forEach(function (img) {
-      upgradeImg(img);
-      if (img.closest && img.closest('[data-vc-plate-query]')) {
-        var key = (img.src || '').split('?')[0];
-        if (key && seen.has(key)) {
-          img.dataset.vcDuplicatePlate = '1';
-        } else if (key) {
-          seen.add(key);
-        }
-      }
-    });
-  }
-  var obs = new MutationObserver(function () { scan(); });
-  obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', scan);
-  } else {
-    scan();
-  }
-})();
-</script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <link rel="manifest" href="./manifest.json" />
@@ -77677,6 +77637,45 @@ _v390RenderDashboard();
 
 renderRoster();
 if (typeof window.__vc41823ApplyHooks === 'function') window.__vc41823ApplyHooks();
+  };
+})();
+</script>
+<script id="vc-variants-safe-yield">
+(function () {
+  if (window.__vcVariantsSafeYield) return;
+  window.__vcVariantsSafeYield = true;
+  var orig = window.renderVariantsCodexView;
+  if (typeof orig !== 'function') return;
+  var running = false;
+  var done = false;
+  window.renderVariantsCodexView = function () {
+    if (done || running) return;
+    running = true;
+    var host = document.getElementById('view-variants');
+    if (host && !host.querySelector('.vc-variants-loading-banner')) {
+      var banner = document.createElement('div');
+      banner.className = 'vc-variants-loading-banner';
+      banner.style.cssText = 'padding:18px 22px;margin:16px;border-radius:12px;background:#141824;color:#e5e7eb;font:600 14px/1.5 system-ui,sans-serif;';
+      banner.textContent = 'Loading Variants Codex...';
+      host.prepend(banner);
+    }
+    var run = function () {
+      try {
+        orig.apply(this, arguments);
+        done = true;
+        var b = host && host.querySelector('.vc-variants-loading-banner');
+        if (b) b.remove();
+      } catch (err) {
+        console.error('Variants Codex deferred render error:', err);
+      } finally {
+        running = false;
+      }
+    };
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () { setTimeout(run, 16); });
+    } else {
+      setTimeout(run, 16);
+    }
   };
 })();
 </script>
