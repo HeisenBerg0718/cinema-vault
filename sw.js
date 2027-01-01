@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-25-chapter-images';
+const CACHE_NAME = 'absolute-cinema-v436-26-poster-plates';
 const CORE_ASSETS = [
   './',
   './index.html',
