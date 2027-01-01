@@ -3217,7 +3217,7 @@ body:not(.ac-modal-open) {
   contain-intrinsic-size: 0 64px;
 }
 #vc_opCrewTopicsList details[open] .vc-op-split-row {
-  contain: layout style;
+  align-items: start !important;
 }
 .vc-op-split-row img {
   will-change: auto;
@@ -3232,6 +3232,37 @@ body:not(.ac-modal-open) {
 .vc-voyage-telemetry { display:flex; flex-wrap:wrap; gap:8px; padding:10px 12px; border-radius:12px; background:rgba(12,15,24,.92); border:1px solid rgba(255,255,255,.1); font-size:11.5px; color:#cbd5e1; margin-bottom:12px; }
 .vc-voyage-dock { display:flex; justify-content:space-between; align-items:center; gap:10px; position:sticky; bottom:0; padding:10px 14px; background:rgba(7,9,15,.98); border-top:1px solid rgba(245,185,66,.35); margin-top:18px; z-index:20; border-radius:0 0 12px 12px; }
 #vcVoyageModalHost { padding-bottom: 18px; }
+</style>
+<style id="vc-op-wide-layout">
+#vcVoyageModalHost,
+.vc-voyage-telemetry,
+.vc-voyage-dock {
+  max-width: 100%;
+}
+#vcVoyageModalHost .vc-op-split-row {
+  grid-template-columns: minmax(360px, 42%) minmax(0, 1fr) !important;
+  gap: 22px !important;
+  align-items: start !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+#vcVoyageModalHost .vc-op-split-row > div[style*="sticky"] {
+  position: sticky !important;
+  top: 16px !important;
+  align-self: start !important;
+  height: fit-content !important;
+}
+[data-vc-arc-idx] {
+  min-width: 0;
+}
+@media (min-width: 1280px) {
+  [role="dialog"],
+  .modal-content,
+  #opCodexView,
+  #onePieceCodexContainer {
+    max-width: min(98vw, 1520px) !important;
+  }
+}
 </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
@@ -85226,8 +85257,8 @@ body {
       }
     }
     if (!target) return;
-    target.style.maxWidth = '1120px';
-    target.style.width = 'min(94vw, 1120px)';
+    target.style.maxWidth = '1520px';
+    target.style.width = 'min(98vw, 1520px)';
     target.style.maxHeight = '88vh';
     target.style.overflowY = 'auto';
     var body = target.querySelector('[class*="body"], [id*="body"], [class*="content"]') || target;
