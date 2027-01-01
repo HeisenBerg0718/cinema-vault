@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-36-sticky-plate-fix';
+const CACHE_NAME = 'absolute-cinema-v436-37-arc-artwork-plates';
 const SHELL_ASSETS = [
   './',
   './index.html',
