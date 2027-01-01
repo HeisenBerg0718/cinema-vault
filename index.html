@@ -3334,6 +3334,14 @@ body:not(.ac-modal-open) {
 }
 </style>
 
+
+<style id="vc-op-pointer-unblock">
+#vcVoyageModalHost,
+.vc-voyage-dock {
+  pointer-events: auto;
+}
+</style>
+
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -85581,18 +85589,26 @@ body {
 </script>
 <script id="vc-op-arc-label-repair">
 (function () {
-  function repairArcCardLabels() {
+  var _timer = null;
+  var _runs = 0;
+
+  function repairArcCardLabelsOnce() {
     var arcs = (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs) || [];
     if (!arcs.length) return;
-    document.querySelectorAll('[data-vc-arc-idx]').forEach(function (card) {
+    var cards = document.querySelectorAll('[data-vc-arc-idx]');
+    if (!cards.length) return;
+
+    cards.forEach(function (card) {
+      if (card.getAttribute('data-vc-label-fixed') === '1') return;
+      card.setAttribute('data-vc-label-fixed', '1');
+
       var idx = Number(card.getAttribute('data-vc-arc-idx'));
       var arc = arcs[idx];
       if (!arc) return;
+
       card.style.color = '#f8fafc';
-      // Ensure any child text nodes or footer bars are not white-on-white or transparent
       var footer = card.querySelector('.vc-arc-card-caption');
       if (!footer) {
-        // Find an existing footer/label container at the bottom of the card if present
         var kids = Array.from(card.children || []);
         var candidate = kids.find(function (c) {
           if (c.querySelector && c.querySelector('img.vc-arc-card-real-img')) return false;
@@ -85604,36 +85620,64 @@ body {
           candidate.style.color = '#f8fafc';
           candidate.style.opacity = '1';
           if (!(candidate.textContent || '').trim()) {
-            candidate.innerHTML =
-              '<div class="vc-arc-card-title">' + (arc.name || '') + '</div>' +
-              '<div class="vc-arc-card-meta"><span>' + (arc.saga || '') + '</span><span>' + (arc.span || '') + '</span></div>';
+            var div1 = document.createElement('div');
+            div1.className = 'vc-arc-card-title';
+            div1.textContent = arc.name || '';
+            var div2 = document.createElement('div');
+            div2.className = 'vc-arc-card-meta';
+            div2.textContent = (arc.saga || '') + (arc.span ? ' • ' + arc.span : '');
+            candidate.appendChild(div1);
+            candidate.appendChild(div2);
           }
         } else {
           footer = document.createElement('div');
           footer.className = 'vc-arc-card-caption';
           var wc = arc.wordCount ? (Math.round(arc.wordCount / 1000) + 'k words') : (arc.span || '');
-          footer.innerHTML =
-            '<div class="vc-arc-card-title">' + (arc.name || '') + '</div>' +
-            '<div class="vc-arc-card-meta"><span>' + (arc.saga || '') + '</span><span>' + wc + '</span></div>';
+          var t = document.createElement('div');
+          t.className = 'vc-arc-card-title';
+          t.textContent = arc.name || '';
+          var m = document.createElement('div');
+          m.className = 'vc-arc-card-meta';
+          m.textContent = (arc.saga || '') + (wc ? ' • ' + wc : '');
+          footer.appendChild(t);
+          footer.appendChild(m);
           card.appendChild(footer);
         }
       }
-      // Also clear any inline white/transparent background on blank strips inside the card
-      card.querySelectorAll('div, span, p').forEach(function (node) {
-        var bg = (node.style && node.style.backgroundColor) || '';
-        if (bg === '#fff' || bg === '#ffffff' || bg === 'white' || bg === 'rgb(255, 255, 255)') {
-          node.style.backgroundColor = '#0b0e16';
-        }
-        if (node.style && node.style.color === 'transparent') {
-          node.style.color = '#f8fafc';
-        }
-      });
     });
   }
-  var obs = new MutationObserver(function () { repairArcCardLabels(); });
-  obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
-  setTimeout(repairArcCardLabels, 300);
-  setTimeout(repairArcCardLabels, 1200);
+
+  function scheduleRepair() {
+    if (_runs >= 8 || _timer) return;
+    _timer = setTimeout(function () {
+      _timer = null;
+      _runs++;
+      repairArcCardLabelsOnce();
+    }, 350);
+  }
+
+  // Throttle + disconnect after initial hydration so clicks are never blocked
+  var obs = new MutationObserver(function (mutations) {
+    for (var i = 0; i < mutations.length; i++) {
+      var target = mutations[i].target;
+      if (target && target.closest && target.closest('[data-vc-arc-idx]')) {
+        return;
+      }
+    }
+    scheduleRepair();
+  });
+
+  if (document.body) {
+    obs.observe(document.body, { childList: true, subtree: true });
+  } else {
+    document.addEventListener('DOMContentLoaded', function () {
+      obs.observe(document.body, { childList: true, subtree: true });
+    });
+  }
+
+  setTimeout(repairArcCardLabelsOnce, 250);
+  setTimeout(repairArcCardLabelsOnce, 1200);
+  setTimeout(function () { obs.disconnect(); }, 6000);
 })();
 </script>
 </body>

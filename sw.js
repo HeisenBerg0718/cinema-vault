@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-41-arc-labels-fix';
+const CACHE_NAME = 'absolute-cinema-v436-42-unfreeze-clicks';
 const SHELL_ASSETS = [
   './',
   './index.html',
