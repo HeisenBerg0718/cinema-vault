@@ -85444,28 +85444,33 @@ body {
       var arc = arcs[idx];
       if (!arc) return;
       el.setAttribute('data-vc-real-img', '1');
-      var query = arc.name + ' ' + (arc.island || '');
+      var query = arc.name;
       fetchRealArcImage(query, function (url) {
         if (!url) return;
-        var imgs = el.querySelectorAll('img');
-        if (imgs.length) {
-          imgs.forEach(function (img) {
-            img.src = url;
-            img.style.opacity = '1';
-            img.style.filter = 'none';
-            img.style.objectFit = 'cover';
-            img.style.objectPosition = 'center top';
-          });
+        var mediaBox = el.querySelector('img') ? el.querySelector('img').parentElement : (el.children && el.children[0]);
+        if (!mediaBox) return;
+        mediaBox.style.position = 'relative';
+        mediaBox.style.overflow = 'hidden';
+        mediaBox.style.backgroundImage = 'none';
+        var existingImg = mediaBox.querySelector('img.vc-arc-card-real-img') || mediaBox.querySelector('img');
+        if (existingImg) {
+          existingImg.className = 'vc-arc-card-real-img';
+          existingImg.src = url;
+          existingImg.style.width = '100%';
+          existingImg.style.height = '100%';
+          existingImg.style.objectFit = 'cover';
+          existingImg.style.objectPosition = 'center top';
+          existingImg.style.display = 'block';
+          existingImg.style.opacity = '1';
+          existingImg.style.filter = 'none';
         } else {
-          var box = Array.from(el.children || []).find(function (c) {
-            return c.offsetHeight >= 70 || (c.style && c.style.backgroundImage);
-          });
-          if (box) {
-            box.style.backgroundImage = 'url("' + url + '")';
-            box.style.backgroundSize = 'cover';
-            box.style.backgroundPosition = 'center top';
-            box.style.color = 'transparent';
-          }
+          var newImg = document.createElement('img');
+          newImg.className = 'vc-arc-card-real-img';
+          newImg.src = url;
+          newImg.alt = arc.name;
+          newImg.loading = 'lazy';
+          newImg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;z-index:2;border-radius:inherit;';
+          mediaBox.appendChild(newImg);
         }
       });
     });

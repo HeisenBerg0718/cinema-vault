@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-38-real-arc-images';
+const CACHE_NAME = 'absolute-cinema-v436-39-unique-arc-images';
 const SHELL_ASSETS = [
   './',
   './index.html',
