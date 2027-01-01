@@ -3554,7 +3554,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v419.1</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v436.83</div>
         </div>
       </button>
 
@@ -7373,7 +7373,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
 
 <section id="vc_studioView" style="display:none;">
       <div class="hero">
-        <div class="hero-tag">Vault • v419.1 Command Center &amp; Multi-Mode Arena</div>
+        <div class="hero-tag">Vault • v436.83 Command Center &amp; Multi-Mode Arena</div>
         <h1>Multiverse Studio</h1>
         <p>Team Battles, Battle Royale, Interactive Tournaments, Crossover Events, Faction Builder, Objective Editor, and Multiverse Analytics — all in one dedicated workspace.</p>
       </div>
@@ -85849,6 +85849,48 @@ body {
   }
   document.addEventListener('click', schedule, true);
   window.addEventListener('hashchange', schedule, false);
+})();
+</script>
+<script id="vc-dedup-plates-guard">
+(function () {
+  function normUrl(u) {
+    if (!u || typeof u !== 'string') return '';
+    return u.split('?')[0].split('#')[0].replace(/\/scale-to-width-down\/\d+/gi, '').replace(/\/revision\/latest.*/i, '').trim().toLowerCase();
+  }
+  function dedupVisiblePlates() {
+    var containers = document.querySelectorAll('[id*="arc"], [class*="gallery"], [class*="plate"], main, section');
+    if (!containers.length) return;
+    var imgs = Array.from(document.querySelectorAll('img'));
+    var seen = new Set();
+    imgs.forEach(function (img) {
+      var src = img.currentSrc || img.getAttribute('src') || '';
+      var n = normUrl(src);
+      if (!n || n.indexOf('data:') === 0) return;
+      // Only guard large/gallery plates, skip tiny icons/avatars
+      var r = img.getBoundingClientRect();
+      if (r.width > 0 && r.width < 90 && r.height > 0 && r.height < 90) return;
+      if (seen.has(n)) {
+        img.setAttribute('data-vc-dup-hidden', '1');
+        var card = img.closest('[class*="companion"], [class*="plate"], .grid > div');
+        if (card && /companion/i.test(card.textContent || '')) {
+          card.style.display = 'none';
+        }
+      } else {
+        seen.add(n);
+      }
+    });
+  }
+  var timer = null;
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(dedupVisiblePlates, 180);
+  }
+  window.addEventListener('load', schedule);
+  document.addEventListener('click', schedule, true);
+  if (typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(schedule);
+    mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  }
 })();
 </script>
 </body>
