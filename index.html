@@ -3554,7 +3554,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v436.83</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v436.87</div>
         </div>
       </button>
 
@@ -7373,7 +7373,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
 
 <section id="vc_studioView" style="display:none;">
       <div class="hero">
-        <div class="hero-tag">Vault • v436.83 Command Center &amp; Multi-Mode Arena</div>
+        <div class="hero-tag">Vault • v436.87 Command Center &amp; Multi-Mode Arena</div>
         <h1>Multiverse Studio</h1>
         <p>Team Battles, Battle Royale, Interactive Tournaments, Crossover Events, Faction Builder, Objective Editor, and Multiverse Analytics — all in one dedicated workspace.</p>
       </div>
@@ -85555,22 +85555,26 @@ body {
 
     // 1. Primary: One Piece Fandom Wiki API (CORS origin=*)
     var wikiUrl = 'https://onepiece.fandom.com/api.php?action=query&generator=search&gsrsearch=' +
-      encodeURIComponent(q) + '&gsrlimit=2&prop=pageimages&pithumbsize=800&format=json&origin=*';
+      encodeURIComponent(q) + '&gsrlimit=8&prop=pageimages&pithumbsize=1000&format=json&origin=*';
 
     fetch(wikiUrl).then(function (r) { return r.json(); }).then(function (j) {
       var pages = Object.values((j && j.query && j.query.pages) || {});
+      var __used = window.__vcOpUsedUrls = window.__vcOpUsedUrls || new Set();
+      var __norm = function(u){ return String(u||'').split('?')[0].split('#')[0].replace(/\/scale-to-width-down\/\d+/gi,'').replace(/\/revision\/latest.*/i,'').toLowerCase(); };
       for (var i = 0; i < pages.length; i++) {
         var src = pages[i] && pages[i].thumbnail && pages[i].thumbnail.source;
-        if (src) { done(src); return; }
+        if (src && !__used.has(__norm(src))) { __used.add(__norm(src)); done(src); return; }
       }
       // 2. Fallback: Wikipedia pageimages API (CORS origin=*)
       var wpUrl = 'https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' +
-        encodeURIComponent('One Piece ' + q) + '&gsrlimit=2&prop=pageimages&pithumbsize=800&format=json&origin=*';
+        encodeURIComponent('One Piece ' + q) + '&gsrlimit=8&prop=pageimages&pithumbsize=1000&format=json&origin=*';
       return fetch(wpUrl).then(function (r) { return r.json(); }).then(function (wj) {
         var wpages = Object.values((wj && wj.query && wj.query.pages) || {});
+        var __usedW = window.__vcOpUsedUrls = window.__vcOpUsedUrls || new Set();
+        var __normW = function(u){ return String(u||'').split('?')[0].split('#')[0].replace(/\/scale-to-width-down\/\d+/gi,'').replace(/\/revision\/latest.*/i,'').toLowerCase(); };
         for (var k = 0; k < wpages.length; k++) {
           var wsrc = wpages[k] && wpages[k].thumbnail && wpages[k].thumbnail.source;
-          if (wsrc) { done(wsrc); return; }
+          if (wsrc && !__usedW.has(__normW(wsrc))) { __usedW.add(__normW(wsrc)); done(wsrc); return; }
         }
         done('');
       });
@@ -85633,7 +85637,7 @@ body {
       fetchRealArcImage(q, function (url) {
         if (!url) return;
         if (isThumb) {
-          slot.innerHTML = '<img src="' + url + '" alt="" style="width:76px;height:46px;object-fit:cover;object-position:center top;border-radius:6px;display:block;border:1px solid rgba(255,255,255,.18);" loading="lazy">';
+          slot.innerHTML = '<img src="' + url + '" alt="" style="width:76px;height:46px;object-fit:contain;background:#07090f;border-radius:6px;display:block;border:1px solid rgba(255,255,255,.18);" loading="lazy">';
         } else {
           var label = slot.getAttribute('data-vc-plate-label') || '';
           var tag = slot.getAttribute('data-vc-plate-tag') || '';
@@ -85855,42 +85859,93 @@ body {
 (function () {
   function normUrl(u) {
     if (!u || typeof u !== 'string') return '';
-    return u.split('?')[0].split('#')[0].replace(/\/scale-to-width-down\/\d+/gi, '').replace(/\/revision\/latest.*/i, '').trim().toLowerCase();
+    if (u.indexOf('data:image/svg+xml') === 0) return 'svg:' + u.slice(0, 120);
+    return u.split('?')[0].split('#')[0]
+      .replace(/\/scale-to-width-down\/\d+/gi, '')
+      .replace(/\/revision\/latest.*/i, '')
+      .trim()
+      .toLowerCase();
   }
-  function dedupVisiblePlates() {
-    var containers = document.querySelectorAll('[id*="arc"], [class*="gallery"], [class*="plate"], main, section');
-    if (!containers.length) return;
-    var imgs = Array.from(document.querySelectorAll('img'));
+  function varySvgDataUri(uri, idx) {
+    try {
+      var decoded = decodeURIComponent(uri.split(',')[1] || '');
+      var hue = (idx * 47) % 360;
+      var cx = 560 + ((idx * 95) % 420);
+      var cy = 190 + ((idx * 53) % 180);
+      var r = 110 + ((idx * 29) % 120);
+      var mutated = decoded
+        .replace(/<circle([^>]*)>/i, function (_, attrs) {
+          return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="hsla(' + hue + ',72%,45%,0.36)"/>';
+        })
+        .replace(/<svg([^>]*)>/i, function (_, attrs) {
+          return '<svg' + attrs + ' style="filter:hue-rotate(' + ((idx * 35) % 360) + 'deg)">';
+        });
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mutated);
+    } catch (e) {
+      return uri;
+    }
+  }
+  function dedupAllPlates() {
     var seen = new Set();
+    var plateIdx = 0;
+    var imgs = Array.from(document.querySelectorAll('img'));
     imgs.forEach(function (img) {
       var src = img.currentSrc || img.getAttribute('src') || '';
-      var n = normUrl(src);
-      if (!n || n.indexOf('data:') === 0) return;
-      // Only guard large/gallery plates, skip tiny icons/avatars
+      if (!src) return;
       var r = img.getBoundingClientRect();
-      if (r.width > 0 && r.width < 90 && r.height > 0 && r.height < 90) return;
+      if (r.width > 0 && r.width < 80 && r.height > 0 && r.height < 80) return;
+
+      var card = img.closest('[class*="companion"], [class*="plate"], .grid > div, article, li');
+      var isCompanion = card && /companion/i.test(card.textContent || '');
+      var n = normUrl(src);
+
+      if (src.indexOf('data:image/svg+xml') === 0) {
+        plateIdx += 1;
+        if (isCompanion && card) {
+          card.style.setProperty('display', 'none', 'important');
+          return;
+        }
+        if (seen.has(n) && !img.getAttribute('data-vc-svg-varied')) {
+          var varied = varySvgDataUri(src, plateIdx);
+          if (varied && varied !== src) {
+            img.setAttribute('data-vc-svg-varied', '1');
+            img.setAttribute('src', varied);
+            seen.add(normUrl(varied));
+          }
+        } else {
+          seen.add(n);
+        }
+        img.style.removeProperty('opacity');
+        return;
+      }
+
       if (seen.has(n)) {
-        img.setAttribute('data-vc-dup-hidden', '1');
-        var card = img.closest('[class*="companion"], [class*="plate"], .grid > div');
-        if (card && /companion/i.test(card.textContent || '')) {
-          card.style.display = 'none';
+        if (isCompanion && card) {
+          card.style.setProperty('display', 'none', 'important');
+        } else {
+          img.style.removeProperty('opacity');
+          img.setAttribute('data-vc-dup-src', n);
         }
       } else {
         seen.add(n);
+        if (isCompanion && card) card.style.removeProperty('display');
+        img.style.removeProperty('opacity');
       }
     });
   }
   var timer = null;
   function schedule() {
     clearTimeout(timer);
-    timer = setTimeout(dedupVisiblePlates, 180);
+    timer = setTimeout(dedupAllPlates, 140);
   }
   window.addEventListener('load', schedule);
   document.addEventListener('click', schedule, true);
+  document.addEventListener('DOMContentLoaded', schedule);
   if (typeof MutationObserver !== 'undefined') {
     var mo = new MutationObserver(schedule);
     mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   }
+  setInterval(dedupAllPlates, 1200);
 })();
 </script>
 </body>
