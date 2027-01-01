@@ -3342,6 +3342,26 @@ body:not(.ac-modal-open) {
 }
 </style>
 
+
+<style id="vc-op-card-title-fix">
+button.op-card .op-card-title,
+[data-vc-arc-idx] .op-card-title {
+  position: relative !important;
+  z-index: 5 !important;
+  background: #0b0e16 !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+  height: auto !important;
+  min-height: 28px !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+}
+button.op-card .op-card-title > img.vc-arc-card-real-img,
+[data-vc-arc-idx] .op-card-title > img.vc-arc-card-real-img {
+  display: none !important;
+}
+</style>
+
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -85518,7 +85538,10 @@ body {
       var query = arc.name;
       fetchRealArcImage(query, function (url) {
         if (!url) return;
-        var mediaBox = el.querySelector('img') ? el.querySelector('img').parentElement : (el.children && el.children[0]);
+        var mediaBox = el.querySelector('.op-card-media, .op-card-banner, [data-vc-arc-banner]') || (el.children && el.children[0]);
+        if (mediaBox && (mediaBox.classList && (mediaBox.classList.contains('op-card-title') || mediaBox.classList.contains('op-card-body')))) {
+          mediaBox = el.children && el.children[0];
+        }
         if (!mediaBox) return;
         mediaBox.style.position = 'relative';
         mediaBox.style.overflow = 'hidden';
@@ -85680,5 +85703,19 @@ body {
   setTimeout(function () { obs.disconnect(); }, 6000);
 })();
 </script>
+
+<script id="vc-op-title-img-cleanup">
+(function () {
+  function cleanTitleImgs() {
+    document.querySelectorAll('.op-card-title > img.vc-arc-card-real-img, .op-card-body > img.vc-arc-card-real-img').forEach(function (img) {
+      img.remove();
+    });
+  }
+  setTimeout(cleanTitleImgs, 150);
+  setTimeout(cleanTitleImgs, 800);
+  setTimeout(cleanTitleImgs, 2000);
+})();
+</script>
+
 </body>
 </html>
