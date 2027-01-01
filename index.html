@@ -83385,64 +83385,6 @@ body {
           '</div>' +
         '</div>';
 
-      
-      function makeOpPosterDataUri(crewId, crewName, idx, gItem, title, phase) {
-        var plateNum = String(idx + 1).padStart(2, '0');
-        var eraText = (gItem && gItem.era) ? String(gItem.era) : String(phase || 'GRAND CODEX');
-        var outcome = (gItem && gItem.outcome) ? String(gItem.outcome).toLowerCase() : 'rise';
-        var rawLabel = (gItem && gItem.label) ? String(gItem.label) : String(title || 'CHAPTER');
-        var shortTitle = rawLabel.replace(/^[^—–-]+?[—–-]+\s*/, '').trim() || rawLabel;
-        if (shortTitle.length > 36) shortTitle = shortTitle.slice(0, 34) + '…';
-        var kicker = (gItem && gItem.tag) ? String(gItem.tag) : String(phase || 'ARCHIVE');
-        if (kicker.length > 26) kicker = kicker.slice(0, 24) + '…';
-
-        var gradTop = '#7f1d1d', gradMid = '#3b0a0e', accent = '#f5b942';
-        if (outcome === 'climax') { gradTop = '#991b1b'; gradMid = '#450a0a'; accent = '#fb7185'; }
-        else if (outcome === 'fall') { gradTop = '#312e81'; gradMid = '#0f172a'; accent = '#94a3b8'; }
-        else if (outcome === 'aftermath') { gradTop = '#1e3a5f'; gradMid = '#090d16'; accent = '#fde68a'; }
-
-        function escXml(s) {
-          return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-        }
-
-        var flagSvg =
-          '<g transform="translate(300,152)">' +
-            '<line x1="-112" y1="-78" x2="-112" y2="88" stroke="#d4d4d8" stroke-width="6" stroke-linecap="round"/>' +
-            '<path d="M-112 -66 Q-20 -92 108 -56 L108 42 Q-18 14 -112 46 Z" fill="#09090d" stroke="' + accent + '" stroke-width="3.5"/>' +
-            '<circle cx="4" cy="-10" r="36" fill="none" stroke="' + accent + '" stroke-width="4.5"/>' +
-            '<circle cx="-8" cy="-16" r="5" fill="' + accent + '"/>' +
-            '<circle cx="16" cy="-16" r="5" fill="' + accent + '"/>' +
-            '<path d="M-14 4 Q4 18 22 4" fill="none" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"/>' +
-            '<line x1="-46" y1="-52" x2="54" y2="32" stroke="#e4e4e7" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>' +
-            '<line x1="54" y1="-52" x2="-46" y2="32" stroke="#e4e4e7" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>' +
-          '</g>';
-
-        var svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">' +
-            '<defs>' +
-              '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">' +
-                '<stop offset="0%" stop-color="' + gradTop + '"/>' +
-                '<stop offset="55%" stop-color="' + gradMid + '"/>' +
-                '<stop offset="100%" stop-color="#05060a"/>' +
-              '</linearGradient>' +
-              '<linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1">' +
-                '<stop offset="0%" stop-color="#000000" stop-opacity="0.05"/>' +
-                '<stop offset="58%" stop-color="#000000" stop-opacity="0.25"/>' +
-                '<stop offset="100%" stop-color="#000000" stop-opacity="0.92"/>' +
-              '</linearGradient>' +
-            '</defs>' +
-            '<rect width="640" height="360" fill="url(#bg)"/>' +
-            '<line x1="0" y1="310" x2="260" y2="0" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>' +
-            '<line x1="120" y1="360" x2="480" y2="0" stroke="rgba(255,255,255,0.05)" stroke-width="2"/>' +
-            flagSvg +
-            '<rect width="640" height="360" fill="url(#scrim)"/>' +
-            '<text x="26" y="284" fill="' + accent + '" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="2.2">' + escXml(kicker.toUpperCase()) + '</text>' +
-            '<text x="26" y="328" fill="#ffffff" font-family="Bebas Neue,Impact,Arial,sans-serif" font-size="42" letter-spacing="1.2">' + escXml(shortTitle.toUpperCase()) + '</text>' +
-            '<text x="614" y="326" text-anchor="end" fill="#e5e7eb" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">PLATE #' + plateNum + ' • ' + escXml(eraText.toUpperCase()) + '</text>' +
-          '</svg>';
-        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      }
-
       var cchHtml = '<div id="vc_opCrewTopicsList">' + crewTopics.map(function (pair, idx) {
         var key = pair[0];
         var title = pair[1];
@@ -83457,19 +83399,22 @@ body {
           return '<p style="margin:0 0 9px;line-height:1.66;">' + safe + '</p>';
         }).join('');
         var gItem = (gallerySubjects && gallerySubjects.length) ? gallerySubjects[idx % gallerySubjects.length] : { label: title, query: item.name, tag: phase };
-        var gInitSrc = makeOpPosterDataUri(item.id, item.name, idx, gItem, title, phase);
+        var gInitSrc = gItem.url || gItem.fallback || (idx === 0 ? crewHeroImg : '') || '';
         var gQuery = gItem.sceneQuery || gItem.query || item.name;
         var gTag = gItem.tag || phase;
         var sideImgHtml =
-          '<button type="button" data-op-gal="ch_' + idx + '" data-op-gal-q="' + esc(gQuery) + '" style="display:flex;flex-direction:column;width:100%;background:#07090f;border:1px solid rgba(245,185,66,.35);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;text-align:left;position:sticky;top:14px;box-shadow:0 14px 34px rgba(0,0,0,.55);">' +
-            '<div class="vc_opGalThumb" style="position:relative;width:100%;aspect-ratio:16/9;min-height:210px;background:#05070c;display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
-              '<img src="' + esc(gInitSrc) + '" alt="' + esc(gItem.label || title) + '" style="width:100%;height:100%;object-fit:cover;object-position:center;opacity:1 !important;filter:none !important;" loading="lazy">' +
-              '<span style="position:absolute;bottom:10px;right:10px;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.78);color:#fff;border:1px solid rgba(255,255,255,.22);">🔍 Zoom Plate</span>' +
+          '<button type="button" data-op-gal="ch_' + idx + '" data-op-gal-q="' + esc(gQuery) + '" style="display:flex;flex-direction:column;width:100%;background:#07090f;border:1px solid rgba(245,185,66,.28);border-radius:12px;overflow:hidden;cursor:pointer;padding:0;text-align:left;position:sticky;top:14px;">' +
+            '<div class="vc_opGalThumb" style="position:relative;width:100%;aspect-ratio:4/3;min-height:290px;background:#05070c;display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
+              (gInitSrc
+                ? '<img src="' + esc(gInitSrc) + '" alt="' + esc(gItem.label || title) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;object-position:center top;opacity:1 !important;filter:none !important;" loading="lazy">'
+                : '<span style="font-size:11.5px;color:#9ca3af;font-weight:700;padding:10px;text-align:center;">Loading visual...</span>') +
+              '<span style="position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.78);color:#fde68a;border:1px solid rgba(245,185,66,.45);">' + esc(gTag) + '</span>' +
             '</div>' +
+            '<div style="padding:8px 10px;font-size:11.5px;font-weight:700;color:#e5e7eb;line-height:1.35;background:rgba(255,255,255,.02);">' + esc(gItem.label || title) + '</div>' +
           '</button>';
         var layoutStyle = (idx % 2 === 1)
-          ? 'display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,36%);gap:16px;align-items:start;'
-          : 'display:grid;grid-template-columns:minmax(240px,36%) minmax(0,1fr);gap:16px;align-items:start;';
+          ? 'display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,46%);gap:16px;align-items:start;'
+          : 'display:grid;grid-template-columns:minmax(320px,46%) minmax(0,1fr);gap:16px;align-items:start;';
         var innerGrid = (idx % 2 === 1)
           ? '<div style="min-width:0;">' + paras + '</div><div>' + sideImgHtml + '</div>'
           : '<div>' + sideImgHtml + '</div><div style="min-width:0;">' + paras + '</div>';
