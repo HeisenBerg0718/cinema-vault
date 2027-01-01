@@ -3291,8 +3291,20 @@ body:not(.ac-modal-open) {
   height: auto !important;
 }
 #vcVoyageModalHost .vc-op-split-row > div:first-child [data-vc-plate-query] > div {
-  aspect-ratio: 21 / 9 !important;
-  max-height: 300px !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: 340px !important;
+  background: radial-gradient(circle at center, #141926 0%, #07090f 100%) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#vcVoyageModalHost .vc-op-split-row > div:first-child [data-vc-plate-query] img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
 }
 #vcVoyageModalHost .vc-op-split-row > div:last-child {
   width: 100% !important;
