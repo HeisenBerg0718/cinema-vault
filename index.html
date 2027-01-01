@@ -85209,12 +85209,13 @@ body {
           var gSecondary = gal.length > 1 ? gal[(idx + 1) % gal.length] : null;
           var sideLeft = (idx % 2 === 0);
           var plateSvg = buildArcSceneSvg(arc, idx, g.label || k, g.tag || 'VOYAGE', false);
+          var mainQ = String(g.query || (arc.name + ' ' + (arc.island || ''))).replace(/"/g, '');
           var imgBox = '<div style="position:sticky;top:14px;display:flex;flex-direction:column;gap:10px;">' +
-            '<div style="border-radius:12px;overflow:hidden;border:1px solid rgba(245,185,66,.35);background:#07090f;box-shadow:0 12px 28px rgba(0,0,0,.55);">' +
+            '<div data-vc-plate-query="' + mainQ + '" data-vc-plate-label="' + String(g.label || k).replace(/"/g, '') + '" data-vc-plate-tag="PLATE #' + String(idx + 1).padStart(2, '0') + ' • ' + String(g.tag || 'VOYAGE') + '" data-vc-plate-sub="' + String(arc.island || '') + ' • ' + String(arc.span || '') + '" style="border-radius:12px;overflow:hidden;border:1px solid rgba(245,185,66,.35);background:#07090f;box-shadow:0 12px 28px rgba(0,0,0,.55);">' +
               plateSvg +
             '</div>' +
             (gSecondary ? '<div style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#090c14;padding:8px 10px;display:flex;align-items:center;gap:10px;">' +
-              buildArcSceneSvg(arc, (idx + 1) % gal.length, gSecondary.label, gSecondary.tag || 'SCENE', true) +
+              '<div data-vc-plate-thumb="1" data-vc-plate-query="' + String(gSecondary.query || arc.name).replace(/"/g, '') + '" style="flex:0 0 auto;">' + buildArcSceneSvg(arc, (idx + 1) % gal.length, gSecondary.label, gSecondary.tag || 'SCENE', true) + '</div>' +
               '<div style="min-width:0;flex:1;"><div style="font-size:10.5px;color:#e2e8f0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Companion: ' + gSecondary.label + '</div>' +
               '<div style="font-size:9.5px;color:#fde68a;font-weight:800;margin-top:2px;">PLATE #' + String(((idx + 1) % gal.length) + 1).padStart(2, '0') + ' • ' + String(gSecondary.tag || 'VOYAGE') + '</div></div>' +
             '</div>' : '') +
@@ -85381,6 +85382,133 @@ body {
   obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
   setTimeout(hydrateArcGridCards, 250);
   setTimeout(hydrateArcGridCards, 1200);
+})();
+</script>
+<script id="vc-op-arcs-real-img-hydrator">
+(function () {
+  var _cache = {};
+  var _inflight = {};
+
+  function cleanWikiQuery(raw) {
+    return String(raw || '')
+      .replace(/One Piece/i, '')
+      .replace(/Arc/i, 'Arc')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function fetchRealArcImage(query, cb) {
+    var q = cleanWikiQuery(query);
+    if (!q) return;
+    if (_cache[q]) { cb(_cache[q]); return; }
+    if (_inflight[q]) { _inflight[q].push(cb); return; }
+    _inflight[q] = [cb];
+
+    function done(url) {
+      var list = _inflight[q] || [];
+      delete _inflight[q];
+      if (url) _cache[q] = url;
+      list.forEach(function (fn) { try { fn(url); } catch (e) {} });
+    }
+
+    // 1. Primary: One Piece Fandom Wiki API (CORS origin=*)
+    var wikiUrl = 'https://onepiece.fandom.com/api.php?action=query&generator=search&gsrsearch=' +
+      encodeURIComponent(q) + '&gsrlimit=2&prop=pageimages&pithumbsize=800&format=json&origin=*';
+
+    fetch(wikiUrl).then(function (r) { return r.json(); }).then(function (j) {
+      var pages = Object.values((j && j.query && j.query.pages) || {});
+      for (var i = 0; i < pages.length; i++) {
+        var src = pages[i] && pages[i].thumbnail && pages[i].thumbnail.source;
+        if (src) { done(src); return; }
+      }
+      // 2. Fallback: Wikipedia pageimages API (CORS origin=*)
+      var wpUrl = 'https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' +
+        encodeURIComponent('One Piece ' + q) + '&gsrlimit=2&prop=pageimages&pithumbsize=800&format=json&origin=*';
+      return fetch(wpUrl).then(function (r) { return r.json(); }).then(function (wj) {
+        var wpages = Object.values((wj && wj.query && wj.query.pages) || {});
+        for (var k = 0; k < wpages.length; k++) {
+          var wsrc = wpages[k] && wpages[k].thumbnail && wpages[k].thumbnail.source;
+          if (wsrc) { done(wsrc); return; }
+        }
+        done('');
+      });
+    }).catch(function () { done(''); });
+  }
+
+  function hydrateGridCardsReal() {
+    var arcs = (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs) || [];
+    if (!arcs.length) return;
+    document.querySelectorAll('[data-vc-arc-idx]').forEach(function (el) {
+      if (el.getAttribute('data-vc-real-img') === '1') return;
+      var idx = Number(el.getAttribute('data-vc-arc-idx'));
+      var arc = arcs[idx];
+      if (!arc) return;
+      el.setAttribute('data-vc-real-img', '1');
+      var query = arc.name + ' ' + (arc.island || '');
+      fetchRealArcImage(query, function (url) {
+        if (!url) return;
+        var imgs = el.querySelectorAll('img');
+        if (imgs.length) {
+          imgs.forEach(function (img) {
+            img.src = url;
+            img.style.opacity = '1';
+            img.style.filter = 'none';
+            img.style.objectFit = 'cover';
+            img.style.objectPosition = 'center top';
+          });
+        } else {
+          var box = Array.from(el.children || []).find(function (c) {
+            return c.offsetHeight >= 70 || (c.style && c.style.backgroundImage);
+          });
+          if (box) {
+            box.style.backgroundImage = 'url("' + url + '")';
+            box.style.backgroundSize = 'cover';
+            box.style.backgroundPosition = 'center top';
+            box.style.color = 'transparent';
+          }
+        }
+      });
+    });
+  }
+
+  function hydrateVoyagePlatesReal() {
+    var host = document.getElementById('vcVoyageModalHost');
+    if (!host) return;
+    var plates = host.querySelectorAll('[data-vc-plate-query]');
+    plates.forEach(function (slot) {
+      if (slot.getAttribute('data-vc-loaded') === '1') return;
+      slot.setAttribute('data-vc-loaded', '1');
+      var q = slot.getAttribute('data-vc-plate-query');
+      var isThumb = slot.getAttribute('data-vc-plate-thumb') === '1';
+      fetchRealArcImage(q, function (url) {
+        if (!url) return;
+        if (isThumb) {
+          slot.innerHTML = '<img src="' + url + '" alt="" style="width:76px;height:46px;object-fit:cover;object-position:center top;border-radius:6px;display:block;border:1px solid rgba(255,255,255,.18);" loading="lazy">';
+        } else {
+          var label = slot.getAttribute('data-vc-plate-label') || '';
+          var tag = slot.getAttribute('data-vc-plate-tag') || '';
+          var sub = slot.getAttribute('data-vc-plate-sub') || '';
+          slot.innerHTML =
+            '<div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#07090f;">' +
+              '<img src="' + url + '" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;opacity:1;filter:none;" loading="lazy">' +
+              '<div style="position:absolute;inset:auto 0 0 0;padding:12px 14px;background:linear-gradient(180deg,transparent,rgba(5,6,10,.92));">' +
+                '<div style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#f5b942;">' + tag + '</div>' +
+                '<div style="font-size:15px;font-weight:900;color:#fff;margin-top:2px;">' + label + '</div>' +
+                '<div style="font-size:11px;color:#cbd5e1;">' + sub + '</div>' +
+              '</div>' +
+            '</div>';
+        }
+      });
+    });
+  }
+
+  var obs = new MutationObserver(function () {
+    hydrateGridCardsReal();
+    hydrateVoyagePlatesReal();
+  });
+  obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
+  setTimeout(function () { hydrateGridCardsReal(); hydrateVoyagePlatesReal(); }, 350);
+  setTimeout(function () { hydrateGridCardsReal(); hydrateVoyagePlatesReal(); }, 1500);
 })();
 </script>
 </body>
