@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-57-enies-lobby-15k';
+const CACHE_NAME = 'absolute-cinema-v436-59-all-unique-queries';
 const SHELL_ASSETS = [
   './',
   './index.html',

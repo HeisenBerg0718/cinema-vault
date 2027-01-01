@@ -702,6 +702,46 @@
 .vc-voyage-dock { width: 100% !important; max-width: 100% !important; }
 
 </style>
+<script id="vc-plate-hires-dedupe">
+(function () {
+  if (window.__vcPlateHiresDedupe) return;
+  window.__vcPlateHiresDedupe = true;
+  function upgradeImg(img) {
+    if (!img || !img.src) return;
+    img.style.filter = 'none';
+    img.style.imageRendering = 'auto';
+    img.style.objectFit = 'contain';
+    var s = img.src;
+    // Upgrade Fandom/Wikia scale-to-width-down thumbnails to full/larger scale
+    if (/static\.wikia\.nocookie\.net/i.test(s) && /scale-to-width-down\/\d+/i.test(s)) {
+      img.src = s.replace(/scale-to-width-down\/\d+/i, 'scale-to-width-down/1200');
+    }
+  }
+  function scan() {
+    var host = document.getElementById('vcVoyageModalHost') || document;
+    var imgs = host.querySelectorAll('[data-vc-plate-query] img, img');
+    var seen = new Set();
+    imgs.forEach(function (img) {
+      upgradeImg(img);
+      if (img.closest && img.closest('[data-vc-plate-query]')) {
+        var key = (img.src || '').split('?')[0];
+        if (key && seen.has(key)) {
+          img.dataset.vcDuplicatePlate = '1';
+        } else if (key) {
+          seen.add(key);
+        }
+      }
+    });
+  }
+  var obs = new MutationObserver(function () { scan(); });
+  obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scan);
+  } else {
+    scan();
+  }
+})();
+</script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
