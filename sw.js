@@ -1,23 +1,16 @@
-const CACHE_NAME = 'absolute-cinema-v436-28-fast-load';
-const CORE_ASSETS = [
+const CACHE_NAME = 'absolute-cinema-v436-29-shell';
+const SHELL_ASSETS = [
   './',
   './index.html',
-  './atlas-data.js',
-  './onepiece-data.js',
-  './onepiece-crews.js',
-  './onepiece-arcs.js',
-  './characters-data.js',
-  './weapons-data.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './intro-voice.mp3',
   './asset-1.jpg'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting())
   );
 });
 
@@ -30,16 +23,11 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.url.includes('box_office.json')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
-  if (event.request.url.includes('doomsday-codex.html')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
-  if (event.request.url.includes('variants-codex.html')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
   const req = event.request;
   if (req.method !== 'GET') return;
-
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML/navigation so newly uploaded versions appear immediately (cache fallback offline)
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
       fetch(req, { cache: 'no-store' })
@@ -57,7 +45,7 @@ self.addEventListener('fetch', event => {
 
   event.respondWith(
     caches.match(req).then(cached => cached || fetch(req).then(res => {
-      if (res && res.ok) {
+      if (res && res.ok && (url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.png') || url.pathname.endsWith('.jpg'))) {
         const copy = res.clone();
         caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
       }

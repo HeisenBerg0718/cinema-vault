@@ -3224,6 +3224,13 @@ body:not(.ac-modal-open) {
   backface-visibility: hidden;
 }
 </style>
+<style id="vc-op-arcs-voyage-css">
+.vc-voyage-rail { display:flex; gap:8px; overflow-x:auto; padding:8px 2px 12px; scrollbar-width:thin; }
+.vc-voyage-pill { flex:0 0 auto; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); color:#e5e7eb; font-size:11.5px; font-weight:800; cursor:pointer; }
+.vc-voyage-pill.is-active { background:rgba(245,185,66,.2); border-color:#f5b942; color:#fde68a; }
+.vc-voyage-telemetry { display:flex; flex-wrap:wrap; gap:8px; padding:10px 12px; border-radius:12px; background:rgba(12,15,24,.92); border:1px solid rgba(255,255,255,.1); font-size:11.5px; color:#cbd5e1; margin-bottom:12px; }
+.vc-voyage-dock { display:flex; justify-content:space-between; gap:10px; position:sticky; bottom:0; padding:10px 12px; background:rgba(7,9,15,.95); border-top:1px solid rgba(245,185,66,.28); margin-top:14px; z-index:5; }
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -85023,5 +85030,86 @@ body {
 })();
 </script>
 
+<script id="vc-op-arcs-voyage-js">
+(function () {
+  window.vcRenderStoryArcsVoyage = function (container, startIdx) {
+    if (!container) return;
+    function boot() {
+      var arcs = (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs) || [];
+      if (!arcs.length) { container.innerHTML = '<div style="padding:16px;color:#fda4af;">No arcs loaded.</div>'; return; }
+      var cur = Math.max(0, Math.min(arcs.length - 1, startIdx || 0));
+      var phaseFilter = 'all';
+      function draw() {
+        var arc = arcs[cur];
+        var sagasList = [];
+        arcs.forEach(function (a) { if (sagasList.indexOf(a.saga) === -1) sagasList.push(a.saga); });
+        var rail = '<div class="vc-voyage-rail">' + sagasList.map(function (s) {
+          var firstIdx = arcs.findIndex(function (a) { return a.saga === s; });
+          var active = (arc.saga === s) ? ' is-active' : '';
+          return '<button type="button" class="vc-voyage-pill' + active + '" data-voyage-jump="' + firstIdx + '">' + s + '</button>';
+        }).join('') + '</div>';
+        var phases = ['all', 'setup', 'climax', 'fall', 'aftermath'];
+        var filters = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">' + phases.map(function (p) {
+          var on = phaseFilter === p;
+          return '<button type="button" data-phase="' + p + '" style="padding:5px 11px;border-radius:999px;border:1px solid ' + (on ? '#f5b942' : 'rgba(255,255,255,.15)') + ';background:' + (on ? 'rgba(245,185,66,.2)' : 'rgba(255,255,255,.04)') + ';color:' + (on ? '#fde68a' : '#e5e7eb') + ';font-size:11px;font-weight:800;cursor:pointer;text-transform:uppercase;">' + p + '</button>';
+        }).join('') + '</div>';
+        var keys = Object.keys(arc.dossier || {}).filter(function (k) {
+          if (phaseFilter === 'all') return true;
+          return (arc.gallery.find(function (g) { return g.tag.toLowerCase() === phaseFilter; }) && k.toLowerCase().indexOf(phaseFilter) !== -1);
+        });
+        if (!keys.length) keys = Object.keys(arc.dossier || {});
+        var chapters = keys.map(function (k, idx) {
+          var g = (arc.gallery && arc.gallery[idx % arc.gallery.length]) || { tag: 'VOYAGE', label: k };
+          var sideLeft = (idx % 2 === 0);
+          var imgBox = '<div style="position:sticky;top:14px;border-radius:12px;overflow:hidden;border:1px solid rgba(245,185,66,.3);background:#07090f;padding:18px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;background-image:linear-gradient(180deg,rgba(7,9,15,.25),rgba(7,9,15,.92));">' +
+            '<span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:' + (arc.sagaColor || '#f5b942') + ';">PLATE #' + String(idx + 1).padStart(2, '0') + ' • ' + g.tag + '</span>' +
+            '<div style="font-size:15px;font-weight:900;color:#fff;margin-top:4px;">' + g.label + '</div>' +
+            '<div style="font-size:11px;color:#cbd5e1;margin-top:4px;">' + arc.island + ' • ' + arc.span + '</div>' +
+          '</div>';
+          var txtBox = '<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;color:#e5e7eb;line-height:1.68;">' +
+            '<div style="font-size:13.5px;font-weight:800;color:#fde68a;margin-bottom:8px;">' + k + '</div>' +
+            '<p style="margin:0;">' + arc.dossier[k] + '</p>' +
+          '</div>';
+          return '<div class="vc-op-split-row" style="display:grid;grid-template-columns:minmax(300px,44%) minmax(0,1fr);gap:16px;margin-bottom:12px;">' + (sideLeft ? imgBox + txtBox : txtBox + imgBox) + '</div>';
+        }).join('');
+        container.innerHTML =
+          '<div style="font-size:21px;font-weight:900;color:#fff;">' + arc.order + '. ' + arc.name + '</div>' +
+          '<div class="vc-voyage-telemetry">' +
+            '<span><strong>Saga:</strong> ' + arc.saga + '</span>' +
+            '<span><strong>Island:</strong> ' + arc.island + '</span>' +
+            '<span><strong>Span:</strong> ' + arc.span + '</span>' +
+            '<span><strong>Antagonist:</strong> ' + arc.antagonist + '</span>' +
+          '</div>' +
+          rail + filters + chapters +
+          '<div class="vc-voyage-dock">' +
+            '<button type="button" id="vcArcPrev" ' + (cur === 0 ? 'disabled' : '') + ' style="padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-weight:800;cursor:pointer;">← Prev Arc</button>' +
+            '<span style="align-self:center;font-size:12px;color:#fde68a;font-weight:800;">Arc ' + (cur + 1) + ' / ' + arcs.length + '</span>' +
+            '<button type="button" id="vcArcNext" ' + (cur === arcs.length - 1 ? 'disabled' : '') + ' style="padding:8px 14px;border-radius:10px;border:1px solid rgba(245,185,66,.45);background:rgba(245,185,66,.18);color:#fde68a;font-weight:800;cursor:pointer;">Next Arc →</button>' +
+          '</div>';
+        container.querySelectorAll('[data-voyage-jump]').forEach(function (b) {
+          b.addEventListener('click', function () { cur = Number(b.getAttribute('data-voyage-jump')) || 0; draw(); });
+        });
+        container.querySelectorAll('[data-phase]').forEach(function (b) {
+          b.addEventListener('click', function () { phaseFilter = b.getAttribute('data-phase'); draw(); });
+        });
+        var prev = container.querySelector('#vcArcPrev');
+        var next = container.querySelector('#vcArcNext');
+        if (prev) prev.addEventListener('click', function () { if (cur > 0) { cur--; draw(); } });
+        if (next) next.addEventListener('click', function () { if (cur < arcs.length - 1) { cur++; draw(); } });
+      }
+      draw();
+    }
+    if (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs && window.ONE_PIECE_DATA.arcs.length) {
+      boot();
+    } else {
+      var s = document.createElement('script');
+      s.src = './onepiece-arcs.js';
+      s.async = true;
+      s.onload = boot;
+      document.head.appendChild(s);
+    }
+  };
+})();
+</script>
 </body>
 </html>
