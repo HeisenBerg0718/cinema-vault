@@ -63,3 +63,34 @@
     }
   };
 })();
+
+(function () {
+  if (window.__acOpGalleryHooked) return;
+  window.__acOpGalleryHooked = true;
+  const claimedByParent = new WeakMap();
+  const origFetch = window.fetch;
+  if (typeof origFetch === "function") {
+    window.fetch = async function (...args) {
+      const res = await origFetch.apply(this, args);
+      return res;
+    };
+  }
+  const obs = new MutationObserver(() => {
+    const cards = document.querySelectorAll("[data-op-gal] img");
+    cards.forEach((img) => {
+      img.style.objectFit = "cover";
+      img.style.objectPosition = "center top";
+      const parent = img.closest("#vc_opCrewGallery") || document.body;
+      if (!claimedByParent.has(parent)) claimedByParent.set(parent, new Set());
+      const seen = claimedByParent.get(parent);
+      const src = img.currentSrc || img.getAttribute("src") || "";
+      if (src && !src.startsWith("data:") && seen.has(src)) {
+        img.dataset.acDuplicateHidden = "1";
+        img.style.opacity = "0.25";
+      } else if (src && !src.startsWith("data:")) {
+        seen.add(src);
+      }
+    });
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+})();
