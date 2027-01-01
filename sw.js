@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-43-card-title-fix';
+const CACHE_NAME = 'absolute-cinema-v436-47-loguetown-16k';
 const SHELL_ASSETS = [
   './',
   './index.html',
