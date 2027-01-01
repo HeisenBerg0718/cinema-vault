@@ -3271,6 +3271,69 @@ body:not(.ac-modal-open) {
   }
 }
 </style>
+
+<style id="vc-op-stacked-fullwidth">
+#vcVoyageModalHost .vc-op-split-row {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+  overflow: visible !important;
+  contain: none !important;
+}
+#vcVoyageModalHost .vc-op-split-row > div[style*="sticky"],
+#vcVoyageModalHost .vc-op-split-row > div:first-child {
+  position: static !important;
+  top: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+#vcVoyageModalHost .vc-op-split-row > div:first-child [data-vc-plate-query] > div {
+  aspect-ratio: 21 / 9 !important;
+  max-height: 300px !important;
+}
+#vcVoyageModalHost .vc-op-split-row > div:last-child {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+</style>
+
+
+<style id="vc-op-arc-label-fix">
+[data-vc-arc-idx] {
+  color: #f8fafc !important;
+}
+[data-vc-arc-idx] .vc-arc-card-caption {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  padding: 10px 12px 12px !important;
+  background: #0b0e16 !important;
+  border-top: 1px solid rgba(255,255,255,.08) !important;
+  color: #f8fafc !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+[data-vc-arc-idx] .vc-arc-card-title {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+[data-vc-arc-idx] .vc-arc-card-meta {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+</style>
+
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -85334,7 +85397,7 @@ body {
           placeholder.style.backgroundImage = 'url("' + makeArcCardUri(arc.name, arc.saga, matchedIdx) + '")';
           placeholder.style.backgroundSize = 'cover';
           placeholder.style.backgroundPosition = 'center';
-          placeholder.style.color = 'transparent';
+          placeholder.style.color = '';
         }
       }
     });
@@ -85514,6 +85577,63 @@ body {
   obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
   setTimeout(function () { hydrateGridCardsReal(); hydrateVoyagePlatesReal(); }, 350);
   setTimeout(function () { hydrateGridCardsReal(); hydrateVoyagePlatesReal(); }, 1500);
+})();
+</script>
+<script id="vc-op-arc-label-repair">
+(function () {
+  function repairArcCardLabels() {
+    var arcs = (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs) || [];
+    if (!arcs.length) return;
+    document.querySelectorAll('[data-vc-arc-idx]').forEach(function (card) {
+      var idx = Number(card.getAttribute('data-vc-arc-idx'));
+      var arc = arcs[idx];
+      if (!arc) return;
+      card.style.color = '#f8fafc';
+      // Ensure any child text nodes or footer bars are not white-on-white or transparent
+      var footer = card.querySelector('.vc-arc-card-caption');
+      if (!footer) {
+        // Find an existing footer/label container at the bottom of the card if present
+        var kids = Array.from(card.children || []);
+        var candidate = kids.find(function (c) {
+          if (c.querySelector && c.querySelector('img.vc-arc-card-real-img')) return false;
+          var h = c.getBoundingClientRect ? c.getBoundingClientRect().height : 0;
+          return h > 0 && h < 95 && c !== kids[0];
+        });
+        if (candidate) {
+          candidate.style.background = '#0b0e16';
+          candidate.style.color = '#f8fafc';
+          candidate.style.opacity = '1';
+          if (!(candidate.textContent || '').trim()) {
+            candidate.innerHTML =
+              '<div class="vc-arc-card-title">' + (arc.name || '') + '</div>' +
+              '<div class="vc-arc-card-meta"><span>' + (arc.saga || '') + '</span><span>' + (arc.span || '') + '</span></div>';
+          }
+        } else {
+          footer = document.createElement('div');
+          footer.className = 'vc-arc-card-caption';
+          var wc = arc.wordCount ? (Math.round(arc.wordCount / 1000) + 'k words') : (arc.span || '');
+          footer.innerHTML =
+            '<div class="vc-arc-card-title">' + (arc.name || '') + '</div>' +
+            '<div class="vc-arc-card-meta"><span>' + (arc.saga || '') + '</span><span>' + wc + '</span></div>';
+          card.appendChild(footer);
+        }
+      }
+      // Also clear any inline white/transparent background on blank strips inside the card
+      card.querySelectorAll('div, span, p').forEach(function (node) {
+        var bg = (node.style && node.style.backgroundColor) || '';
+        if (bg === '#fff' || bg === '#ffffff' || bg === 'white' || bg === 'rgb(255, 255, 255)') {
+          node.style.backgroundColor = '#0b0e16';
+        }
+        if (node.style && node.style.color === 'transparent') {
+          node.style.color = '#f8fafc';
+        }
+      });
+    });
+  }
+  var obs = new MutationObserver(function () { repairArcCardLabels(); });
+  obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
+  setTimeout(repairArcCardLabels, 300);
+  setTimeout(repairArcCardLabels, 1200);
 })();
 </script>
 </body>
