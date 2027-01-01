@@ -1,5 +1,5 @@
 /* Service Worker — Safe Cache-First with Immediate Activation (v436.65) */
-const CACHE_NAME = 'absolute-cinema-v436-65-unfreeze';
+const CACHE_NAME = 'absolute-cinema-v436-81-all-32-deduped';
 const ASSETS = ['./', './index.html', './onepiece-arcs.js', './onepiece-crews.js', './gallery-timeline-patch.js'];
 
 self.addEventListener('install', (event) => {
