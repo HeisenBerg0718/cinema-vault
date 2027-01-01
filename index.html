@@ -3211,6 +3211,19 @@ body:not(.ac-modal-open) {
   .vc-op-split-row { grid-template-columns: 1fr !important; }
 }
 </style>
+<style id="vc-op-perf-fix">
+#vc_opCrewTopicsList details:not([open]) {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 64px;
+}
+#vc_opCrewTopicsList details[open] .vc-op-split-row {
+  contain: layout style;
+}
+.vc-op-split-row img {
+  will-change: auto;
+  backface-visibility: hidden;
+}
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -83406,7 +83419,7 @@ body {
           '<button type="button" data-op-gal="ch_' + idx + '" data-op-gal-q="' + esc(gQuery) + '" style="display:flex;flex-direction:column;width:100%;background:#07090f;border:1px solid rgba(245,185,66,.28);border-radius:12px;overflow:hidden;cursor:pointer;padding:0;text-align:left;position:sticky;top:14px;">' +
             '<div class="vc_opGalThumb" style="position:relative;width:100%;aspect-ratio:4/3;min-height:290px;background:#05070c;display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
               (gInitSrc
-                ? '<img src="' + esc(gInitSrc) + '" alt="' + esc(gItem.label || title) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;object-position:center top;opacity:1 !important;filter:none !important;" loading="lazy">'
+                ? '<img src="' + esc(gInitSrc) + '" alt="' + esc(gItem.label || title) + '" referrerpolicy="no-referrer" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center top;opacity:1 !important;filter:none !important;">'
                 : '<span style="font-size:11.5px;color:#9ca3af;font-weight:700;padding:10px;text-align:center;">Loading visual...</span>') +
               '<span style="position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.78);color:#fde68a;border:1px solid rgba(245,185,66,.45);">' + esc(gTag) + '</span>' +
             '</div>' +

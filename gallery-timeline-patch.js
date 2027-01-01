@@ -1,7 +1,6 @@
-/* Absolute Cinema — Gallery Framing & Brightness Fix (v436.25 — Side-by-Side Chapter Images) */
+/* Absolute Cinema — Fast Gallery Framing & Brightness Patch (v436.28) */
 (function () {
-  const oldStyle = document.getElementById("ac-gallery-timeline-patch-style");
-  if (oldStyle) oldStyle.remove();
+  if (document.getElementById("ac-gallery-timeline-patch-style")) return;
   const style = document.createElement("style");
   style.id = "ac-gallery-timeline-patch-style";
   style.textContent = `
@@ -16,9 +15,7 @@
       opacity: 1 !important;
       filter: none !important;
     }
-    #vc_opCrewGallerySection {
-      display: none !important;
-    }
+    #vc_opCrewGallerySection { display: none !important; }
   `;
   document.head.appendChild(style);
 })();
