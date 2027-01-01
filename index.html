@@ -3206,6 +3206,11 @@ body:not(.ac-modal-open) {
   #vc_opModal .op-kv-k { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: .05em; }
   #vc_opModal .op-kv-v { font-size: 12.5px; font-weight: 700; color: #fff; margin-top: 3px; }
 </style>
+<style id="vc-op-split-responsive">
+@media (max-width: 720px) {
+  .vc-op-split-row { grid-template-columns: 1fr !important; }
+}
+</style>
 </head>
 <body class="min-h-screen antialiased selection:bg-cinema-red/40 selection:text-white">
   <!-- Pure Solid-Black Opening Splash (v186 — 5 Animations + Original "It's showtime, folks!" Voice) -->
@@ -83393,7 +83398,27 @@ body {
           safe = safe.replace(/`([a-z0-9_]+)`/g, '<span data-op-ref="$1" style="display:inline-block;padding:1px 6px;margin:0 1px;border-radius:6px;background:rgba(245,185,66,.14);border:1px solid rgba(245,185,66,.35);color:#fde68a;font-family:monospace;font-size:11px;cursor:pointer;" title="Codex Ref: $1">$1</span>');
           return '<p style="margin:0 0 9px;line-height:1.66;">' + safe + '</p>';
         }).join('');
-        return '<details id="vc_opCrewSec_' + idx + '" data-op-phase-item="' + phase + '" data-op-search="' + esc((title + ' ' + txt).toLowerCase()) + '" ' + (idx === 0 ? 'open' : '') + ' style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:13px;margin-bottom:9px;overflow:hidden;">' +
+        var gItem = (gallerySubjects && gallerySubjects.length) ? gallerySubjects[idx % gallerySubjects.length] : { label: title, query: item.name, tag: phase };
+        var gInitSrc = gItem.url || gItem.fallback || (idx === 0 ? crewHeroImg : '') || '';
+        var gQuery = gItem.sceneQuery || gItem.query || item.name;
+        var gTag = gItem.tag || phase;
+        var sideImgHtml =
+          '<button type="button" data-op-gal="ch_' + idx + '" data-op-gal-q="' + esc(gQuery) + '" style="display:flex;flex-direction:column;width:100%;background:#07090f;border:1px solid rgba(245,185,66,.28);border-radius:12px;overflow:hidden;cursor:pointer;padding:0;text-align:left;position:sticky;top:14px;">' +
+            '<div class="vc_opGalThumb" style="position:relative;width:100%;aspect-ratio:4/3;min-height:200px;background:#05070c;display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
+              (gInitSrc
+                ? '<img src="' + esc(gInitSrc) + '" alt="' + esc(gItem.label || title) + '" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;object-position:center top;opacity:1 !important;filter:none !important;" loading="lazy">'
+                : '<span style="font-size:11.5px;color:#9ca3af;font-weight:700;padding:10px;text-align:center;">Loading visual...</span>') +
+              '<span style="position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.78);color:#fde68a;border:1px solid rgba(245,185,66,.45);">' + esc(gTag) + '</span>' +
+            '</div>' +
+            '<div style="padding:8px 10px;font-size:11.5px;font-weight:700;color:#e5e7eb;line-height:1.35;background:rgba(255,255,255,.02);">' + esc(gItem.label || title) + '</div>' +
+          '</button>';
+        var layoutStyle = (idx % 2 === 1)
+          ? 'display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,36%);gap:16px;align-items:start;'
+          : 'display:grid;grid-template-columns:minmax(240px,36%) minmax(0,1fr);gap:16px;align-items:start;';
+        var innerGrid = (idx % 2 === 1)
+          ? '<div style="min-width:0;">' + paras + '</div><div>' + sideImgHtml + '</div>'
+          : '<div>' + sideImgHtml + '</div><div style="min-width:0;">' + paras + '</div>';
+        return '<details id="vc_opCrewSec_' + idx + '" data-op-phase-item="' + phase + '" data-op-search="' + esc((title + ' ' + txt).toLowerCase()) + '" ' + (idx === 0 ? 'open' : '') + ' style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:13px;margin-bottom:11px;overflow:hidden;">' +
           '<summary style="cursor:pointer;padding:11px 14px;font-size:13px;font-weight:800;color:#fde68a;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;background:rgba(255,255,255,.02);">' +
             '<span>' + esc(title) + '</span>' +
             '<span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">' +
@@ -83401,7 +83426,7 @@ body {
               '<span style="font-size:10.5px;color:#86efac;font-weight:800;">' + w + 'w</span>' +
             '</span>' +
           '</summary>' +
-          '<div style="padding:10px 15px 13px;font-size:13px;color:#e5e7eb;">' + paras + '</div>' +
+          '<div class="vc-op-split-row" style="padding:14px;font-size:13px;color:#e5e7eb;' + layoutStyle + '">' + innerGrid + '</div>' +
         '</details>';
       }).join('') + '</div>';
 
@@ -83436,7 +83461,6 @@ body {
         cdetHtml +
         toolbarHtml +
         cchHtml +
-        galleryHtml +
         '<div id="vc_opLightbox" style="display:none;position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:12px;">' +
           '<img id="vc_opLightboxImg" src="" alt="" referrerpolicy="no-referrer" style="max-width:92vw;max-height:80vh;object-fit:contain;border-radius:14px;border:1px solid rgba(255,255,255,.2);">' +
           '<div id="vc_opLightboxCap" style="font-size:13px;font-weight:800;color:#fde68a;"></div>' +
