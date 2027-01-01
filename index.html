@@ -85059,12 +85059,20 @@ body {
         });
         if (!keys.length) keys = Object.keys(arc.dossier || {});
         var chapters = keys.map(function (k, idx) {
-          var g = (arc.gallery && arc.gallery[idx % arc.gallery.length]) || { tag: 'VOYAGE', label: k };
+          var gal = arc.gallery || [];
+          var g = gal.length ? gal[idx % gal.length] : { tag: 'VOYAGE', label: k };
+          var gSecondary = gal.length > 1 ? gal[(idx + 1) % gal.length] : null;
           var sideLeft = (idx % 2 === 0);
-          var imgBox = '<div style="position:sticky;top:14px;border-radius:12px;overflow:hidden;border:1px solid rgba(245,185,66,.3);background:#07090f;padding:18px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;background-image:linear-gradient(180deg,rgba(7,9,15,.25),rgba(7,9,15,.92));">' +
-            '<span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:' + (arc.sagaColor || '#f5b942') + ';">PLATE #' + String(idx + 1).padStart(2, '0') + ' • ' + g.tag + '</span>' +
-            '<div style="font-size:15px;font-weight:900;color:#fff;margin-top:4px;">' + g.label + '</div>' +
-            '<div style="font-size:11px;color:#cbd5e1;margin-top:4px;">' + arc.island + ' • ' + arc.span + '</div>' +
+          var imgBox = '<div style="position:sticky;top:14px;display:flex;flex-direction:column;gap:10px;">' +
+            '<div style="border-radius:12px;overflow:hidden;border:1px solid rgba(245,185,66,.32);background:#07090f;padding:18px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;background-image:linear-gradient(180deg,rgba(7,9,15,.22),rgba(7,9,15,.94));">' +
+              '<span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:' + (arc.sagaColor || '#f5b942') + ';">PLATE #' + String(idx + 1).padStart(2, '0') + ' • ' + g.tag + '</span>' +
+              '<div style="font-size:15px;font-weight:900;color:#fff;margin-top:4px;">' + g.label + '</div>' +
+              '<div style="font-size:11px;color:#cbd5e1;margin-top:4px;">' + arc.island + ' • ' + arc.span + '</div>' +
+            '</div>' +
+            (gSecondary ? '<div style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#090c14;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+              '<span style="font-size:10.5px;color:#e2e8f0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Companion: ' + gSecondary.label + '</span>' +
+              '<span style="font-size:9.5px;color:#fde68a;font-weight:800;flex:0 0 auto;">PLATE #' + String(((idx + 1) % gal.length) + 1).padStart(2, '0') + '</span>' +
+            '</div>' : '') +
           '</div>';
           var txtBox = '<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;color:#e5e7eb;line-height:1.68;">' +
             '<div style="font-size:13.5px;font-weight:800;color:#fde68a;margin-bottom:8px;">' + k + '</div>' +
