@@ -85119,5 +85119,124 @@ body {
   };
 })();
 </script>
+<script id="vc-op-arcs-modal-bridge">
+(function () {
+  function escXml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function makeArcCardUri(title, saga, idx) {
+    var palettes = [
+      ['#0c4a6e','#082f49','#38bdf8'],
+      ['#78350f','#451a03','#f59e0b'],
+      ['#4c1d95','#1e1b4b','#c4b5fd'],
+      ['#881337','#4c0519','#fb7185'],
+      ['#134e4a','#042f2e','#2dd4bf'],
+      ['#7f1d1d','#450a0a','#f87171']
+    ];
+    var p = palettes[idx % palettes.length];
+    var t = String(title || 'Story Arc').toUpperCase();
+    if (t.length > 26) t = t.slice(0, 24) + '…';
+    var s = String(saga || 'GRAND LINE').toUpperCase();
+    if (s.length > 28) s = s.slice(0, 26) + '…';
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="' + p[0] + '"/><stop offset="60%" stop-color="' + p[1] + '"/><stop offset="100%" stop-color="#05060a"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="640" height="320" fill="url(#g)"/>' +
+        '<circle cx="520" cy="95" r="95" fill="' + p[2] + '" fill-opacity="0.14"/>' +
+        '<rect x="0" y="195" width="640" height="125" fill="rgba(0,0,0,0.68)"/>' +
+        '<text x="26" y="236" fill="' + p[2] + '" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2">' + escXml(s) + '</text>' +
+        '<text x="26" y="286" fill="#ffffff" font-family="Bebas Neue,Impact,Arial,sans-serif" font-size="44" letter-spacing="1">' + escXml(t) + '</text>' +
+        '<text x="614" y="284" text-anchor="end" fill="#e5e7eb" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">ARC #' + String(idx + 1).padStart(2, '0') + '</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  function hydrateArcGridCards() {
+    var arcs = (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs) || [];
+    if (!arcs.length) return;
+    var cards = document.querySelectorAll('button, div, a');
+    cards.forEach(function (el) {
+      var txt = (el.textContent || '').trim();
+      if (!txt || txt.length > 90) return;
+      var matchedIdx = -1;
+      for (var i = 0; i < arcs.length; i++) {
+        if (txt.indexOf(arcs[i].name) !== -1 && el.querySelectorAll('button, div, a').length <= 6) {
+          matchedIdx = i;
+          break;
+        }
+      }
+      if (matchedIdx === -1) return;
+      var arc = arcs[matchedIdx];
+      el.setAttribute('data-vc-arc-idx', String(matchedIdx));
+      var imgs = el.querySelectorAll('img');
+      if (imgs.length) {
+        imgs.forEach(function (img) {
+          if (!img.getAttribute('src') || img.getAttribute('src').indexOf('data:') === 0) {
+            img.src = makeArcCardUri(arc.name, arc.saga, matchedIdx);
+          }
+          img.style.opacity = '1';
+          img.style.filter = 'none';
+          img.style.objectFit = 'cover';
+        });
+      } else {
+        var placeholder = Array.from(el.children || []).find(function (c) {
+          return (c.textContent || '').trim() === '📖' || (c.offsetHeight >= 90 && c.children.length === 0);
+        });
+        if (placeholder) {
+          placeholder.style.backgroundImage = 'url("' + makeArcCardUri(arc.name, arc.saga, matchedIdx) + '")';
+          placeholder.style.backgroundSize = 'cover';
+          placeholder.style.backgroundPosition = 'center';
+          placeholder.style.color = 'transparent';
+        }
+      }
+    });
+  }
+
+  function openVoyageModal(idx) {
+    var arcs = (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs) || [];
+    if (!arcs.length) return;
+    var target = null;
+    var allModals = Array.from(document.querySelectorAll('[role="dialog"], .fixed, .modal, [id*="modal"], [id*="Modal"]'));
+    for (var i = allModals.length - 1; i >= 0; i--) {
+      var m = allModals[i];
+      if ((m.textContent || '').indexOf('Close') !== -1 && m.offsetHeight > 40 && m.offsetWidth > 200) {
+        target = m;
+        break;
+      }
+    }
+    if (!target) return;
+    target.style.maxWidth = '1120px';
+    target.style.width = 'min(94vw, 1120px)';
+    target.style.maxHeight = '88vh';
+    target.style.overflowY = 'auto';
+    var body = target.querySelector('[class*="body"], [id*="body"], [class*="content"]') || target;
+    var voyageHost = target.querySelector('#vcVoyageModalHost');
+    if (!voyageHost) {
+      voyageHost = document.createElement('div');
+      voyageHost.id = 'vcVoyageModalHost';
+      voyageHost.style.marginTop = '12px';
+      body.appendChild(voyageHost);
+    }
+    if (typeof window.vcRenderStoryArcsVoyage === 'function') {
+      window.vcRenderStoryArcsVoyage(voyageHost, idx);
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var card = ev.target && ev.target.closest ? ev.target.closest('[data-vc-arc-idx]') : null;
+    if (!card) return;
+    var idx = Number(card.getAttribute('data-vc-arc-idx'));
+    if (isNaN(idx)) return;
+    setTimeout(function () { openVoyageModal(idx); }, 60);
+  }, true);
+
+  var obs = new MutationObserver(function () { hydrateArcGridCards(); });
+  obs.observe(document.documentElement || document.body, { childList: true, subtree: true });
+  setTimeout(hydrateArcGridCards, 250);
+  setTimeout(hydrateArcGridCards, 1200);
+})();
+</script>
 </body>
 </html>

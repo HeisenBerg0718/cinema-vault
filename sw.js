@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v436-29-shell';
+const CACHE_NAME = 'absolute-cinema-v436-32-arcs-voyage-wired';
 const SHELL_ASSETS = [
   './',
   './index.html',
