@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v437-3-arcs-crews-restore';
+const CACHE_NAME = 'absolute-cinema-v437-4-mediaverse-page-link';
 const CORE_ASSETS = [
   './',
   './index.html',

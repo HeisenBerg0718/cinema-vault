@@ -1777,6 +1777,17 @@ button[onclick*="_v388SimulateBattleRoyale"] {
 .mv-btn.heart.active { background: rgba(244,63,94,.26); border-color: #fb7185; color: #fecdd3; }
 .mv-btn-imdb { border-color: rgba(229, 9, 20,.5); background: rgba(229, 9, 20,.15); color: #f87171; }
 .mv-btn-tmdb { border-color: rgba(229, 9, 20,.48); background: rgba(229, 9, 20,.14); color: #fca5a5; }
+.mv-btn-open-page {
+  border-color: rgba(245,197,66,.72);
+  background: linear-gradient(135deg, rgba(229,9,20,.92), rgba(185,28,28,.92));
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(229,9,20,.32);
+}
+.mv-btn-open-page:hover {
+  background: linear-gradient(135deg, #ff1e27, #dc2626);
+  border-color: #fde047;
+  transform: translateY(-1px);
+}
 .mv-dc-sec { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.11); }
 .mv-dc-sec-t { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e50914; margin-bottom: 6px; }
 .mv-ep-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
@@ -69501,6 +69512,7 @@ function _mvRenderDetailCard() {
     ${m.tagline ? `<div class="mv-dc-tag">“${_mvEsc(m.tagline)}”</div>` : ''}
     <p class="mv-dc-syn">${_mvEsc(m.synopsis)}</p>
     <div class="mv-dc-actions" style="margin-bottom:12px;">
+      <button type="button" class="mv-btn mv-btn-open-page" onclick="window._v402OpenContentPage('${m.id}')">${_mvPageBtnLabel(m)}</button>
       <a class="mv-btn mv-btn-tmdb" href="${tmdbUrl}" target="_blank" rel="noopener noreferrer">TMDB ↗</a>
       <a class="mv-btn mv-btn-imdb" href="${imdbUrl}" target="_blank" rel="noopener noreferrer">IMDb ↗</a>
       <button type="button" class="mv-btn ${st === 'watchlist' ? 'active' : ''}" onclick="window._v402SetStatus('${m.id}','watchlist')">+ Watchlist</button>
@@ -70131,6 +70143,98 @@ window._v402Exit = function() {
   _mvCloseDetail();
   if (typeof window.showView === 'function') window.showView('roster');
 };
+
+function _mvPageBtnLabel(m) {
+  const t = String((m && (m.type || m.category)) || '').toLowerCase();
+  if (t.includes('anime')) return '⛩️ Open Anime Page →';
+  if (t.includes('cartoon')) return '🎨 Open Cartoon Page →';
+  if (t.includes('documentary film')) return '🎬 Open Documentary Page →';
+  if (t.includes('docuseries') || t.includes('discovery') || t.includes('national geographic')) return '📺 Open Show Page →';
+  if (t.includes('indian serial') || t.includes('web series') || t.includes('tv show') || t.includes('television')) return '📺 Open Show Page →';
+  if (t.includes('movie')) return '🎬 Open Movie Page →';
+  return '🎬 Open Page →';
+}
+
+function _mvToAppPayload(m) {
+  const rawType = String(m.type || m.category || 'Movie').toLowerCase();
+  let appType = 'movie';
+  let tmdbMediaType = 'movie';
+  if (rawType.includes('anime')) { appType = 'anime'; tmdbMediaType = 'tv'; }
+  else if (rawType.includes('cartoon')) { appType = 'cartoon'; tmdbMediaType = 'tv'; }
+  else if (rawType.includes('docuseries') || rawType.includes('tv') || rawType.includes('series') || rawType.includes('serial') || rawType.includes('discovery') || rawType.includes('national geographic')) {
+    appType = 'series';
+    tmdbMediaType = 'tv';
+  }
+  let runtimeHrs = 2.0;
+  const rtMatch = String(m.runtime || '').match(/(\d+(?:\.\d+)?)\s*min/i);
+  if (rtMatch) runtimeHrs = Math.max(0.4, Math.round((parseFloat(rtMatch[1]) / 60) * 10) / 10);
+  return {
+    title: m.title,
+    type: appType,
+    tmdbMediaType: tmdbMediaType,
+    tmdbId: m.tmdbId || null,
+    year: m.year || 2024,
+    runtimeHrs: runtimeHrs,
+    genres: Array.isArray(m.genres) && m.genres.length ? m.genres : [m.category || 'Cinema'],
+    director: m.director || m.creator || '',
+    poster: m.poster || '',
+    backdrop: m.backdrop || '',
+    quote: m.tagline || '',
+    synopsis: m.synopsis || '',
+    _autoType: true
+  };
+}
+
+window._v402OpenContentPage = function(id) {
+  const m = _mvById[id];
+  if (!m) return;
+  const returnId = m.id;
+  // Set up 1-step back action so clicking ← on the title's page returns right to MediaVerse
+  window.__pendingDetailReturnAction = function() {
+    if (typeof window.showView === 'function') window.showView('mediaverse');
+    setTimeout(function() {
+      if (typeof window._v402Open === 'function') window._v402Open(returnId);
+    }, 60);
+  };
+  // Close fullscreen MediaVerse wall so the app's detail modal is fully interactive
+  _mvState.active = false;
+  cancelAnimationFrame(_mvState.rafId);
+  _mvCloseDetail();
+  const mvv = document.getElementById('vc_mediaverseView');
+  if (mvv) mvv.style.display = 'none';
+
+  const payload = _mvToAppPayload(m);
+  // Check existing Vault item first, otherwise open full Apple TV+ style live detail page
+  if (typeof window.openExternalPreviewModal === 'function') {
+    window.openExternalPreviewModal(payload);
+  } else if (typeof window.openDetailModal === 'function') {
+    window.openDetailModal(m.title);
+  } else {
+    window.location.href = 'index.html?mvOpen=' + encodeURIComponent(m.id);
+  }
+};
+
+// Support deep-link from standalone mediaverse.html (?mvOpen=<id>)
+(function _mvCheckDeepLink() {
+  try {
+    const qp = new URLSearchParams(window.location.search);
+    const mvId = qp.get('mvOpen');
+    if (mvId && _mvById[mvId]) {
+      setTimeout(function() {
+        const payload = _mvToAppPayload(_mvById[mvId]);
+        if (typeof window.openExternalPreviewModal === 'function') {
+          window.openExternalPreviewModal(payload);
+        }
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.delete('mvOpen');
+          window.history.replaceState({}, '', u.toString());
+        } catch (_) {}
+      }, 450);
+    }
+  } catch (_) {}
+})();
+
 
 
 
