@@ -1,9 +1,10 @@
-const CACHE_NAME = 'absolute-cinema-v437-6-movie-map-longpress';
+const CACHE_NAME = 'absolute-cinema-v437-8-op-variants-1700plus';
 const CORE_ASSETS = [
   './',
   './index.html',
   './atlas-data.js',
   './onepiece-data.js',
+  './onepiece-variants.js',
   './onepiece-arcs.js',
   './onepiece-crews.js',
   './gallery-timeline-patch.js',

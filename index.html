@@ -64752,7 +64752,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 <script src="characters-data.js?v=421.9"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=437.3"></script>
+<script src="onepiece-data.js?v=437.8"></script>
+  <script src="onepiece-variants.js?v=437.8"></script>
 <script src="onepiece-crews.js?v=437.3"></script>
 <script src="gallery-timeline-patch.js?v=437.3"></script>
 <script src="onepiece-arcs.js?v=437.3"></script>
@@ -83624,7 +83625,9 @@ body {
     var hay = [
       item.name, item.japaneseName, item.alias, item.subtitle, item.type, item.vesselCategory,
       item.affiliation, item.captainOrOwner, item.shipwright, item.status, item.canonStatus,
-      item.bounty, item.summary, item.firstAppearance, (item.tags || []).join(' ')
+      item.bounty, item.summary, item.firstAppearance, item.variantType, item.classification,
+      item.tier, item.era, item.debut, item.story, item.powerSource, item.powers,
+      (item.tags || []).join(' ')
     ].join(' ').toLowerCase();
     return hay.indexOf(q) !== -1;
   }
@@ -83648,6 +83651,144 @@ body {
   }
 
   function openModal(item, mod) {
+    if (mod && mod.key === 'variants') {
+      var vm = ensureModal();
+      var vbox = vm.querySelector('.op-modal');
+      var vd = getData();
+      var parentChar = item.parentCharacterId
+        ? (vd.characters || []).filter(function (c) { return c.id === item.parentCharacterId; })[0]
+        : null;
+      var siblings = item.parentCharacterId
+        ? (vd.variants || []).filter(function (v) { return v.parentCharacterId === item.parentCharacterId; })
+        : [item];
+      if (!siblings.length) siblings = [item];
+
+      function renderVariantModal(vItem) {
+        var vImg = vItem.imageUrl || vItem.image || vItem.charImageUrl || '';
+        var vImgHtml = vImg
+          ? '<div id="vc_opModalHeroWrap" style="background:#07090f;border-radius:14px;padding:8px;display:flex;justify-content:center;align-items:center;margin:10px 0 12px;border:1px solid rgba(245,158,11,.24);">' +
+              '<img src="' + esc(vImg) + '" alt="' + esc(vItem.name) + '" referrerpolicy="no-referrer" style="max-height:360px;width:auto;max-width:100%;object-fit:contain;border-radius:10px;" loading="lazy">' +
+            '</div>'
+          : '';
+
+        var sibHtml = siblings.length > 1
+          ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px;">' + siblings.map(function (sv) {
+              var isAct = sv.id === vItem.id;
+              return '<button type="button" data-op-var-id="' + esc(sv.id) + '" style="font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid ' + (isAct ? '#f59e0b' : 'rgba(255,255,255,.16)') + ';background:' + (isAct ? 'rgba(245,158,11,.22)' : 'rgba(255,255,255,.05)') + ';color:' + (isAct ? '#fde68a' : '#d1d5db') + ';cursor:pointer;">' + esc(sv.name) + '</button>';
+            }).join('') + '</div>'
+          : '';
+
+        var parentBtn = parentChar
+          ? '<div style="margin:6px 0 10px;">' +
+              '<button type="button" id="vc_opJumpParentChar" style="font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.38);background:rgba(56,189,248,.12);color:#7dd3fc;cursor:pointer;">👤 Open Full Character Dossier: ' + esc(parentChar.name) + '</button>' +
+            '</div>'
+          : '';
+
+        var vKvs = [
+          ['Variant Type', vItem.variantType],
+          ['Classification', vItem.classification],
+          ['Power Tier', vItem.tier ? (vItem.tier + (vItem.tierScore ? ' • ' + vItem.tierScore + '/100' : '')) : (vItem.tierScore ? vItem.tierScore + '/100' : '')],
+          ['Era', vItem.era],
+          ['Debut', vItem.debut],
+          ['Continuity', vItem.continuity],
+          ['Source', vItem.source],
+          ['World / Setting', vItem.earth]
+        ].filter(function (p) { return p[1]; });
+
+        var vKvHtml = vKvs.length
+          ? '<div class="op-kv-grid" style="margin:10px 0;">' + vKvs.map(function (p) {
+              return '<div class="op-kv"><div class="op-kv-k">' + esc(p[0]) + '</div><div class="op-kv-v">' + esc(p[1]) + '</div></div>';
+            }).join('') + '</div>'
+          : '';
+
+        function renderFieldRows(rows) {
+          return rows.filter(function (r) { return r[1]; }).map(function (r) {
+            return '<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);"><strong style="color:#fde68a;display:block;margin-bottom:4px;">' + esc(r[0]) + '</strong><span style="color:#e5e7eb;white-space:pre-line;display:block;">' + esc(r[1]) + '</span></div>';
+          }).join('');
+        }
+
+        var vSections = [
+          ['📖 Story, Trigger & Outcome', renderFieldRows([
+            ['Overview', vItem.story],
+            ['How Achieved', vItem.how],
+            ['Why It Matters', vItem.why],
+            ['Outcome', vItem.outcome]
+          ]), true],
+          ['⚡ Power Source, Powers & Gear', renderFieldRows([
+            ['Power Source', vItem.powerSource],
+            ['Powers', vItem.powers],
+            ['Abilities & Techniques', vItem.abilities],
+            ['Weapons & Artifacts', vItem.artifacts]
+          ]), true],
+          ['⚔️ Greatest Feats, Battles & Weaknesses', renderFieldRows([
+            ['Greatest Feats', vItem.greatestFeats],
+            ['Key Battles', vItem.keyBattles],
+            ['Weaknesses & Limits', vItem.weaknesses]
+          ]), true],
+          ['🗺️ Key Arcs & Relationships', renderFieldRows([
+            ['Key Story Arcs', vItem.keyArcs],
+            ['Key Relationships', vItem.relationships]
+          ]), false],
+          ['📚 Canon References & Rating Evidence', renderFieldRows([
+            ['Canon References', vItem.canonRefs],
+            ['Tier Rating Evidence', vItem.ratingEvidence]
+          ]), false]
+        ];
+
+        var vSecHtml = vSections.map(function (sec) {
+          if (!sec[1]) return '';
+          return '<details' + (sec[2] ? ' open' : '') + ' style="margin-top:8px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;">' +
+            '<summary style="cursor:pointer;font-size:12.5px;font-weight:800;color:#fcd34d;">' + sec[0] + '</summary>' +
+            '<div style="font-size:12.5px;line-height:1.55;margin-top:4px;">' + sec[1] + '</div>' +
+          '</details>';
+        }).join('');
+
+        var tierBadge = vItem.tier
+          ? '<span class="op-badge" style="background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.38);color:#fde68a;">' + esc(vItem.tier + (vItem.tierScore ? ' • ' + vItem.tierScore : '')) + '</span>'
+          : '';
+        var typeBadge = vItem.variantType
+          ? '<span class="op-badge" style="background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.35);color:#7dd3fc;">' + esc(vItem.variantType) + '</span>'
+          : '';
+
+        vbox.innerHTML =
+          '<div class="op-modal-head">' +
+            '<div>' +
+              '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:6px;">' +
+                '<span class="op-badge">' + esc((mod.icon || '⚡') + ' ' + (mod.label || 'Variants')) + '</span>' +
+                tierBadge + typeBadge + (vItem.wordCount ? '<span class="op-badge" style="background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.38);color:#86efac;">' + Number(vItem.wordCount).toLocaleString() + ' words</span>' : '') +
+              '</div>' +
+              '<h2 style="margin:0;font-size:19px;font-weight:800;">' + esc(vItem.name) + '</h2>' +
+            '</div>' +
+            '<button type="button" class="op-modal-close" id="vc_opModalCloseBtn">Close</button>' +
+          '</div>' +
+          vImgHtml +
+          sibHtml +
+          parentBtn +
+          vKvHtml +
+          vSecHtml;
+
+        var vcBtn = document.getElementById('vc_opModalCloseBtn');
+        if (vcBtn) vcBtn.addEventListener('click', closeModal);
+        var jpBtn = document.getElementById('vc_opJumpParentChar');
+        if (jpBtn && parentChar) {
+          jpBtn.addEventListener('click', function () {
+            var cmod = OP_MODULES.filter(function (m) { return m.key === 'characters'; })[0];
+            if (cmod) openModal(parentChar, cmod);
+          });
+        }
+        vbox.querySelectorAll('[data-op-var-id]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var tid = b.getAttribute('data-op-var-id');
+            var nextV = siblings.filter(function (sv) { return sv.id === tid; })[0];
+            if (nextV) renderVariantModal(nextV);
+          });
+        });
+      }
+
+      renderVariantModal(item);
+      vm.classList.add('open');
+      return;
+    }
     if (mod && mod.key === 'weapons' && item.dossier && typeof item.dossier === 'object') {
       var wm = ensureModal();
       var wbox = wm.querySelector('.op-modal');
