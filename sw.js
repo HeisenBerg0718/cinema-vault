@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v438-1-crimson-pulse-fix';
+const CACHE_NAME = 'absolute-cinema-v438-2-onepiece-32-arcs-tracker';
 const CORE_ASSETS = [
   './',
   './index.html',

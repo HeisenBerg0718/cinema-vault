@@ -9740,6 +9740,81 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
         return false;
       }
 
+
+      const ONE_PIECE_32_ARCS = [
+        { num: 1,  name: 'Romance Dawn',                   saga: 'East Blue Saga',         epStart: 1,    epEnd: 3,    epLabel: 'Ep 1–3',       chLabel: 'Ch. 1–7' },
+        { num: 2,  name: 'Orange Town',                    saga: 'East Blue Saga',         epStart: 4,    epEnd: 8,    epLabel: 'Ep 4–8',       chLabel: 'Ch. 8–21' },
+        { num: 3,  name: 'Syrup Village',                  saga: 'East Blue Saga',         epStart: 9,    epEnd: 18,   epLabel: 'Ep 9–18',      chLabel: 'Ch. 22–41' },
+        { num: 4,  name: 'Baratie',                        saga: 'East Blue Saga',         epStart: 19,   epEnd: 30,   epLabel: 'Ep 19–30',     chLabel: 'Ch. 42–68' },
+        { num: 5,  name: 'Arlong Park',                    saga: 'East Blue Saga',         epStart: 31,   epEnd: 44,   epLabel: 'Ep 31–44',     chLabel: 'Ch. 69–95' },
+        { num: 6,  name: 'Loguetown',                      saga: 'East Blue Saga',         epStart: 45,   epEnd: 53,   epLabel: 'Ep 45–53',     chLabel: 'Ch. 96–100' },
+        { num: 7,  name: 'Reverse Mountain & Whiskey Peak',saga: 'Arabasta Saga',          epStart: 62,   epEnd: 67,   epLabel: 'Ep 62–67',     chLabel: 'Ch. 101–114' },
+        { num: 8,  name: 'Little Garden',                  saga: 'Arabasta Saga',          epStart: 70,   epEnd: 77,   epLabel: 'Ep 70–77',     chLabel: 'Ch. 115–129' },
+        { num: 9,  name: 'Drum Island',                    saga: 'Arabasta Saga',          epStart: 78,   epEnd: 91,   epLabel: 'Ep 78–91',     chLabel: 'Ch. 130–154' },
+        { num: 10, name: 'Arabasta',                       saga: 'Arabasta Saga',          epStart: 92,   epEnd: 130,  epLabel: 'Ep 92–130',    chLabel: 'Ch. 155–217' },
+        { num: 11, name: 'Jaya',                           saga: 'Sky Island Saga',        epStart: 144,  epEnd: 152,  epLabel: 'Ep 144–152',   chLabel: 'Ch. 218–236' },
+        { num: 12, name: 'Skypiea',                        saga: 'Sky Island Saga',        epStart: 153,  epEnd: 195,  epLabel: 'Ep 153–195',   chLabel: 'Ch. 237–302' },
+        { num: 13, name: 'Long Ring Long Land',            saga: 'Water 7 Saga',           epStart: 207,  epEnd: 219,  epLabel: 'Ep 207–219',   chLabel: 'Ch. 303–321' },
+        { num: 14, name: 'Water 7',                        saga: 'Water 7 Saga',           epStart: 229,  epEnd: 263,  epLabel: 'Ep 229–263',   chLabel: 'Ch. 322–374' },
+        { num: 15, name: 'Enies Lobby',                    saga: 'Water 7 Saga',           epStart: 264,  epEnd: 312,  epLabel: 'Ep 264–312',   chLabel: 'Ch. 375–430' },
+        { num: 16, name: 'Post-Enies Lobby',               saga: 'Water 7 Saga',           epStart: 313,  epEnd: 325,  epLabel: 'Ep 313–325',   chLabel: 'Ch. 431–441' },
+        { num: 17, name: 'Thriller Bark',                  saga: 'Thriller Bark Saga',     epStart: 337,  epEnd: 381,  epLabel: 'Ep 337–381',   chLabel: 'Ch. 442–489' },
+        { num: 18, name: 'Sabaody Archipelago',            saga: 'Summit War Saga',        epStart: 385,  epEnd: 405,  epLabel: 'Ep 385–405',   chLabel: 'Ch. 490–513' },
+        { num: 19, name: 'Amazon Lily',                    saga: 'Summit War Saga',        epStart: 408,  epEnd: 421,  epLabel: 'Ep 408–421',   chLabel: 'Ch. 514–524' },
+        { num: 20, name: 'Impel Down',                     saga: 'Summit War Saga',        epStart: 422,  epEnd: 452,  epLabel: 'Ep 422–452',   chLabel: 'Ch. 525–549' },
+        { num: 21, name: 'Marineford',                     saga: 'Summit War Saga',        epStart: 457,  epEnd: 489,  epLabel: 'Ep 457–489',   chLabel: 'Ch. 550–580' },
+        { num: 22, name: 'Post-War',                       saga: 'Summit War Saga',        epStart: 490,  epEnd: 516,  epLabel: 'Ep 490–516',   chLabel: 'Ch. 581–597' },
+        { num: 23, name: 'Return to Sabaody',              saga: 'Fish-Man Island Saga',   epStart: 517,  epEnd: 522,  epLabel: 'Ep 517–522',   chLabel: 'Ch. 598–602' },
+        { num: 24, name: 'Fish-Man Island',                saga: 'Fish-Man Island Saga',   epStart: 523,  epEnd: 574,  epLabel: 'Ep 523–574',   chLabel: 'Ch. 603–653' },
+        { num: 25, name: 'Punk Hazard',                    saga: 'Dressrosa Saga',         epStart: 579,  epEnd: 625,  epLabel: 'Ep 579–625',   chLabel: 'Ch. 654–699' },
+        { num: 26, name: 'Dressrosa',                      saga: 'Dressrosa Saga',         epStart: 629,  epEnd: 746,  epLabel: 'Ep 629–746',   chLabel: 'Ch. 700–801' },
+        { num: 27, name: 'Zou',                            saga: 'Whole Cake Island Saga', epStart: 751,  epEnd: 779,  epLabel: 'Ep 751–779',   chLabel: 'Ch. 802–824' },
+        { num: 28, name: 'Whole Cake Island',              saga: 'Whole Cake Island Saga', epStart: 783,  epEnd: 877,  epLabel: 'Ep 783–877',   chLabel: 'Ch. 825–902' },
+        { num: 29, name: 'Levely',                         saga: 'Wano Country Saga',      epStart: 878,  epEnd: 889,  epLabel: 'Ep 878–889',   chLabel: 'Ch. 903–908' },
+        { num: 30, name: 'Wano Country',                   saga: 'Wano Country Saga',      epStart: 890,  epEnd: 1085, epLabel: 'Ep 890–1085',  chLabel: 'Ch. 909–1057' },
+        { num: 31, name: 'Egghead',                        saga: 'Final Saga',             epStart: 1086, epEnd: 1122, epLabel: 'Ep 1086–1122+',chLabel: 'Ch. 1058–1125' },
+        { num: 32, name: 'Elbaf',                          saga: 'Final Saga',             epStart: 0,    epEnd: 0,    epLabel: 'Upcoming',     chLabel: 'Ch. 1126+' }
+      ];
+
+      function isOnePieceAnime(item) {
+        if (!item) return false;
+        const t = String(item.title || '').trim().toLowerCase();
+        if (t !== 'one piece') return false;
+        const tp = String(item.type || item.category || '').toLowerCase();
+        const yr = Number(item.year || 0);
+        if (tp === 'series' && yr >= 2020) return false;
+        return tp === 'anime' || yr === 1999 || (yr > 0 && yr < 2020) || (!tp && !yr);
+      }
+
+      function getOnePieceArcInfo(sNum) {
+        const idx = Number(sNum) - 1;
+        const base = ONE_PIECE_32_ARCS[idx];
+        if (!base) return null;
+        const codexArc = (window.ONE_PIECE_DATA && Array.isArray(window.ONE_PIECE_DATA.arcs))
+          ? window.ONE_PIECE_DATA.arcs[idx] : null;
+        const epCount = (base.epStart > 0 && base.epEnd >= base.epStart) ? (base.epEnd - base.epStart + 1) : 0;
+        return {
+          ...base,
+          epCount,
+          summary: (codexArc && codexArc.summary) || `Track your verdict, rating, vibe tags, and episode progress for the ${base.name} Arc (${base.epLabel}).`,
+          heroImage: (codexArc && codexArc.heroImage) || ''
+        };
+      }
+
+      function buildOnePieceArcEpisodes(arc) {
+        if (!arc || !arc.epStart || arc.epEnd < arc.epStart) return [];
+        const eps = [];
+        for (let ep = arc.epStart; ep <= arc.epEnd; ep++) {
+          eps.push({
+            episode_number: ep,
+            name: `${arc.name} — Episode ${ep}`,
+            air_date: '',
+            runtime: 24
+          });
+        }
+        return eps;
+      }
+
       function ensureSeasonData(item) {
         if (!item || !isEpisodicShow(item)) return;
         const k = (item.title || '').toLowerCase();
@@ -9818,8 +9893,12 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
         ensureSeasonData(item);
         let total = Math.max(1, Number(item.totalSeasons) || 1);
         const isMoneyHeist = /money heist|la casa de papel/i.test(item.title || '');
+        const isOpAnime = isOnePieceAnime(item);
         if (item.manualTotalSeasons && item.manualTotalSeasons > 0) {
           total = item.manualTotalSeasons;
+        } else if (isOpAnime) {
+          total = ONE_PIECE_32_ARCS.length;
+          item.totalSeasons = total;
         } else if (isMoneyHeist) {
           total = Math.max(5, total);
           item.totalSeasons = total;
@@ -40296,41 +40375,64 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
         ensureSeasonData(item);
         box.classList.remove('hidden');
         const sp = getSeasonProgressInfo(item);
+        const isOpAnime = isOnePieceAnime(item);
         const sumEl = document.getElementById('detailSeasonSummary');
         const totEl = document.getElementById('detailSeasonTotalCount');
         const pillsEl = document.getElementById('detailSeasonPills');
         const csInp = document.getElementById('detailCurrSeasonInput');
         const ceEl = document.getElementById('detailCurrEpCount');
+        const hdrTitle = box.querySelector('.text-cinema-gold');
+        if (hdrTitle) hdrTitle.textContent = isOpAnime ? 'Story Arc & Episode Tracker (32 Canon Arcs)' : 'Season-by-Season & Episode Tracker';
+        const cntLabel = totEl && totEl.previousElementSibling && totEl.previousElementSibling.previousElementSibling;
+        if (cntLabel && cntLabel.tagName === 'SPAN') cntLabel.textContent = isOpAnime ? 'Arcs:' : 'Seasons:';
 
         if (totEl) totEl.textContent = String(sp.total);
         if (csInp) csInp.value = String(item.currentSeason || 1);
         if (ceEl) ceEl.textContent = String(item.currentEpisode || 0);
         if (sumEl) {
-          if (sp.watched.length === 0) {
-            sumEl.innerHTML = `<span class="text-zinc-300">0 of ${sp.total} seasons watched</span> · <span class="text-amber-300">All seasons remaining</span>`;
-          } else if (sp.remaining.length === 0) {
-            sumEl.innerHTML = `<span class="text-emerald-300">✓ All ${sp.total} ${sp.total === 1 ? 'season' : 'seasons'} watched!</span>`;
+          if (isOpAnime) {
+            if (sp.watched.length === 0) {
+              sumEl.innerHTML = `<span class="text-zinc-300">0 of ${sp.total} story arcs watched</span> · <span class="text-amber-300">Tap any arc to track episodes</span>`;
+            } else if (sp.remaining.length === 0) {
+              sumEl.innerHTML = `<span class="text-emerald-300">✓ All ${sp.total} canon story arcs watched!</span>`;
+            } else {
+              const nextArc = getOnePieceArcInfo(sp.remaining[0]);
+              const nextTxt = nextArc ? `${escHtml(nextArc.name)} (${escHtml(nextArc.epLabel)})` : `Arc ${sp.remaining[0]}`;
+              sumEl.innerHTML = `<span class="text-emerald-300">${sp.watched.length} of ${sp.total} arcs watched</span> · <span class="text-amber-300">Next: ${nextTxt}${sp.remaining.length > 1 ? ` +${sp.remaining.length - 1} more` : ''}</span>`;
+            }
           } else {
-            sumEl.innerHTML = `<span class="text-emerald-300">${sp.watched.length} of ${sp.total} watched</span> · <span class="text-amber-300">Haven't watched: ${sp.remaining.map(n => 'S' + n).join(', ')}</span>`;
+            if (sp.watched.length === 0) {
+              sumEl.innerHTML = `<span class="text-zinc-300">0 of ${sp.total} seasons watched</span> · <span class="text-amber-300">All seasons remaining</span>`;
+            } else if (sp.remaining.length === 0) {
+              sumEl.innerHTML = `<span class="text-emerald-300">✓ All ${sp.total} ${sp.total === 1 ? 'season' : 'seasons'} watched!</span>`;
+            } else {
+              sumEl.innerHTML = `<span class="text-emerald-300">${sp.watched.length} of ${sp.total} watched</span> · <span class="text-amber-300">Haven't watched: ${sp.remaining.map(n => 'S' + n).join(', ')}</span>`;
+            }
           }
         }
         if (!item.seasonRatings || typeof item.seasonRatings !== 'object') item.seasonRatings = {};
         if (pillsEl) {
           pillsEl.innerHTML = Array.from({ length: sp.total }, (_, idx) => {
             const sNum = idx + 1;
+            const arc = isOpAnime ? getOnePieceArcInfo(sNum) : null;
             const done = sp.watched.includes(sNum);
             const sRate = item.seasonRatings[sNum];
             const sMeta = (item.seasonMeta && item.seasonMeta[sNum]) || {};
             const sRateDisplay = sMeta.rating || sRate;
             const sV = sMeta.verdict && VERDICT_META[sMeta.verdict] ? VERDICT_META[sMeta.verdict].emoji : '';
+            const labelHtml = arc
+              ? `<span>${escHtml(arc.name)}</span><span class="text-[10px] opacity-70 font-semibold">${escHtml(arc.epLabel)}</span>`
+              : `<span>Season ${sNum}</span>`;
+            const toggleTitle = arc ? `Toggle ${arc.name} Arc (${arc.epLabel}) Watched` : `Toggle Season ${sNum} Watched`;
+            const openTitle = arc ? `Open ${arc.name} Arc (${arc.epLabel})` : `Open full Season ${sNum} page`;
             return `<span class="inline-flex items-center rounded-full border overflow-hidden text-xs font-extrabold transition ${
               done
                 ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300'
                 : 'bg-obsidian-950 border-white/15 text-zinc-300 hover:border-cinema-gold/50'
             }">
-              <button type="button" data-toggle-season="${sNum}" title="Toggle Season ${sNum} Watched" class="season-toggle-pill px-2.5 py-1.5 border-r border-white/10 hover:bg-white/10 transition">${done ? '✓' : '○'}</button>
-              <button type="button" data-open-season-page="${sNum}" title="Open full Season ${sNum} page" class="open-season-page-btn px-3 py-1.5 hover:text-cinema-gold hover:bg-white/5 transition inline-flex items-center gap-1">
-                <span>Season ${sNum}</span>
+              <button type="button" data-toggle-season="${sNum}" title="${escHtml(toggleTitle)}" class="season-toggle-pill px-2.5 py-1.5 border-r border-white/10 hover:bg-white/10 transition">${done ? '✓' : '○'}</button>
+              <button type="button" data-open-season-page="${sNum}" title="${escHtml(openTitle)}" class="open-season-page-btn px-3 py-1.5 hover:text-cinema-gold hover:bg-white/5 transition inline-flex items-center gap-1.5">
+                ${labelHtml}
                 ${sRateDisplay ? `<span class="text-cinema-gold text-[10px]">★${sRateDisplay}</span>` : ''}
                 ${sV ? `<span class="text-[10px]">${sV}</span>` : ''}
                 <span class="text-[10px] opacity-60">›</span>
@@ -40347,8 +40449,10 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
             srStrip.classList.remove('hidden');
             srList.innerHTML = sp.watched.map(sNum => {
               const curR = item.seasonRatings[sNum] || '';
+              const arc = isOpAnime ? getOnePieceArcInfo(sNum) : null;
+              const chipLbl = arc ? escHtml(arc.name) : `S${sNum}`;
               return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-obsidian-950 border border-white/15 text-[11px] font-bold text-zinc-300">
-                <span>S${sNum}</span>
+                <span>${chipLbl}</span>
                 <select data-rate-season="${sNum}" class="season-rate-select bg-transparent text-cinema-gold font-black focus:outline-none">
                   <option value="" class="bg-obsidian-950">—</option>
                   ${[10,9.5,9,8.5,8,7.5,7,6,5].map(r => `<option value="${r}" class="bg-obsidian-950" ${Number(curR) === r ? 'selected' : ''}>★ ${r}</option>`).join('')}
@@ -41465,40 +41569,52 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
         document.getElementById('detailSeasonPane')?.classList.remove('hidden');
         if (typeof updateDetailBackBtnVisibility === 'function') updateDetailBackBtnVisibility();
 
-        // Quick Season Switcher Tabs
+        // Quick Season / Arc Switcher Tabs
         const sp = getSeasonProgressInfo(item);
+        const isOpAnime = isOnePieceAnime(item);
+        const opArc = isOpAnime ? getOnePieceArcInfo(sNum) : null;
         const tabsEl = document.getElementById('seasonPageQuickTabs');
         if (tabsEl && sp) {
           tabsEl.innerHTML = Array.from({ length: sp.total }, (_, idx) => {
             const n = idx + 1;
             const cur = n === sNum;
             const done = sp.watched.includes(n);
+            const tabArc = isOpAnime ? getOnePieceArcInfo(n) : null;
+            const tabTxt = tabArc ? `${n}. ${escHtml(tabArc.name)}` : `S${n}`;
             return `<button type="button" data-open-season-page="${n}" class="open-season-page-btn px-2.5 py-1 rounded-full text-[11px] font-extrabold border transition ${
               cur ? 'bg-cinema-gold border-cinema-gold text-obsidian-950'
                 : done ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
                 : 'bg-obsidian-950 border-white/15 text-zinc-400 hover:text-white'
-            }">${done ? '✓ ' : ''}S${n}</button>`;
+            }">${done ? '✓ ' : ''}${tabTxt}</button>`;
           }).join('');
         }
 
-        const sumHit = (item.tmdbSeasonsSummary || []).find(s => s.season_number === sNum);
-        document.getElementById('seasonPageBadge').textContent = `${item.title.toUpperCase()} • SEASON ${sNum}`;
-        document.getElementById('seasonPageTitle').textContent = sumHit?.name || `Season ${sNum}`;
-        document.getElementById('seasonPageMeta').textContent = `${sumHit?.air_date ? sumHit.air_date.slice(0, 4) + ' • ' : ''}${sumHit?.episode_count ? sumHit.episode_count + ' Episodes' : 'Season Details'}`;
-        document.getElementById('seasonPageOverview').textContent = sumHit?.overview || `Track your verdict, rating, vibe tags, and episode progress specifically for ${item.title} Season ${sNum}.`;
+        const sumHit = !opArc ? (item.tmdbSeasonsSummary || []).find(s => s.season_number === sNum) : null;
+        document.getElementById('seasonPageBadge').textContent = opArc
+          ? `ONE PIECE • ARC ${sNum} OF ${ONE_PIECE_32_ARCS.length} • ${opArc.saga.toUpperCase()}`
+          : `${item.title.toUpperCase()} • SEASON ${sNum}`;
+        document.getElementById('seasonPageTitle').textContent = opArc ? `${opArc.name} Arc` : (sumHit?.name || `Season ${sNum}`);
+        document.getElementById('seasonPageMeta').textContent = opArc
+          ? `${opArc.epLabel} • ${opArc.chLabel} • ${opArc.epCount > 0 ? opArc.epCount + ' Canon Episodes' : 'Manga Ongoing'}`
+          : `${sumHit?.air_date ? sumHit.air_date.slice(0, 4) + ' • ' : ''}${sumHit?.episode_count ? sumHit.episode_count + ' Episodes' : 'Season Details'}`;
+        document.getElementById('seasonPageOverview').textContent = opArc
+          ? opArc.summary
+          : (sumHit?.overview || `Track your verdict, rating, vibe tags, and episode progress specifically for ${item.title} Season ${sNum}.`);
 
         const pSlot = document.getElementById('seasonPagePosterSlot');
         if (pSlot) {
-          const pUrl = sumHit?.poster || getPosterUrl(item.title);
+          const pUrl = (opArc && opArc.heroImage) || sumHit?.poster || getPosterUrl(item.title);
           pSlot.innerHTML = pUrl
-            ? `<img src="${pUrl}" alt="Season ${sNum}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`
-            : `<div class="font-cinema text-2xl text-cinema-gold">S${sNum}</div>`;
+            ? `<img src="${pUrl}" alt="${escHtml(opArc ? opArc.name + ' Arc' : 'Season ' + sNum)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`
+            : `<div class="font-cinema text-2xl text-cinema-gold">${opArc ? 'A' + sNum : 'S' + sNum}</div>`;
         }
 
         const isWatched = (item.watchedSeasons || []).includes(sNum);
         const wBtn = document.getElementById('seasonPageToggleWatchedBtn');
         if (wBtn) {
-          wBtn.textContent = isWatched ? `✓ Season ${sNum} Watched (Tap to Unmark)` : `+ Mark Season ${sNum} Watched`;
+          wBtn.textContent = opArc
+            ? (isWatched ? `✓ ${opArc.name} Watched (Tap to Unmark)` : `+ Mark ${opArc.name} Watched`)
+            : (isWatched ? `✓ Season ${sNum} Watched (Tap to Unmark)` : `+ Mark Season ${sNum} Watched`);
           wBtn.className = isWatched
             ? 'h-8 px-4 rounded-full bg-emerald-500/25 border border-emerald-400 text-emerald-200 text-xs font-extrabold transition'
             : 'h-8 px-4 rounded-full bg-cinema-red hover:bg-red-500 text-white text-xs font-extrabold transition';
@@ -41521,9 +41637,9 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
             rowsEl.innerHTML = buildMoctaleRowsHtml(pcts, null);
           }
           if (audEl) {
-            audEl.textContent = fakeSeasonItem.tmdbAudiencePct
-              ? `TMDB Season Score: ${fakeSeasonItem.tmdbAudiencePct}%`
-              : `Season ${sNum} Verdict`;
+            audEl.textContent = opArc
+              ? `${opArc.name} Arc Verdict`
+              : (fakeSeasonItem.tmdbAudiencePct ? `TMDB Season Score: ${fakeSeasonItem.tmdbAudiencePct}%` : `Season ${sNum} Verdict`);
           }
         }
         renderSeasonPageGauge();
@@ -41549,7 +41665,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
         const swf = document.getElementById('seasonPageWatchFormat');
         if (swf) swf.value = meta.watchFormat || '';
         const sTrail = document.getElementById('seasonPageTrailerBtn');
-        if (sTrail) sTrail.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title + ' Season ' + sNum + ' official trailer')}`;
+        if (sTrail) sTrail.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(opArc ? ('One Piece ' + opArc.name + ' Arc official trailer') : (item.title + ' Season ' + sNum + ' official trailer'))}`;
 
         // Render Season Languages & India OTT
         renderSeasonPageLanguages(item);
@@ -41612,8 +41728,15 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
           }).join('');
         }
 
-        // Load Episodes live from TMDB (with TVMaze fallback)
+        // Load Episodes live from TMDB (with TVMaze fallback) — or exact canon episode range for One Piece 32 Arcs
         const cacheKey = `${item.title.toLowerCase()}__s${sNum}`;
+        if (opArc) {
+          const arcEps = buildOnePieceArcEpisodes(opArc);
+          seasonEpisodesCache[cacheKey] = arcEps;
+          meta.totalEps = arcEps.length;
+          renderSeasonPageEpisodes(item, sNum, arcEps);
+          return;
+        }
         if (Array.isArray(seasonEpisodesCache[cacheKey]) && seasonEpisodesCache[cacheKey].length) {
           renderSeasonPageEpisodes(item, sNum, seasonEpisodesCache[cacheKey]);
           return;
@@ -47273,11 +47396,17 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const meta = ensureSeasonMeta(item, sNum);
           const cacheKey = `${(item.title || '').toLowerCase()}__s${sNum}`;
           const eps = (typeof seasonEpisodesCache !== 'undefined' && Array.isArray(seasonEpisodesCache[cacheKey])) ? seasonEpisodesCache[cacheKey] : [];
+          const opArcToggle = isOnePieceAnime(item) ? getOnePieceArcInfo(sNum) : null;
           const idx = item.watchedSeasons.indexOf(sNum);
           if (idx === -1) {
             item.watchedSeasons.push(sNum);
-            // Automatically mark all episodes of this season watched
-            if (eps.length) {
+            // Automatically mark all episodes of this season/arc watched
+            if (opArcToggle) {
+              const arcEps = buildOnePieceArcEpisodes(opArcToggle);
+              seasonEpisodesCache[cacheKey] = arcEps;
+              meta.watchedEps = arcEps.map(ep => ep.episode_number);
+              meta.totalEps = arcEps.length;
+            } else if (eps.length) {
               meta.watchedEps = eps.map(ep => ep.episode_number);
               meta.totalEps = eps.length;
             } else if (Number(meta.totalEps) > 0) {
