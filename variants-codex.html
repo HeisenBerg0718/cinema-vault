@@ -2909,6 +2909,11 @@ body:not(.ac-modal-open) {
   transform: none !important;
 }
 </style>
+<style id="vc-op-split-responsive">
+@media (max-width: 720px) {
+  .vc-op-split-row { grid-template-columns: 1fr !important; }
+}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -3205,7 +3210,10 @@ body:not(.ac-modal-open) {
 <script src="characters-data.js"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=437.2"></script>
+<script src="onepiece-data.js?v=437.3"></script>
+<script src="onepiece-crews.js?v=437.3"></script>
+<script src="gallery-timeline-patch.js?v=437.3"></script>
+<script src="onepiece-arcs.js?v=437.3"></script>
 <script>
 
 (function() {
@@ -21561,5 +21569,214 @@ body {
 })();
 </script>
 
+<script id="vc-op-arcs-voyage-js">
+(function () {
+
+  function buildArcSceneSvg(arc, idx, label, tag, isThumb) {
+    var seed = (Number(arc.order || 1) * 31) + (idx * 17);
+    var color = arc.sagaColor || '#f5b942';
+    var name = String(arc.name || '').toLowerCase();
+    var motif = 'ocean';
+    if (name.indexOf('romance') !== -1 || name.indexOf('dawn') !== -1) motif = 'strawhat';
+    else if (name.indexOf('orange') !== -1 || name.indexOf('buggy') !== -1) motif = 'circus';
+    else if (name.indexOf('syrup') !== -1) motif = 'merry';
+    else if (name.indexOf('baratie') !== -1) motif = 'baratie';
+    else if (name.indexOf('arlong') !== -1) motif = 'waves';
+    else if (name.indexOf('logue') !== -1) motif = 'lightning';
+    else if (name.indexOf('arabasta') !== -1 || name.indexOf('sand') !== -1 || name.indexOf('little') !== -1) motif = 'desert';
+    else if (name.indexOf('drum') !== -1) motif = 'sakura';
+    else if (name.indexOf('skypiea') !== -1 || name.indexOf('jaya') !== -1) motif = 'sky';
+    else if (name.indexOf('water 7') !== -1 || name.indexOf('enies') !== -1) motif = 'gate';
+    else if (name.indexOf('thriller') !== -1) motif = 'moon';
+    else if (name.indexOf('marineford') !== -1 || name.indexOf('impel') !== -1 || name.indexOf('sabaody') !== -1) motif = 'war';
+    else if (name.indexOf('fish-man') !== -1) motif = 'coral';
+    else if (name.indexOf('dressrosa') !== -1) motif = 'rose';
+    else if (name.indexOf('whole cake') !== -1 || name.indexOf('zou') !== -1) motif = 'castle';
+    else if (name.indexOf('wano') !== -1) motif = 'torii';
+    else if (name.indexOf('egghead') !== -1) motif = 'cyber';
+    else if (name.indexOf('elbaf') !== -1) motif = 'giant';
+
+    var bgs = {
+      strawhat: ['#7c2d12', '#1e1b4b', '#05060a'],
+      circus:   ['#581c87', '#831843', '#09060f'],
+      merry:    ['#0c4a6e', '#134e4a', '#04090d'],
+      baratie:  ['#1e3a8a', '#7c2d12', '#06080f'],
+      waves:    ['#0f766e', '#172554', '#04090d'],
+      lightning:['#1e293b', '#4c1d95', '#05060a'],
+      desert:   ['#78350f', '#92400e', '#0c0704'],
+      sakura:   ['#831843', '#1e293b', '#09060d'],
+      sky:      ['#1d4ed8', '#0284c7', '#082f49'],
+      gate:     ['#1e3a5f', '#7f1d1d', '#06080e'],
+      moon:     ['#3b0764', '#18181b', '#050508'],
+      war:      ['#7f1d1d', '#450a0a', '#070506'],
+      coral:    ['#0e7490', '#1e3a8a', '#04121d'],
+      rose:     ['#9f1239', '#4c0519', '#090407'],
+      castle:   ['#86198f', '#3b0764', '#08040d'],
+      torii:    ['#991b1b', '#1c1917', '#090505'],
+      cyber:    ['#0f766e', '#1e1b4b', '#030712'],
+      giant:    ['#365314', '#14532d', '#050a06'],
+      ocean:    ['#0c4a6e', '#1e1b4b', '#05060a']
+    }[motif];
+
+    var art = '';
+    if (motif === 'strawhat') {
+      art = '<circle cx="480" cy="115" r="78" fill="' + color + '" fill-opacity="0.22"/>' +
+            '<ellipse cx="320" cy="168" rx="155" ry="28" fill="#f59e0b" fill-opacity="0.88"/>' +
+            '<path d="M225 162 Q320 68 415 162 Z" fill="#fbbf24" stroke="#78350f" stroke-width="3"/>' +
+            '<path d="M235 150 Q320 128 405 150 L410 162 Q320 140 230 162 Z" fill="#dc2626"/>';
+    } else if (motif === 'circus') {
+      art = '<polygon points="160,220 320,58 480,220" fill="#a21caf" fill-opacity="0.55" stroke="' + color + '" stroke-width="3"/>' +
+            '<line x1="320" y1="58" x2="320" y2="220" stroke="#fde047" stroke-width="3"/>' +
+            '<circle cx="515" cy="95" r="52" fill="#f43f5e" fill-opacity="0.28"/>';
+    } else if (motif === 'merry') {
+      art = '<path d="M190 185 Q320 225 450 185 L430 155 Q320 175 210 155 Z" fill="#d97706" stroke="#fde68a" stroke-width="2"/>' +
+            '<line x1="320" y1="60" x2="320" y2="165" stroke="#e5e7eb" stroke-width="5"/>' +
+            '<path d="M320 66 Q410 105 320 145 Z" fill="#f8fafc" fill-opacity="0.9"/>' +
+            '<circle cx="485" cy="88" r="46" fill="#fde047" fill-opacity="0.24"/>';
+    } else if (motif === 'torii') {
+      art = '<rect x="195" y="92" width="250" height="16" rx="4" fill="#ef4444"/>' +
+            '<rect x="215" y="122" width="210" height="12" fill="#dc2626"/>' +
+            '<rect x="240" y="108" width="16" height="120" fill="#b91c1c"/>' +
+            '<rect x="384" y="108" width="16" height="120" fill="#b91c1c"/>' +
+            '<circle cx="320" cy="110" r="88" fill="#fca5a5" fill-opacity="0.14"/>';
+    } else {
+      var cx = 140 + ((seed * 37) % 360);
+      var cy = 85 + ((seed * 19) % 75);
+      art = '<circle cx="' + cx + '" cy="' + cy + '" r="88" fill="' + color + '" fill-opacity="0.2"/>' +
+            '<path d="M0 198 Q160 ' + (140 + (idx % 4) * 12) + ' 320 190 T640 178 L640 340 L0 340 Z" fill="' + bgs[0] + '" fill-opacity="0.55"/>' +
+            '<path d="M0 218 Q180 ' + (175 + (idx % 3) * 10) + ' 360 212 T640 202 L640 340 L0 340 Z" fill="' + color + '" fill-opacity="0.2"/>';
+    }
+
+    var safeTag = String(tag || 'VOYAGE').toUpperCase().replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    var safeLbl = String(label || arc.name || 'Scene').slice(0, 38).toUpperCase().replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    var safeSub = (String(arc.island || '') + ' • ' + String(arc.span || '')).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    var gradId = 'vg' + (arc.order || 1) + '_' + idx + (isThumb ? 't' : 'm');
+
+    if (isThumb) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 72" style="width:76px;height:46px;border-radius:6px;display:block;flex:0 0 auto;border:1px solid rgba(255,255,255,.16);">' +
+        '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="' + bgs[0] + '"/><stop offset="60%" stop-color="' + bgs[1] + '"/><stop offset="100%" stop-color="' + bgs[2] + '"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="120" height="72" fill="url(#' + gradId + ')"/>' +
+        '<circle cx="' + (28 + (idx * 23) % 64) + '" cy="30" r="20" fill="' + color + '" fill-opacity="0.35"/>' +
+        '<path d="M0 52 Q35 38 65 50 T120 46 L120 72 L0 72 Z" fill="rgba(0,0,0,0.45)"/>' +
+      '</svg>';
+    }
+
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" style="width:100%;height:auto;display:block;">' +
+      '<defs><linearGradient id="' + gradId + '" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="' + bgs[0] + '"/><stop offset="55%" stop-color="' + bgs[1] + '"/><stop offset="100%" stop-color="' + bgs[2] + '"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="640" height="340" fill="url(#' + gradId + ')"/>' +
+      art +
+      '<rect x="0" y="218" width="640" height="122" fill="rgba(0,0,0,0.72)"/>' +
+      '<text x="24" y="250" fill="' + color + '" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="2">PLATE #' + String(idx + 1).padStart(2, '0') + ' • ' + safeTag + '</text>' +
+      '<text x="24" y="294" fill="#ffffff" font-family="Bebas Neue,Impact,Arial,sans-serif" font-size="34" letter-spacing="1">' + safeLbl + '</text>' +
+      '<text x="616" y="324" text-anchor="end" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">' + safeSub + '</text>' +
+    '</svg>';
+  }
+
+  window.vcRenderStoryArcsVoyage = function (container, startIdx) {
+    if (!container) return;
+    function boot() {
+      var arcs = (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs) || [];
+      if (!arcs.length) { container.innerHTML = '<div style="padding:16px;color:#fda4af;">No arcs loaded.</div>'; return; }
+      var cur = Math.max(0, Math.min(arcs.length - 1, startIdx || 0));
+      var phaseFilter = 'all';
+      function draw() {
+        var arc = arcs[cur];
+        var sagasList = [];
+        arcs.forEach(function (a) { if (sagasList.indexOf(a.saga) === -1) sagasList.push(a.saga); });
+        var rail = '<div class="vc-voyage-rail">' + sagasList.map(function (s) {
+          var firstIdx = arcs.findIndex(function (a) { return a.saga === s; });
+          var active = (arc.saga === s) ? ' is-active' : '';
+          return '<button type="button" class="vc-voyage-pill' + active + '" data-voyage-jump="' + firstIdx + '">' + s + '</button>';
+        }).join('') + '</div>';
+        var phases = ['all', 'setup', 'climax', 'fall', 'aftermath'];
+        var filters = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">' + phases.map(function (p) {
+          var on = phaseFilter === p;
+          return '<button type="button" data-phase="' + p + '" style="padding:5px 11px;border-radius:999px;border:1px solid ' + (on ? '#f5b942' : 'rgba(255,255,255,.15)') + ';background:' + (on ? 'rgba(245,185,66,.2)' : 'rgba(255,255,255,.04)') + ';color:' + (on ? '#fde68a' : '#e5e7eb') + ';font-size:11px;font-weight:800;cursor:pointer;text-transform:uppercase;">' + p + '</button>';
+        }).join('') + '</div>';
+        var keys = Object.keys(arc.dossier || {}).filter(function (k) {
+          if (phaseFilter === 'all') return true;
+          return (arc.gallery.find(function (g) { return g.tag.toLowerCase() === phaseFilter; }) && k.toLowerCase().indexOf(phaseFilter) !== -1);
+        });
+        if (!keys.length) keys = Object.keys(arc.dossier || {});
+        var chapters = keys.map(function (k, idx) {
+          var gal = arc.gallery || [];
+          var g = gal.length ? gal[idx % gal.length] : { tag: 'VOYAGE', label: k };
+          var gSecondary = gal.length > 1 ? gal[(idx + 1) % gal.length] : null;
+          var sideLeft = (idx % 2 === 0);
+          var plateSvg = buildArcSceneSvg(arc, idx, g.label || k, g.tag || 'VOYAGE', false);
+          var mainQ = String(g.query || (arc.name + ' ' + (arc.island || ''))).replace(/"/g, '');
+          var directImg = String(g.image || '').replace(/"/g, '');
+          var safeLabel = String(g.label || k).replace(/"/g, '');
+          var safeTag = 'PLATE #' + String(idx + 1).padStart(2, '0') + ' • ' + String(g.tag || 'VOYAGE');
+          var safeSub = String(arc.island || '') + ' • ' + String(arc.span || '');
+          var plateBody = directImg
+            ? '<div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#07090f;">' +
+                '<img src="' + directImg + '" alt="' + safeLabel + '" style="width:100%;height:100%;object-fit:contain;object-position:center center;display:block;opacity:1;filter:none;" loading="lazy">' +
+                '<div style="position:absolute;inset:auto 0 0 0;padding:12px 14px;background:linear-gradient(180deg,transparent,rgba(5,6,10,.92));">' +
+                  '<div style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#f5b942;">' + safeTag + '</div>' +
+                  '<div style="font-size:15px;font-weight:900;color:#fff;margin-top:2px;">' + safeLabel + '</div>' +
+                  '<div style="font-size:11px;color:#cbd5e1;">' + safeSub + '</div>' +
+                '</div>' +
+              '</div>'
+            : plateSvg;
+          var imgBox = '<div style="position:sticky;top:14px;display:flex;flex-direction:column;gap:10px;">' +
+            '<div data-vc-plate-query="' + mainQ + '" data-vc-plate-img="' + directImg + '"' + (directImg ? ' data-vc-loaded="1"' : '') + ' data-vc-plate-label="' + safeLabel + '" data-vc-plate-tag="' + safeTag + '" data-vc-plate-sub="' + safeSub + '" style="border-radius:12px;overflow:hidden;border:1px solid rgba(245,185,66,.35);background:#07090f;box-shadow:0 12px 28px rgba(0,0,0,.55);">' +
+              plateBody +
+            '</div>' +
+            (gSecondary ? '<div style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#090c14;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+              '<div style="min-width:0;flex:1;"><div style="font-size:10.5px;color:#e2e8f0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Next Scene: ' + gSecondary.label + '</div>' +
+              '<div style="font-size:9.5px;color:#fde68a;font-weight:800;margin-top:2px;">PLATE #' + String(((idx + 1) % gal.length) + 1).padStart(2, '0') + ' • ' + String(gSecondary.tag || 'VOYAGE') + '</div></div>' +
+              '<span style="font-size:10px;font-weight:800;color:#38bdf8;white-space:nowrap;">UP NEXT →</span>' +
+            '</div>' : '') +
+          '</div>';
+          var txtBox = '<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;color:#e5e7eb;line-height:1.68;">' +
+            '<div style="font-size:13.5px;font-weight:800;color:#fde68a;margin-bottom:8px;">' + k + '</div>' +
+            '<p style="margin:0;">' + arc.dossier[k] + '</p>' +
+          '</div>';
+          return '<div class="vc-op-split-row" style="display:grid;grid-template-columns:minmax(300px,44%) minmax(0,1fr);gap:16px;margin-bottom:12px;">' + (sideLeft ? imgBox + txtBox : txtBox + imgBox) + '</div>';
+        }).join('');
+        container.innerHTML =
+          '<div style="font-size:21px;font-weight:900;color:#fff;">' + arc.order + '. ' + arc.name + '</div>' +
+          '<div class="vc-voyage-telemetry">' +
+            '<span><strong>Saga:</strong> ' + arc.saga + '</span>' +
+            '<span><strong>Island:</strong> ' + arc.island + '</span>' +
+            '<span><strong>Span:</strong> ' + arc.span + '</span>' +
+            '<span><strong>Antagonist:</strong> ' + arc.antagonist + '</span>' +
+          '</div>' +
+          rail + filters + chapters +
+          '<div class="vc-voyage-dock">' +
+            '<button type="button" id="vcArcPrev" ' + (cur === 0 ? 'disabled' : '') + ' style="padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-weight:800;cursor:pointer;">← Prev Arc</button>' +
+            '<span style="align-self:center;font-size:12px;color:#fde68a;font-weight:800;">Arc ' + (cur + 1) + ' / ' + arcs.length + '</span>' +
+            '<button type="button" id="vcArcNext" ' + (cur === arcs.length - 1 ? 'disabled' : '') + ' style="padding:8px 14px;border-radius:10px;border:1px solid rgba(245,185,66,.45);background:rgba(245,185,66,.18);color:#fde68a;font-weight:800;cursor:pointer;">Next Arc →</button>' +
+          '</div>';
+        container.querySelectorAll('[data-voyage-jump]').forEach(function (b) {
+          b.addEventListener('click', function () { cur = Number(b.getAttribute('data-voyage-jump')) || 0; draw(); });
+        });
+        container.querySelectorAll('[data-phase]').forEach(function (b) {
+          b.addEventListener('click', function () { phaseFilter = b.getAttribute('data-phase'); draw(); });
+        });
+        var prev = container.querySelector('#vcArcPrev');
+        var next = container.querySelector('#vcArcNext');
+        if (prev) prev.addEventListener('click', function () { if (cur > 0) { cur--; draw(); } });
+        if (next) next.addEventListener('click', function () { if (cur < arcs.length - 1) { cur++; draw(); } });
+      }
+      draw();
+    }
+    if (window.ONE_PIECE_DATA && window.ONE_PIECE_DATA.arcs && window.ONE_PIECE_DATA.arcs.length) {
+      boot();
+    } else {
+      var s = document.createElement('script');
+      s.src = './onepiece-arcs.js';
+      s.async = true;
+      s.onload = boot;
+      document.head.appendChild(s);
+    }
+  };
+})();
+</script>
 </body>
 </html>

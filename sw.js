@@ -1,9 +1,12 @@
-const CACHE_NAME = 'absolute-cinema-v437-2-codex-sync';
+const CACHE_NAME = 'absolute-cinema-v437-3-arcs-crews-restore';
 const CORE_ASSETS = [
   './',
   './index.html',
   './atlas-data.js',
   './onepiece-data.js',
+  './onepiece-arcs.js',
+  './onepiece-crews.js',
+  './gallery-timeline-patch.js',
   './characters-data.js',
   './weapons-data.js',
   './manifest.json',
