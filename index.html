@@ -238,13 +238,26 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .map-node-card {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      will-change: left, top, transform;
+      cursor: grab;
     }
     .map-node-card:hover {
-      transform: translate(-50%, -50%) scale(1.12) !important;
+      transform: translate(-50%, -50%) scale(1.08) !important;
       z-index: 40 !important;
       border-color: rgba(229, 9, 20, 0.95) !important;
       box-shadow: 0 18px 42px rgba(0,0,0,0.9), 0 0 22px rgba(229, 9, 20,0.35);
+    }
+    .map-node-card.is-dragging {
+      cursor: grabbing !important;
+      z-index: 55 !important;
+      transform: translate(-50%, -50%) scale(1.06) !important;
+      border-color: rgba(245, 197, 24, 0.98) !important;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.95), 0 0 30px rgba(245, 197, 24, 0.48) !important;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease !important;
     }
 
     /* === 🔀 2-MOVIE BLEND FUSION ANIMATION === */
@@ -51213,9 +51226,333 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         return neighbors.slice(0, 6);
       }
 
+      // v437.5: Interactive Random-Drift + Mouse/Touchpad Movable Physics Engine for Movie Map AI
+      window.__stopMovieMapPhysics = function () {
+        if (typeof window.__movieMapPhysicsCleanup === 'function') {
+          try { window.__movieMapPhysicsCleanup(); } catch (_) {}
+          window.__movieMapPhysicsCleanup = null;
+        }
+      };
+
+      window.__startMovieMapPhysics = function (canvas) {
+        window.__stopMovieMapPhysics();
+        if (!canvas) return;
+
+        const cardEls = Array.from(canvas.querySelectorAll('.map-node-card[data-physics-idx]'));
+        const lineEls = Array.from(canvas.querySelectorAll('line[data-map-line]'));
+        if (!cardEls.length) return;
+
+        const rect = canvas.getBoundingClientRect();
+        let W = Math.max(rect.width || canvas.clientWidth || 340, 260);
+        let H = Math.max(rect.height || canvas.clientHeight || 520, 380);
+
+        const nodes = cardEls.map((el) => {
+          const idx = parseInt(el.getAttribute('data-physics-idx'), 10) || 0;
+          const pctX = parseFloat(el.getAttribute('data-init-x')) || 50;
+          const pctY = parseFloat(el.getAttribute('data-init-y')) || 50;
+          const w = el.offsetWidth || (idx === 0 ? 150 : 126);
+          const h = el.offsetHeight || (idx === 0 ? 175 : 88);
+          const initAngle = Math.random() * Math.PI * 2;
+          const initSpeed = 0.25 + Math.random() * 0.45;
+          return {
+            idx,
+            el,
+            x: (pctX / 100) * W,
+            y: (pctY / 100) * H,
+            vx: Math.cos(initAngle) * initSpeed,
+            vy: Math.sin(initAngle) * initSpeed,
+            w,
+            h,
+            wanderAngle: Math.random() * Math.PI * 2,
+            wanderRate: 0.035 + Math.random() * 0.04,
+            dragging: false,
+            hovered: false
+          };
+        });
+
+        const clampNode = (n) => {
+          const padX = Math.min(n.w * 0.5 + 8, W * 0.46);
+          const padY = Math.min(n.h * 0.5 + 8, H * 0.46);
+          if (n.x < padX) { n.x = padX; n.vx = Math.abs(n.vx) * 0.72 + 0.12; n.wanderAngle = (Math.random() - 0.5) * Math.PI * 0.8; }
+          if (n.x > W - padX) { n.x = W - padX; n.vx = -Math.abs(n.vx) * 0.72 - 0.12; n.wanderAngle = Math.PI + (Math.random() - 0.5) * Math.PI * 0.8; }
+          if (n.y < padY) { n.y = padY; n.vy = Math.abs(n.vy) * 0.72 + 0.12; n.wanderAngle = Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 0.8; }
+          if (n.y > H - padY) { n.y = H - padY; n.vy = -Math.abs(n.vy) * 0.72 - 0.12; n.wanderAngle = -Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 0.8; }
+        };
+
+        nodes.forEach(clampNode);
+
+        // Pointer drag + cursor-sweep directional push state
+        let activeDrag = null;
+        let lastCursor = null;
+
+        const onCaptureClick = (e) => {
+          if (Date.now() - (window.__movieMapLastDragEnd || 0) < 280) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        };
+        canvas.addEventListener('click', onCaptureClick, true);
+
+        const onPointerDown = (e) => {
+          const card = e.target && e.target.closest ? e.target.closest('.map-node-card[data-physics-idx]') : null;
+          if (!card) return;
+          const idx = parseInt(card.getAttribute('data-physics-idx'), 10);
+          const node = nodes.find(n => n.idx === idx);
+          if (!node) return;
+          const cRect = canvas.getBoundingClientRect();
+          const px = e.clientX - cRect.left;
+          const py = e.clientY - cRect.top;
+          activeDrag = {
+            node,
+            pointerId: e.pointerId,
+            startX: px,
+            startY: py,
+            offsetX: node.x - px,
+            offsetY: node.y - py,
+            lastX: px,
+            lastY: py,
+            velX: 0,
+            velY: 0,
+            moved: false
+          };
+          try { card.setPointerCapture(e.pointerId); } catch (_) {}
+        };
+
+        const onPointerMove = (e) => {
+          const cRect = canvas.getBoundingClientRect();
+          const px = e.clientX - cRect.left;
+          const py = e.clientY - cRect.top;
+
+          if (activeDrag && activeDrag.pointerId === e.pointerId) {
+            const dx = px - activeDrag.lastX;
+            const dy = py - activeDrag.lastY;
+            if (!activeDrag.moved && Math.hypot(px - activeDrag.startX, py - activeDrag.startY) > 6) {
+              activeDrag.moved = true;
+              activeDrag.node.dragging = true;
+              activeDrag.node.el.classList.add('is-dragging');
+            }
+            if (activeDrag.moved) {
+              activeDrag.node.x = px + activeDrag.offsetX;
+              activeDrag.node.y = py + activeDrag.offsetY;
+              clampNode(activeDrag.node);
+              activeDrag.velX = activeDrag.velX * 0.45 + dx * 0.55;
+              activeDrag.velY = activeDrag.velY * 0.45 + dy * 0.55;
+            }
+            activeDrag.lastX = px;
+            activeDrag.lastY = py;
+            return;
+          }
+
+          // Mouse / touchpad directional push when sweeping cursor over or near cards
+          if (lastCursor && (e.pointerType === 'mouse' || e.pointerType === 'pen' || !e.pointerType)) {
+            const mdx = px - lastCursor.x;
+            const mdy = py - lastCursor.y;
+            const mSpeed = Math.hypot(mdx, mdy);
+            if (mSpeed > 1.2 && mSpeed < 160) {
+              for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                if (n.dragging) continue;
+                const rx = n.w * 0.62 + 26;
+                const ry = n.h * 0.62 + 26;
+                const nx = (px - n.x) / rx;
+                const ny = (py - n.y) / ry;
+                const distSq = nx * nx + ny * ny;
+                if (distSq < 1) {
+                  const falloff = 1 - Math.sqrt(distSq);
+                  const push = 0.22 * falloff;
+                  n.vx += Math.max(-6, Math.min(6, mdx * push));
+                  n.vy += Math.max(-6, Math.min(6, mdy * push));
+                  n.wanderAngle = Math.atan2(n.vy, n.vx);
+                }
+              }
+            }
+          }
+          lastCursor = { x: px, y: py };
+        };
+
+        const endDrag = (e) => {
+          if (!activeDrag || (e && activeDrag.pointerId !== e.pointerId)) return;
+          const d = activeDrag;
+          activeDrag = null;
+          if (d.moved) {
+            d.node.dragging = false;
+            d.node.el.classList.remove('is-dragging');
+            d.node.vx = Math.max(-13, Math.min(13, d.velX * 0.85));
+            d.node.vy = Math.max(-13, Math.min(13, d.velY * 0.85));
+            if (Math.hypot(d.node.vx, d.node.vy) > 0.2) {
+              d.node.wanderAngle = Math.atan2(d.node.vy, d.node.vx);
+            }
+            window.__movieMapLastDragEnd = Date.now();
+          }
+          try { if (e) d.node.el.releasePointerCapture(e.pointerId); } catch (_) {}
+        };
+
+        const onPointerLeave = () => {
+          lastCursor = null;
+          nodes.forEach(n => { n.hovered = false; });
+        };
+
+        // Touchpad two-finger directional nudge (horizontal swipe or direct card hover swipe)
+        const onWheel = (e) => {
+          const hoveredCard = e.target && e.target.closest ? e.target.closest('.map-node-card[data-physics-idx]') : null;
+          const isHoriz = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.7 && Math.abs(e.deltaX) > 2;
+          if (!hoveredCard && !isHoriz) return;
+          e.preventDefault();
+          const ix = Math.max(-5, Math.min(5, -e.deltaX * 0.08));
+          const iy = Math.max(-5, Math.min(5, -e.deltaY * 0.08));
+          if (hoveredCard) {
+            const idx = parseInt(hoveredCard.getAttribute('data-physics-idx'), 10);
+            const target = nodes.find(n => n.idx === idx);
+            if (target && !target.dragging) {
+              target.vx += ix * 1.35;
+              target.vy += iy * 1.35;
+              target.wanderAngle = Math.atan2(target.vy, target.vx);
+            }
+          } else {
+            nodes.forEach(n => {
+              if (!n.dragging) {
+                n.vx += ix;
+                n.vy += iy;
+              }
+            });
+          }
+        };
+
+        nodes.forEach(n => {
+          n.el.addEventListener('pointerenter', () => { n.hovered = true; });
+          n.el.addEventListener('pointerleave', () => { n.hovered = false; });
+        });
+
+        const onResize = () => {
+          const r = canvas.getBoundingClientRect();
+          if (r.width > 100 && r.height > 100) {
+            W = r.width;
+            H = r.height;
+            nodes.forEach(n => {
+              n.w = n.el.offsetWidth || n.w;
+              n.h = n.el.offsetHeight || n.h;
+              clampNode(n);
+            });
+          }
+        };
+
+        canvas.addEventListener('pointerdown', onPointerDown);
+        canvas.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+        canvas.addEventListener('pointerleave', onPointerLeave);
+        canvas.addEventListener('wheel', onWheel, { passive: false });
+        window.addEventListener('resize', onResize);
+
+        let rafId = 0;
+        let lastTime = performance.now();
+
+        const tick = (now) => {
+          if (!document.body.contains(canvas)) {
+            window.__stopMovieMapPhysics();
+            return;
+          }
+          const dt = Math.min(2.2, Math.max(0.4, (now - lastTime) / 16.667));
+          lastTime = now;
+
+          // 1. Random omnidirectional wander + gentle friction
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            if (n.dragging) continue;
+
+            // Random organic direction walk (no fixed orbit or single direction)
+            n.wanderAngle += (Math.random() - 0.5) * 0.24 * dt;
+            if (Math.random() < 0.012 * dt) {
+              n.wanderAngle += (Math.random() - 0.5) * 1.6;
+            }
+            const wanderAccel = (n.idx === 0 ? 0.022 : 0.032) * dt;
+            n.vx += Math.cos(n.wanderAngle) * wanderAccel;
+            n.vy += Math.sin(n.wanderAngle) * wanderAccel;
+
+            // Gentle damping: slow smoothly after a throw/push back into relaxed random drift
+            const speed = Math.hypot(n.vx, n.vy);
+            const targetCruise = n.idx === 0 ? 0.55 : 0.85;
+            const damping = speed > targetCruise ? Math.pow(0.955, dt) : Math.pow(0.988, dt);
+            n.vx *= damping;
+            n.vy *= damping;
+
+            // Subtle minimum drift so cards stay alive when not hovered still
+            if (!n.hovered && speed < 0.16) {
+              n.vx += Math.cos(n.wanderAngle) * 0.05 * dt;
+              n.vy += Math.sin(n.wanderAngle) * 0.05 * dt;
+            }
+
+            n.x += n.vx * dt;
+            n.y += n.vy * dt;
+          }
+
+          // 2. Soft card-to-card separation so nodes stay readable
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const a = nodes[i];
+              const b = nodes[j];
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const minX = (a.w + b.w) * 0.5 + 10;
+              const minY = (a.h + b.h) * 0.5 + 10;
+              if (Math.abs(dx) < minX && Math.abs(dy) < minY) {
+                const dist = Math.hypot(dx, dy) || 1;
+                const ux = dx / dist;
+                const uy = dy / dist;
+                const overlap = Math.min(minX - Math.abs(dx), minY - Math.abs(dy));
+                const repel = Math.min(0.45, overlap * 0.018) * dt;
+                if (!a.dragging) { a.vx -= ux * repel; a.vy -= uy * repel; }
+                if (!b.dragging) { b.vx += ux * repel; b.vy += uy * repel; }
+              }
+            }
+          }
+
+          // 3. Clamp inside canvas & paint DOM positions
+          const centerNode = nodes[0];
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            if (!n.dragging) clampNode(n);
+            n.el.style.left = n.x.toFixed(1) + 'px';
+            n.el.style.top = n.y.toFixed(1) + 'px';
+          }
+
+          // 4. Update live dashed SVG connector lines between center & neighbors
+          if (centerNode) {
+            for (let i = 0; i < lineEls.length; i++) {
+              const line = lineEls[i];
+              const targetIdx = parseInt(line.getAttribute('data-map-line'), 10);
+              const nb = nodes.find(n => n.idx === targetIdx);
+              if (nb) {
+                line.setAttribute('x1', centerNode.x.toFixed(1));
+                line.setAttribute('y1', centerNode.y.toFixed(1));
+                line.setAttribute('x2', nb.x.toFixed(1));
+                line.setAttribute('y2', nb.y.toFixed(1));
+              }
+            }
+          }
+
+          rafId = requestAnimationFrame(tick);
+        };
+
+        rafId = requestAnimationFrame(tick);
+
+        window.__movieMapPhysicsCleanup = () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          canvas.removeEventListener('click', onCaptureClick, true);
+          canvas.removeEventListener('pointerdown', onPointerDown);
+          canvas.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', endDrag);
+          window.removeEventListener('pointercancel', endDrag);
+          canvas.removeEventListener('pointerleave', onPointerLeave);
+          canvas.removeEventListener('wheel', onWheel);
+          window.removeEventListener('resize', onResize);
+        };
+      };
+
       async function renderMovieMap(seedItem, pushHistory = true) {
         const canvas = document.getElementById('movieMapCanvas');
         if (!canvas || !seedItem) return;
+        window.__stopMovieMapPhysics();
         if (pushHistory && movieMapCurrentCenter && movieMapCurrentCenter.title.toLowerCase() !== seedItem.title.toLowerCase()) {
           movieMapHistory.push(movieMapCurrentCenter);
         }
@@ -51229,68 +51566,41 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         setTimeout(() => hydratePhase1Posters(window._movieMapNodes, canvas), 20);
 
         const centerPoster = getPosterUrl(seedItem.title, seedItem.type || 'movie', seedItem.poster || '');
-        if (window.innerWidth < 640) {
-          canvas.style.height = 'auto';
-          canvas.innerHTML = `
-            <div class="p-4 space-y-4">
-              <div class="mx-auto w-44 rounded-2xl bg-obsidian-900 border-2 border-cinema-gold p-2.5 shadow-[0_0_30px_rgba(245,197,24,0.28)] text-center">
-                <img referrerpolicy="no-referrer" src="${centerPoster}" data-poster-title="${escHtml(seedItem.title)}" data-poster-type="${escHtml(seedItem.type || 'movie')}" class="w-16 h-24 mx-auto rounded-xl object-cover shadow-lg bg-obsidian-950" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
-                <div class="text-[9px] font-black uppercase tracking-wider text-cinema-gold mt-1.5">CENTER NODE</div>
-                <div class="text-xs font-black text-white leading-tight line-clamp-2 mt-0.5">${escHtml(seedItem.title)}</div>
-                <button type="button" data-map-inspect="0" class="mt-1.5 px-3 py-1 rounded-full bg-cinema-red hover:bg-red-500 text-white text-[10px] font-extrabold transition">Open Details ↗</button>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                ${neighbors.map((n, i) => {
-                  const nPoster = getPosterUrl(n.title, n.type || 'movie', n.poster || '');
-                  return `
-                    <div class="rounded-2xl bg-obsidian-900/95 border border-white/20 p-2 shadow-xl">
-                      <div class="flex items-center gap-2" data-map-expand="${i + 1}">
-                        <img referrerpolicy="no-referrer" src="${nPoster}" data-poster-title="${escHtml(n.title)}" data-poster-type="${escHtml(n.type || 'movie')}" class="w-10 h-14 rounded-lg object-cover shrink-0 bg-obsidian-950" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
-                        <div class="min-w-0 flex-1">
-                          <div class="text-[8.5px] font-black uppercase text-cinema-gold truncate">${escHtml(n.reason || 'Match')}</div>
-                          <div class="text-[11px] font-extrabold text-white leading-tight line-clamp-2">${escHtml(n.title)}</div>
-                          <div class="text-[9px] text-zinc-400">${n.year || ''}</div>
-                        </div>
-                      </div>
-                      <div class="mt-1.5 flex items-center justify-between gap-1 pt-1 border-t border-white/10">
-                        <button type="button" data-map-expand="${i + 1}" class="text-[9px] font-extrabold text-cinema-gold">Branch →</button>
-                        <button type="button" data-map-inspect="${i + 1}" class="text-[9px] font-extrabold text-zinc-300">Inspect ↗</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          `;
-          return;
-        }
-        canvas.style.height = '';
-        const coords = [
-          { x: 20, y: 22 }, { x: 50, y: 15 }, { x: 80, y: 22 },
-          { x: 20, y: 78 }, { x: 50, y: 85 }, { x: 80, y: 78 }
-        ];
+        const isMobile = window.innerWidth < 640;
+        canvas.style.height = isMobile ? '540px' : '';
+
+        const coords = isMobile
+          ? [
+              { x: 24, y: 18 }, { x: 76, y: 18 },
+              { x: 20, y: 50 }, { x: 80, y: 50 },
+              { x: 24, y: 82 }, { x: 76, y: 82 }
+            ]
+          : [
+              { x: 20, y: 22 }, { x: 50, y: 16 }, { x: 80, y: 22 },
+              { x: 20, y: 78 }, { x: 50, y: 84 }, { x: 80, y: 78 }
+            ];
 
         const svgLines = neighbors.map((_, i) => {
-          const p = coords[i];
-          return `<line x1="50%" y1="50%" x2="${p.x}%" y2="${p.y}%" stroke="rgba(245,197,24,0.38)" stroke-width="2" stroke-dasharray="5 4" />`;
+          const p = coords[i % coords.length];
+          return `<line data-map-line="${i + 1}" x1="50%" y1="50%" x2="${p.x}%" y2="${p.y}%" stroke="rgba(245,197,24,0.38)" stroke-width="2" stroke-dasharray="5 4" />`;
         }).join('');
 
         const outerHtml = neighbors.map((n, i) => {
-          const p = coords[i];
+          const p = coords[i % coords.length];
           const nPoster = getPosterUrl(n.title, n.type || 'movie', n.poster || '');
           return `
-            <div class="map-node-card absolute -translate-x-1/2 -translate-y-1/2 w-28 sm:w-36 rounded-2xl bg-obsidian-900/95 border border-white/20 p-2 shadow-2xl cursor-pointer" style="left:${p.x}%;top:${p.y}%;z-index:20;">
+            <div class="map-node-card absolute -translate-x-1/2 -translate-y-1/2 ${isMobile ? 'w-28 p-1.5' : 'w-32 sm:w-40 p-2'} rounded-2xl bg-obsidian-900/95 border border-white/20 shadow-2xl" data-physics-idx="${i + 1}" data-init-x="${p.x}" data-init-y="${p.y}" style="left:${p.x}%;top:${p.y}%;z-index:20;">
               <div class="flex items-center gap-2" data-map-expand="${i + 1}">
-                <img referrerpolicy="no-referrer" src="${nPoster}" data-poster-title="${escHtml(n.title)}" data-poster-type="${escHtml(n.type || 'movie')}" class="w-10 h-14 rounded-lg object-cover shrink-0 bg-obsidian-950" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+                <img referrerpolicy="no-referrer" draggable="false" src="${nPoster}" data-poster-title="${escHtml(n.title)}" data-poster-type="${escHtml(n.type || 'movie')}" class="${isMobile ? 'w-8 h-11' : 'w-10 h-14'} rounded-lg object-cover shrink-0 bg-obsidian-950 pointer-events-none" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
                 <div class="min-w-0 flex-1">
-                  <div class="text-[8.5px] font-black uppercase text-cinema-gold truncate">${escHtml(n.reason || 'Match')}</div>
-                  <div class="text-[11px] font-extrabold text-white leading-tight line-clamp-2">${escHtml(n.title)}</div>
-                  <div class="text-[9px] text-zinc-400">${n.year || ''}</div>
+                  <div class="text-[8px] font-black uppercase text-cinema-gold truncate">${escHtml(n.reason || 'Match')}</div>
+                  <div class="${isMobile ? 'text-[10px]' : 'text-[11px]'} font-extrabold text-white leading-tight line-clamp-2">${escHtml(n.title)}</div>
+                  <div class="text-[8.5px] text-zinc-400">${n.year || ''}</div>
                 </div>
               </div>
               <div class="mt-1.5 flex items-center justify-between gap-1 pt-1 border-t border-white/10">
-                <button type="button" data-map-expand="${i + 1}" class="text-[9px] font-extrabold text-cinema-gold hover:underline">Branch →</button>
-                <button type="button" data-map-inspect="${i + 1}" class="text-[9px] font-extrabold text-zinc-300 hover:text-white">Inspect ↗</button>
+                <button type="button" data-map-expand="${i + 1}" class="text-[9px] font-extrabold text-cinema-gold hover:underline cursor-pointer">Branch →</button>
+                <button type="button" data-map-inspect="${i + 1}" class="text-[9px] font-extrabold text-zinc-300 hover:text-white cursor-pointer">Inspect ↗</button>
               </div>
             </div>
           `;
@@ -51298,14 +51608,17 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
 
         canvas.innerHTML = `
           <svg class="absolute inset-0 w-full h-full pointer-events-none">${svgLines}</svg>
-          <div class="map-node-card absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-40 sm:w-48 rounded-2xl bg-obsidian-900 border-2 border-cinema-gold p-2.5 shadow-[0_0_40px_rgba(245,197,24,0.3)] text-center" style="z-index:30;">
-            <img referrerpolicy="no-referrer" src="${centerPoster}" data-poster-title="${escHtml(seedItem.title)}" data-poster-type="${escHtml(seedItem.type || 'movie')}" class="w-16 h-24 mx-auto rounded-xl object-cover shadow-lg bg-obsidian-950" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
-            <div class="text-[9px] font-black uppercase tracking-wider text-cinema-gold mt-1.5">CENTER NODE</div>
-            <div class="text-xs sm:text-sm font-black text-white leading-tight line-clamp-2 mt-0.5">${escHtml(seedItem.title)}</div>
-            <button type="button" data-map-inspect="0" class="mt-1.5 px-3 py-1 rounded-full bg-cinema-red hover:bg-red-500 text-white text-[10px] font-extrabold transition">Open Details ↗</button>
+          <div class="absolute bottom-2.5 right-3 z-10 pointer-events-none text-[10px] font-bold text-zinc-400/80 bg-obsidian-950/75 border border-white/10 px-2.5 py-1 rounded-full">✋ Drag or sweep cards in any direction</div>
+          <div class="map-node-card absolute -translate-x-1/2 -translate-y-1/2 ${isMobile ? 'w-32 p-2' : 'w-40 sm:w-48 p-2.5'} rounded-2xl bg-obsidian-900 border-2 border-cinema-gold shadow-[0_0_40px_rgba(245,197,24,0.3)] text-center" data-physics-idx="0" data-init-x="50" data-init-y="50" style="left:50%;top:50%;z-index:30;">
+            <img referrerpolicy="no-referrer" draggable="false" src="${centerPoster}" data-poster-title="${escHtml(seedItem.title)}" data-poster-type="${escHtml(seedItem.type || 'movie')}" class="${isMobile ? 'w-12 h-16' : 'w-16 h-24'} mx-auto rounded-xl object-cover shadow-lg bg-obsidian-950 pointer-events-none" onerror="window.__healBrokenPoster && window.__healBrokenPoster(this)" />
+            <div class="text-[9px] font-black uppercase tracking-wider text-cinema-gold mt-1">CENTER NODE</div>
+            <div class="${isMobile ? 'text-[11px]' : 'text-xs sm:text-sm'} font-black text-white leading-tight line-clamp-2 mt-0.5">${escHtml(seedItem.title)}</div>
+            <button type="button" data-map-inspect="0" class="mt-1.5 px-3 py-1 rounded-full bg-cinema-red hover:bg-red-500 text-white text-[10px] font-extrabold transition cursor-pointer">Open Details ↗</button>
           </div>
           ${outerHtml}
         `;
+
+        requestAnimationFrame(() => window.__startMovieMapPhysics(canvas));
       }
 
       // v294: Genre Filter click handler for Movie Map AI

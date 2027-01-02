@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v437-4-mediaverse-page-link';
+const CACHE_NAME = 'absolute-cinema-v437-5-movie-map-physics';
 const CORE_ASSETS = [
   './',
   './index.html',
