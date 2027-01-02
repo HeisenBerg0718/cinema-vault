@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v437-5-movie-map-physics';
+const CACHE_NAME = 'absolute-cinema-v437-6-movie-map-longpress';
 const CORE_ASSETS = [
   './',
   './index.html',

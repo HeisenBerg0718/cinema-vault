@@ -4739,7 +4739,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
           <div class="space-y-1">
             <div class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cinema-gold">🕸️ Interactive Recommendation Spider-Web</div>
             <h2 class="font-cinema text-4xl text-white">Movie Map AI</h2>
-            <p class="text-xs text-zinc-400">Click any orbiting node to re-center the web &amp; discover deeper connections, or hit <span class="text-cinema-gold font-bold">Inspect</span> to open full details.</p>
+            <p class="text-xs text-zinc-400">Tap any node to re-center, <span class="text-cinema-gold font-bold">long-press &amp; drag</span> to move it, or hit <span class="text-cinema-gold font-bold">Inspect</span> for full details.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative">
@@ -51226,7 +51226,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         return neighbors.slice(0, 6);
       }
 
-      // v437.5: Interactive Random-Drift + Mouse/Touchpad Movable Physics Engine for Movie Map AI
+      // v437.6: Automatic Random-Drift + Click/Touchpad Long-Press Drag Physics Engine for Movie Map AI (No Hover Push)
       window.__stopMovieMapPhysics = function () {
         if (typeof window.__movieMapPhysicsCleanup === 'function') {
           try { window.__movieMapPhysicsCleanup(); } catch (_) {}
@@ -51253,7 +51253,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const w = el.offsetWidth || (idx === 0 ? 150 : 126);
           const h = el.offsetHeight || (idx === 0 ? 175 : 88);
           const initAngle = Math.random() * Math.PI * 2;
-          const initSpeed = 0.25 + Math.random() * 0.45;
+          const initSpeed = 0.28 + Math.random() * 0.45;
           return {
             idx,
             el,
@@ -51265,163 +51265,146 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             h,
             wanderAngle: Math.random() * Math.PI * 2,
             wanderRate: 0.035 + Math.random() * 0.04,
-            dragging: false,
-            hovered: false
+            dragging: false
           };
         });
 
         const clampNode = (n) => {
           const padX = Math.min(n.w * 0.5 + 8, W * 0.46);
           const padY = Math.min(n.h * 0.5 + 8, H * 0.46);
-          if (n.x < padX) { n.x = padX; n.vx = Math.abs(n.vx) * 0.72 + 0.12; n.wanderAngle = (Math.random() - 0.5) * Math.PI * 0.8; }
-          if (n.x > W - padX) { n.x = W - padX; n.vx = -Math.abs(n.vx) * 0.72 - 0.12; n.wanderAngle = Math.PI + (Math.random() - 0.5) * Math.PI * 0.8; }
-          if (n.y < padY) { n.y = padY; n.vy = Math.abs(n.vy) * 0.72 + 0.12; n.wanderAngle = Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 0.8; }
-          if (n.y > H - padY) { n.y = H - padY; n.vy = -Math.abs(n.vy) * 0.72 - 0.12; n.wanderAngle = -Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 0.8; }
+          if (n.x < padX) { n.x = padX; n.vx = Math.abs(n.vx) * 0.72 + 0.14; n.wanderAngle = (Math.random() - 0.5) * Math.PI * 0.8; }
+          if (n.x > W - padX) { n.x = W - padX; n.vx = -Math.abs(n.vx) * 0.72 - 0.14; n.wanderAngle = Math.PI + (Math.random() - 0.5) * Math.PI * 0.8; }
+          if (n.y < padY) { n.y = padY; n.vy = Math.abs(n.vy) * 0.72 + 0.14; n.wanderAngle = Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 0.8; }
+          if (n.y > H - padY) { n.y = H - padY; n.vy = -Math.abs(n.vy) * 0.72 - 0.14; n.wanderAngle = -Math.PI * 0.5 + (Math.random() - 0.5) * Math.PI * 0.8; }
         };
 
         nodes.forEach(clampNode);
 
-        // Pointer drag + cursor-sweep directional push state
+        // Long-press (mouse click-hold / touchpad press-hold / touch long-press) drag state — zero hover push
+        const LONG_PRESS_MS = 240;
         let activeDrag = null;
-        let lastCursor = null;
+
+        const clearHoldTimer = (d) => {
+          if (d && d.holdTimer) {
+            clearTimeout(d.holdTimer);
+            d.holdTimer = null;
+          }
+        };
 
         const onCaptureClick = (e) => {
-          if (Date.now() - (window.__movieMapLastDragEnd || 0) < 280) {
+          if (Date.now() - (window.__movieMapLastDragEnd || 0) < 320) {
             e.preventDefault();
             e.stopPropagation();
           }
         };
         canvas.addEventListener('click', onCaptureClick, true);
 
+        const onContextMenu = (e) => {
+          if (activeDrag && (activeDrag.armed || activeDrag.holdTimer)) {
+            e.preventDefault();
+          }
+        };
+        canvas.addEventListener('contextmenu', onContextMenu);
+
         const onPointerDown = (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
           const card = e.target && e.target.closest ? e.target.closest('.map-node-card[data-physics-idx]') : null;
           if (!card) return;
+          if (e.target && e.target.closest && e.target.closest('button, a, input, select')) return;
           const idx = parseInt(card.getAttribute('data-physics-idx'), 10);
           const node = nodes.find(n => n.idx === idx);
           if (!node) return;
+          if (activeDrag) clearHoldTimer(activeDrag);
+
           const cRect = canvas.getBoundingClientRect();
           const px = e.clientX - cRect.left;
           const py = e.clientY - cRect.top;
-          activeDrag = {
+
+          const dragObj = {
             node,
             pointerId: e.pointerId,
             startX: px,
             startY: py,
-            offsetX: node.x - px,
-            offsetY: node.y - py,
             lastX: px,
             lastY: py,
+            offsetX: 0,
+            offsetY: 0,
             velX: 0,
             velY: 0,
-            moved: false
+            armed: false,
+            moved: false,
+            holdTimer: null
           };
-          try { card.setPointerCapture(e.pointerId); } catch (_) {}
+
+          dragObj.holdTimer = setTimeout(() => {
+            if (!activeDrag || activeDrag !== dragObj) return;
+            dragObj.holdTimer = null;
+            dragObj.armed = true;
+            dragObj.node.dragging = true;
+            dragObj.node.vx = 0;
+            dragObj.node.vy = 0;
+            dragObj.offsetX = dragObj.node.x - dragObj.lastX;
+            dragObj.offsetY = dragObj.node.y - dragObj.lastY;
+            dragObj.node.el.classList.add('is-dragging');
+            try { dragObj.node.el.setPointerCapture(dragObj.pointerId); } catch (_) {}
+          }, LONG_PRESS_MS);
+
+          activeDrag = dragObj;
         };
 
         const onPointerMove = (e) => {
+          if (!activeDrag || activeDrag.pointerId !== e.pointerId) return;
           const cRect = canvas.getBoundingClientRect();
           const px = e.clientX - cRect.left;
           const py = e.clientY - cRect.top;
 
-          if (activeDrag && activeDrag.pointerId === e.pointerId) {
-            const dx = px - activeDrag.lastX;
-            const dy = py - activeDrag.lastY;
-            if (!activeDrag.moved && Math.hypot(px - activeDrag.startX, py - activeDrag.startY) > 6) {
-              activeDrag.moved = true;
-              activeDrag.node.dragging = true;
-              activeDrag.node.el.classList.add('is-dragging');
-            }
-            if (activeDrag.moved) {
-              activeDrag.node.x = px + activeDrag.offsetX;
-              activeDrag.node.y = py + activeDrag.offsetY;
-              clampNode(activeDrag.node);
-              activeDrag.velX = activeDrag.velX * 0.45 + dx * 0.55;
-              activeDrag.velY = activeDrag.velY * 0.45 + dy * 0.55;
+          if (!activeDrag.armed) {
+            // Cancel pending long-press if pointer slides away before hold completes
+            if (Math.hypot(px - activeDrag.startX, py - activeDrag.startY) > 14) {
+              clearHoldTimer(activeDrag);
+              activeDrag = null;
+              return;
             }
             activeDrag.lastX = px;
             activeDrag.lastY = py;
             return;
           }
 
-          // Mouse / touchpad directional push when sweeping cursor over or near cards
-          if (lastCursor && (e.pointerType === 'mouse' || e.pointerType === 'pen' || !e.pointerType)) {
-            const mdx = px - lastCursor.x;
-            const mdy = py - lastCursor.y;
-            const mSpeed = Math.hypot(mdx, mdy);
-            if (mSpeed > 1.2 && mSpeed < 160) {
-              for (let i = 0; i < nodes.length; i++) {
-                const n = nodes[i];
-                if (n.dragging) continue;
-                const rx = n.w * 0.62 + 26;
-                const ry = n.h * 0.62 + 26;
-                const nx = (px - n.x) / rx;
-                const ny = (py - n.y) / ry;
-                const distSq = nx * nx + ny * ny;
-                if (distSq < 1) {
-                  const falloff = 1 - Math.sqrt(distSq);
-                  const push = 0.22 * falloff;
-                  n.vx += Math.max(-6, Math.min(6, mdx * push));
-                  n.vy += Math.max(-6, Math.min(6, mdy * push));
-                  n.wanderAngle = Math.atan2(n.vy, n.vx);
-                }
-              }
-            }
-          }
-          lastCursor = { x: px, y: py };
+          const dx = px - activeDrag.lastX;
+          const dy = py - activeDrag.lastY;
+          activeDrag.moved = true;
+          activeDrag.node.x = px + activeDrag.offsetX;
+          activeDrag.node.y = py + activeDrag.offsetY;
+          clampNode(activeDrag.node);
+          activeDrag.velX = activeDrag.velX * 0.45 + dx * 0.55;
+          activeDrag.velY = activeDrag.velY * 0.45 + dy * 0.55;
+          activeDrag.lastX = px;
+          activeDrag.lastY = py;
         };
 
         const endDrag = (e) => {
           if (!activeDrag || (e && activeDrag.pointerId !== e.pointerId)) return;
           const d = activeDrag;
+          clearHoldTimer(d);
           activeDrag = null;
-          if (d.moved) {
+          if (d.armed) {
             d.node.dragging = false;
             d.node.el.classList.remove('is-dragging');
-            d.node.vx = Math.max(-13, Math.min(13, d.velX * 0.85));
-            d.node.vy = Math.max(-13, Math.min(13, d.velY * 0.85));
-            if (Math.hypot(d.node.vx, d.node.vy) > 0.2) {
-              d.node.wanderAngle = Math.atan2(d.node.vy, d.node.vx);
+            if (d.moved) {
+              d.node.vx = Math.max(-13, Math.min(13, d.velX * 0.85));
+              d.node.vy = Math.max(-13, Math.min(13, d.velY * 0.85));
+              if (Math.hypot(d.node.vx, d.node.vy) > 0.2) {
+                d.node.wanderAngle = Math.atan2(d.node.vy, d.node.vx);
+              }
+            } else {
+              const a = Math.random() * Math.PI * 2;
+              d.node.vx = Math.cos(a) * 0.35;
+              d.node.vy = Math.sin(a) * 0.35;
             }
             window.__movieMapLastDragEnd = Date.now();
-          }
-          try { if (e) d.node.el.releasePointerCapture(e.pointerId); } catch (_) {}
-        };
-
-        const onPointerLeave = () => {
-          lastCursor = null;
-          nodes.forEach(n => { n.hovered = false; });
-        };
-
-        // Touchpad two-finger directional nudge (horizontal swipe or direct card hover swipe)
-        const onWheel = (e) => {
-          const hoveredCard = e.target && e.target.closest ? e.target.closest('.map-node-card[data-physics-idx]') : null;
-          const isHoriz = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.7 && Math.abs(e.deltaX) > 2;
-          if (!hoveredCard && !isHoriz) return;
-          e.preventDefault();
-          const ix = Math.max(-5, Math.min(5, -e.deltaX * 0.08));
-          const iy = Math.max(-5, Math.min(5, -e.deltaY * 0.08));
-          if (hoveredCard) {
-            const idx = parseInt(hoveredCard.getAttribute('data-physics-idx'), 10);
-            const target = nodes.find(n => n.idx === idx);
-            if (target && !target.dragging) {
-              target.vx += ix * 1.35;
-              target.vy += iy * 1.35;
-              target.wanderAngle = Math.atan2(target.vy, target.vx);
-            }
-          } else {
-            nodes.forEach(n => {
-              if (!n.dragging) {
-                n.vx += ix;
-                n.vy += iy;
-              }
-            });
+            try { if (e) d.node.el.releasePointerCapture(e.pointerId); } catch (_) {}
           }
         };
-
-        nodes.forEach(n => {
-          n.el.addEventListener('pointerenter', () => { n.hovered = true; });
-          n.el.addEventListener('pointerleave', () => { n.hovered = false; });
-        });
 
         const onResize = () => {
           const r = canvas.getBoundingClientRect();
@@ -51437,11 +51420,9 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
         };
 
         canvas.addEventListener('pointerdown', onPointerDown);
-        canvas.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointermove', onPointerMove);
         window.addEventListener('pointerup', endDrag);
         window.addEventListener('pointercancel', endDrag);
-        canvas.addEventListener('pointerleave', onPointerLeave);
-        canvas.addEventListener('wheel', onWheel, { passive: false });
         window.addEventListener('resize', onResize);
 
         let rafId = 0;
@@ -51455,12 +51436,11 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           const dt = Math.min(2.2, Math.max(0.4, (now - lastTime) / 16.667));
           lastTime = now;
 
-          // 1. Random omnidirectional wander + gentle friction
+          // 1. Automatic organic omnidirectional drift (completely unaffected by hover)
           for (let i = 0; i < nodes.length; i++) {
             const n = nodes[i];
             if (n.dragging) continue;
 
-            // Random organic direction walk (no fixed orbit or single direction)
             n.wanderAngle += (Math.random() - 0.5) * 0.24 * dt;
             if (Math.random() < 0.012 * dt) {
               n.wanderAngle += (Math.random() - 0.5) * 1.6;
@@ -51469,15 +51449,13 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             n.vx += Math.cos(n.wanderAngle) * wanderAccel;
             n.vy += Math.sin(n.wanderAngle) * wanderAccel;
 
-            // Gentle damping: slow smoothly after a throw/push back into relaxed random drift
             const speed = Math.hypot(n.vx, n.vy);
             const targetCruise = n.idx === 0 ? 0.55 : 0.85;
             const damping = speed > targetCruise ? Math.pow(0.955, dt) : Math.pow(0.988, dt);
             n.vx *= damping;
             n.vy *= damping;
 
-            // Subtle minimum drift so cards stay alive when not hovered still
-            if (!n.hovered && speed < 0.16) {
+            if (speed < 0.18) {
               n.vx += Math.cos(n.wanderAngle) * 0.05 * dt;
               n.vy += Math.sin(n.wanderAngle) * 0.05 * dt;
             }
@@ -51538,13 +51516,13 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
 
         window.__movieMapPhysicsCleanup = () => {
           if (rafId) cancelAnimationFrame(rafId);
+          if (activeDrag) clearHoldTimer(activeDrag);
           canvas.removeEventListener('click', onCaptureClick, true);
+          canvas.removeEventListener('contextmenu', onContextMenu);
           canvas.removeEventListener('pointerdown', onPointerDown);
-          canvas.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointermove', onPointerMove);
           window.removeEventListener('pointerup', endDrag);
           window.removeEventListener('pointercancel', endDrag);
-          canvas.removeEventListener('pointerleave', onPointerLeave);
-          canvas.removeEventListener('wheel', onWheel);
           window.removeEventListener('resize', onResize);
         };
       };
