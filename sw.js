@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v438-3-intro-splash-fullscreen-fix';
+const CACHE_NAME = 'absolute-cinema-v438-3-box-office-arena-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
