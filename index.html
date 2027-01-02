@@ -36548,7 +36548,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
                     if (cleanActLow.length >= 3 || frTokens.length > 0) {
                       const actOk = cleanActLow.length >= 3 && full.includes(cleanActLow);
                       const frOk = (frCompact.length >= 3 && fullCompact.includes(frCompact))
-                        || (frTokens.length > 0 && frTokens.every(tk => tk.length >= 3 ? full.includes(tk) : new RegExp('\\b' + tk + '\\b').test(full)));
+                        || (frTokens.length > 0 && frTokens.every(tk => tk.length >= 3 ? full.includes(tk) : new RegExp('\\b' + String(tk).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(full)));
                       const secondAlias = nameParts[1] ? nameParts[1].toLowerCase().trim() : '';
                       const aliasOk = secondAlias.length >= 5 && full.includes(secondAlias);
                       if (!actOk && !frOk && !aliasOk) return false;
@@ -51122,7 +51122,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (gActive === 'Sports') return /\b(sport|sports|boxing|cricket|football|soccer|racing|formula 1|f1|wrestling|baseball|basketball|olympics|athlete)\b/i.test(hay) && !/\b(spider-?man|avengers|iron man|dune|batman|superman)\b/i.test(it.title || '');
           if (gActive === 'Erotic') return /\b(erotic|ecchi|sensual|steamy|seduction|fifty shades|eyes wide shut|basic instinct|fatal attraction|unfaithful|jism|murder)\b/i.test(hay);
           if (gActive === 'Sci-Fi') return /sci-fi|science fiction/i.test((it.genres || []).join(' '));
-          const gRe = new RegExp('\\b' + gActive + '\\b', 'i');
+          const gRe = new RegExp('\\b' + String(gActive).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
           return (it.genres || []).some(g => gRe.test(String(g)));
         };
 
@@ -51334,7 +51334,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
           if (activeGenre === 'Erotic') {
             return /erotic|sensual|steamy|seduction|fifty shades|eyes wide shut|basic instinct|365 days/i.test((it.genres || []).join(' ') + ' ' + (it.title || '') + ' ' + (it.synopsis || ''));
           }
-          const gRe = activeGenre === 'Sci-Fi' ? /sci-fi|science fiction/i : new RegExp('\\b' + activeGenre + '\\b', 'i');
+          const gRe = activeGenre === 'Sci-Fi' ? /sci-fi|science fiction/i : new RegExp('\\b' + String(activeGenre).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
           return (it.genres || []).some(g => gRe.test(String(g)));
         };
 
@@ -51899,7 +51899,7 @@ Return ONLY a valid JSON array of ${Math.min(12, Math.max(4, sec.targetEvents))}
             const gCheck = genre === 'Sci-Fi' ? /sci-fi|science fiction/i
               : genre === 'Sports' ? /sport|boxing|cricket|football|soccer|racing|f1|wrestling/i
               : genre === 'Erotic' ? /erotic|sensual|steamy|fifty shades|eyes wide shut|basic instinct|365 days/i
-              : new RegExp('\\b' + genre + '\\b', 'i');
+              : new RegExp('\\b' + String(genre).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
             const curOk = gCheck.test((movieMapCurrentCenter.genres || []).join(' ') + ' ' + (movieMapCurrentCenter.title || ''));
             if (!curOk) {
               // Fetch matching pool and promote first result to center so non-matching titles never sit in center!
@@ -56565,7 +56565,15 @@ document.addEventListener('DOMContentLoaded', () => {
         initFirebaseCloudSync();
         switchView('vault');
         updateDoomsdayCountdown();
-        setInterval(updateDoomsdayCountdown, 1000);
+        setInterval(() => {
+          if (document.hidden) return;
+          const v = document.getElementById('view-vault');
+          if (v && v.classList.contains('hidden')) return;
+          updateDoomsdayCountdown();
+        }, 1000);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) updateDoomsdayCountdown();
+        });
         hydrateLivePosters();
       });
 
@@ -58671,7 +58679,7 @@ Return ONLY valid JSON:
         function scheduleNext() {
           clearInterval(timer);
           if (playing && !overlay.classList.contains('hidden')) {
-            timer = setInterval(() => showSlide(idx + 1), 8500);
+            timer = setInterval(() => { if (!document.hidden) showSlide(idx + 1); }, 8500);
           }
         }
 
@@ -60792,7 +60800,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
         if (!poster) return false;
         if (f !== 'all' && (v.type || 'movie') !== f) return false;
         if (g === 'sports' && !/sport|boxing|cricket|football|racing|f1|wrestling|dangal|bhaag|chak de|sultan|ms dhoni/i.test((v.genres||[]).join(' ') + ' ' + (v.title||''))) return false;
-        if (g !== 'all' && g !== 'sports' && !new RegExp(g, 'i').test((v.genres||[]).join(' '))) return false;
+        if (g !== 'all' && g !== 'sports' && !new RegExp(String(g).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test((v.genres||[]).join(' '))) return false;
         return true;
       }).map(function (v) {
         return Object.assign({}, v, { poster: v.poster || (gp ? gp(v.title) : '') });
@@ -65014,14 +65022,43 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 })();
 </script>
 
-<script defer src="characters-data.js?v=421.9"></script>
-<script defer src="weapons-data.js"></script>
-<script defer src="atlas-data.js"></script>
-<script defer src="onepiece-data.js?v=437.8"></script>
-  <script defer src="onepiece-variants.js?v=437.9"></script>
-<script defer src="onepiece-crews.js?v=437.3"></script>
-<script src="gallery-timeline-patch.js?v=437.3"></script>
-<script defer src="onepiece-arcs.js?v=437.3"></script>
+<script id="ac-codex-lazy-loader">
+(function () {
+  if (window.__ensureCodexDataLoaded) return;
+  var _promise = null;
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('Failed to load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  window.__ensureCodexDataLoaded = function () {
+    if (_promise) return _promise;
+    _promise = Promise.all([
+      loadScript('characters-data.js?v=421.9'),
+      loadScript('weapons-data.js'),
+      loadScript('atlas-data.js'),
+      loadScript('onepiece-data.js?v=437.8').then(function () {
+        return Promise.all([
+          loadScript('onepiece-variants.js?v=437.9'),
+          loadScript('onepiece-crews.js?v=437.3'),
+          loadScript('onepiece-arcs.js?v=437.3')
+        ]);
+      })
+    ]).then(function () {
+      return loadScript('gallery-timeline-patch.js?v=437.3').catch(function () {});
+    }).catch(function (err) {
+      _promise = null;
+      throw err;
+    });
+    return _promise;
+  };
+})();
+</script>
 <script id="ac-v310-variants-js">
 (function() {
   let _vcInitialized = false;
@@ -78448,17 +78485,20 @@ if (typeof window.__vc41823ApplyHooks === 'function') window.__vc41823ApplyHooks
   window.renderVariantsCodexView = function () {
     if (done || running) return;
     running = true;
+    var args = arguments;
+    var self = this;
     var host = document.getElementById('view-variants');
-    if (host && !host.querySelector('.vc-variants-loading-banner')) {
-      var banner = document.createElement('div');
+    var banner = host && host.querySelector('.vc-variants-loading-banner');
+    if (host && !banner) {
+      banner = document.createElement('div');
       banner.className = 'vc-variants-loading-banner';
       banner.style.cssText = 'padding:18px 22px;margin:16px;border-radius:12px;background:#141824;color:#e5e7eb;font:600 14px/1.5 system-ui,sans-serif;';
-      banner.textContent = 'Loading Variants Codex...';
       host.prepend(banner);
     }
+    if (banner) banner.textContent = 'Loading Variants Codex & Data Bundles...';
     var run = function () {
       try {
-        orig.apply(this, arguments);
+        orig.apply(self, args);
         done = true;
         var b = host && host.querySelector('.vc-variants-loading-banner');
         if (b) b.remove();
@@ -78468,11 +78508,20 @@ if (typeof window.__vc41823ApplyHooks === 'function') window.__vc41823ApplyHooks
         running = false;
       }
     };
-    if (typeof requestAnimationFrame === 'function') {
-      requestAnimationFrame(function () { setTimeout(run, 16); });
-    } else {
-      setTimeout(run, 16);
-    }
+    var loader = (typeof window.__ensureCodexDataLoaded === 'function')
+      ? window.__ensureCodexDataLoaded()
+      : Promise.resolve();
+    loader.then(function () {
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () { setTimeout(run, 16); });
+      } else {
+        setTimeout(run, 16);
+      }
+    }).catch(function (err) {
+      console.error('Codex lazy-load error:', err);
+      if (banner) banner.textContent = 'Could not load Codex data (check connection and tap tab again to retry).';
+      running = false;
+    });
   };
 })();
 </script>
@@ -86840,6 +86889,7 @@ body {
     }
   }
   function dedupAllPlates() {
+    if (document.hidden) return;
     var seen = new Set();
     var plateIdx = 0;
     var imgs = Array.from(document.querySelectorAll('img'));
@@ -86899,7 +86949,7 @@ body {
     var mo = new MutationObserver(schedule);
     mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   }
-  setInterval(dedupAllPlates, 1200);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(); });
 })();
 </script>
 </body>

@@ -1,17 +1,13 @@
-const CACHE_NAME = 'absolute-cinema-v438-4-mediaverse-turbo-posters';
+const CACHE_NAME = 'absolute-cinema-v438-5-perf-fixes';
+const DATA_CACHE_NAME = 'absolute-cinema-data-v1';
 const POSTER_CACHE_NAME = 'mv-posters-v1';
+const MAX_POSTER_ENTRIES = 300;
+
+// Lightweight app shell only (~7.3 MB instead of ~66 MB); heavy codex data bundles cache lazily on first use
 const CORE_ASSETS = [
   './',
   './index.html',
-  './mediaverse.html',
-  './atlas-data.js',
-  './onepiece-data.js',
-  './onepiece-variants.js',
-  './onepiece-arcs.js',
-  './onepiece-crews.js',
   './gallery-timeline-patch.js',
-  './characters-data.js',
-  './weapons-data.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -19,45 +15,92 @@ const CORE_ASSETS = [
   './asset-1.jpg'
 ];
 
+const LAZY_DATA_RE = /\/(characters-data|weapons-data|atlas-data|onepiece-[a-z-]+)\.js$|\/mediaverse\.html$/i;
+
+async function trimCache(cacheName, maxEntries) {
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    if (keys.length > maxEntries) {
+      const excess = keys.length - maxEntries;
+      await Promise.all(keys.slice(0, excess).map(k => cache.delete(k)));
+    }
+  } catch (_) {}
+}
+
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.allSettled(
+        CORE_ASSETS.map(asset =>
+          cache.add(asset).catch(() => {})
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k.startsWith('absolute-cinema-') && k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter(k => k.startsWith('absolute-cinema-') && k !== CACHE_NAME && k !== DATA_CACHE_NAME)
+          .map(k => caches.delete(k))
+      )
     ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.url.includes('box_office.json')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
-  if (event.request.url.includes('doomsday-codex.html')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
-  if (event.request.url.includes('variants-codex.html')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
 
-  // Cache-first runtime caching for MediaVerse poster CDNs (instant 0ms poster reloads)
+  // Always network-fresh for dynamic JSON & standalone codex viewers
+  if (
+    url.pathname.endsWith('box_office.json') ||
+    url.pathname.endsWith('doomsday-codex.html') ||
+    url.pathname.endsWith('variants-codex.html')
+  ) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Cache-first runtime caching for MediaVerse poster CDNs (bounded to MAX_POSTER_ENTRIES)
   if (url.hostname === 'wsrv.nl' || url.hostname === 'images.weserv.nl' || url.hostname === 'static.tvmaze.com') {
     event.respondWith(
       caches.open(POSTER_CACHE_NAME).then(cache =>
         cache.match(req).then(cached => cached || fetch(req).then(res => {
           if (res && (res.ok || res.type === 'opaque')) {
-            cache.put(req, res.clone()).catch(() => {});
+            cache.put(req, res.clone()).then(() => trimCache(POSTER_CACHE_NAME, MAX_POSTER_ENTRIES)).catch(() => {});
           }
           return res;
-        }))
+        }).catch(() => new Response('', { status: 504, statusText: 'Offline' })))
       )
     );
     return;
   }
 
   if (url.origin !== self.location.origin) return;
+
+  // Cache-first runtime caching for lazy-loaded heavy codex data bundles (preserves ?v= cache-busting)
+  if (LAZY_DATA_RE.test(url.pathname)) {
+    event.respondWith(
+      caches.open(DATA_CACHE_NAME).then(cache =>
+        cache.match(req).then(cached => cached || fetch(req).then(res => {
+          if (res && res.ok) {
+            cache.put(req, res.clone()).catch(() => {});
+          }
+          return res;
+        }).catch(() => caches.match(req, { ignoreSearch: true })))
+      )
+    );
+    return;
+  }
 
   // Network-first for HTML/navigation so newly uploaded versions appear immediately (cache fallback offline)
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
@@ -75,6 +118,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Cache-first with offline fallback for remaining same-origin assets
   event.respondWith(
     caches.match(req).then(cached => cached || fetch(req).then(res => {
       if (res && res.ok) {
@@ -82,6 +126,6 @@ self.addEventListener('fetch', event => {
         caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
       }
       return res;
-    }))
+    }).catch(() => caches.match(req, { ignoreSearch: true })))
   );
 });
