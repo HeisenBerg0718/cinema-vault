@@ -1,7 +1,9 @@
-const CACHE_NAME = 'absolute-cinema-v438-3-box-office-arena-fix';
+const CACHE_NAME = 'absolute-cinema-v438-4-mediaverse-turbo-posters';
+const POSTER_CACHE_NAME = 'mv-posters-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './mediaverse.html',
   './atlas-data.js',
   './onepiece-data.js',
   './onepiece-variants.js',
@@ -39,6 +41,22 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // Cache-first runtime caching for MediaVerse poster CDNs (instant 0ms poster reloads)
+  if (url.hostname === 'wsrv.nl' || url.hostname === 'images.weserv.nl' || url.hostname === 'static.tvmaze.com') {
+    event.respondWith(
+      caches.open(POSTER_CACHE_NAME).then(cache =>
+        cache.match(req).then(cached => cached || fetch(req).then(res => {
+          if (res && (res.ok || res.type === 'opaque')) {
+            cache.put(req, res.clone()).catch(() => {});
+          }
+          return res;
+        }))
+      )
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   // Network-first for HTML/navigation so newly uploaded versions appear immediately (cache fallback offline)

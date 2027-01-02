@@ -339,6 +339,9 @@ input:focus, select:focus, textarea:focus {
 }
 </style>
 
+  <link rel="preconnect" href="https://wsrv.nl" crossorigin>
+  <link rel="preconnect" href="https://images.weserv.nl" crossorigin>
+  <link rel="preconnect" href="https://static.tvmaze.com" crossorigin>
 </head>
 <body>
 <section id="vc_mediaverseView" style="display:none;" aria-label="MediaVerse Fluid Water-Lens Wall">
@@ -531,9 +534,97 @@ let _mvActiveLoads = 0;
 let _mvActiveWikiLoads = 0;
 let _mvLastWikiStart = 0;
 let _mvPumpTimer = null;
-const _MV_MAX_CONCURRENT = 12;
-const _MV_MAX_WIKI_CONCURRENT = 2;
-const _MV_WIKI_COOLDOWN_MS = 180;
+const _MV_MAX_CONCURRENT = 28;
+const _MV_MAX_WIKI_CONCURRENT = 4;
+const _MV_WIKI_COOLDOWN_MS = 90;
+const _mvMicroReady = Object.create(null);
+let _mvIdbDb = null;
+let _mvIdbHydrated = false;
+let _mvIdbSaveBatch = [];
+let _mvIdbSaveTimer = null;
+
+function _mvOpenIdb() {
+  if (_mvIdbDb) return Promise.resolve(_mvIdbDb);
+  if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+  return new Promise(resolve => {
+    try {
+      const req = indexedDB.open('mv_micro_atlas_v1', 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('thumbs')) db.createObjectStore('thumbs');
+      };
+      req.onsuccess = e => { _mvIdbDb = e.target.result; resolve(_mvIdbDb); };
+      req.onerror = () => resolve(null);
+    } catch (_) { resolve(null); }
+  });
+}
+
+function _mvPersistMicroThumb(id, canvas) {
+  if (!canvas || !id) return;
+  try {
+    const dataUrl = canvas.toDataURL('image/webp', 0.65);
+    if (!dataUrl || dataUrl.length < 40) return;
+    _mvIdbSaveBatch.push([id, dataUrl]);
+    if (!_mvIdbSaveTimer) {
+      _mvIdbSaveTimer = setTimeout(() => {
+        const batch = _mvIdbSaveBatch.splice(0, _mvIdbSaveBatch.length);
+        _mvIdbSaveTimer = null;
+        if (!batch.length) return;
+        _mvOpenIdb().then(db => {
+          if (!db) return;
+          try {
+            const tx = db.transaction('thumbs', 'readwrite');
+            const st = tx.objectStore('thumbs');
+            for (let i = 0; i < batch.length; i++) st.put(batch[i][1], batch[i][0]);
+          } catch (_) {}
+        });
+      }, 400);
+    }
+  } catch (_) {}
+}
+
+function _mvHydrateMicroCache() {
+  if (_mvIdbHydrated) return Promise.resolve(0);
+  _mvIdbHydrated = true;
+  return _mvOpenIdb().then(db => {
+    if (!db) return 0;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction('thumbs', 'readonly');
+        const st = tx.objectStore('thumbs');
+        const keysReq = st.getAllKeys();
+        const valsReq = st.getAll();
+        tx.oncomplete = () => {
+          const keys = keysReq.result || [];
+          const vals = valsReq.result || [];
+          let restored = 0;
+          for (let i = 0; i < keys.length; i++) {
+            const id = keys[i], dataUrl = vals[i];
+            if (!id || !dataUrl || _mvMicroReady[id]) continue;
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = () => {
+              if (_mvMicroReady[id]) return;
+              const c = document.createElement('canvas');
+              c.width = 28; c.height = 42;
+              const g = c.getContext('2d');
+              if (g) {
+                g.drawImage(img, 0, 0, 28, 42);
+                _mvMicroAtlas[id] = c;
+                _mvMicroReady[id] = true;
+                _mvDirtyPosterIds.add(id);
+              }
+            };
+            img.src = dataUrl;
+            restored++;
+          }
+          resolve(restored);
+        };
+        tx.onerror = () => resolve(0);
+      } catch (_) { resolve(0); }
+    });
+  });
+}
 
 let _mvBgCanvas = null;
 let _mvBgCtx = null;
@@ -622,46 +713,65 @@ function _mvPrioritizePoster(id) {
   const url = _mvPosterUrls[id];
   if (!url) return;
   const ex = _mvImgCache[id];
-  if (ex && (ex._ok || ex._loading)) return;
-  if (_mvQueuedSet.has(id)) {
-    const pos = _mvPosterQueue.indexOf(id);
+  if (ex && ex._hd && (ex._ok || ex._loading)) return;
+  const hdKey = 'HD:' + id;
+  if (_mvQueuedSet.has(hdKey)) {
+    const pos = _mvPosterQueue.indexOf(hdKey);
     if (pos > 0) {
       _mvPosterQueue.splice(pos, 1);
-      _mvPosterQueue.unshift(id);
+      _mvPosterQueue.unshift(hdKey);
     }
   } else {
-    _mvQueuedSet.add(id);
-    _mvPosterQueue.unshift(id);
+    _mvQueuedSet.add(hdKey);
+    _mvPosterQueue.unshift(hdKey);
   }
   _mvPumpPosterQueue();
 }
 
-function _mvProxyUrl(url, width) {
-  if (!url || url.indexOf('wsrv.nl') !== -1 || url.indexOf('wikia.nocookie.net') !== -1) return url;
+function _mvProxyUrl(url, width, isMicro, shardIdx) {
+  if (!url || url.indexOf('wsrv.nl') !== -1 || url.indexOf('weserv.nl') !== -1 || url.indexOf('wikia.nocookie.net') !== -1) return url;
+  const host = (shardIdx % 2 === 0) ? 'https://wsrv.nl/?url=' : 'https://images.weserv.nl/?url=';
+  if (isMicro) {
+    return host + encodeURIComponent(url) + '&w=64&h=96&fit=cover&output=webp&q=60';
+  }
   const w = width || 260;
-  return 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=' + w + '&output=webp&q=80';
+  return host + encodeURIComponent(url) + '&w=' + w + '&output=webp&q=80';
 }
 
-function _mvStartPosterLoad(id, url) {
+function _mvStartPosterLoad(rawId, url) {
+  const isHdReq = rawId.startsWith('HD:');
+  const id = isHdReq ? rawId.slice(3) : rawId;
   if (!url || typeof Image === 'undefined') return;
   const existing = _mvImgCache[id];
-  if (existing && (existing._ok || existing._loading)) return;
+  if (isHdReq) {
+    if (existing && existing._hd && (existing._ok || existing._loading)) return;
+  } else {
+    if (_mvMicroReady[id] || (existing && (existing._ok || existing._loading))) return;
+  }
 
   const isWiki = _mvIsWikiUrl(url);
-  // Route Wikimedia through Cloudflare-backed wsrv.nl CDN by default (zero 429 rate-limits, ~15KB WebP)
-  // On retry #1, automatically swap between wsrv.nl proxy and direct origin URL
-  const prevTries = _mvRetryCount[id] || 0;
+  const retryKey = isHdReq ? ('HD:' + id) : id;
+  const prevTries = _mvRetryCount[retryKey] || 0;
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) | 0;
+  const shard = Math.abs(hash + prevTries);
+
   let loadUrl;
   let usingRawWiki = false;
-  if (isWiki) {
-    if (prevTries === 0 || prevTries === 2) {
-      loadUrl = _mvProxyUrl(url, 260);
+  if (!isHdReq) {
+    if (prevTries === 0 || prevTries === 1) {
+      loadUrl = _mvProxyUrl(url, 64, true, shard);
     } else {
       loadUrl = url;
-      usingRawWiki = true;
+      usingRawWiki = isWiki;
     }
   } else {
-    loadUrl = (prevTries === 1 || prevTries === 3) ? _mvProxyUrl(url, 260) : url;
+    if (prevTries === 0 || prevTries === 2) {
+      loadUrl = _mvProxyUrl(url, 260, false, shard);
+    } else {
+      loadUrl = url;
+      usingRawWiki = isWiki;
+    }
   }
 
   _mvActiveLoads++;
@@ -671,10 +781,12 @@ function _mvStartPosterLoad(id, url) {
   }
 
   const img = new Image();
+  img.crossOrigin = 'anonymous';
   img.referrerPolicy = 'no-referrer';
   img.decoding = 'async';
   img._loading = true;
   img._ok = false;
+  img._hd = isHdReq;
 
   const finish = () => {
     if (!img._loading) return;
@@ -687,30 +799,37 @@ function _mvStartPosterLoad(id, url) {
   img.onload = () => {
     img._ok = (img.naturalWidth > 20 && img.naturalHeight > 20);
     if (img._ok) {
-      _mvBakeMicroThumb(id, img);
+      const microCanvas = _mvBakeMicroThumb(id, img);
+      _mvMicroReady[id] = true;
+      if (microCanvas) _mvPersistMicroThumb(id, microCanvas);
+      if (isHdReq || !_mvImgCache[id] || !_mvImgCache[id]._hd) {
+        _mvImgCache[id] = img;
+      }
     }
     finish();
   };
   img.onerror = () => {
     img._ok = false;
     finish();
-    const tries = (_mvRetryCount[id] || 0) + 1;
-    _mvRetryCount[id] = tries;
+    const tries = (_mvRetryCount[retryKey] || 0) + 1;
+    _mvRetryCount[retryKey] = tries;
     if (tries <= 3) {
       setTimeout(() => {
         const cur = _mvImgCache[id];
-        if (!cur || (!cur._ok && !cur._loading)) {
-          if (!_mvQueuedSet.has(id)) {
-            _mvQueuedSet.add(id);
-            _mvPosterQueue.push(id);
+        const done = isHdReq ? (cur && cur._hd && (cur._ok || cur._loading)) : (_mvMicroReady[id] || (cur && (cur._ok || cur._loading)));
+        if (!done) {
+          if (!_mvQueuedSet.has(rawId)) {
+            _mvQueuedSet.add(rawId);
+            if (isHdReq) _mvPosterQueue.unshift(rawId);
+            else _mvPosterQueue.push(rawId);
           }
           _mvPumpPosterQueue();
         }
-      }, tries === 1 ? 350 : tries * 1400);
+      }, tries === 1 ? 250 : tries * 900);
     }
   };
   img.src = loadUrl;
-  _mvImgCache[id] = img;
+  if (isHdReq || !_mvImgCache[id]) _mvImgCache[id] = img;
 }
 
 function _mvPumpPosterQueue() {
@@ -718,15 +837,21 @@ function _mvPumpPosterQueue() {
   const now = Date.now();
   let scanned = 0;
   while (_mvActiveLoads < _MV_MAX_CONCURRENT && _mvPosterQueue.length > 0 && scanned < _mvPosterQueue.length) {
-    const id = _mvPosterQueue[scanned];
+    const rawId = _mvPosterQueue[scanned];
+    const isHdReq = rawId.startsWith('HD:');
+    const id = isHdReq ? rawId.slice(3) : rawId;
     const url = _mvPosterUrls[id];
     const ex = _mvImgCache[id];
-    if (!url || (ex && (ex._ok || ex._loading))) {
+    const alreadyDone = isHdReq
+      ? (ex && ex._hd && (ex._ok || ex._loading))
+      : (_mvMicroReady[id] || (ex && (ex._ok || ex._loading)));
+    if (!url || alreadyDone) {
       _mvPosterQueue.splice(scanned, 1);
-      _mvQueuedSet.delete(id);
+      _mvQueuedSet.delete(rawId);
       continue;
     }
-    const isRawWikiFallback = _mvIsWikiUrl(url) && ((_mvRetryCount[id] || 0) === 1 || (_mvRetryCount[id] || 0) === 3);
+    const tries = _mvRetryCount[rawId] || 0;
+    const isRawWikiFallback = _mvIsWikiUrl(url) && (isHdReq ? (tries === 1 || tries === 3) : (tries >= 2));
     if (isRawWikiFallback) {
       if (_mvActiveWikiLoads >= _MV_MAX_WIKI_CONCURRENT) {
         scanned++;
@@ -740,8 +865,8 @@ function _mvPumpPosterQueue() {
       }
     }
     _mvPosterQueue.splice(scanned, 1);
-    _mvQueuedSet.delete(id);
-    _mvStartPosterLoad(id, url);
+    _mvQueuedSet.delete(rawId);
+    _mvStartPosterLoad(rawId, url);
   }
 }
 
@@ -760,30 +885,40 @@ function _mvShuffleArr(arr) {
 }
 
 function _mvPreloadAllPosters(retryFailed) {
-  const fastIds = [];
-  const wikiIds = [];
-  for (let i = 0; i < MEDIAVERSE_CATALOG.length; i++) {
-    const m = MEDIAVERSE_CATALOG[i];
-    if (!m.poster) continue;
-    _mvPosterUrls[m.id] = m.poster;
-    const ex = _mvImgCache[m.id];
-    if (ex && (ex._ok || ex._loading)) continue;
-    if (retryFailed) {
-      delete _mvImgCache[m.id];
-      _mvRetryCount[m.id] = 0;
+  const enqueueMissing = () => {
+    const fastIds = [];
+    const wikiIds = [];
+    for (let i = 0; i < MEDIAVERSE_CATALOG.length; i++) {
+      const m = MEDIAVERSE_CATALOG[i];
+      if (!m.poster) continue;
+      _mvPosterUrls[m.id] = m.poster;
+      if (retryFailed) {
+        delete _mvImgCache[m.id];
+        delete _mvMicroReady[m.id];
+        _mvRetryCount[m.id] = 0;
+        _mvRetryCount['HD:' + m.id] = 0;
+      }
+      if (_mvMicroReady[m.id]) continue;
+      const ex = _mvImgCache[m.id];
+      if (ex && (ex._ok || ex._loading)) continue;
+      if (_mvIsWikiUrl(m.poster)) wikiIds.push(m.id);
+      else fastIds.push(m.id);
     }
-    if (_mvIsWikiUrl(m.poster)) wikiIds.push(m.id);
-    else fastIds.push(m.id);
-  }
-  const ordered = _mvShuffleArr(fastIds).concat(_mvShuffleArr(wikiIds));
-  for (let i = 0; i < ordered.length; i++) {
-    const id = ordered[i];
-    if (!_mvQueuedSet.has(id)) {
-      _mvQueuedSet.add(id);
-      _mvPosterQueue.push(id);
+    const ordered = _mvShuffleArr(fastIds).concat(_mvShuffleArr(wikiIds));
+    for (let i = 0; i < ordered.length; i++) {
+      const id = ordered[i];
+      if (!_mvQueuedSet.has(id)) {
+        _mvQueuedSet.add(id);
+        _mvPosterQueue.push(id);
+      }
     }
+    _mvPumpPosterQueue();
+  };
+  if (retryFailed) {
+    enqueueMissing();
+  } else {
+    _mvHydrateMicroCache().then(() => setTimeout(enqueueMissing, 60));
   }
-  _mvPumpPosterQueue();
 }
 
 function _mvBakeBackgroundCarpet(W, H, baseW, baseH, hasFilter, filterKey, isMobile) {
@@ -1392,10 +1527,10 @@ function _mvFrame(ts) {
       const m = MEDIAVERSE_CATALOG[t.idx];
       const match = !hasFilter || _mvMatches(m);
 
-      // Prioritize full-res poster streaming for focal-eye tiles
+      // Prioritize full-res HD poster streaming for focal-eye tiles (upgrades micro-thumb -> crisp w=260 HD!)
       if (bw >= fullResMinDim || bh >= fullResMinDim) {
         const cached = _mvImgCache[m.id];
-        if ((!cached || (!cached._ok && !cached._loading)) && _mvPosterUrls[m.id]) {
+        if ((!cached || !cached._hd || (!cached._ok && !cached._loading)) && _mvPosterUrls[m.id]) {
           _mvPrioritizePoster(m.id);
         }
       }
