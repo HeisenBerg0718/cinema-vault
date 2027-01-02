@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v438-crimson-pulse-intro';
+const CACHE_NAME = 'absolute-cinema-v438-1-crimson-pulse-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
