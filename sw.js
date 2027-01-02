@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v437-1-ships-image-fix';
+const CACHE_NAME = 'absolute-cinema-v437-2-codex-sync';
 const CORE_ASSETS = [
   './',
   './index.html',

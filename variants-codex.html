@@ -3205,7 +3205,7 @@ body:not(.ac-modal-open) {
 <script src="characters-data.js"></script>
 <script src="weapons-data.js"></script>
 <script src="atlas-data.js"></script>
-<script src="onepiece-data.js?v=422.15"></script>
+<script src="onepiece-data.js?v=437.2"></script>
 <script>
 
 (function() {
@@ -4039,6 +4039,8 @@ function _v401UniClass(u) {
   if (u === 'DC') return 'vc401-b-dc';
   if (u === 'Attack on Titan') return 'vc401-b-aot';
   if (u === 'The Boys') return 'vc401-b-aot';
+  if (u === 'Invincible') return 'vc401-b-dc';
+  if (u === 'One Piece') return 'vc401-b-marvel';
   return '';
 }
 
@@ -4194,6 +4196,8 @@ function _v403RenderAuditDashboard() {
           <option value="DC">DC</option>
           <option value="Attack on Titan">Attack on Titan</option>
             <option value="The Boys">The Boys</option>
+            <option value="Invincible">Invincible</option>
+            <option value="One Piece">One Piece</option>
         </select>
         <select id="vc403_auditStatus" class="vc401-select" onchange="window._v403FilterAudit()">
           <option value="All">All Audit Statuses</option>
@@ -4696,7 +4700,7 @@ function _v405WeaponArt(w, mode) {
   if (!w) return '';
   const [c1, c2, c3] = _v405Palette(w);
   const uid = _v405Hash((w.id || 'x') + (mode || 'm')) % 999999;
-  const uTag = w.universe === 'Marvel' ? 'M' : (w.universe === 'DC' ? 'DC' : (w.universe === 'The Boys' ? 'TB' : 'AoT'));
+  const uTag = w.universe === 'Marvel' ? 'M' : (w.universe === 'DC' ? 'DC' : (w.universe === 'The Boys' ? 'TB' : (w.universe === 'Invincible' ? 'INV' : (w.universe === 'One Piece' ? 'OP' : 'AoT'))));
   const body = _v405IconBody(w, c1, c2, c3, uid);
   const imgUrl = w.imageUrl || '';
   const svgCls = imgUrl ? 'vc405-svg vc405-svg-hidden' : 'vc405-svg';
@@ -19393,6 +19397,8 @@ body {
       if (f === 'DC' && w.universe !== 'DC') return false;
       if (f === 'Attack on Titan' && w.universe !== 'Attack on Titan') return false;
       if (f === 'The Boys' && w.universe !== 'The Boys') return false;
+      if (f === 'Invincible' && w.universe !== 'Invincible') return false;
+      if (f === 'One Piece' && w.universe !== 'One Piece') return false;
       if (f === 'Cosmic' && !cats.includes('cosmic')) return false;
       if (f === 'Artifacts' && !cats.includes('artifact') && !cats.includes('magical') && !cats.includes('mystic')) return false;
       if (f === 'Melee' && !cats.includes('melee') && !cats.includes('blade') && !cats.includes('shield')) return false;
@@ -19435,6 +19441,8 @@ body {
             <button type="button" class="vc41819-chip" data-filter="DC">DC</button>
             <button type="button" class="vc41819-chip" data-filter="Attack on Titan">Attack on Titan</button>
             <button type="button" class="vc41819-chip" data-filter="The Boys">The Boys</button>
+            <button type="button" class="vc41819-chip" data-filter="Invincible">Invincible</button>
+            <button type="button" class="vc41819-chip" data-filter="One Piece">One Piece</button>
             <button type="button" class="vc41819-chip" data-filter="Cosmic">Cosmic</button>
             <button type="button" class="vc41819-chip" data-filter="Artifacts">Mystic &amp; Artifacts</button>
             <button type="button" class="vc41819-chip" data-filter="Melee">Melee &amp; Shields</button>
@@ -19488,8 +19496,8 @@ body {
       const isSelected = w.id === activeId;
       const isA = a && w.id === a.id;
       const isB = b && w.id === b.id;
-      const pubCls = w.universe === 'DC' ? 'pub-dc' : (w.universe === 'Attack on Titan' ? 'pub-aot' : '');
-      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe === 'The Boys' ? 'THE BOYS' : (w.universe || 'MARVEL'));
+      const pubCls = w.universe === 'DC' ? 'pub-dc' : (w.universe === 'Attack on Titan' ? 'pub-aot' : (w.universe === 'One Piece' ? 'pub-op' : ''));
+      const pubLabel = w.universe === 'Attack on Titan' ? 'AOT' : (w.universe === 'The Boys' ? 'THE BOYS' : (w.universe === 'Invincible' ? 'INVINCIBLE' : (w.universe === 'One Piece' ? 'ONE PIECE' : (w.universe || 'MARVEL'))));
       const slotPill = isA
         ? '<span class="vc41819-slot-pill">WEAPON 1</span>'
         : (isB ? '<span class="vc41819-slot-pill b">WEAPON 2</span>' : '');
