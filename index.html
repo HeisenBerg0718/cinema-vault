@@ -3554,7 +3554,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
             <span class="group-hover:text-zinc-100 transition">ABSOLUTE</span>
             <span class="text-cinema-red border-b-2 border-cinema-gold pb-[1px]">CINEMA</span>
           </div>
-          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v436.87</div>
+          <div class="text-[8px] sm:text-[8.5px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-zinc-400 font-semibold block mt-0.5">Vault • v436.88</div>
         </div>
       </button>
 
@@ -7373,7 +7373,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
 
 <section id="vc_studioView" style="display:none;">
       <div class="hero">
-        <div class="hero-tag">Vault • v436.87 Command Center &amp; Multi-Mode Arena</div>
+        <div class="hero-tag">Vault • v436.88 Command Center &amp; Multi-Mode Arena</div>
         <h1>Multiverse Studio</h1>
         <p>Team Battles, Battle Royale, Interactive Tournaments, Crossover Events, Faction Builder, Objective Editor, and Multiverse Analytics — all in one dedicated workspace.</p>
       </div>
@@ -85352,14 +85352,28 @@ body {
           var sideLeft = (idx % 2 === 0);
           var plateSvg = buildArcSceneSvg(arc, idx, g.label || k, g.tag || 'VOYAGE', false);
           var mainQ = String(g.query || (arc.name + ' ' + (arc.island || ''))).replace(/"/g, '');
+          var directImg = String(g.image || '').replace(/"/g, '');
+          var safeLabel = String(g.label || k).replace(/"/g, '');
+          var safeTag = 'PLATE #' + String(idx + 1).padStart(2, '0') + ' • ' + String(g.tag || 'VOYAGE');
+          var safeSub = String(arc.island || '') + ' • ' + String(arc.span || '');
+          var plateBody = directImg
+            ? '<div style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#07090f;">' +
+                '<img src="' + directImg + '" alt="' + safeLabel + '" style="width:100%;height:100%;object-fit:contain;object-position:center center;display:block;opacity:1;filter:none;" loading="lazy">' +
+                '<div style="position:absolute;inset:auto 0 0 0;padding:12px 14px;background:linear-gradient(180deg,transparent,rgba(5,6,10,.92));">' +
+                  '<div style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#f5b942;">' + safeTag + '</div>' +
+                  '<div style="font-size:15px;font-weight:900;color:#fff;margin-top:2px;">' + safeLabel + '</div>' +
+                  '<div style="font-size:11px;color:#cbd5e1;">' + safeSub + '</div>' +
+                '</div>' +
+              '</div>'
+            : plateSvg;
           var imgBox = '<div style="position:sticky;top:14px;display:flex;flex-direction:column;gap:10px;">' +
-            '<div data-vc-plate-query="' + mainQ + '" data-vc-plate-label="' + String(g.label || k).replace(/"/g, '') + '" data-vc-plate-tag="PLATE #' + String(idx + 1).padStart(2, '0') + ' • ' + String(g.tag || 'VOYAGE') + '" data-vc-plate-sub="' + String(arc.island || '') + ' • ' + String(arc.span || '') + '" style="border-radius:12px;overflow:hidden;border:1px solid rgba(245,185,66,.35);background:#07090f;box-shadow:0 12px 28px rgba(0,0,0,.55);">' +
-              plateSvg +
+            '<div data-vc-plate-query="' + mainQ + '" data-vc-plate-img="' + directImg + '"' + (directImg ? ' data-vc-loaded="1"' : '') + ' data-vc-plate-label="' + safeLabel + '" data-vc-plate-tag="' + safeTag + '" data-vc-plate-sub="' + safeSub + '" style="border-radius:12px;overflow:hidden;border:1px solid rgba(245,185,66,.35);background:#07090f;box-shadow:0 12px 28px rgba(0,0,0,.55);">' +
+              plateBody +
             '</div>' +
-            (gSecondary ? '<div style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#090c14;padding:8px 10px;display:flex;align-items:center;gap:10px;">' +
-              '<div data-vc-plate-thumb="1" data-vc-plate-query="' + String(gSecondary.query || arc.name).replace(/"/g, '') + '" style="flex:0 0 auto;">' + buildArcSceneSvg(arc, (idx + 1) % gal.length, gSecondary.label, gSecondary.tag || 'SCENE', true) + '</div>' +
-              '<div style="min-width:0;flex:1;"><div style="font-size:10.5px;color:#e2e8f0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Companion: ' + gSecondary.label + '</div>' +
+            (gSecondary ? '<div style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#090c14;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+              '<div style="min-width:0;flex:1;"><div style="font-size:10.5px;color:#e2e8f0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Next Scene: ' + gSecondary.label + '</div>' +
               '<div style="font-size:9.5px;color:#fde68a;font-weight:800;margin-top:2px;">PLATE #' + String(((idx + 1) % gal.length) + 1).padStart(2, '0') + ' • ' + String(gSecondary.tag || 'VOYAGE') + '</div></div>' +
+              '<span style="font-size:10px;font-weight:800;color:#38bdf8;white-space:nowrap;">UP NEXT →</span>' +
             '</div>' : '') +
           '</div>';
           var txtBox = '<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;color:#e5e7eb;line-height:1.68;">' +
@@ -85542,7 +85556,7 @@ body {
   function fetchRealArcImage(query, cb) {
     var q = cleanWikiQuery(query);
     if (!q) return;
-    if (_cache[q]) { cb(_cache[q]); return; }
+    var __usedC = window.__vcOpUsedUrls = window.__vcOpUsedUrls || new Set(); var __normC = function(u){ return String(u||'').split('?')[0].split('#')[0].replace(/\/scale-to-width-down\/\d+/gi,'').replace(/\/revision\/latest.*/i,'').toLowerCase(); }; if (_cache[q] && !__usedC.has(__normC(_cache[q]))) { __usedC.add(__normC(_cache[q])); cb(_cache[q]); return; }
     if (_inflight[q]) { _inflight[q].push(cb); return; }
     _inflight[q] = [cb];
 
@@ -85591,7 +85605,7 @@ body {
       if (!arc) return;
       el.setAttribute('data-vc-real-img', '1');
       var query = arc.name;
-      fetchRealArcImage(query, function (url) {
+      var applyHero = function (url) {
         if (!url) return;
         var mediaBox = el.querySelector('.op-card-media, .op-card-banner, [data-vc-arc-banner]') || (el.children && el.children[0]);
         if (mediaBox && (mediaBox.classList && (mediaBox.classList.contains('op-card-title') || mediaBox.classList.contains('op-card-body')))) {
@@ -85621,7 +85635,8 @@ body {
           newImg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;z-index:2;border-radius:inherit;';
           mediaBox.appendChild(newImg);
         }
-      });
+      };
+      if (arc.heroImage) { applyHero(arc.heroImage); } else { fetchRealArcImage(query, applyHero); }
     });
   }
 
