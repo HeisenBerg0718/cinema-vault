@@ -1,65 +1,32 @@
-const CACHE_NAME = 'absolute-cinema-v437-onepiece-108-ships';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './atlas-data.js',
-  './onepiece-data.js',
-  './characters-data.js',
-  './weapons-data.js',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './intro-voice.mp3',
-  './asset-1.jpg'
-];
+/* Service Worker — Safe Cache-First with Immediate Activation (v436.65) */
+const CACHE_NAME = 'absolute-cinema-v436-88-unique-arc-images';
+const ASSETS = ['./', './index.html', './onepiece-arcs.js', './onepiece-crews.js', './gallery-timeline-patch.js'];
 
-self.addEventListener('install', event => {
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS).catch(() => {}))
   );
 });
 
-self.addEventListener('activate', event => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k.startsWith('absolute-cinema-') && k !== CACHE_NAME).map(k => caches.delete(k)))
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('fetch', event => {
-  if (event.request.url.includes('box_office.json')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
-  if (event.request.url.includes('doomsday-codex.html')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
-  if (event.request.url.includes('variants-codex.html')) { event.respondWith(fetch(event.request, { cache: 'no-store' })); return; }
-  const req = event.request;
-  if (req.method !== 'GET') return;
-
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  // Network-first for HTML/navigation so newly uploaded versions appear immediately (cache fallback offline)
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
-    event.respondWith(
-      fetch(req, { cache: 'no-store' })
-        .then(res => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then(c => c || caches.match('./index.html')))
-    );
-    return;
-  }
-
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(req).then(cached => cached || fetch(req).then(res => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-      }
-      return res;
-    }))
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((resp) => {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+        return resp;
+      }).catch(() => cached);
+    })
   );
 });
