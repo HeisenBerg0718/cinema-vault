@@ -1,4 +1,4 @@
-const CACHE_NAME = 'absolute-cinema-v438-2-onepiece-32-arcs-tracker';
+const CACHE_NAME = 'absolute-cinema-v438-3-intro-splash-fullscreen-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
