@@ -512,6 +512,93 @@
     @keyframes acS5Seam { 0%{opacity:0;transform:scaleY(0)} 45%{opacity:1;transform:scaleY(1)} 100%{opacity:0} }
     @keyframes acS5Left { 0%{transform:translateX(0)} 100%{transform:translateX(-103%)} }
     @keyframes acS5Right { 0%{transform:translateX(0)} 100%{transform:translateX(103%)} }
+    /* Style #6: Crimson Pulse Full-Spectrum Curtain (3.2s Cinematic) */
+    .ac-s6-wash {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0;
+      background: linear-gradient(90deg, #1b0002 0%, #3b0004 16%, #220002 28%, #4a0006 48%, #340004 64%, #050001 80%, #1c0002 93%, #2e0003 100%);
+      animation: acS6WashIn 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ac-s6-glow {
+      position: absolute; width: 240px; height: 240px; border-radius: 50%; z-index: 2; pointer-events: none;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.36) 0%, rgba(229, 9, 20, 0.1) 44%, transparent 72%);
+      opacity: 0; transform: scale(0.5); filter: blur(12px);
+      animation: acS6GlowPulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ac-s6-curtain {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3;
+    }
+    .ac-s6-ribbon {
+      position: absolute; top: -6%; bottom: -6%; left: var(--x, 50%); width: var(--w, 4px);
+      background: var(--c, #e50914); box-shadow: 0 0 10px var(--g, rgba(229, 9, 20, 0.55));
+      opacity: 0; will-change: transform, opacity;
+      transform: translate3d(var(--from, 0px), 0, 0) scaleX(0.35) scaleY(0.18);
+      transform-origin: center center;
+      animation: acS6Ribbon 3.2s cubic-bezier(0.16, 0.88, 0.28, 1) forwards;
+      animation-delay: var(--d, 0s);
+    }
+    .ac-s6-wrap {
+      position: relative; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      will-change: transform, opacity, filter; opacity: 0; transform: scale(0.72);
+      animation: acS6MonogramZoom 3.2s cubic-bezier(0.2, 0.85, 0.28, 1) forwards;
+    }
+    .ac-s6-ac {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(96px, 24vw, 134px); font-weight: 900; letter-spacing: -7px; line-height: 0.9;
+      position: relative; user-select: none;
+      background: linear-gradient(180deg, #ff2a36 0%, #e50914 55%, #8c0008 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 26px rgba(229, 9, 20, 0.6));
+    }
+    .ac-s6-ac::after {
+      content: "AC"; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.92) 48%, transparent 72%);
+      background-size: 260% 100%; background-position: 160% 0;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: acS6Sheen 3.2s ease-in-out forwards;
+    }
+    .ac-s6-sub {
+      margin-top: 16px; font-size: 10px; font-weight: 700; letter-spacing: 5.5px; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62); opacity: 0;
+      animation: acS6SubFade 3.2s ease forwards;
+    }
+    @keyframes acS6MonogramZoom {
+      0% { opacity: 0; transform: scale(0.68); filter: blur(8px); }
+      16% { opacity: 1; transform: scale(1.0); filter: blur(0px); }
+      32% { opacity: 1; transform: scale(1.06); filter: blur(0px); }
+      46% { opacity: 1; transform: scale(0.99); filter: blur(0px); }
+      58% { opacity: 1; transform: scale(1.14); filter: blur(0px); }
+      88% { opacity: 0; transform: scale(11.5); filter: blur(5px); }
+      100% { opacity: 0; transform: scale(12.5); filter: blur(6px); }
+    }
+    @keyframes acS6GlowPulse {
+      0% { opacity: 0; transform: scale(0.45); }
+      22% { opacity: 0.85; transform: scale(1.05); }
+      46% { opacity: 0.6; transform: scale(0.94); }
+      64% { opacity: 1; transform: scale(1.5); }
+      100% { opacity: 0; transform: scale(3.4); }
+    }
+    @keyframes acS6WashIn {
+      0%, 46% { opacity: 0; }
+      62% { opacity: 1; }
+      84% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+    @keyframes acS6Ribbon {
+      0%, 45% { opacity: 0; transform: translate3d(var(--from, 0px), 0, 0) scaleX(0.3) scaleY(0.16); }
+      56% { opacity: 1; transform: translate3d(calc(var(--from, 0px) * 0.25), 0, 0) scaleX(1.05) scaleY(1.04); }
+      74% { opacity: 1; transform: translate3d(0px, 0, 0) scaleX(1.0) scaleY(1.08); }
+      88% { opacity: 0.92; transform: translate3d(var(--out, 0px), 0, 0) scaleX(1.45) scaleY(1.16); }
+      100% { opacity: 0; transform: translate3d(calc(var(--out, 0px) * 2.4), 0, 0) scaleX(2.1) scaleY(1.25); }
+    }
+    @keyframes acS6Sheen {
+      0%, 18% { background-position: 160% 0; }
+      50%, 100% { background-position: -80% 0; }
+    }
+    @keyframes acS6SubFade {
+      0% { opacity: 0; transform: translateY(6px); }
+      20%, 52% { opacity: 0.76; transform: translateY(0); }
+      66%, 100% { opacity: 0; transform: scale(1.25); }
+    }
 
     @keyframes acPureWord {
       0% { opacity: 0; transform: scale(0.9) translateY(6px); }
@@ -3465,7 +3552,39 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
           }
         },
         '4': { duration: 2980, html: function () { return '<div class="ac-s4-curtain ac-s4-left"></div><div class="ac-s4-curtain ac-s4-right"></div>' + wm('ac-s4-word'); } },
-        '5': { duration: 3020, html: function () { return '<div class="ac-s5-door ac-s5-left"></div><div class="ac-s5-door ac-s5-right"></div><div class="ac-s5-seam"></div><div class="ac-s5-seal">A<span>C</span></div>' + wm('ac-s5-word'); } }
+        '5': { duration: 3020, html: function () { return '<div class="ac-s5-door ac-s5-left"></div><div class="ac-s5-door ac-s5-right"></div><div class="ac-s5-seam"></div><div class="ac-s5-seal">A<span>C</span></div>' + wm('ac-s5-word'); } },
+        '6': {
+          duration: 2880,
+          html: function () {
+            var spec = [
+              [1.4,3,'#e50914'],[5.8,4,'#ffb703'],[7.2,3,'#0077ff'],[8.6,6,'#ff9500'],
+              [13.8,3,'#00e5ff'],[14.9,5,'#ffb703'],[20.0,4,'#ff008c'],[24.8,3,'#9d00ff'],
+              [30.5,3,'#a000ff'],[34.2,4,'#00e676'],[35.4,3,'#ff7b00'],[36.5,3,'#0088ff'],
+              [38.2,4,'#9b00ff'],[40.6,5,'#00f090'],[42.1,4,'#e50914'],[43.4,3,'#1e6bff'],
+              [46.4,3,'#00e676'],[47.4,4,'#ff0a16'],[48.6,3,'#0084ff'],[49.8,3,'#ffaa00'],
+              [51.4,2,'#9d00ff'],[52.1,3,'#e50914'],[53.0,6,'#00a8ff'],[57.2,6,'#00f0ff'],
+              [58.8,3,'#ff008c'],[60.1,4,'#e50914'],[62.4,4,'#ff1744'],[63.5,5,'#ff6d00'],
+              [65.1,3,'#9d00ff'],[66.2,3,'#00e676'],[68.4,6,'#ff7b00'],[70.2,4,'#ff008c'],
+              [71.5,3,'#00e676'],[72.8,3,'#ff006e'],[74.0,4,'#ffd000'],[75.4,3,'#ff0090'],
+              [86.4,3,'#ffd000'],[96.6,8,'#ff3d00'],[16.8,2,'#d50010'],[27.6,2,'#b80014'],
+              [32.4,2,'#ff3b30'],[44.9,2,'#ff9f1c'],[55.1,2,'#c70039'],[67.2,2,'#ff2a55']
+            ];
+            var r = '';
+            for (var i = 0; i < spec.length; i++) {
+              var xPct = spec[i][0], wPx = spec[i][1], col = spec[i][2];
+              var fromPx = ((50 - xPct) * 3.1).toFixed(1);
+              var outPx = ((xPct - 50) * 1.9).toFixed(1);
+              var dly = ((i % 7) * 0.012).toFixed(3);
+              r += '<div class="ac-s6-ribbon" style="--x:' + xPct + '%;--w:' + wPx + 'px;--c:' + col + ';--g:' + col + '88;--from:' + fromPx + 'px;--out:' + outPx + 'px;--d:' + dly + 's"></div>';
+            }
+            return (
+              '<div class="ac-s6-wash"></div>' +
+              '<div class="ac-s6-glow"></div>' +
+              '<div class="ac-s6-curtain">' + r + '</div>' +
+              '<div class="ac-s6-wrap"><div class="ac-s6-ac">AC</div><div class="ac-s6-sub">ABSOLUTE CINEMA</div></div>'
+            );
+          }
+        }
       };
 
       function playVoice() {
@@ -3510,7 +3629,7 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
         var prefs = getIntroPrefs();
         var chosen = overrideStyle || prefs.style;
         if (chosen === 'random' || !SCENES[chosen]) {
-          chosen = String(Math.floor(Math.random() * 5) + 1);
+          var sceneKeys = Object.keys(SCENES); chosen = sceneKeys[Math.floor(Math.random() * sceneKeys.length)];
         }
         var withSound = (typeof overrideSound === 'boolean') ? overrideSound : prefs.sound;
         if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
@@ -8117,12 +8236,13 @@ button.op-card .op-card-title > img.vc-arc-card-real-img,
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <select id="introStyleSelect" class="h-9 px-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-[11px] text-white font-semibold sm:col-span-2">
-              <option value="random">Random (All 5 Styles)</option>
+              <option value="random">Random (All 6 Styles)</option>
               <option value="1">1. Anamorphic Gold Slash</option>
               <option value="2">2. Cinema Iris / Aperture</option>
               <option value="3">3. Projector Beam &amp; Dust</option>
               <option value="4">4. Velvet Curtains</option>
               <option value="5">5. Metallic AC Vault Door</option>
+              <option value="6">6. Crimson Pulse Spectrum (3.2s)</option>
             </select>
             <select id="introSoundSelect" class="h-9 px-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-[11px] text-white font-semibold">
               <option value="on">Sound: On</option>
